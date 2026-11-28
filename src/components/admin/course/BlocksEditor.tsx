@@ -85,7 +85,7 @@ export default function BlocksEditor({
   savedAt?: string;
   /** The lesson's own wording for the end-of-lesson screen, if any. */
   initialFinish?: LessonFinishText;
-  /** The standard wording, shown in grey when a box is left empty. */
+  /** The standard wording: what each box starts with, and what an emptied box falls back to. */
   finishDefaults: FinishWording;
   /** What the "Up Next" card on that screen points to. */
   nextTitle?: string;
@@ -108,8 +108,8 @@ export default function BlocksEditor({
   /* Saving reloads the page, which re-creates this editor with the saved
      sections, so "unsaved" means "different from what we started with". */
   const initialJson = useMemo(() => JSON.stringify(initialBlocks), [initialBlocks]);
-  const finishJson = JSON.stringify(cleanFinish(finish));
-  const finishDirty = finishJson !== JSON.stringify(cleanFinish(initialFinish ?? {}));
+  const finishJson = JSON.stringify(cleanFinish(finish, finishDefaults));
+  const finishDirty = finishJson !== JSON.stringify(cleanFinish(initialFinish ?? {}, finishDefaults));
   const dirty =
     finishDirty ||
     (jsonMode ? jsonText.trim() !== JSON.stringify(initialBlocks, null, 2).trim() : JSON.stringify(blocks) !== initialJson);
@@ -431,11 +431,18 @@ function SmallField({ label, value, onChange, hint, mono }: { label: string; val
   );
 }
 
-function cleanFinish(f: LessonFinishText): LessonFinishText {
+/* Only wording that differs from the standard is stored. Wording left as the
+   standard is not saved, so the lesson keeps the standard's automatic
+   variants (for example "Lesson Complete" on a return visit, or "Module 2
+   Complete" if the lesson becomes the last in its module). */
+function cleanFinish(f: LessonFinishText, defaults: FinishWording): LessonFinishText {
   const out: LessonFinishText = {};
-  if (f.heading?.trim()) out.heading = f.heading.trim();
-  if (f.message?.trim()) out.message = f.message.trim();
-  if (f.buttonLabel?.trim()) out.buttonLabel = f.buttonLabel.trim();
+  const heading = f.heading?.trim();
+  const message = f.message?.trim();
+  const buttonLabel = f.buttonLabel?.trim();
+  if (heading && heading !== defaults.heading) out.heading = heading;
+  if (message && message !== defaults.message) out.message = message;
+  if (buttonLabel && buttonLabel !== defaults.firstButton) out.buttonLabel = buttonLabel;
   return out;
 }
 
@@ -459,7 +466,14 @@ function FinishPanel({
   nextCrossesModule?: boolean;
 }) {
   const set = (key: keyof LessonFinishText, v: string) => onChange({ ...value, [key]: v });
-  const custom = Boolean(value.heading?.trim() || value.message?.trim() || value.buttonLabel?.trim());
+  /* Each box starts with the wording members see now, so it can be edited in
+     place. A box emptied completely falls back to the standard wording. */
+  const shown = {
+    heading: value.heading ?? defaults.heading,
+    message: value.message ?? defaults.message,
+    buttonLabel: value.buttonLabel ?? defaults.firstButton,
+  };
+  const custom = Object.keys(cleanFinish(value, defaults)).length > 0;
   return (
     <div className={`bg-white rounded-2xl border shadow-sm ${open ? "border-sage-light" : "border-grey-light"}`}>
       <div className="flex items-center gap-3 px-5 py-4">
@@ -477,14 +491,14 @@ function FinishPanel({
       </div>
       <div hidden={!open} className="border-t border-grey-light px-5 py-5 space-y-5">
         <p className="font-body text-sm text-muted leading-relaxed">
-          Members see this after the last section of the lesson. Leave a box empty to keep the standard wording,
-          shown in grey.
+          Members see this after the last section of the lesson. Click into any box to change its wording for
+          this lesson, then save. Empty a box to go back to the standard wording.
         </p>
         <div>
           <label htmlFor="finish-heading" className={labelClass}>Heading</label>
           <input
             id="finish-heading"
-            value={value.heading ?? ""}
+            value={shown.heading}
             placeholder={defaults.heading}
             onChange={(e) => set("heading", e.target.value)}
             className={`${inputClass} text-base`}
@@ -494,7 +508,7 @@ function FinishPanel({
           <label htmlFor="finish-message" className={labelClass}>Message</label>
           <GrowingArea
             id="finish-message"
-            value={value.message ?? ""}
+            value={shown.message}
             placeholder={defaults.message}
             onChange={(v) => set("message", v)}
             rows={3}
@@ -504,14 +518,14 @@ function FinishPanel({
           <label htmlFor="finish-button" className={labelClass}>Button text</label>
           <input
             id="finish-button"
-            value={value.buttonLabel ?? ""}
+            value={shown.buttonLabel}
             placeholder={defaults.firstButton}
             onChange={(e) => set("buttonLabel", e.target.value)}
             className={`${inputClass} text-base`}
           />
           <p className="font-body text-xs text-muted mt-1.5 leading-relaxed">
             As standard, the button says “{defaults.firstButton}” the first time, and “{defaults.returnButton}” when
-            someone comes back to a lesson they have finished. Anything you type here is used both times.
+            someone comes back to a lesson they have finished. If you change it, your wording is used both times.
           </p>
         </div>
         {nextTitle && (
