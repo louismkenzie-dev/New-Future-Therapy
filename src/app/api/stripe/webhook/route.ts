@@ -60,7 +60,7 @@ export async function POST(request: Request): Promise<Response> {
         break;
       }
       case "invoice.paid": {
-        // Referral commission: 10% of any paid invoice carrying a partner's code.
+        // Referral commission at the course's rate on any paid invoice carrying a partner's code.
         await recordReferralFromInvoice(event.data.object);
         break;
       }

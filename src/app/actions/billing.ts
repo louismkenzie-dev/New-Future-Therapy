@@ -9,7 +9,7 @@ import { requireUser } from "@/lib/auth/session";
 import { getEntitlement } from "@/lib/dal/entitlement";
 import { isPlanKey, stripePriceIdFor } from "@/lib/billing/plans";
 import { siteUrl } from "@/lib/siteUrl";
-import { REFERRAL_COOKIE, activePartnerByCode } from "@/lib/referrals";
+import { REFERRAL_COOKIE, partnerPromotionForCourse } from "@/lib/referrals";
 
 async function customerIdFor(
   userId: string,
@@ -58,12 +58,13 @@ export async function startCheckout(formData: FormData): Promise<void> {
     user.profile.stripeCustomerId
   );
 
-  // Arrived through a referral partner's link? Apply their code for them.
-  // (Stripe allows either a preset discount or the promo-code box, not both.)
+  // Arrived through a referral partner's link? Apply their code for this
+  // course, at this course's rate. (Stripe allows either a preset discount
+  // or the promo-code box, not both.)
   const referralCode = (await cookies()).get(REFERRAL_COOKIE)?.value ?? "";
-  const partner = referralCode ? await activePartnerByCode(referralCode) : null;
+  const promotion = referralCode ? await partnerPromotionForCourse(referralCode, courseId) : null;
   const referral =
-    partner && partner.email.toLowerCase() !== user.email.toLowerCase() ? partner : null;
+    promotion && promotion.partnerEmail.toLowerCase() !== user.email.toLowerCase() ? promotion : null;
 
   const session = await stripe().checkout.sessions.create({
     mode: "subscription",
@@ -74,6 +75,7 @@ export async function startCheckout(formData: FormData): Promise<void> {
       metadata: {
         user_id: user.id,
         plan_key: planKey,
+        course_id: courseId,
         ...(referral ? { referral_code: referralCode } : {}),
       },
     },

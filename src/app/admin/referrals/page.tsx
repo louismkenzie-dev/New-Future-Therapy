@@ -2,7 +2,7 @@ import { redirect } from "next/navigation";
 import { Handshake } from "lucide-react";
 import { isAdmin } from "@/lib/adminAuth";
 import { formatPence } from "@/lib/billing/plans";
-import { COMMISSION_PERCENT, REFERRAL_PERCENT, REFERRAL_TERMS, referralLink, referralOverview } from "@/lib/referrals";
+import { REFERRAL_DURATION, courseCode, referralCourses, referralLink, referralOverview } from "@/lib/referrals";
 import { markPartnerPaid, togglePartner } from "@/app/actions/adminReferrals";
 import AdminPageHeading from "@/components/admin/AdminPageHeading";
 import AddPartnerForm from "@/components/admin/AddPartnerForm";
@@ -39,12 +39,22 @@ export default async function AdminReferralsPage() {
           ))}
         </div>
 
-        <p className="font-body text-sm text-muted leading-relaxed mb-8 max-w-3xl">
-          Clients save {REFERRAL_PERCENT}% on every payment {REFERRAL_TERMS.summary}, and partners earn{" "}
-          {COMMISSION_PERCENT}% of each of those payments. Commission is worked out on
-          the amount actually paid, after the discount. Pay partners by bank transfer, then press
-          &ldquo;Mark as Paid&rdquo;.
-        </p>
+        <div className="bg-white rounded-2xl border border-grey-light shadow-sm p-6 md:p-8 mb-8">
+          <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em] mb-4">Rates by Course</p>
+          <ul className="space-y-2 mb-4">
+            {referralCourses().map(({ course, terms }) => (
+              <li key={course.id} className="font-body text-sm text-charcoal">
+                <span className="font-medium">{course.title}:</span> {terms.discountPercent}% off for clients,{" "}
+                {terms.commissionPercent}% commission for partners
+              </li>
+            ))}
+          </ul>
+          <p className="font-body text-sm text-muted leading-relaxed max-w-3xl">
+            Each course sets its own rates. The discount applies to every payment{" "}
+            {REFERRAL_DURATION.summary}, and commission is worked out on the amount actually paid,
+            after the discount. Pay partners by bank transfer, then press &ldquo;Mark as Paid&rdquo;.
+          </p>
+        </div>
 
         <div className="mb-10">
           <AddPartnerForm />
@@ -75,6 +85,13 @@ export default async function AdminReferralsPage() {
                     {p.code}
                     {!p.active && " (paused)"}
                   </span>
+                  {referralCourses().some(({ terms }) => terms.codeSuffix) && (
+                    <p className="w-full font-body text-xs text-muted">
+                      {referralCourses()
+                        .map(({ course, terms }) => `${course.title}: ${courseCode(p.code, terms)}`)
+                        .join(" · ")}
+                    </p>
+                  )}
                 </div>
                 <dl className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
                   {[
@@ -119,7 +136,7 @@ export default async function AdminReferralsPage() {
               <table className="w-full text-left">
                 <thead>
                   <tr className="border-b border-grey-light">
-                    {["Date", "Partner", "Client", "Paid", "Commission", "Status"].map((h) => (
+                    {["Date", "Partner", "Course", "Client", "Paid", "Commission", "Status"].map((h) => (
                       <th key={h} className="font-body text-xs text-muted uppercase tracking-widest font-medium px-6 py-4">
                         {h}
                       </th>
@@ -131,6 +148,7 @@ export default async function AdminReferralsPage() {
                     <tr key={c.id} className="font-body text-sm text-muted">
                       <td className="px-6 py-4 whitespace-nowrap">{dateFmt(c.createdAt)}</td>
                       <td className="px-6 py-4 text-charcoal">{c.partnerName}</td>
+                      <td className="px-6 py-4">{c.courseTitle || "Unknown"}</td>
                       <td className="px-6 py-4">{c.customerEmail ?? "Unknown"}</td>
                       <td className="px-6 py-4">{formatPence(c.amountPaidPence)}</td>
                       <td className="px-6 py-4 text-charcoal">{formatPence(c.commissionPence)}</td>

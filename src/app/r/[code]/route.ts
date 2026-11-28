@@ -3,7 +3,7 @@ import { courses } from "@/lib/content/courses";
 import { REFERRAL_COOKIE, activePartnerByCode, normaliseCode } from "@/lib/referrals";
 
 /* A referral partner's share link, e.g. /r/SARAH10. Remembers the code for
-   30 days so checkout applies the 10% discount automatically, then sends
+   30 days so checkout applies the course's referral discount automatically, then sends
    the visitor to the programme page. Unknown or paused codes still land on
    the programme page, just without a discount. */
 export async function GET(request: NextRequest, { params }: { params: Promise<{ code: string }> }) {

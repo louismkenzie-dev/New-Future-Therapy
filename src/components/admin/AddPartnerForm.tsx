@@ -33,8 +33,8 @@ export default function AddPartnerForm() {
     <div className="bg-white rounded-2xl border border-grey-light shadow-sm p-6 md:p-8">
       <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em] mb-2">Add a Referral Partner</p>
       <p className="font-body text-sm text-muted leading-relaxed mb-6 max-w-2xl">
-        Creates their personal code in Stripe. Their clients get 10% off when they use it, and the
-        commission they earn appears below automatically.
+        Creates their personal code in Stripe for each course. Their clients get that course&rsquo;s
+        discount when they use it, and the commission they earn appears below automatically.
       </p>
       <form action={formAction} className="space-y-6">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

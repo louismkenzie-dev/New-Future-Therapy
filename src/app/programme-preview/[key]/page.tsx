@@ -6,6 +6,7 @@ import Reveal, { StaggerGroup, StaggerItem } from "@/components/motion/Reveal";
 import ClaimAccessForm from "@/components/testers/ClaimAccessForm";
 import FeedbackForm from "@/components/testers/FeedbackForm";
 import { isValidTesterKey, testerCap, testerPlacesUsed } from "@/lib/testers";
+import { growingTogether } from "@/lib/content/courses/growing-together";
 
 /* Private, unlisted invitation page for trusted testers. Reached only by
    the secret link Laura and Esther hand out (see the team area's Testers
@@ -42,6 +43,8 @@ export default async function ProgrammePreviewPage({ params }: { params: Promise
 
   const [cap, used] = await Promise.all([testerCap(), testerPlacesUsed()]);
   const placesLeft = Math.max(0, cap - used);
+  // Referral rates are set per course; this page is about Growing Together.
+  const terms = growingTogether.referral ?? { discountPercent: 10, commissionPercent: 10 };
 
   return (
     <>
@@ -191,9 +194,9 @@ export default async function ProgrammePreviewPage({ params }: { params: Promise
           </Reveal>
           <StaggerGroup className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
             {[
-              { figure: "10%", label: "Commission for You", body: "On every programme purchased through your referral." },
+              { figure: `${terms.commissionPercent}%`, label: "Commission for You", body: "On every payment for Growing Together made through your referral." },
               {
-                figure: "10%",
+                figure: `${terms.discountPercent}%`,
                 label: "Discount for Your Clients",
                 body: "On the list price, for your clients or contacts using your own unique referral code.",
               },

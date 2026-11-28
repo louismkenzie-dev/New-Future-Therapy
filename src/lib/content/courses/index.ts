@@ -7,6 +7,7 @@ export type {
   Lesson,
   LessonBlock,
   PairedQuestion,
+  CourseReferralTerms,
 } from "./types";
 
 export const courses: Course[] = [growingTogether];

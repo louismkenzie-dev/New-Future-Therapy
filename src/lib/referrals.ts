@@ -3,33 +3,30 @@ import type Stripe from "stripe";
 import { stripe } from "@/lib/stripe";
 import { supabaseAdmin } from "@/lib/supabase";
 import { siteUrl } from "@/lib/siteUrl";
+import { courses, getCourse, type Course, type CourseReferralTerms } from "@/lib/content/courses";
 
-/* Referral partnerships: 10% off the list price for the client, 10%
-   commission for the partner.
+/* Referral partnerships: a discount for the client and a commission for
+   the partner, with both rates set course by course (Course.referral in the
+   course content). Growing Together is 10% and 10%.
 
-   Each partner has a Stripe promotion code (e.g. SARAH10) on one shared
-   10%-off coupon. Clients either type the code at checkout or arrive via
-   the partner's link (/r/SARAH10), which applies it automatically.
+   Each partner has one Stripe promotion code per course (e.g. SARAH10 for
+   Growing Together), each on that course's own coupon. Clients either type
+   the code at checkout or arrive via the partner's link (/r/SARAH10), which
+   applies it automatically.
 
    Commission is recorded from the invoice.paid webhook: every paid invoice
-   that carries a partner's promotion code earns them 10% of what the
-   client actually paid. The coupon's duration therefore decides how long
-   both the discount and the commission last; change REFERRAL_TERMS (and
-   the coupon id with it) to change that for new referrals. */
-
-export const REFERRAL_PERCENT = 10;
-export const COMMISSION_PERCENT = 10;
+   that carries a partner's promotion code earns them that course's
+   commission rate on what the client actually paid. The rate is stored on
+   each row, so changing a course's rate later never rewrites history. */
 
 // Founders' decision (28 Nov 2026): discount and commission continue on
 // every payment for as long as the referred client stays subscribed.
-export const REFERRAL_TERMS: {
+export const REFERRAL_DURATION: {
   duration: "forever" | "once" | "repeating";
   months?: number;
-  couponId: string;
   summary: string;
 } = {
   duration: "forever",
-  couponId: "nft-referral-10pc-forever",
   summary: "for as long as they stay subscribed",
 };
 
@@ -44,19 +41,62 @@ export function referralLink(code: string): string {
   return `${siteUrl()}/r/${code}`;
 }
 
-async function ensureCoupon(): Promise<string> {
+/* Courses that run a referral scheme, with their rates. */
+export function referralCourses(): { course: Course; terms: CourseReferralTerms }[] {
+  return courses.flatMap((course) => (course.referral ? [{ course, terms: course.referral }] : []));
+}
+
+export function referralTermsFor(courseId: string): CourseReferralTerms | null {
+  return getCourse(courseId)?.referral ?? null;
+}
+
+/* The code a client types for a given course. */
+export function courseCode(code: string, terms: CourseReferralTerms): string {
+  return terms.codeSuffix ? `${code}-${terms.codeSuffix}` : code;
+}
+
+/* One coupon per course and rate: a new rate makes a new coupon, so
+   existing subscribers keep the terms they signed up on. */
+async function ensureCoupon(courseId: string, terms: CourseReferralTerms): Promise<string> {
+  const id = `nft-ref-${courseId}-${terms.discountPercent}pc-${REFERRAL_DURATION.duration}`;
   try {
-    await stripe().coupons.retrieve(REFERRAL_TERMS.couponId);
+    await stripe().coupons.retrieve(id);
   } catch {
     await stripe().coupons.create({
-      id: REFERRAL_TERMS.couponId,
-      name: `Referral partner ${REFERRAL_PERCENT}% off`,
-      percent_off: REFERRAL_PERCENT,
-      duration: REFERRAL_TERMS.duration,
-      ...(REFERRAL_TERMS.duration === "repeating" ? { duration_in_months: REFERRAL_TERMS.months ?? 12 } : {}),
+      id,
+      name: `Referral partner ${terms.discountPercent}% off (${getCourse(courseId)?.title ?? courseId})`,
+      percent_off: terms.discountPercent,
+      duration: REFERRAL_DURATION.duration,
+      ...(REFERRAL_DURATION.duration === "repeating" ? { duration_in_months: REFERRAL_DURATION.months ?? 12 } : {}),
+      metadata: { course_id: courseId, commission_percent: String(terms.commissionPercent) },
     });
   }
-  return REFERRAL_TERMS.couponId;
+  return id;
+}
+
+async function createCourseCode(
+  partner: { id: string; name: string; email: string; code: string },
+  courseId: string,
+  terms: CourseReferralTerms
+): Promise<string> {
+  const coupon = await ensureCoupon(courseId, terms);
+  const promo = await stripe().promotionCodes.create({
+    promotion: { type: "coupon", coupon },
+    code: courseCode(partner.code, terms),
+    metadata: {
+      referral_partner_email: partner.email,
+      referral_partner_name: partner.name,
+      course_id: courseId,
+    },
+  });
+  const { error } = await supabaseAdmin()
+    .from("referral_partner_codes")
+    .insert({ partner_id: partner.id, course_id: courseId, stripe_promotion_code_id: promo.id });
+  if (error) {
+    await stripe().promotionCodes.update(promo.id, { active: false });
+    throw new Error(error.message);
+  }
+  return promo.id;
 }
 
 export async function createReferralPartner(input: {
@@ -69,36 +109,39 @@ export async function createReferralPartner(input: {
   const { data: clash } = await admin.from("referral_partners").select("id").eq("code", input.code).maybeSingle();
   if (clash) throw new Error("That code is already in use. Please choose another.");
 
-  const coupon = await ensureCoupon();
-  const promo = await stripe().promotionCodes.create({
-    promotion: { type: "coupon", coupon },
-    code: input.code,
-    metadata: { referral_partner_email: input.email, referral_partner_name: input.name },
-  });
+  const { data: partner, error } = await admin
+    .from("referral_partners")
+    .insert({ name: input.name, email: input.email, code: input.code, notes: input.notes || null })
+    .select("id")
+    .single();
+  if (error || !partner) throw new Error(error?.message ?? "Could not save the partner.");
 
-  const { error } = await admin.from("referral_partners").insert({
-    name: input.name,
-    email: input.email,
-    code: input.code,
-    stripe_promotion_code_id: promo.id,
-    notes: input.notes || null,
-  });
-  if (error) {
-    await stripe().promotionCodes.update(promo.id, { active: false });
-    throw new Error(error.message);
+  try {
+    for (const { course, terms } of referralCourses()) {
+      await createCourseCode({ id: partner.id, ...input }, course.id, terms);
+    }
+  } catch (err) {
+    // Leave nothing half made: remove the partner and switch off any codes.
+    const { data: made } = await admin
+      .from("referral_partner_codes")
+      .select("stripe_promotion_code_id")
+      .eq("partner_id", partner.id);
+    for (const row of made ?? []) {
+      await stripe().promotionCodes.update(row.stripe_promotion_code_id, { active: false });
+    }
+    await admin.from("referral_partners").delete().eq("id", partner.id);
+    throw err;
   }
 }
 
 export async function setPartnerActive(partnerId: string, active: boolean): Promise<void> {
   const admin = supabaseAdmin();
-  const { data: partner } = await admin
-    .from("referral_partners")
+  const { data: codes } = await admin
+    .from("referral_partner_codes")
     .select("stripe_promotion_code_id")
-    .eq("id", partnerId)
-    .maybeSingle();
-  if (!partner) return;
-  if (partner.stripe_promotion_code_id) {
-    await stripe().promotionCodes.update(partner.stripe_promotion_code_id, { active });
+    .eq("partner_id", partnerId);
+  for (const row of codes ?? []) {
+    await stripe().promotionCodes.update(row.stripe_promotion_code_id, { active });
   }
   await admin.from("referral_partners").update({ active }).eq("id", partnerId);
 }
@@ -111,22 +154,47 @@ export async function markCommissionPaid(partnerId: string): Promise<void> {
     .is("paid_out_at", null);
 }
 
-/* Active partner for a code (used by the /r/ link and checkout). */
-export async function activePartnerByCode(
-  code: string
-): Promise<{ id: string; email: string; promotionCodeId: string } | null> {
+/* Active partner for a code (used by the /r/ link). */
+export async function activePartnerByCode(code: string): Promise<{ id: string; email: string } | null> {
   if (!CODE_PATTERN.test(code)) return null;
   const { data } = await supabaseAdmin()
     .from("referral_partners")
-    .select("id, email, stripe_promotion_code_id, active")
+    .select("id, email, active")
     .eq("code", code)
     .maybeSingle();
-  if (!data?.active || !data.stripe_promotion_code_id) return null;
-  return { id: data.id, email: data.email, promotionCodeId: data.stripe_promotion_code_id };
+  if (!data?.active) return null;
+  return { id: data.id, email: data.email };
 }
 
-/* invoice.paid → commission row for any partner promotion code on it.
-   Idempotent on the invoice id. */
+/* The partner's promotion code for the course being bought, made on the
+   spot if the course was added after the partner joined. Null when the
+   course has no referral scheme or the partner is paused. */
+export async function partnerPromotionForCourse(
+  code: string,
+  courseId: string
+): Promise<{ partnerEmail: string; promotionCodeId: string } | null> {
+  const terms = referralTermsFor(courseId);
+  if (!terms || !CODE_PATTERN.test(code)) return null;
+  const admin = supabaseAdmin();
+  const { data: partner } = await admin
+    .from("referral_partners")
+    .select("id, name, email, code, active")
+    .eq("code", code)
+    .maybeSingle();
+  if (!partner?.active) return null;
+
+  const { data: existing } = await admin
+    .from("referral_partner_codes")
+    .select("stripe_promotion_code_id")
+    .eq("partner_id", partner.id)
+    .eq("course_id", courseId)
+    .maybeSingle();
+  const promotionCodeId = existing?.stripe_promotion_code_id ?? (await createCourseCode(partner, courseId, terms));
+  return { partnerEmail: partner.email, promotionCodeId };
+}
+
+/* invoice.paid → commission row for any partner promotion code on it, at
+   that course's commission rate. Idempotent on the invoice id. */
 export async function recordReferralFromInvoice(invoice: Stripe.Invoice): Promise<void> {
   if (!invoice.id || invoice.amount_paid <= 0) return;
 
@@ -142,13 +210,18 @@ export async function recordReferralFromInvoice(invoice: Stripe.Invoice): Promis
   if (promoIds.length === 0) return;
 
   const admin = supabaseAdmin();
-  const { data: partner } = await admin
-    .from("referral_partners")
-    .select("id")
+  const { data: match } = await admin
+    .from("referral_partner_codes")
+    .select("partner_id, course_id")
     .in("stripe_promotion_code_id", promoIds)
     .limit(1)
     .maybeSingle();
-  if (!partner) return;
+  if (!match) return;
+  const terms = referralTermsFor(match.course_id);
+  if (!terms) {
+    console.error(`Referral invoice ${invoice.id}: course ${match.course_id} has no referral rates`);
+    return;
+  }
 
   const customerId = typeof invoice.customer === "string" ? invoice.customer : invoice.customer?.id;
   let userId: string | null = null;
@@ -160,13 +233,15 @@ export async function recordReferralFromInvoice(invoice: Stripe.Invoice): Promis
 
   const { error } = await admin.from("referral_conversions").upsert(
     {
-      partner_id: partner.id,
+      partner_id: match.partner_id,
+      course_id: match.course_id,
+      commission_percent: terms.commissionPercent,
       user_id: userId,
       customer_email: invoice.customer_email ?? null,
       stripe_invoice_id: invoice.id,
       stripe_subscription_id: sub ? (typeof sub === "string" ? sub : sub.id) : null,
       amount_paid_pence: invoice.amount_paid,
-      commission_pence: Math.round((invoice.amount_paid * COMMISSION_PERCENT) / 100),
+      commission_pence: Math.round((invoice.amount_paid * terms.commissionPercent) / 100),
     },
     { onConflict: "stripe_invoice_id", ignoreDuplicates: true }
   );
@@ -192,6 +267,7 @@ export interface ConversionRow {
   id: string;
   partnerName: string;
   code: string;
+  courseTitle: string;
   customerEmail: string | null;
   amountPaidPence: number;
   commissionPence: number;
@@ -205,7 +281,7 @@ export async function referralOverview(): Promise<{ partners: PartnerSummary[]; 
     admin.from("referral_partners").select("id, name, email, code, active, notes, created_at").order("created_at"),
     admin
       .from("referral_conversions")
-      .select("id, partner_id, customer_email, stripe_subscription_id, amount_paid_pence, commission_pence, paid_out_at, created_at")
+      .select("id, partner_id, course_id, customer_email, stripe_subscription_id, amount_paid_pence, commission_pence, paid_out_at, created_at")
       .order("created_at", { ascending: false })
       .limit(2000),
   ]);
@@ -233,6 +309,7 @@ export async function referralOverview(): Promise<{ partners: PartnerSummary[]; 
     id: c.id,
     partnerName: byPartner.get(c.partner_id)?.name ?? "",
     code: byPartner.get(c.partner_id)?.code ?? "",
+    courseTitle: (c.course_id && getCourse(c.course_id)?.title) || "",
     customerEmail: c.customer_email,
     amountPaidPence: c.amount_paid_pence,
     commissionPence: c.commission_pence,
