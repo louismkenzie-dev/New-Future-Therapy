@@ -82,6 +82,12 @@ export async function getOrCreateSession(
     if (data) return mapSession(data as SessionRow);
   }
 
+  // Reflections docked beside a lesson: one conversation per lesson.
+  if (context.lessonId && !context.exerciseId) {
+    const existing = await findLessonSession(userId, context.lessonId);
+    if (existing) return existing;
+  }
+
   const { data, error } = await supabase
     .from("chat_sessions")
     .insert({
@@ -177,4 +183,22 @@ export async function recordSafetyEvent(
   } catch {
     // The counter must never break the support pathway itself.
   }
+}
+
+/* The lesson-wide conversation (no exercise) for a lesson, if any. */
+export async function findLessonSession(
+  userId: string,
+  lessonId: string
+): Promise<ChatSessionMeta | null> {
+  const supabase = await createServerSupabase();
+  const { data } = await supabase
+    .from("chat_sessions")
+    .select("id, course_id, lesson_id, exercise_id, title, created_at, updated_at")
+    .eq("user_id", userId)
+    .eq("lesson_id", lessonId)
+    .is("exercise_id", null)
+    .order("created_at", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  return data ? mapSession(data as SessionRow) : null;
 }

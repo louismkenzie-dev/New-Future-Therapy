@@ -1,10 +1,12 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import MuxPlayer from "@mux/mux-player-react";
 import type MuxPlayerElement from "@mux/mux-player";
-import { PlayCircle, Headphones, Captions, CaptionsOff } from "lucide-react";
+import { PlayCircle, Headphones, Captions, CaptionsOff, Sparkles } from "lucide-react";
 import WordCaptions from "@/components/course/WordCaptions";
+import VisualPanel from "@/components/course/visuals/VisualPanel";
+import type { VisualScene } from "@/lib/content/courses/visuals";
 import type { PlaybackTokens } from "@/lib/mux";
 import { useAnalyticsConsent } from "@/lib/consent";
 import {
@@ -26,7 +28,13 @@ interface LessonVideoPlayerProps {
   audioOnly?: boolean;
   /** Branded thumbnail shown before playback; Mux's own still otherwise. */
   poster?: string;
+  /** Animated graphics shown beside the video, with their start times. */
+  visuals?: { scenes: VisualScene[]; times: number[] } | null;
+  /** Whether "Your turn" graphics may open Reflections. */
+  canReflect?: boolean;
 }
+
+const VISUALS_KEY = "nf-show-visuals";
 
 export default function LessonVideoPlayer({
   playbackId,
@@ -38,11 +46,32 @@ export default function LessonVideoPlayer({
   canTrack,
   audioOnly = false,
   poster,
+  visuals,
+  canReflect = false,
 }: LessonVideoPlayerProps) {
   const lastSavedRef = useRef(0);
   const playerRef = useRef<MuxPlayerElement | null>(null);
   const [captionsOn, setCaptionsOn] = useState(true);
   const analyticsAllowed = useAnalyticsConsent();
+  const hasVisuals = Boolean(visuals && visuals.scenes.length && !audioOnly);
+  const [showVisuals, setShowVisuals] = useState(true);
+
+  // Remember a member's choice to hide the graphics (best effort).
+  useEffect(() => {
+    try {
+      if (window.localStorage.getItem(VISUALS_KEY) === "off") setShowVisuals(false);
+    } catch {
+      // Storage blocked — visuals stay on.
+    }
+  }, []);
+  const chooseVisuals = (on: boolean) => {
+    setShowVisuals(on);
+    try {
+      window.localStorage.setItem(VISUALS_KEY, on ? "on" : "off");
+    } catch {
+      // Storage blocked — the choice lasts for this visit only.
+    }
+  };
 
   if (!playbackId) {
     return (
@@ -65,7 +94,7 @@ export default function LessonVideoPlayer({
     );
   }
 
-  return (
+  const player = (
     <div className="relative rounded-2xl overflow-hidden border border-grey-light shadow-sm bg-charcoal">
       <MuxPlayer
         ref={playerRef}
@@ -118,6 +147,41 @@ export default function LessonVideoPlayer({
           </button>
         </>
       )}
+    </div>
+  );
+
+  if (!hasVisuals || !visuals) return player;
+
+  if (!showVisuals) {
+    return (
+      <div>
+        {player}
+        <button
+          type="button"
+          onClick={() => chooseVisuals(true)}
+          className="mt-3 inline-flex items-center gap-2 min-h-[44px] px-5 rounded-full border border-sage-light bg-white font-body text-sm text-sage-dark hover:border-sage transition-colors duration-200"
+        >
+          <Sparkles size={15} />
+          Show Visuals
+        </button>
+      </div>
+    );
+  }
+
+  /* Video left, graphics right — wider than the lesson column on large
+     screens (centred on it); stacked, video first, on phones and tablets. */
+  return (
+    <div className="lg:w-[min(76rem,calc(100vw-7rem))] lg:ml-[50%] lg:-translate-x-1/2">
+      <div className="grid gap-4 lg:gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] items-start">
+        <div className="lg:sticky lg:top-4">{player}</div>
+        <VisualPanel
+          scenes={visuals.scenes}
+          times={visuals.times}
+          playerRef={playerRef as unknown as React.RefObject<HTMLVideoElement | null>}
+          canReflect={canReflect}
+          onHide={() => chooseVisuals(false)}
+        />
+      </div>
     </div>
   );
 }

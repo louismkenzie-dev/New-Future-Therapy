@@ -109,7 +109,9 @@ export default function WordCaptions({
     const track = trackRef.current;
     if (!track) return;
     if (!enabled) {
-      track.mode = "disabled";
+      // Hidden rather than disabled, so the cues keep loading for anything
+      // else that follows the speech (the visual-lesson graphics).
+      track.mode = "hidden";
       return;
     }
     track.mode = "showing";

@@ -18,7 +18,8 @@ import Flow from "@/components/course/blocks/Flow";
 import Callout from "@/components/course/blocks/Callout";
 import PhotoPlaceholder from "@/components/PhotoPlaceholder";
 import type { LessonBlock } from "@/lib/content/courses";
-import { getPlaybackTokens } from "@/lib/mux";
+import { getPlaybackTokens, getTranscriptCues } from "@/lib/mux";
+import { visualsForVideo, resolveSceneTimes } from "@/lib/content/courses/visuals";
 import {
   TOGETHER_SUFFIX,
   getCoupleResponse,
@@ -79,6 +80,7 @@ export async function Block({
   reactionsByResponse,
   startTime,
   baselineCompare,
+  canReflect = false,
 }: {
   block: LessonBlock;
   courseId: string;
@@ -90,12 +92,22 @@ export async function Block({
   reactionsByResponse: Map<string, ReceivedReaction[]>;
   startTime?: number;
   baselineCompare?: Record<string, number>;
+  /** Reflections is available to this viewer (visual-lesson "Your turn"). */
+  canReflect?: boolean;
 }) {
   const partnerName = partner?.name ?? null;
   switch (block.kind) {
     case "video":
     case "audio": {
-      const tokens = await getPlaybackTokens(block.playbackId);
+      const lessonVisuals =
+        block.kind === "video" ? visualsForVideo(block.playbackId) : null;
+      const [tokens, cues] = await Promise.all([
+        getPlaybackTokens(block.playbackId),
+        lessonVisuals ? getTranscriptCues(block.playbackId) : Promise.resolve(null),
+      ]);
+      const visuals = lessonVisuals
+        ? { scenes: lessonVisuals.scenes, times: resolveSceneTimes(lessonVisuals.scenes, cues) }
+        : null;
       return (
         <div>
           {block.title && (
@@ -114,6 +126,8 @@ export async function Block({
             canTrack={interactive && block.kind === "video"}
             audioOnly={block.kind === "audio"}
             poster={block.kind === "video" ? videoPosterFor(lessonId) : undefined}
+            visuals={visuals}
+            canReflect={canReflect}
           />
         </div>
       );

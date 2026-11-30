@@ -10,8 +10,11 @@ import { getActivePartner } from "@/lib/dal/couples";
 import {
   REFLECTIONS_SYSTEM_PROMPT,
   buildContextBlock,
+  buildLessonContextBlock,
   type ExerciseContext,
+  type LessonContext,
 } from "@/lib/reflections/prompt";
+import { visualsForVideo } from "@/lib/content/courses/visuals";
 import {
   getOrCreateSession,
   getMessages,
@@ -36,7 +39,41 @@ interface ChatRequest {
   courseId?: string;
   lessonId?: string;
   exerciseId?: string;
+  sceneId?: string;
   message?: string;
+}
+
+/* Context for Reflections docked beside a lesson: the lesson itself, and —
+   if the member was watching a visual lesson — the moment on screen. */
+async function loadLessonContext(
+  courseId: string,
+  lessonId: string,
+  sceneId?: string
+): Promise<LessonContext | null> {
+  const entry = await getLessonLive(courseId, lessonId);
+  if (!entry) return null;
+  let moment: LessonContext["moment"] = null;
+  if (sceneId) {
+    for (const block of entry.lesson.blocks) {
+      if (block.kind !== "video") continue;
+      const scene = visualsForVideo(block.playbackId)?.scenes.find((s) => s.id === sceneId);
+      if (scene) {
+        const items = (scene.items ?? [])
+          .map((i) => (i.body ? `${i.title}: ${i.body}` : i.title))
+          .join("; ");
+        moment = {
+          title: scene.title,
+          detail: [scene.body, items].filter(Boolean).join(" "),
+        };
+        break;
+      }
+    }
+  }
+  return {
+    lessonTitle: entry.lesson.title,
+    lessonSummary: entry.lesson.summary,
+    moment,
+  };
 }
 
 function anthropic(): Anthropic | null {
@@ -185,6 +222,15 @@ export async function POST(request: NextRequest): Promise<Response> {
     );
     if (exerciseContext) title = exerciseContext.exerciseTitle;
   }
+  let lessonContext: LessonContext | null = null;
+  if (body.courseId && body.lessonId && !body.exerciseId) {
+    lessonContext = await loadLessonContext(
+      body.courseId,
+      body.lessonId,
+      typeof body.sceneId === "string" ? body.sceneId.slice(0, 80) : undefined
+    );
+    if (lessonContext) title = lessonContext.lessonTitle;
+  }
   const session = await getOrCreateSession(user.id, {
     sessionId: body.sessionId,
     courseId: body.courseId,
@@ -215,7 +261,12 @@ export async function POST(request: NextRequest): Promise<Response> {
       text: REFLECTIONS_SYSTEM_PROMPT,
       cache_control: { type: "ephemeral" },
     },
-    { type: "text", text: buildContextBlock(exerciseContext) },
+    {
+      type: "text",
+      text: lessonContext
+        ? buildLessonContextBlock(lessonContext)
+        : buildContextBlock(exerciseContext),
+    },
   ];
   if (tier === "vulnerability") {
     await recordSafetyEvent("vulnerability");

@@ -18,6 +18,8 @@ interface ReflectionsPanelProps {
   courseId?: string;
   lessonId?: string;
   exerciseId?: string;
+  /** Visual-lesson moment the member was just watching (lesson chats). */
+  sceneId?: string;
   sessionId?: string;
   initialMessages?: PanelMessage[];
   /** Shown as a one-tap opener when there is no conversation yet. */
@@ -29,6 +31,7 @@ export default function ReflectionsPanel({
   courseId,
   lessonId,
   exerciseId,
+  sceneId,
   sessionId: initialSessionId,
   initialMessages = [],
   invitation,
@@ -66,6 +69,7 @@ export default function ReflectionsPanel({
           courseId,
           lessonId,
           exerciseId,
+          sceneId,
           message,
         }),
       });
