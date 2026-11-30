@@ -12,7 +12,10 @@ import {
 import { moduleLabel } from "@/lib/content/courses";
 import { getLessonLive } from "@/lib/content/courses/live";
 import { getUser, type SessionUser } from "@/lib/auth/session";
-import { requireEntitlement } from "@/lib/dal/entitlement";
+import { getEntitlement, requireEntitlement } from "@/lib/dal/entitlement";
+import ReflectionsDock from "@/components/reflections/ReflectionsDock";
+import { findLessonSession, getMessages } from "@/lib/reflections/dal";
+import type { PanelMessage } from "@/components/reflections/ReflectionsPanel";
 import { getProgressMap, type LessonProgressEntry } from "@/lib/dal/progress";
 import {
   getOwnResponse,
@@ -51,10 +54,15 @@ export default async function LessonPage({
 
   // Free-preview lessons render for anyone; everything else is entitled-only.
   let user: SessionUser | null = null;
+  let entitled = false;
   if (lesson.preview) {
     user = await getUser();
+    if (user) {
+      entitled = (await getEntitlement(user.id, user.profile.complimentaryAccess)).active;
+    }
   } else {
     ({ user } = await requireEntitlement(path));
+    entitled = true;
   }
   const interactive = Boolean(user);
 
@@ -64,12 +72,21 @@ export default async function LessonPage({
   let reactionsByResponse = new Map<string, ReceivedReaction[]>();
   let baselineCompare: Record<string, number> | undefined;
 
+  // Reflections docked beside the lesson: one conversation per lesson.
+  let reflectSessionId: string | undefined;
+  let reflectMessages: PanelMessage[] = [];
+
   if (user) {
-    const [responsesMap, progressMap, activePartner] = await Promise.all([
+    const [responsesMap, progressMap, activePartner, lessonSession] = await Promise.all([
       getOwnResponsesForLesson(user.id, courseId, lessonId),
       getProgressMap(courseId),
       getActivePartner(user.id),
+      entitled ? findLessonSession(user.id, lessonId) : Promise.resolve(null),
     ]);
+    if (lessonSession) {
+      reflectSessionId = lessonSession.id;
+      reflectMessages = await getMessages(lessonSession.id);
+    }
     responses = responsesMap;
     progress = progressMap.get(lessonId);
     partner = activePartner;
@@ -157,6 +174,7 @@ export default async function LessonPage({
                     reactionsByResponse={reactionsByResponse}
                     startTime={progress?.videoPositionSeconds ?? undefined}
                     baselineCompare={baselineCompare}
+                    canReflect={Boolean(user) && entitled}
                   />
                 ),
               })
@@ -176,6 +194,16 @@ export default async function LessonPage({
           />
         </div>
       </section>
+
+      {user && entitled && (
+        <ReflectionsDock
+          courseId={courseId}
+          lessonId={lessonId}
+          lessonTitle={lesson.title}
+          sessionId={reflectSessionId}
+          initialMessages={reflectMessages}
+        />
+      )}
     </>
   );
 }

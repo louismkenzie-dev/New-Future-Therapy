@@ -90,3 +90,30 @@ No partner responses are included. If asked about a partner's answers, explain g
   }
   return block;
 }
+
+/* Lesson-wide context, for Reflections docked beside a lesson (no single
+   exercise). The "moment" comes from the approved visual-lesson content in
+   code, looked up on the server by id — never from client-supplied text. */
+export interface LessonContext {
+  lessonTitle: string;
+  lessonSummary: string;
+  moment: { title: string; detail: string } | null;
+}
+
+export function buildLessonContextBlock(context: LessonContext): string {
+  let block = `# Current context
+The participant is working through the lesson "${context.lessonTitle}" of the Growing Together course and has opened Reflections from beside it.
+
+## What the lesson covers (approved course material)
+${context.lessonSummary}`;
+  if (context.moment) {
+    block += `
+
+## What they were just watching
+In the lesson video, the part about: ${context.moment.title}. ${context.moment.detail}`;
+  }
+  block += `
+
+You have not been shown any of their exercise answers in this conversation.`;
+  return block;
+}

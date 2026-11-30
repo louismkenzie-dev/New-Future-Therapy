@@ -54,3 +54,78 @@ export async function getPlaybackTokens(
     return {};
   }
 }
+
+/* The video's auto-generated English transcript, as timed cues — used to
+   line visual-lesson graphics up with what is being said. Cached in memory
+   per server instance; any failure simply returns null, and the graphics
+   fall back to their estimated times. */
+export interface TranscriptCue {
+  start: number;
+  text: string;
+}
+
+const transcriptCache = new Map<string, { at: number; cues: TranscriptCue[] | null }>();
+const TRANSCRIPT_TTL_MS = 6 * 60 * 60 * 1000;
+
+function vttSeconds(stamp: string): number {
+  const parts = stamp.trim().split(":").map(Number);
+  return parts.reduce((total, part) => total * 60 + part, 0);
+}
+
+export function parseVtt(vtt: string): TranscriptCue[] {
+  const cues: TranscriptCue[] = [];
+  for (const block of vtt.replace(/\r/g, "").split(/\n\n+/)) {
+    const lines = block.split("\n");
+    const timing = lines.findIndex((line) => line.includes("-->"));
+    if (timing < 0) continue;
+    const start = vttSeconds(lines[timing].split("-->")[0]);
+    const text = lines
+      .slice(timing + 1)
+      .join(" ")
+      .replace(/<[^>]+>/g, "")
+      .trim();
+    if (text && Number.isFinite(start)) cues.push({ start, text });
+  }
+  return cues;
+}
+
+export async function getTranscriptCues(
+  playbackId: string
+): Promise<TranscriptCue[] | null> {
+  if (!playbackId || !process.env.MUX_TOKEN_ID) return null;
+  const cached = transcriptCache.get(playbackId);
+  if (cached && Date.now() - cached.at < TRANSCRIPT_TTL_MS) return cached.cues;
+
+  let cues: TranscriptCue[] | null = null;
+  try {
+    const playback = await mux().video.playbackIds.retrieve(playbackId);
+    if (playback.object?.type === "asset" && playback.object.id) {
+      const asset = await mux().video.assets.retrieve(playback.object.id);
+      const tracks = (asset.tracks ?? []).filter(
+        (t) => t.type === "text" && t.status === "ready"
+      );
+      const track =
+        tracks.find((t) => t.language_code?.startsWith("en")) ?? tracks[0];
+      if (track?.id) {
+        let url = `https://stream.mux.com/${playbackId}/text/${track.id}.vtt`;
+        if (signingConfigured()) {
+          const token = await mux().jwt.signPlaybackId(playbackId, {
+            type: "video",
+            expiration: "1h",
+          });
+          url += `?token=${encodeURIComponent(String(token))}`;
+        }
+        const response = await fetch(url, { cache: "no-store" });
+        if (response.ok) cues = parseVtt(await response.text());
+      }
+    }
+  } catch (error) {
+    console.error("Mux transcript unavailable:", error);
+  }
+  // A failure is retried after a few minutes rather than hours.
+  transcriptCache.set(playbackId, {
+    at: cues ? Date.now() : Date.now() - TRANSCRIPT_TTL_MS + 5 * 60 * 1000,
+    cues,
+  });
+  return cues;
+}
