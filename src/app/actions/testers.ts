@@ -257,3 +257,84 @@ export async function submitFeedback(_prev: TesterFormState, formData: FormData)
     message: "Thank you so much. Your feedback has gone straight to Laura and Esther, and it means a great deal to them.",
   };
 }
+
+/* ---------------------------------------------------------------------
+   Register interest (private page): the founders follow up personally,
+   discuss the partnership and arrange complimentary access.
+   ------------------------------------------------------------------ */
+
+export async function registerInterest(_prev: TesterFormState, formData: FormData): Promise<TesterFormState> {
+  if (clean(formData.get("website"), MAX.shortText)) return { status: "success" };
+  if (!(await isValidTesterKey(formData.get("key")?.toString() ?? ""))) {
+    return { status: "error", message: "This invitation link is no longer active. Please ask Laura or Esther for a new one." };
+  }
+  if (!(await rateLimitByIp(LIMITS.feedback))) return { status: "error", message: TOO_MANY };
+
+  const name = clean(formData.get("name"), MAX.name);
+  const email = clean(formData.get("email"), MAX.email).toLowerCase();
+  const role = clean(formData.get("role"), MAX.shortText);
+  const partnerName = clean(formData.get("partner-name"), MAX.name);
+  const partnerEmail = clean(formData.get("partner-email"), MAX.email).toLowerCase();
+  const message = clean(formData.get("message"), MAX.message);
+
+  if (!name || !EMAIL_PATTERN.test(email)) {
+    return { status: "error", message: "Please give your name and a valid email address so we can be in touch." };
+  }
+  if (partnerEmail && !EMAIL_PATTERN.test(partnerEmail)) {
+    return { status: "error", message: "Please check your partner's email address, or leave it empty." };
+  }
+
+  const partner = partnerName || partnerEmail ? `${partnerName || "Partner"}${partnerEmail ? ` (${partnerEmail})` : ""}` : "";
+  const note = [
+    role && `Role or organisation: ${role}`,
+    partner && `Partner to include: ${partner}`,
+    message && `Message: ${message}`,
+  ]
+    .filter(Boolean)
+    .join("\n");
+
+  // Kept with programme feedback (marked as partnership interest) so the
+  // team sees everything from testers in one place.
+  const { error } = await supabaseAdmin().from("programme_feedback").insert({
+    name,
+    email,
+    professional_view: note || null,
+    partner_interest: true,
+    may_quote: false,
+  });
+  if (error) {
+    console.error("Register interest failed:", error);
+    return { status: "error", message: "Something went wrong sending your details. Please try again in a moment." };
+  }
+
+  const block = (label: string, value: string) =>
+    value
+      ? `<p style="margin:18px 0 4px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#3A5A40;">${label}</p>` +
+        `<p style="margin:0;white-space:pre-wrap;color:#2D2926;">${escapeHtml(value)}</p>`
+      : "";
+
+  after(() =>
+    sendToOwners({
+      subject: `Registered interest: ${name}`,
+      replyTo: email,
+      html: brandedEmail({
+        heading: "Someone Would Like to Work Together",
+        bodyHtml:
+          para(
+            `<strong style="color:#3A5A40;">${escapeHtml(name)}</strong> (${escapeHtml(email)}) has registered their interest from the private invitation page. Reply to this email to get in touch and arrange their complimentary access.`
+          ) +
+          block("Role or organisation", role) +
+          block("Partner to include", partner) +
+          block("Message", message),
+        button: { label: "Give Them Access", url: `${siteUrl()}/admin/members` },
+      }),
+      text: `${name} (${email}) registered their interest from the private invitation page.\n${note}\n\nGive them access: ${siteUrl()}/admin/members`,
+    }).catch((err) => console.error("Interest email failed:", err))
+  );
+
+  return {
+    status: "success",
+    message:
+      "Thank you so much. Laura and Esther will be in touch soon to talk things through, answer any questions and arrange your complimentary access.",
+  };
+}

@@ -1,34 +1,68 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import Reveal, { StaggerGroup, StaggerItem } from "@/components/motion/Reveal";
 import ClaimAccessForm from "@/components/testers/ClaimAccessForm";
 import FeedbackForm from "@/components/testers/FeedbackForm";
+import RegisterInterestForm from "@/components/testers/RegisterInterestForm";
 import { isValidTesterKey, testerCap, testerPlacesUsed } from "@/lib/testers";
 import { growingTogether } from "@/lib/content/courses/growing-together";
 
 /* Private, unlisted invitation page for trusted testers. Reached only by
    the secret link Laura and Esther hand out (see the team area's Testers
    tab); any other key is a plain 404. Hidden from search engines and never
-   sends its address to other sites. Copy follows the founders' letter. */
+   sends its address to other sites. Copy follows Esther's "Working Together"
+   invitation (30 Nov 2026). */
+
+/* Founders' wording: people register their interest and Laura and Esther
+   arrange complimentary access personally. Set to true to show the
+   instant self-serve access form as well. */
+const SELF_SERVE_ACCESS = false;
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "A Private Invitation: Growing Together",
-  description: "A private invitation from Laura and Esther to try Growing Together, our online relationship programme for couples.",
+  title: "A Private Invitation: Working Together",
+  description: "A private invitation from Laura and Esther to collaborate with NewFuture Therapy and experience our online relationship programme for couples.",
   robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
   referrer: "no-referrer",
 };
 
 const AREAS = [
-  { title: "Attachment", body: "How our earliest relationships shape the way we connect, and what each of us needs to feel secure." },
-  { title: "Communication", body: "Listening and speaking in ways that help you both feel heard, especially when it matters most." },
-  { title: "Conflict", body: "Understanding the patterns behind disagreements, and finding your way back to each other." },
-  { title: "Intimacy", body: "Emotional and physical closeness, and how to talk openly about what you each need." },
-  { title: "Boundaries", body: "Privacy, secrecy and the limits that help a relationship feel safe for everyone in it." },
-  { title: "Trust", body: "How trust is built, how it can be repaired, and how to protect it together." },
+  {
+    title: "Introduction",
+    body: "A welcome from Laura and Esther, an overview of what the programme is — and what it is not — and an opportunity for couples to agree on shared ground rules before beginning Module One.",
+  },
+  {
+    title: "Relationship Journey",
+    body: "Every relationship has a story — a beginning, a middle and where it is today. Before exploring anything else, we invite couples to reflect on theirs.",
+  },
+  {
+    title: "Nervous System",
+    body: "Understanding why they respond the way they do, how their nervous systems influence their relationship and what helps them find their way back to connection.",
+  },
+  {
+    title: "Attachment",
+    body: "Exploring how their early experiences influence their attachment strategies, the way they connect and what they each need to feel secure within their relationship.",
+  },
+  {
+    title: "Communication and Conflict",
+    body: "Developing healthier ways of listening, expressing their needs and having meaningful conversations that help both partners feel heard and understood. Recognising the patterns behind their disagreements, understanding their emotional responses and exploring healthier ways to navigate conflict and reconnect.",
+  },
+  {
+    title: "Sex and Intimacy",
+    body: "Exploring emotional and physical closeness, developing a greater understanding of sexual desire and building the confidence to communicate openly about their individual and shared needs.",
+  },
+  {
+    title: "Boundaries, Privacy and Secrecy",
+    body: "Understanding the importance of healthy boundaries and how to communicate them with clarity, confidence and respect. Exploring the differences between privacy and secrecy, the importance of individual autonomy and the value of shared relationship agreements.",
+  },
+  {
+    title: "Bringing It All Together",
+    body: "Reflecting on what they have learnt throughout the programme, reinforcing how each area interconnects and encouraging couples to integrate their new understanding, tools and skills into their everyday relationship.",
+  },
 ];
 
 const eyebrow = "font-body text-sm text-sage-dark uppercase tracking-[0.25em] mb-4";
@@ -54,18 +88,19 @@ export default async function ProgrammePreviewPage({ params }: { params: Promise
         <div aria-hidden="true" className="pointer-events-none absolute -bottom-32 -left-24 w-[28rem] h-[28rem] rounded-full bg-sage-light/30 blur-3xl" />
         <div className="relative max-w-3xl mx-auto text-center">
           <p className={eyebrow}>A Private Invitation</p>
-          <h1 className="font-heading text-5xl md:text-7xl font-light text-charcoal leading-tight">Growing Together</h1>
-          <p className="font-body text-lg text-muted leading-relaxed max-w-xl mx-auto mt-6">
-            Our new online relationship programme for couples, and an invitation for you and your
-            partner to experience it completely free of charge.
+          <h1 className="font-heading text-5xl md:text-7xl font-light text-charcoal leading-tight">Working Together</h1>
+          <p className="font-body text-lg text-muted leading-relaxed max-w-2xl mx-auto mt-6">
+            An invitation to collaborate with NewFuture Therapy and explore how our new online
+            relationship programme for couples could benefit your clients and wider professional
+            network.
           </p>
           <div className="flex flex-wrap justify-center gap-3 mt-10">
-            <a href="#free-access" className={pillPrimary}>
-              Claim Your Free Access <ArrowRight size={16} />
+            <a href="#register" className={pillPrimary}>
+              Register Your Interest <ArrowRight size={16} />
             </a>
-            <a href="#collaborate" className={pillSecondary}>
-              The Referral Partnership
-            </a>
+            <Link href="/about" className={pillSecondary}>
+              About Us
+            </Link>
           </div>
         </div>
       </section>
@@ -90,18 +125,23 @@ export default async function ProgrammePreviewPage({ params }: { params: Promise
             <div className="font-body text-lg text-muted leading-[1.9] space-y-5">
               <p>Hello,</p>
               <p>
-                We might have mentioned this to you, but over the past six months we have been busy
-                developing an online relationship programme for couples.
+                Over the past six months, we have been busy developing an online relationship
+                programme for couples.
               </p>
               <p>
-                Our programme explores areas including attachment, communication, conflict,
-                intimacy, boundaries and trust. It combines educational videos with practical
-                activities, reflections and exercises that people can work through at their own pace.
+                Our programme explores areas including the nervous system, attachment,
+                communication, conflict, intimacy, boundaries and trust. It combines educational
+                videos with practical activities, reflections and exercises that couples can work
+                through at their own pace.
               </p>
               <p>
-                As someone whose professional perspective we massively value, we would love your
-                honest feedback. We also hope you will find the programme interesting and
-                informative, both personally and professionally.
+                As someone whose professional perspective we massively value, we would love to invite
+                you to experience the programme free of charge and share your honest feedback.
+              </p>
+              <p>
+                We would also love to explore how we could collaborate with you through a referral
+                partnership, giving your clients and wider network the opportunity to benefit from
+                NewFuture Therapy&rsquo;s relationship programme.
               </p>
             </div>
             <p className="font-heading italic text-2xl text-charcoal mt-8">Laura &amp; Esther</p>
@@ -114,19 +154,20 @@ export default async function ProgrammePreviewPage({ params }: { params: Promise
         <div className="max-w-6xl mx-auto">
           <Reveal className="text-center max-w-3xl mx-auto mb-14">
             <p className={eyebrow}>Inside the Programme</p>
-            <h2 className="font-heading text-4xl md:text-5xl font-light text-charcoal leading-tight">What We Explore Together</h2>
+            <h2 className="font-heading text-4xl md:text-5xl font-light text-charcoal leading-tight">What Couples Explore Together</h2>
             <p className="font-body text-base text-muted leading-relaxed mt-5">
-              Short educational videos, practical activities, private reflections and exercises to
-              share with your partner. There is no timetable and no pressure: you move through it at
-              whatever pace feels right for you both.
+              Short educational videos, practical activities, private reflections and shared
+              exercises designed to encourage deeper understanding and meaningful conversations.
+              There is no set timetable or pressure — couples work through the programme at a pace
+              that feels right for them.
             </p>
           </Reveal>
-          <StaggerGroup className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <StaggerGroup className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {AREAS.map((area) => (
               <StaggerItem key={area.title}>
                 <div className="h-full bg-white rounded-2xl border border-grey-light shadow-sm p-8 transition-all duration-500 hover:-translate-y-2 hover:shadow-xl hover:border-sage-light">
                   <span aria-hidden="true" className="block w-8 h-0.5 bg-sage mb-5" />
-                  <h3 className="font-heading text-2xl font-normal text-charcoal mb-3">{area.title}</h3>
+                  <h3 className="font-heading text-2xl font-normal text-charcoal leading-snug mb-3">{area.title}</h3>
                   <p className="font-body text-base text-muted leading-relaxed">{area.body}</p>
                 </div>
               </StaggerItem>
@@ -135,7 +176,8 @@ export default async function ProgrammePreviewPage({ params }: { params: Promise
         </div>
       </section>
 
-      {/* Free access */}
+      {/* Instant free access (off by default: the founders arrange access personally) */}
+      {SELF_SERVE_ACCESS && (
       <section id="free-access" className="bg-cream py-24 px-6 scroll-mt-24">
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-16">
           <Reveal className="lg:col-span-2">
@@ -179,6 +221,7 @@ export default async function ProgrammePreviewPage({ params }: { params: Promise
           </Reveal>
         </div>
       </section>
+      )}
 
       {/* Referral partnership */}
       <section id="collaborate" className="relative bg-sage-dark py-24 px-6 overflow-hidden scroll-mt-24">
@@ -186,19 +229,32 @@ export default async function ProgrammePreviewPage({ params }: { params: Promise
         <div className="relative max-w-6xl mx-auto">
           <Reveal className="text-center max-w-3xl mx-auto mb-14">
             <p className="font-body text-sm text-sage-light uppercase tracking-[0.25em] mb-4">An Opportunity to Collaborate</p>
-            <h2 className="font-heading text-4xl md:text-5xl font-light text-cream leading-tight">A Simple Referral Partnership</h2>
-            <p className="font-body text-lg text-cream/85 leading-relaxed mt-5">
-              If you enjoy the programme and feel it is something that could genuinely benefit your
-              clients or people within your wider network, we would love to explore working together.
-            </p>
+            <h2 className="font-heading text-4xl md:text-5xl font-light text-cream leading-tight">A Professional Referral Partnership</h2>
+            <div className="font-body text-lg text-cream/85 leading-relaxed mt-5 space-y-4">
+              <p>
+                We really value your professional perspective, both before and during the early
+                stages of making our programme available to the wider public. Your feedback will help
+                us make any final refinements to the programme, and we hope you will find it
+                interesting and informative, both personally and professionally.
+              </p>
+              <p>
+                If, having experienced the programme, you feel it could be a valuable resource for
+                your clients and wider network, and that it aligns with your professional values and
+                the work you do, we would love to explore working together.
+              </p>
+            </div>
           </Reveal>
           <StaggerGroup className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
             {[
-              { figure: `${terms.commissionPercent}%`, label: "Commission for You", body: "On every payment for Growing Together made through your referral." },
+              {
+                figure: `${terms.commissionPercent}%`,
+                label: "Referral Recognition",
+                body: `You will receive a ${terms.commissionPercent}% referral fee for every programme purchased using your unique referral code.`,
+              },
               {
                 figure: `${terms.discountPercent}%`,
                 label: "Discount for Your Clients",
-                body: "On the list price, for your clients or contacts using your own unique referral code.",
+                body: `Your clients and contacts will receive a ${terms.discountPercent}% discount on the programme price when using your unique referral code.`,
               },
             ].map((card) => (
               <StaggerItem key={card.label}>
@@ -212,17 +268,17 @@ export default async function ProgrammePreviewPage({ params }: { params: Promise
           </StaggerGroup>
           <Reveal className="text-center mt-12">
             <a
-              href="#feedback"
+              href="#register"
               className="inline-flex items-center gap-2 min-h-[48px] font-body text-sm bg-cream text-sage-dark px-8 py-4 rounded-full hover:bg-white transition-colors duration-200"
             >
-              Tell Us You Are Interested <ArrowRight size={16} />
+              Register Your Interest <ArrowRight size={16} />
             </a>
           </Reveal>
         </div>
       </section>
 
-      {/* Feedback */}
-      <section id="feedback" className="bg-sage-pale py-24 px-6 scroll-mt-24">
+      {/* Register interest */}
+      <section id="register" className="bg-cream py-24 px-6 scroll-mt-24">
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-16">
           <Reveal className="lg:col-span-2">
             <p className={eyebrow}>Your Honest Feedback</p>
@@ -230,13 +286,32 @@ export default async function ProgrammePreviewPage({ params }: { params: Promise
               Let Us Know Your Thoughts
             </h2>
             <p className="font-body text-base text-muted leading-relaxed mb-5">
-              Your professional perspective is exactly what we need before the programme opens to
+              If you are interested in working with us, simply share your details here. We will be
+              in touch to discuss the opportunity further, answer any questions and arrange your
+              complimentary access to the programme.
+            </p>
+            <p className="font-heading italic text-2xl text-charcoal">We would love to hear from you.</p>
+          </Reveal>
+          <Reveal delay={0.15} className="lg:col-span-3">
+            <div className="bg-white rounded-2xl border border-grey-light shadow-sm p-6 md:p-10">
+              <RegisterInterestForm testerKey={key} />
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Feedback once they have access */}
+      <section id="feedback" className="bg-sage-pale py-24 px-6 scroll-mt-24">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-16">
+          <Reveal className="lg:col-span-2">
+            <p className={eyebrow}>Already Exploring the Programme?</p>
+            <h2 className="font-heading text-4xl md:text-5xl font-light text-charcoal leading-tight mb-6">
+              Share Your Feedback
+            </h2>
+            <p className="font-body text-base text-muted leading-relaxed">
+              Your feedback will help us make any final refinements before the programme opens to
               everyone. Share as much or as little as you like, whenever you like. You can come back
               and send more at any point.
-            </p>
-            <p className="font-body text-base text-muted leading-relaxed">
-              If you are interested in the referral partnership, simply tick the box and we will be
-              in touch.
             </p>
           </Reveal>
           <Reveal delay={0.15} className="lg:col-span-3">
@@ -251,7 +326,7 @@ export default async function ProgrammePreviewPage({ params }: { params: Promise
       <section className="bg-cream py-24 px-6">
         <Reveal className="max-w-3xl mx-auto text-center">
           <p className="font-heading italic text-3xl md:text-4xl font-light text-charcoal leading-snug">
-            &ldquo;Let us know your thoughts. We would love to hear from you.&rdquo;
+            &ldquo;We would love to hear from you.&rdquo;
           </p>
           <p className="font-body text-sm text-sage-dark uppercase tracking-[0.25em] mt-8">Laura &amp; Esther · NewFuture Therapy</p>
         </Reveal>
