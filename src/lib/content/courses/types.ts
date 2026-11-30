@@ -261,6 +261,16 @@ export interface CourseModule {
   lessons: Lesson[];
 }
 
+export interface CourseReferralTerms {
+  /** Percentage off every payment for a client who uses a partner's code. */
+  discountPercent: number;
+  /** Percentage of each of those payments (after the discount) earned by the partner. */
+  commissionPercent: number;
+  /** Added to the partner's code for this course (e.g. SARAH10-CALM). Leave
+     out for the first course, whose codes are the partner's plain code. */
+  codeSuffix?: string;
+}
+
 export interface Course {
   id: string;
   title: string;
@@ -270,6 +280,9 @@ export interface Course {
   /** Public-policy Mux playback id for the sales-page trailer. */
   trailerPlaybackId?: string;
   modules: CourseModule[];
+  /** Referral partnership rates for this course. Leave out for a course
+     with no referral scheme. Rates are set course by course. */
+  referral?: CourseReferralTerms;
   valueAdds: { icon: string; title: string; description: string }[];
   faqs: { question: string; answer: string }[];
 }

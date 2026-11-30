@@ -28,6 +28,8 @@ export const growingTogether: Course = {
     module06,
     module07,
   ],
+  // Founders (28 Nov 2026): 10% for this course only; later courses set their own.
+  referral: { discountPercent: 10, commissionPercent: 10 },
   valueAdds: [
     {
       icon: "video",
