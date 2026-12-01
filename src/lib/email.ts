@@ -1,6 +1,7 @@
 import "server-only";
 import { supabaseAdmin } from "@/lib/supabase";
 import { siteUrl } from "@/lib/siteUrl";
+import { emailLayout, escapeHtml } from "@/lib/emails/layout";
 
 /* General-purpose branded email via Resend's REST API, sharing the enquiry
    alerts' configuration (RESEND_API_KEY / site_settings.resend_api_key).
@@ -54,55 +55,30 @@ async function loadConfig(): Promise<MailConfig | null> {
   };
 }
 
-export function escapeHtml(value: string): string {
-  return value
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;");
-}
+export { escapeHtml };
 
-/* Email-client-safe layout matching the enquiry alert: cream page, white
-   card, Georgia for the serif heading, a sage-dark pill button. `bodyHtml`
-   must already be escaped. */
+/* The shared branded layout (src/lib/emails/layout.ts) for one-off emails
+   such as tester and feedback notices. `bodyHtml` must already be escaped.
+   Account emails (invites, password emails) live in src/lib/emails/templates.ts. */
 export function brandedEmail({
   heading,
   bodyHtml,
   button,
+  eyebrow,
 }: {
   heading: string;
   bodyHtml: string;
   button?: { label: string; url: string };
+  eyebrow?: string;
 }): string {
-  const site = siteUrl();
-  const cta = button
-    ? `<tr><td style="padding:8px 40px 8px;text-align:center;">
-          <a href="${escapeHtml(button.url)}" style="display:inline-block;background-color:#3A5A40;color:#F5F3EF;font-family:Arial,Helvetica,sans-serif;font-size:14px;text-decoration:none;padding:14px 34px;border-radius:999px;">${escapeHtml(button.label)}</a>
-        </td></tr>`
-    : "";
-  return `<!DOCTYPE html>
-<html lang="en-GB">
-<body style="margin:0;padding:0;background-color:#F5F3EF;">
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#F5F3EF;padding:32px 16px;">
-    <tr><td align="center">
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background-color:#FFFFFF;border:1px solid #E4E0DB;border-radius:16px;">
-        <tr><td style="padding:36px 40px 20px;text-align:center;">
-          <img src="${site}/apple-icon.png" width="44" height="44" alt="" style="display:inline-block;border-radius:10px;" />
-          <p style="margin:14px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:11px;letter-spacing:3px;color:#5C5651;text-transform:uppercase;">NewFuture Therapy</p>
-        </td></tr>
-        <tr><td style="padding:0 40px;">
-          <p style="margin:0 auto;width:32px;border-top:2px solid #6B8C6F;font-size:0;line-height:0;">&nbsp;</p>
-          <h1 style="margin:20px 0 16px;text-align:center;font-family:Georgia,'Times New Roman',serif;font-weight:normal;font-size:26px;line-height:1.25;color:#2D2926;">${escapeHtml(heading)}</h1>
-          <div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.65;color:#5C5651;">${bodyHtml}</div>
-        </td></tr>
-        ${cta}
-        <tr><td style="padding:24px 40px 34px;"></td></tr>
-      </table>
-      <p style="margin:20px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:11px;color:#8C8680;">NewFuture Therapy &middot; Wakefield &amp; Online</p>
-    </td></tr>
-  </table>
-</body>
-</html>`;
+  return emailLayout({
+    site: siteUrl(),
+    preheader: bodyHtml.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 140),
+    eyebrow,
+    heading: escapeHtml(heading),
+    bodyHtml,
+    button,
+  });
 }
 
 interface Message {
@@ -112,8 +88,8 @@ interface Message {
   replyTo?: string;
 }
 
-async function send(config: MailConfig, to: string[], message: Message): Promise<void> {
-  if (to.length === 0) return;
+async function send(config: MailConfig, to: string[], message: Message): Promise<boolean> {
+  if (to.length === 0) return false;
   try {
     const replyTo = message.replyTo ?? config.replyTo;
     const response = await fetch("https://api.resend.com/emails", {
@@ -129,16 +105,23 @@ async function send(config: MailConfig, to: string[], message: Message): Promise
         ...(replyTo ? { reply_to: replyTo } : {}),
       }),
     });
-    if (!response.ok) console.error("Email failed:", response.status, await response.text());
+    if (!response.ok) {
+      console.error("Email failed:", response.status, await response.text());
+      return false;
+    }
+    return true;
   } catch (error) {
     console.error("Email failed:", error);
+    return false;
   }
 }
 
-/** Send to one person (a tester, a partner). */
-export async function sendEmailTo(to: string, message: Message): Promise<void> {
+/** Send to one person (a tester, a partner, a team member). True when
+    the email was accepted for delivery; false when sending is not set up
+    or failed, so callers can fall back. */
+export async function sendEmailTo(to: string, message: Message): Promise<boolean> {
   const config = await loadConfig();
-  if (config) await send(config, [to], message);
+  return config ? send(config, [to], message) : false;
 }
 
 /** Send to Laura and Esther. */

@@ -15,18 +15,25 @@ export default async function LoginPage({
   searchParams: Promise<{ next?: string; error?: string }>;
 }) {
   const { next, error } = await searchParams;
-  const safeNext = safeRedirectPath(next, "/learn");
+  // Empty when no destination was asked for: the sign-in action then sends
+  // team members to the team area and everyone else to the course.
+  const safeNext = safeRedirectPath(next, "");
 
   return (
     <AuthCard
       eyebrow="Welcome Back"
       title="Sign In"
+      lede={
+        safeNext.startsWith("/admin")
+          ? "Sign in with your own team account and we will take you straight to the team area."
+          : undefined
+      }
       footer={
         SIGNUPS_OPEN
           ? {
               text: "New to the course?",
               linkLabel: "Create an account",
-              href: `/signup?next=${encodeURIComponent(safeNext)}`,
+              href: `/signup?next=${encodeURIComponent(safeNext || "/learn")}`,
             }
           : {
               text: "Sign-ups open soon.",

@@ -18,6 +18,8 @@ export default function robots(): MetadataRoute.Robots {
         "/forgot-password",
         "/reset-password",
         "/invite",
+        "/team-invite",
+        "/welcome",
         "/auth",
         "/admin",
         "/api",

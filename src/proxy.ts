@@ -28,20 +28,6 @@ function isProtectedPath(pathname: string): boolean {
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  /* Team area: optimistic gate before any page work. Every admin page,
-     action and API route still verifies the signed session itself. */
-  if (pathname.startsWith("/admin")) {
-    const isLogin = pathname === "/admin/login";
-    const isApi = pathname.startsWith("/admin/api/");
-    if (!isLogin && !isApi && !request.cookies.get("nf_admin")) {
-      const url = request.nextUrl.clone();
-      url.pathname = "/admin/login";
-      url.search = "";
-      return NextResponse.redirect(url);
-    }
-    return NextResponse.next();
-  }
-
   let response = NextResponse.next({ request });
 
   const supabase = createServerClient(
@@ -71,6 +57,22 @@ export async function proxy(request: NextRequest) {
   const {
     data: { user },
   } = await supabase.auth.getUser();
+
+  /* Team area: optimistic gate. Team members sign in with their own
+     Supabase account (refreshed above); the shared-password cookie is a
+     transitional fallback. Every admin page, action and API route still
+     verifies team membership itself via isAdmin(). */
+  if (pathname.startsWith("/admin")) {
+    const isLogin = pathname === "/admin/login";
+    const isApi = pathname.startsWith("/admin/api/");
+    if (!isLogin && !isApi && !user && !request.cookies.get("nf_admin")) {
+      const url = request.nextUrl.clone();
+      url.pathname = "/admin/login";
+      url.search = "";
+      return NextResponse.redirect(url);
+    }
+    return response;
+  }
 
   if (!user && isProtectedPath(request.nextUrl.pathname)) {
     if (isPreviewLessonPath(request.nextUrl.pathname)) return response;

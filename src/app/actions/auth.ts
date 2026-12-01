@@ -1,6 +1,12 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { after } from "next/server";
+import { headers } from "next/headers";
+import { supabaseAdmin } from "@/lib/supabase";
+import { sendEmailTo } from "@/lib/email";
+import { passwordChangedEmail, passwordResetEmail, teamSignInEmail } from "@/lib/emails/templates";
+import { isActiveTeamUser } from "@/lib/teamAuth";
 import { SIGNUPS_OPEN } from "@/lib/launch";
 import { createServerSupabase } from "@/lib/supabase/server";
 import { requireUser } from "@/lib/auth/session";
@@ -93,7 +99,10 @@ export async function signIn(
 ): Promise<AuthFormState> {
   const email = clean(formData.get("email"), MAX.email).toLowerCase();
   const password = (formData.get("password")?.toString() ?? "").slice(0, MAX.password);
-  const next = safeNext(formData.get("next")?.toString(), "/learn");
+  // No explicit destination: send each person to their own home (team
+  // area or course), decided below once we know who they are.
+  const rawNext = formData.get("next")?.toString();
+  const next = rawNext ? safeNext(rawNext, "") : "";
 
   if (!email || !password) {
     return { status: "error", message: "Please enter your email and password." };
@@ -107,9 +116,9 @@ export async function signIn(
   if (!ipOk || !emailOk) return { status: "error", message: TOO_MANY };
 
   const supabase = await createServerSupabase();
-  const { error } = await supabase.auth.signInWithPassword({ email, password });
+  const { data, error } = await supabase.auth.signInWithPassword({ email, password });
 
-  if (error) {
+  if (error || !data.user) {
     return {
       status: "error",
       message:
@@ -117,7 +126,62 @@ export async function signIn(
     };
   }
 
-  redirect(next);
+  redirect(await homeFor(data.user.id, next, true));
+}
+
+/* Where a person lands after signing in or resetting their password.
+   Team members go to the team area unless they were heading somewhere
+   specific; everyone else goes to the course, and is never sent into the
+   team area (it would only bounce them). */
+async function homeFor(userId: string, next: string, notify: boolean): Promise<string> {
+  const team = await isActiveTeamUser(userId);
+  if (team) {
+    if (notify) {
+      const agent = (await headers()).get("user-agent") ?? "";
+      after(() => notifyTeamSignIn(team.email, team.name, agent));
+    }
+    return next || "/admin";
+  }
+  if (!next || next.startsWith("/admin")) return "/learn";
+  return next;
+}
+
+function describeDevice(agent: string): string {
+  const browser = /Edg\//.test(agent)
+    ? "Edge"
+    : /Firefox\//.test(agent)
+      ? "Firefox"
+      : /Chrome\//.test(agent)
+        ? "Chrome"
+        : /Safari\//.test(agent)
+          ? "Safari"
+          : "A web browser";
+  const os = /iPhone/.test(agent)
+    ? "iPhone"
+    : /iPad/.test(agent)
+      ? "iPad"
+      : /Android/.test(agent)
+        ? "Android"
+        : /Mac OS X/.test(agent)
+          ? "Mac"
+          : /Windows/.test(agent)
+            ? "Windows"
+            : /Linux/.test(agent)
+              ? "Linux"
+              : "an unknown device";
+  return `${browser} on ${os}`;
+}
+
+function ukTime(date = new Date()): string {
+  return new Intl.DateTimeFormat("en-GB", {
+    dateStyle: "long",
+    timeStyle: "short",
+    timeZone: "Europe/London",
+  }).format(date).replace(", ", " at ");
+}
+
+async function notifyTeamSignIn(email: string, name: string, agent: string): Promise<void> {
+  await sendEmailTo(email, teamSignInEmail({ site: siteUrl(), name, when: ukTime(), device: describeDevice(agent) }));
 }
 
 export async function signOut(): Promise<void> {
@@ -137,10 +201,7 @@ export async function requestPasswordReset(
     return { status: "error", message: "Please enter a valid email address." };
   }
 
-  const supabase = await createServerSupabase();
-  await supabase.auth.resetPasswordForEmail(email, {
-    redirectTo: `${siteUrl()}/auth/confirm?next=${encodeURIComponent("/reset-password")}`,
-  });
+  await sendPasswordReset(email.toLowerCase());
 
   // Always succeed so the form cannot be used to discover accounts.
   return {
@@ -148,6 +209,25 @@ export async function requestPasswordReset(
     message:
       "If an account exists for that address, we have sent a link to reset your password. Please check your email.",
   };
+}
+
+/* Our own branded reset email: generate the recovery link server-side and
+   send it through Resend. If email sending is not set up (or fails), fall
+   back to Supabase's own mailer so a reset is never lost. */
+async function sendPasswordReset(email: string): Promise<void> {
+  try {
+    const { data, error } = await supabaseAdmin().auth.admin.generateLink({ type: "recovery", email });
+    const tokenHash = data?.properties?.hashed_token;
+    if (error || !tokenHash) return; // no such account: say nothing either way
+    const url = `${siteUrl()}/auth/confirm?token_hash=${encodeURIComponent(tokenHash)}&type=recovery&next=${encodeURIComponent("/reset-password")}`;
+    if (await sendEmailTo(email, passwordResetEmail({ site: siteUrl(), url, minutes: 60 }))) return;
+  } catch (err) {
+    console.error("Branded password reset failed:", err);
+  }
+  const supabase = await createServerSupabase();
+  await supabase.auth.resetPasswordForEmail(email, {
+    redirectTo: `${siteUrl()}/auth/confirm?next=${encodeURIComponent("/reset-password")}`,
+  });
 }
 
 export async function updatePassword(
@@ -184,7 +264,13 @@ export async function updatePassword(
     };
   }
 
-  redirect("/learn");
+  const destination = await homeFor(user.id, "", false);
+  if (user.email) {
+    const to = user.email;
+    const team = destination === "/admin";
+    after(() => sendEmailTo(to, passwordChangedEmail({ site: siteUrl(), when: ukTime(), team })));
+  }
+  redirect(destination);
 }
 
 export async function updateProfile(

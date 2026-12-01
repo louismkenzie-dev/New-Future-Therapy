@@ -1,8 +1,18 @@
 import "server-only";
 import { createHmac, scryptSync, timingSafeEqual, randomBytes } from "node:crypto";
 import { cookies } from "next/headers";
+import { getTeamMember } from "@/lib/teamAuth";
 
-/* Shared-password team (admin) authentication.
+/* Team (admin) authentication.
+
+   isAdmin() is the gate every team page, action and API route calls. It
+   accepts a per-person team account (src/lib/teamAuth.ts), which is the
+   normal way in. The old shared team password below is kept only as a
+   transitional fallback while everyone sets up their own account: it works
+   only while ADMIN_PASSWORD or ADMIN_PASSWORD_HASH is set in Vercel, so
+   removing those variables switches it off for good.
+
+   Shared-password details:
 
    Password: verified against ADMIN_PASSWORD_HASH (scrypt) when set, so the
    password itself never needs to be stored; falls back to a timing-safe
@@ -83,7 +93,17 @@ export async function destroySession(): Promise<void> {
   (await cookies()).delete({ name: COOKIE_NAME, path: "/admin" });
 }
 
+export function legacyPasswordEnabled(): boolean {
+  return Boolean(process.env.ADMIN_PASSWORD_HASH || process.env.ADMIN_PASSWORD);
+}
+
 export async function isAdmin(): Promise<boolean> {
+  if (await getTeamMember()) return true;
+  return isLegacyAdmin();
+}
+
+export async function isLegacyAdmin(): Promise<boolean> {
+  if (!legacyPasswordEnabled()) return false;
   try {
     const cookie = (await cookies()).get(COOKIE_NAME)?.value;
     if (!cookie) return false;
