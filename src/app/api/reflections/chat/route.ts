@@ -14,7 +14,7 @@ import {
   type ExerciseContext,
   type LessonContext,
 } from "@/lib/reflections/prompt";
-import { visualsForVideo } from "@/lib/content/courses/visuals";
+import { scenesForVideo } from "@/lib/content/courses/visuals";
 import {
   getOrCreateSession,
   getMessages,
@@ -56,7 +56,7 @@ async function loadLessonContext(
   if (sceneId) {
     for (const block of entry.lesson.blocks) {
       if (block.kind !== "video") continue;
-      const scene = visualsForVideo(block.playbackId)?.scenes.find((s) => s.id === sceneId);
+      const scene = scenesForVideo(entry.lesson.blocks, block, entry.lesson.title)?.find((s) => s.id === sceneId);
       if (scene) {
         const items = (scene.items ?? [])
           .map((i) => (i.body ? `${i.title}: ${i.body}` : i.title))

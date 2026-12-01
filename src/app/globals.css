@@ -162,7 +162,17 @@ html.member-app main {
 .nf-word {
   animation: nf-word var(--rise-dur, 0.9s) cubic-bezier(0.22, 1, 0.36, 1) var(--rise-delay, 0s) backwards;
 }
+/* Visual lessons: a lucide icon that draws its own strokes. */
+@keyframes nf-draw {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
+.nf-draw > * {
+  stroke-dasharray: 100;
+  animation: nf-draw 2.4s cubic-bezier(0.22, 1, 0.36, 1) 0.3s backwards;
+}
 @media (prefers-reduced-motion: reduce) {
+  .nf-draw > * { animation: none !important; }
   .nf-rise,
   .nf-word {
     animation: none !important;

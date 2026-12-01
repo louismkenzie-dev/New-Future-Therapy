@@ -169,11 +169,13 @@ export default function LessonVideoPlayer({
   }
 
   /* Video left, graphics right — wider than the lesson column on large
-     screens (centred on it); stacked, video first, on phones and tablets. */
+     screens (centred on it). On phones and tablets they stack, and the
+     video stays pinned to the top of the screen so it is still in view
+     while the graphic beneath it is read. */
   return (
     <div className="lg:w-[min(76rem,calc(100vw-7rem))] lg:ml-[50%] lg:-translate-x-1/2">
       <div className="grid gap-4 lg:gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] items-start">
-        <div className="lg:sticky lg:top-4">{player}</div>
+        <div className="sticky top-0 z-20 -mx-5 px-5 py-2 bg-cream md:mx-0 md:px-0 lg:top-4 lg:py-0 lg:bg-transparent">{player}</div>
         <VisualPanel
           scenes={visuals.scenes}
           times={visuals.times}

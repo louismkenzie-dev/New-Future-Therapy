@@ -175,6 +175,8 @@ export default async function LessonPage({
                     startTime={progress?.videoPositionSeconds ?? undefined}
                     baselineCompare={baselineCompare}
                     canReflect={Boolean(user) && entitled}
+                    lessonBlocks={lesson.blocks}
+                    lessonTitle={lesson.title}
                   />
                 ),
               })

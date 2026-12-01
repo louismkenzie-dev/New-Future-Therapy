@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { EyeOff } from "lucide-react";
 import VisualScene from "./VisualScene";
+import { FloatingLeaves } from "./motifs";
 import type { VisualScene as Scene } from "@/lib/content/courses/visuals";
 
 /* The right-hand side of a visual lesson: follows the player's playhead and
@@ -98,13 +99,14 @@ export default function VisualPanel({
 
   return (
     <div className="flex flex-col h-full min-w-0">
-      <div className="relative flex-1 rounded-2xl bg-sage-pale border border-sage-light/50 overflow-hidden min-h-[22rem] lg:min-h-[36rem]">
+      <div className="relative flex-1 rounded-2xl bg-sage-pale border border-sage-light/50 overflow-hidden min-h-[20rem] lg:min-h-[36rem]">
+        <FloatingLeaves />
         {/* Soft decoration, as behind the site's heroes. */}
         <span
           className="pointer-events-none absolute -right-16 -top-20 w-64 h-64 rounded-full bg-sage-light/30 blur-2xl"
           aria-hidden="true"
         />
-        <div className="relative flex items-center justify-between px-6 pt-4">
+        <div className="relative flex items-center justify-between px-4 sm:px-6 pt-2 sm:pt-4">
           <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em]">
             {clock(times[active])} · {active + 1} of {scenes.length}
           </p>
@@ -117,7 +119,7 @@ export default function VisualPanel({
             Hide Visuals
           </button>
         </div>
-        <div className="relative px-6 pb-7 pt-2" aria-live="polite">
+        <div className="relative px-4 sm:px-6 pb-6 sm:pb-7 pt-1 sm:pt-2">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={sceneKey}
