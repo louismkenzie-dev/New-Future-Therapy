@@ -152,37 +152,54 @@ export default function LessonVideoPlayer({
 
   if (!hasVisuals || !visuals) return player;
 
-  if (!showVisuals) {
-    return (
-      <div>
-        {player}
-        <button
-          type="button"
-          onClick={() => chooseVisuals(true)}
-          className="mt-3 inline-flex items-center gap-2 min-h-[44px] px-5 rounded-full border border-sage-light bg-white font-body text-sm text-sage-dark hover:border-sage transition-colors duration-200"
-        >
-          <Sparkles size={15} />
-          Show Visuals
-        </button>
-      </div>
-    );
-  }
-
   /* Video left, graphics right — wider than the lesson column on large
      screens (centred on it). On phones and tablets they stack, and the
      video stays pinned to the top of the screen so it is still in view
-     while the graphic beneath it is read. */
+     while the graphic beneath it is read.
+
+     The player keeps the same place in the tree whether the graphics are
+     shown or hidden, so switching them never reloads the video or loses
+     its position. */
   return (
-    <div className="lg:w-[min(76rem,calc(100vw-7rem))] lg:ml-[50%] lg:-translate-x-1/2">
-      <div className="grid gap-4 lg:gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] items-start">
-        <div className="sticky top-0 z-20 -mx-5 px-5 py-2 bg-cream md:mx-0 md:px-0 lg:top-4 lg:py-0 lg:bg-transparent">{player}</div>
-        <VisualPanel
-          scenes={visuals.scenes}
-          times={visuals.times}
-          playerRef={playerRef as unknown as React.RefObject<HTMLVideoElement | null>}
-          canReflect={canReflect}
-          onHide={() => chooseVisuals(false)}
-        />
+    <div
+      className={
+        showVisuals ? "lg:w-[min(76rem,calc(100vw-7rem))] lg:ml-[50%] lg:-translate-x-1/2" : undefined
+      }
+    >
+      <div
+        className={
+          showVisuals
+            ? "grid gap-4 lg:gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] items-start"
+            : undefined
+        }
+      >
+        <div
+          className={
+            showVisuals
+              ? "sticky top-0 z-20 -mx-5 px-5 py-2 bg-cream md:mx-0 md:px-0 lg:top-4 lg:py-0 lg:bg-transparent"
+              : undefined
+          }
+        >
+          {player}
+        </div>
+        {showVisuals ? (
+          <VisualPanel
+            scenes={visuals.scenes}
+            times={visuals.times}
+            playerRef={playerRef as unknown as React.RefObject<HTMLVideoElement | null>}
+            canReflect={canReflect}
+            onHide={() => chooseVisuals(false)}
+          />
+        ) : (
+          <button
+            type="button"
+            onClick={() => chooseVisuals(true)}
+            className="mt-3 inline-flex items-center gap-2 min-h-[44px] px-5 rounded-full border border-sage-light bg-white font-body text-sm text-sage-dark hover:border-sage transition-colors duration-200"
+          >
+            <Sparkles size={15} />
+            Show Visuals
+          </button>
+        )}
       </div>
     </div>
   );
