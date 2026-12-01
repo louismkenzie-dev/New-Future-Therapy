@@ -94,6 +94,8 @@ export default async function LessonPreviewPage({
                     responses={responses}
                     partner={null}
                     reactionsByResponse={new Map()}
+                    lessonBlocks={lesson.blocks}
+                    lessonTitle={lesson.title}
                   />
                 ),
               })
