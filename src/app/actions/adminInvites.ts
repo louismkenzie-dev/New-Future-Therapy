@@ -7,6 +7,8 @@ import { issueWelcomeToken } from "@/lib/memberInvites";
 import { EMAIL_PATTERN as EMAIL, ensureMember, linkCouple } from "@/lib/memberAccounts";
 import { siteUrl } from "@/lib/siteUrl";
 import { MAX, clean } from "@/lib/limits";
+import { sendEmailTo } from "@/lib/email";
+import { memberInviteEmail } from "@/lib/emails/templates";
 
 /* Create course accounts while public sign-ups are closed. Each person is
    given complimentary access and a single-use welcome link to choose
@@ -17,7 +19,7 @@ import { MAX, clean } from "@/lib/limits";
 export interface InviteResult {
   status: "idle" | "success" | "error";
   message?: string;
-  links?: { name: string; email: string; url: string; existing: boolean }[];
+  links?: { name: string; email: string; url: string; existing: boolean; emailed: boolean }[];
 }
 
 export async function inviteMembers(_prev: InviteResult, formData: FormData): Promise<InviteResult> {
@@ -58,10 +60,19 @@ export async function inviteMembers(_prev: InviteResult, formData: FormData): Pr
       }
     }
 
+    const sendEmails = formData.get("send-email") === "on";
     const links = [];
-    for (const m of members) {
+    for (const [i, m] of members.entries()) {
       const token = await issueWelcomeToken(m.id);
-      links.push({ name: m.name, email: m.email, url: `${siteUrl()}/welcome/${token}`, existing: m.existing });
+      const url = `${siteUrl()}/welcome/${token}`;
+      const partner = members.length === 2 ? members[1 - i] : undefined;
+      const emailed = sendEmails
+        ? await sendEmailTo(
+            m.email,
+            memberInviteEmail({ site: siteUrl(), name: m.name, url, days: 14, existing: m.existing, partnerName: partner?.name })
+          )
+        : false;
+      links.push({ name: m.name, email: m.email, url, existing: m.existing, emailed });
     }
     revalidatePath("/admin/members");
     return {

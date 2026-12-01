@@ -1,85 +1,86 @@
-"use client";
-
-import { useActionState } from "react";
-import { motion } from "motion/react";
-import { AlertCircle, Lock, ArrowRight } from "lucide-react";
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import { ArrowRight, ShieldCheck } from "lucide-react";
 import Logo from "@/components/Logo";
-import PasswordInput from "@/components/auth/PasswordInput";
-import { login, type LoginState } from "@/app/actions/admin";
+import { getTeamState } from "@/lib/teamAuth";
+import { isLegacyAdmin, legacyPasswordEnabled } from "@/lib/adminAuth";
+import { signOutForTeamSignIn } from "@/app/actions/admin";
+import LegacyLogin from "./LegacyLogin";
 
-const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
-const initialState: LoginState = {};
+/* The team area's front door. There is one sign-in page for everyone
+   (/login); this page only decides where to send people:
+   - an active team member goes straight in;
+   - a signed-in customer account is told plainly it has no team access;
+   - a team member whose sign-in has aged out is asked to sign in again;
+   - anyone else goes to /login, which brings them back here. */
+export default async function AdminLoginPage() {
+  const state = await getTeamState();
+  if (state.kind === "team" || (await isLegacyAdmin())) redirect("/admin");
 
-export default function AdminLoginPage() {
-  const [state, formAction, isPending] = useActionState(login, initialState);
+  const legacy = legacyPasswordEnabled();
+  if (state.kind === "signed-out" && !legacy) redirect("/login?next=/admin");
+
+  const heading =
+    state.kind === "member"
+      ? "No Team Access"
+      : state.kind === "stale"
+        ? "Please Sign In Again"
+        : "Team Sign In";
+  const lede =
+    state.kind === "member"
+      ? `You are signed in as ${state.email}, which is a course account rather than a team account. The team area is only open to the NewFuture Therapy team.`
+      : state.kind === "stale"
+        ? "For the safety of client information, the team area asks for your password again after twelve hours."
+        : "Sign in with your own team account and we will take you straight to the team area.";
 
   return (
     <section className="min-h-[80vh] flex items-center justify-center px-6 py-20 bg-sage-pale">
-      <motion.div
-        className="w-full max-w-md bg-white rounded-2xl border border-grey-light shadow-sm p-10"
-        initial={{ opacity: 0, y: 24 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, ease: EASE_OUT }}
-      >
+      <div className="w-full max-w-md bg-white rounded-2xl border border-grey-light shadow-sm p-10">
         <div className="flex justify-center mb-8">
           <Logo />
         </div>
-
         <div className="text-center mb-8">
           <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em] mb-3">
-            Admin Area
+            Team Area
           </p>
-          <h1 className="font-heading text-3xl font-light text-charcoal">
-            Team Sign In
-          </h1>
+          <h1 className="font-heading text-3xl font-light text-charcoal mb-4">{heading}</h1>
+          <p className="font-body text-base text-muted leading-relaxed">{lede}</p>
         </div>
 
-        <form action={formAction} className="space-y-6">
-          <div>
-            <label
-              htmlFor="password"
-              className="block font-body text-xs text-muted uppercase tracking-widest mb-2"
+        {state.kind === "member" ? (
+          <div className="space-y-3">
+            <Link
+              href="/learn"
+              className="w-full inline-flex items-center justify-center gap-2 font-body text-sm bg-sage-dark text-cream px-8 py-4 rounded-full hover:bg-charcoal transition-colors duration-200"
             >
-              Password
-            </label>
-            <div className="relative">
-              <Lock
-                size={16}
-                className="absolute left-4 top-1/2 -translate-y-1/2 text-grey-mid"
-                aria-hidden="true"
-              />
-              <PasswordInput
-                id="password"
-                autoComplete="current-password"
-                autoFocus
-                placeholder="Team password"
-                className="w-full font-body text-sm text-charcoal bg-white border border-grey-light rounded-lg pl-11 py-3 focus:outline-none focus:border-sage transition-colors duration-200"
-              />
-            </div>
+              Go to My Course <ArrowRight size={16} />
+            </Link>
+            <form action={signOutForTeamSignIn}>
+              <button
+                type="submit"
+                className="w-full inline-flex items-center justify-center gap-2 font-body text-sm border border-grey-light text-charcoal px-8 py-4 rounded-full hover:border-sage-light transition-colors duration-200"
+              >
+                Sign Out and Use a Team Account
+              </button>
+            </form>
           </div>
-
-          {state.error && (
-            <div className="flex items-center gap-3 p-4 bg-red-50 border border-red-200 rounded-lg">
-              <AlertCircle size={18} className="text-red-500 shrink-0" />
-              <p className="font-body text-sm text-red-600">{state.error}</p>
-            </div>
-          )}
-
-          <button
-            type="submit"
-            disabled={isPending}
-            className="w-full inline-flex items-center justify-center gap-2 font-body text-sm bg-sage-dark text-cream px-8 py-4 rounded-full hover:bg-charcoal transition-colors duration-200 disabled:opacity-60 disabled:cursor-not-allowed"
+        ) : (
+          <Link
+            href="/login?next=/admin"
+            className="w-full inline-flex items-center justify-center gap-2 font-body text-sm bg-sage-dark text-cream px-8 py-4 rounded-full hover:bg-charcoal transition-colors duration-200"
           >
-            {isPending ? "Signing in…" : "Sign In"}
-            {!isPending && <ArrowRight size={16} />}
-          </button>
-        </form>
+            Sign In <ArrowRight size={16} />
+          </Link>
+        )}
 
-        <p className="font-body text-xs text-muted text-center mt-8">
+        {legacy && state.kind !== "member" && <LegacyLogin />}
+
+        <p className="flex items-start gap-2 justify-center font-body text-xs text-muted text-center mt-8">
+          <ShieldCheck size={14} className="shrink-0 mt-0.5 text-sage-dark" aria-hidden="true" />
           This area is for the NewFuture Therapy team only. All enquiry data is
           confidential and handled under GDPR.
         </p>
-      </motion.div>
+      </div>
     </section>
   );
 }

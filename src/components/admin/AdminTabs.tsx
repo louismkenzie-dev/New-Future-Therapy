@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Inbox, Users, TrendingUp, Palette, Library, BookOpen, FlaskConical, Handshake } from "lucide-react";
+import { Inbox, Users, TrendingUp, Palette, Library, BookOpen, FlaskConical, Handshake, ShieldCheck } from "lucide-react";
 
 const tabs = [
   { href: "/admin", label: "Enquiries", icon: Inbox, exact: true },
@@ -13,6 +13,7 @@ const tabs = [
   { href: "/admin/referrals", label: "Referrals", icon: Handshake },
   { href: "/admin/revenue", label: "Revenue", icon: TrendingUp },
   { href: "/admin/brand", label: "Brand", icon: Palette },
+  { href: "/admin/team", label: "Team", icon: ShieldCheck },
 ];
 
 export default function AdminTabs() {

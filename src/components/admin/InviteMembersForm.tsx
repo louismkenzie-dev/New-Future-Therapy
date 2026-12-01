@@ -44,8 +44,8 @@ export default function InviteMembersForm() {
     <div className="bg-white rounded-2xl border border-grey-light shadow-sm p-6 md:p-8">
       <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em] mb-2">Invite Someone</p>
       <p className="font-body text-sm text-muted leading-relaxed mb-6 max-w-2xl">
-        Creates their account with complimentary access and gives you a personal link to send them,
-        by WhatsApp or email. They choose their own password. Add a partner to link the two of you
+        Creates their account with complimentary access and emails them a personal link, and also
+        shows you the link in case you would rather send it yourself. They choose their own password. Add a partner to link the two of you
         as a couple. Links work for fourteen days and can be used once.
       </p>
 
@@ -69,6 +69,11 @@ export default function InviteMembersForm() {
           </div>
         </div>
 
+        <label className="flex items-center gap-3 font-body text-sm text-charcoal min-h-[44px] cursor-pointer">
+          <input type="checkbox" name="send-email" defaultChecked className="w-5 h-5 accent-sage-dark" />
+          Email the invitation for me
+        </label>
+
         {state.status === "error" && <FormError message={state.message} />}
 
         <button type="submit" disabled={pending} className={primaryButton}>
@@ -89,6 +94,7 @@ export default function InviteMembersForm() {
                 <p className="font-body text-sm text-charcoal">
                   {link.name} · {link.email}
                   {link.existing && <span className="text-muted"> (existing account, fresh link)</span>}
+                  {link.emailed && <span className="text-sage-dark"> · invitation emailed</span>}
                 </p>
                 <p className="font-mono text-xs text-muted break-all mt-1">{link.url}</p>
               </div>
