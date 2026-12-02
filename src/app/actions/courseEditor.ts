@@ -12,6 +12,7 @@ import {
   getEditorLesson,
   lessonIdExists,
   listEditorLessons,
+  restoreLessonVersion,
   updateEditorLessonFields,
   upsertEditorLesson,
   upsertEditorModule,
@@ -302,4 +303,16 @@ export async function removeModule(formData: FormData): Promise<void> {
   if (lessons.some((l) => l.moduleId === moduleId)) return;
   await deleteEditorModule(moduleId);
   revalidateCourse();
+}
+
+/* Put a lesson back the way it was before a change (an accidental reorder,
+   a removed section, an edit that went wrong). */
+export async function restoreLesson(formData: FormData): Promise<void> {
+  await guard();
+  const lessonId = formData.get("lessonId")?.toString() ?? "";
+  const versionId = formData.get("versionId")?.toString() ?? "";
+  if (!lessonId || !versionId) return;
+  await restoreLessonVersion(lessonId, versionId);
+  revalidateCourse(lessonId);
+  redirect(`/admin/course/${encodeURIComponent(lessonId)}?restored=1`);
 }

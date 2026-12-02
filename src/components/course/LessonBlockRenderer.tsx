@@ -9,6 +9,7 @@ import WorksheetExercise from "@/components/course/exercises/WorksheetExercise";
 import PairedReflection from "@/components/course/exercises/PairedReflection";
 import QuizExercise from "@/components/course/exercises/QuizExercise";
 import CheckinExercise from "@/components/course/exercises/CheckinExercise";
+import BlockNote from "@/components/course/blocks/BlockNote";
 import IconCards from "@/components/course/blocks/IconCards";
 import Accordion from "@/components/course/blocks/Accordion";
 import Contrast from "@/components/course/blocks/Contrast";
@@ -276,16 +277,24 @@ export async function Block({
 
     case "iconCards":
       return (
-        <IconCards
-          heading={block.heading}
-          intro={block.intro}
-          columns={block.columns}
-          items={block.items}
-        />
+        <>
+          <IconCards
+            heading={block.heading}
+            intro={block.intro}
+            columns={block.columns}
+            items={block.items}
+          />
+          <BlockNote note={block.note} />
+        </>
       );
 
     case "accordion":
-      return <Accordion heading={block.heading} intro={block.intro} items={block.items} />;
+      return (
+        <>
+          <Accordion heading={block.heading} intro={block.intro} items={block.items} />
+          <BlockNote note={block.note} />
+        </>
+      );
 
     case "contrast":
       return (
@@ -298,10 +307,20 @@ export async function Block({
       );
 
     case "flipCards":
-      return <FlipCards heading={block.heading} intro={block.intro} items={block.items} />;
+      return (
+        <>
+          <FlipCards heading={block.heading} intro={block.intro} items={block.items} />
+          <BlockNote note={block.note} />
+        </>
+      );
 
     case "flow":
-      return <Flow heading={block.heading} intro={block.intro} steps={block.steps} />;
+      return (
+        <>
+          <Flow heading={block.heading} intro={block.intro} steps={block.steps} />
+          <BlockNote note={block.note} />
+        </>
+      );
 
     case "callout":
       return (

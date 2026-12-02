@@ -4,6 +4,7 @@ import { supabaseAdmin } from "@/lib/supabase";
 import { getCourse, flattenLessons, type FlatLesson } from "./index";
 import type { Course, CourseModule, Lesson, LessonBlock } from "./types";
 import { normaliseBlocks, readFinish } from "./validate";
+import { lessonMinutes } from "./timing";
 
 /* The live course: built-in content (in code) merged with what the
    therapists have added or changed in the course editor (in the database).
@@ -135,6 +136,11 @@ export async function loadCourse(
   }
 
   modules.sort((a, b) => a.number - b.number);
+  /* The time members see is worked out from each lesson's content (video
+     length, reading at 125 words a minute, and its reflections). */
+  for (const m of modules) {
+    m.lessons = m.lessons.map((l) => ({ ...l, estimatedMinutes: lessonMinutes(l) }));
+  }
   return { ...base, modules };
 }
 

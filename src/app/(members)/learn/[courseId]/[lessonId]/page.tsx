@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, CheckCircle2, Clock } from "lucide-react";
+import { ArrowLeft, CheckCircle2 } from "lucide-react";
+import LessonTimeSummary from "@/components/course/LessonTimeSummary";
 import LessonFinish from "@/components/course/LessonFinish";
 import LessonStepper, { type LessonStep } from "@/components/course/LessonStepper";
 import {
@@ -139,10 +140,7 @@ export default async function LessonPage({
             {lesson.title}
           </h1>
           <div className="flex flex-wrap items-center gap-5 mt-5">
-            <span className="inline-flex items-center gap-1.5 font-body text-sm text-muted">
-              <Clock size={15} />
-              About {lesson.estimatedMinutes} minutes
-            </span>
+            <LessonTimeSummary lesson={lesson} />
             {completed && (
               <span className="inline-flex items-center gap-1.5 font-body text-sm text-sage-dark">
                 <CheckCircle2 size={15} />

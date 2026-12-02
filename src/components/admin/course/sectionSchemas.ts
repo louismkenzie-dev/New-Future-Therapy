@@ -85,6 +85,15 @@ const PARA_HINT =
 
 const heading = (label = "Heading"): FieldSpec => ({ type: "text", key: "heading", label, hint: "Optional." });
 const intro = (): FieldSpec => ({ type: "area", key: "intro", label: "Introduction", hint: `Optional. ${LINE_HINT}`, rows: 3 });
+/** The statement beneath a set of cards, so nobody has to add a card just
+   to say one closing thing. */
+const noteBelow = (what: string): FieldSpec => ({
+  type: "area",
+  key: "note",
+  label: `Statement underneath the ${what}`,
+  hint: `Optional. Shown as ordinary text below the ${what}, not as another one. ${LINE_HINT}`,
+  rows: 3,
+});
 const title = (label = "Title"): FieldSpec => ({ type: "text", key: "title", label, required: true });
 
 const fieldTypeOptions = (withChoices = true) => [
@@ -188,6 +197,7 @@ export const SECTION_SPECS: Record<string, SectionSpec> = {
         ],
         newItem: () => ({ icon: "leaf", title: "", body: "" }),
       },
+      noteBelow("cards"),
     ],
     template: () => ({ kind: "iconCards", heading: "", items: [{ icon: "leaf", title: "", body: "" }] }),
   },
@@ -209,6 +219,7 @@ export const SECTION_SPECS: Record<string, SectionSpec> = {
         ],
         newItem: () => ({ icon: "leaf", title: "", body: "" }),
       },
+      noteBelow("steps"),
     ],
     template: () => ({ kind: "flow", heading: "", steps: [{ icon: "leaf", title: "" }] }),
   },
@@ -230,6 +241,7 @@ export const SECTION_SPECS: Record<string, SectionSpec> = {
         ],
         newItem: () => ({ title: "", body: "" }),
       },
+      noteBelow("sections"),
     ],
     template: () => ({ kind: "accordion", heading: "", items: [{ title: "", body: "" }] }),
   },
@@ -261,7 +273,7 @@ export const SECTION_SPECS: Record<string, SectionSpec> = {
         ],
         newItem: () => ({ label: "", items: [] }),
       },
-      { type: "area", key: "note", label: "Note underneath", hint: "Optional.", rows: 2 },
+      noteBelow("columns"),
     ],
     template: () => ({
       kind: "contrast",
@@ -291,6 +303,7 @@ export const SECTION_SPECS: Record<string, SectionSpec> = {
         ],
         newItem: () => ({ front: "", back: "" }),
       },
+      noteBelow("cards"),
     ],
     template: () => ({ kind: "flipCards", heading: "", items: [{ front: "", back: "" }] }),
   },
