@@ -3,6 +3,7 @@ import { head } from "@vercel/blob";
 import { getUser } from "@/lib/auth/session";
 import { getEntitlement } from "@/lib/dal/entitlement";
 import { courses } from "@/lib/content/courses";
+import { PROGRAMME_PATH } from "@/lib/billing/programme";
 
 /* Entitlement-gated worksheet downloads. Blob URLs never reach the client —
    the file is streamed through here after the membership check, and only
@@ -47,7 +48,7 @@ export async function GET(
   );
   if (!entitlement.active) {
     const url = request.nextUrl.clone();
-    url.pathname = `/courses/${courses[0].id}`;
+    url.pathname = PROGRAMME_PATH;
     url.search = "";
     return NextResponse.redirect(url);
   }

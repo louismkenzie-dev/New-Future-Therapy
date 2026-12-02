@@ -42,7 +42,7 @@ export default async function InvitePage({
         eyebrow="An Invitation"
         title="This Link Has Expired"
         lede="Invitation links work for fourteen days and can only be used once. Please ask your partner to create a fresh link from their account page."
-        footer={{ text: "Curious about the course?", linkLabel: "Have a look", href: "/courses" }}
+        footer={{ text: "Curious about the programme?", linkLabel: "Have a look", href: "/courses" }}
       >
         <div />
       </AuthCard>

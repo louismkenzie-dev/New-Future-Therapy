@@ -13,7 +13,8 @@ import {
 import { moduleLabel } from "@/lib/content/courses";
 import { getLessonLive } from "@/lib/content/courses/live";
 import { getUser, type SessionUser } from "@/lib/auth/session";
-import { getEntitlement, requireEntitlement } from "@/lib/dal/entitlement";
+import { canOpenModule, getEntitlement, requireEntitlement } from "@/lib/dal/entitlement";
+import LockedModule from "@/components/programme/LockedModule";
 import ReflectionsDock from "@/components/reflections/ReflectionsDock";
 import { findLessonSession, getMessages } from "@/lib/reflections/dal";
 import type { PanelMessage } from "@/components/reflections/ReflectionsPanel";
@@ -62,7 +63,12 @@ export default async function LessonPage({
       entitled = (await getEntitlement(user.id, user.profile.complimentaryAccess)).active;
     }
   } else {
-    ({ user } = await requireEntitlement(path));
+    const gate = await requireEntitlement(path);
+    user = gate.user;
+    // Bought single modules: the rest stay locked, with a way to add them.
+    if (!canOpenModule(gate.entitlement, module)) {
+      return <LockedModule courseId={course.id} module={module} />;
+    }
     entitled = true;
   }
   const interactive = Boolean(user);

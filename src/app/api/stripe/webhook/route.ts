@@ -3,6 +3,7 @@ import { stripe } from "@/lib/stripe";
 import { supabaseAdmin } from "@/lib/supabase";
 import { syncSubscriptionFromStripe } from "@/lib/dal/subscriptions";
 import { recordReferralFromInvoice } from "@/lib/referrals";
+import { markPurchaseRefunded, recordPurchaseFromCheckout } from "@/lib/dal/purchases";
 
 /* Stripe webhook — the billing source of truth. Signature-verified, and
    idempotent via the stripe_events table (event id is the primary key). */
@@ -51,6 +52,16 @@ export async function POST(request: Request): Promise<Response> {
           const sub = await stripe().subscriptions.retrieve(subId);
           await syncSubscriptionFromStripe(sub);
         }
+        // One-off purchase of the programme or a module.
+        if (session.mode === "payment") await recordPurchaseFromCheckout(session);
+        break;
+      }
+      case "checkout.session.async_payment_succeeded": {
+        await recordPurchaseFromCheckout(event.data.object);
+        break;
+      }
+      case "charge.refunded": {
+        await markPurchaseRefunded(event.data.object);
         break;
       }
       case "customer.subscription.created":
@@ -83,7 +94,7 @@ function summarise(event: Stripe.Event): Record<string, unknown> {
   const metadata = (object.metadata ?? {}) as Record<string, string>;
   return {
     userId: metadata.user_id ?? (object.client_reference_id as string) ?? null,
-    planKey: metadata.plan_key ?? null,
+    planKey: metadata.plan_key ?? metadata.purchase_scope ?? null,
     status: (object.status as string) ?? null,
     customer:
       typeof object.customer === "string"

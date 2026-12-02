@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Check, CheckCircle2, Circle, Clock, Play, PlayCircle } from "lucide-react";
+import { ArrowRight, Check, CheckCircle2, Circle, Clock, Lock, Play, PlayCircle } from "lucide-react";
 import ModuleEmblem from "@/components/course/ModuleEmblem";
 import { moduleLabel } from "@/lib/content/courses";
 import { lessonThumbnailSrc } from "@/lib/content/courses/thumbnails";
@@ -14,6 +14,8 @@ interface ModuleCardProps {
   statusOf: (lessonId: string) => LessonStatus;
   /** Show each lesson's video thumbnail in front of its title. */
   lessonThumbnails?: boolean;
+  /** Not part of what the member has bought yet. */
+  locked?: boolean;
 }
 
 /* A module on the Course Overview: its emblem, title and progress, then the
@@ -23,6 +25,7 @@ export default function ModuleCard({
   courseId,
   statusOf,
   lessonThumbnails = false,
+  locked = false,
 }: ModuleCardProps) {
   const done = module.lessons.filter((l) => statusOf(l.id) === "completed").length;
 
@@ -49,9 +52,20 @@ export default function ModuleCard({
           <p className="font-body text-sm text-muted mt-3 md:mt-2 leading-relaxed">
             {module.lede}
           </p>
-          <p className="font-body text-xs text-grey-mid mt-3 uppercase tracking-widest">
-            {done} of {module.lessons.length} lessons complete
-          </p>
+          {locked ? (
+            <Link
+              href={`/learn/${courseId}/${module.lessons[0]?.id ?? ""}`}
+              className="mt-4 inline-flex items-center gap-2 min-h-[44px] font-body text-sm text-sage-dark border border-sage-light rounded-full px-5 hover:bg-sage-pale transition-colors duration-200"
+            >
+              <Lock size={14} aria-hidden />
+              Not in your programme yet · Add This Module
+              <ArrowRight size={14} aria-hidden />
+            </Link>
+          ) : (
+            <p className="font-body text-xs text-grey-mid mt-3 uppercase tracking-widest">
+              {done} of {module.lessons.length} lessons complete
+            </p>
+          )}
         </div>
       </div>
       <ul className="border-t border-grey-light divide-y divide-grey-light">

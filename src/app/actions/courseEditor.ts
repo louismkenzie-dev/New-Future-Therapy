@@ -42,6 +42,7 @@ function revalidateCourse(lessonId?: string): void {
   revalidatePath("/learn");
   revalidatePath(`/learn/${COURSE_ID}`);
   revalidatePath(`/courses/${COURSE_ID}`);
+  revalidatePath("/couples-relationship-programme");
   if (lessonId) {
     revalidatePath(`/admin/course/${lessonId}`);
     revalidatePath(`/admin/course/preview/${lessonId}`);

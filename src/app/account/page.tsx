@@ -11,7 +11,7 @@ import { getEntitlement } from "@/lib/dal/entitlement";
 import { getCoupleState } from "@/lib/dal/couples";
 import { signOut } from "@/app/actions/auth";
 import { openBillingPortal } from "@/app/actions/billing";
-import { courses } from "@/lib/content/courses";
+import { PROGRAMME_PATH } from "@/lib/billing/programme";
 
 export const dynamic = "force-dynamic";
 
@@ -26,6 +26,11 @@ function planLabel(
   if (!entitlement.active) return "No active plan";
   if (entitlement.source === "complimentary") return "Complimentary access";
   if (entitlement.source === "partner") return "Joint Couples — via your partner";
+  if (entitlement.source === "purchase") {
+    return entitlement.modules === "all"
+      ? "The full programme"
+      : `${entitlement.modules.length} ${entitlement.modules.length === 1 ? "module" : "modules"} and the Introduction`;
+  }
   return entitlement.plan === "couples" ? "Joint Couples" : "Individual";
 }
 
@@ -35,7 +40,6 @@ export default async function AccountPage() {
     getEntitlement(user.id, user.profile.complimentaryAccess),
     getCoupleState(user.id),
   ]);
-  const course = courses[0];
 
   return (
     <>
@@ -113,14 +117,14 @@ export default async function AccountPage() {
               ) : (
                 <>
                   <p className="font-body text-sm text-muted leading-relaxed mb-6">
-                    You do not have an active course membership. When you are
-                    ready, our course is here — no pressure.
+                    You do not have the programme yet. When you are ready, the
+                    Couples Relationship Programme is here, with no pressure.
                   </p>
                   <Link
-                    href={`/courses/${course.id}#pricing`}
+                    href={`${PROGRAMME_PATH}#options`}
                     className="inline-flex items-center gap-2 font-body text-sm bg-sage-dark text-cream px-6 py-3 rounded-full hover:bg-charcoal transition-colors duration-200"
                   >
-                    Explore the Course
+                    Explore the Programme
                     <ArrowRight size={16} />
                   </Link>
                 </>
