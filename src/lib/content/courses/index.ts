@@ -4,6 +4,7 @@ import { growingTogether } from "./growing-together";
 export type {
   Course,
   CourseModule,
+  ModuleOverview,
   Lesson,
   LessonBlock,
   LessonFinishText,

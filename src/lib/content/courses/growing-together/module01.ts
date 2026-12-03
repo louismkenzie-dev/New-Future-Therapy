@@ -22,6 +22,45 @@ export const module01: CourseModule = {
   title: "Your Relationship Journey",
   lede: "Every relationship has a story — a beginning, a middle and where it is right now. Before anything else, we start with yours.",
   essence: "Not “What is wrong with your relationship?” but “What is your relationship story?”",
+  /* Esther's overview wording, word for word (3 Dec 2026). */
+  overview: {
+    tagline:
+      "Take time to reflect on your shared history, rediscover what brought you together and explore how your relationship has evolved.",
+    audienceIntro: "Individuals and couples who:",
+    whoWouldBenefit: [
+      "Feel disconnected or have lost their sense of closeness.",
+      "Feel they have grown apart over time.",
+      "Have become caught up in everyday responsibilities.",
+      "Feel unappreciated or taken for granted.",
+      "Want to reconnect and better understand their relationship.",
+    ],
+    whatYouWillLearn: [
+      "Recognise what initially attracted you to each other.",
+      "Explore how your relationship has changed over time.",
+      "Understand how shared experiences and life events have shaped your relationship.",
+      "Appreciate your different perspectives and experiences.",
+      "Identify your relationship strengths, challenges and current needs.",
+    ],
+    howItCanHelp: [
+      "Rediscover what you value about each other.",
+      "Develop greater appreciation and understanding.",
+      "Create opportunities for meaningful conversations.",
+      "Recognise how your relationship has evolved.",
+      "Build a foundation for renewed emotional connection.",
+    ],
+    whatsIncluded: [
+      "Educational videos.",
+      "Guided individual reflections.",
+      "Meaningful couple conversations.",
+      "Personal journalling.",
+      "A guided relationship check-in.",
+      "AI-supported reflection prompts.",
+    ],
+    closing:
+      "Explore your past, understand your present and consider what you want for your future together.",
+    standaloneNote:
+      "Suitable as a standalone educational resource or alongside individual or couples counselling.",
+  },
   lessons: [
     {
       id: "in-the-beginning",

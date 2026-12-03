@@ -10,6 +10,7 @@ import ModuleEmblem from "@/components/course/ModuleEmblem";
 import TrailerPlayer from "@/components/course/TrailerPlayer";
 import BuyForm from "@/components/programme/BuyForm";
 import ExplainFurther from "@/components/programme/ExplainFurther";
+import { ModuleOverviewToggle } from "@/components/programme/ModuleOverview";
 import { courses, countLessons, moduleLabel } from "@/lib/content/courses";
 import { loadCourse } from "@/lib/content/courses/live";
 import { formatMinutes, totalTime } from "@/lib/content/courses/timing";
@@ -156,7 +157,7 @@ export default async function CouplesProgrammePage() {
                       {moduleLabel(m)}
                     </p>
                     <h3 className="font-body text-xl font-medium text-charcoal mb-3">{m.title}</h3>
-                    <p className="font-body text-base text-muted leading-relaxed flex-1">{m.lede}</p>
+                    <p className="font-body text-base text-muted leading-relaxed flex-1">{m.overview?.tagline ?? m.lede}</p>
                     <p className="mt-5 inline-flex items-center gap-1.5 font-body text-sm text-muted">
                       <Clock size={15} aria-hidden />
                       {m.lessons.length} {m.lessons.length === 1 ? "lesson" : "lessons"} · about{" "}
@@ -165,6 +166,7 @@ export default async function CouplesProgrammePage() {
                     {price !== null && (
                       <p className="mt-2 font-body text-sm text-charcoal">On its own: {formatPence(price)}</p>
                     )}
+                    {m.overview && <ModuleOverviewToggle overview={m.overview} />}
                   </article>
                 </StaggerItem>
               );
