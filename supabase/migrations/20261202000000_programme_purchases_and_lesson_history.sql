@@ -23,9 +23,12 @@ create table if not exists public.programme_purchases (
   amount_pence               integer not null,
   -- Fees on the sale: 3% + 40p in total, Stripe's own fee included. The
   -- practice receives amount_pence - total_fee_pence; Nullshift keeps
-  -- total_fee_pence - stripe_fee_pence.
+  -- total_fee_pence - stripe_fee_pence. When Stripe's fee is higher, the
+  -- practice covers the difference (taken back from its transfer) and
+  -- fee_shortfall_pence records it.
   total_fee_pence            integer,
   stripe_fee_pence           integer,
+  fee_shortfall_pence        integer not null default 0,
   currency                   text not null default 'gbp',
   referral_code              text,
   refunded_at                timestamptz,

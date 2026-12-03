@@ -8,21 +8,23 @@ import { stripe } from "@/lib/stripe";
    Either is null if it cannot be read yet. */
 async function feesFor(
   paymentIntentId: string | null
-): Promise<{ totalFee: number | null; stripeFee: number | null }> {
-  if (!paymentIntentId) return { totalFee: null, stripeFee: null };
+): Promise<{ totalFee: number | null; stripeFee: number | null; transferId: string | null }> {
+  if (!paymentIntentId) return { totalFee: null, stripeFee: null, transferId: null };
   try {
     const pi = await stripe().paymentIntents.retrieve(paymentIntentId, {
       expand: ["latest_charge.balance_transaction"],
     });
     const charge = pi.latest_charge;
     const bt = charge && typeof charge !== "string" ? charge.balance_transaction : null;
+    const transfer = charge && typeof charge !== "string" ? charge.transfer : null;
     return {
       totalFee: pi.application_fee_amount ?? null,
       stripeFee: bt && typeof bt !== "string" ? bt.fee : null,
+      transferId: typeof transfer === "string" ? transfer : (transfer?.id ?? null),
     };
   } catch (error) {
     console.error("Could not read the fees on a payment:", error);
-    return { totalFee: null, stripeFee: null };
+    return { totalFee: null, stripeFee: null, transferId: null };
   }
 }
 
@@ -40,9 +42,9 @@ export async function recordPurchaseFromCheckout(session: Stripe.Checkout.Sessio
 
   const paymentIntentId =
     typeof session.payment_intent === "string" ? session.payment_intent : (session.payment_intent?.id ?? null);
-  const { totalFee, stripeFee } = await feesFor(paymentIntentId);
+  const { totalFee, stripeFee, transferId } = await feesFor(paymentIntentId);
 
-  const { error } = await supabaseAdmin()
+  const { data: inserted, error } = await supabaseAdmin()
     .from("programme_purchases")
     .upsert(
       {
@@ -60,8 +62,28 @@ export async function recordPurchaseFromCheckout(session: Stripe.Checkout.Sessio
         stripe_fee_pence: stripeFee,
       },
       { onConflict: "stripe_checkout_session_id", ignoreDuplicates: true }
-    );
+    )
+    .select("id");
   if (error) throw new Error(error.message);
+  if (!inserted?.length) return; // already recorded on an earlier delivery
+
+  /* The practice covers any Stripe fee above 3% + 40p (Louis, 3 Dec 2026):
+     take the difference back from the payment's transfer to the practice,
+     so Nullshift's cut never goes below zero. */
+  const shortfall = totalFee !== null && stripeFee !== null ? stripeFee - totalFee : 0;
+  if (shortfall > 0 && transferId) {
+    await stripe().transfers.createReversal(
+      transferId,
+      { amount: shortfall, metadata: { reason: "stripe_fee_above_3pc_40p", checkout_session: session.id } },
+      { idempotencyKey: `fee-shortfall-${session.id}` }
+    );
+    await supabaseAdmin()
+      .from("programme_purchases")
+      .update({ fee_shortfall_pence: shortfall })
+      .eq("stripe_checkout_session_id", session.id);
+  } else if (shortfall > 0) {
+    console.error(`Fee shortfall of ${shortfall}p on ${session.id} could not be recovered: no transfer found`);
+  }
 }
 
 /** A fully refunded purchase stops giving access. */

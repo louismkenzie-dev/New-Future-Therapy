@@ -44,8 +44,12 @@ export const PROGRAMME_PRICES: Record<string, ProgrammePrices> = {
    Nullshift platform account as destination charges: Stripe charges its
    fee to the platform, the practice's connected account receives the sale
    minus 3% + 40p, and Nullshift keeps whatever is left of the 3% + 40p
-   after Stripe's fee. So the practice always receives the same, known
-   amount, whatever card the customer used. */
+   after Stripe's fee.
+
+   If Stripe's fee is ever more than 3% + 40p (some international and
+   business cards), the practice covers the difference (Louis, 3 Dec 2026):
+   the webhook takes it back from that payment's transfer, so Nullshift's
+   cut is never below zero. */
 
 export const PLATFORM_FEE_PERCENT = 3;
 export const PLATFORM_FEE_FIXED_PENCE = 40;
@@ -60,16 +64,15 @@ export function totalFeePence(amountPence: number): number {
   );
 }
 
-/** What the practice receives from a sale. */
-export function practicePence(amountPence: number): number {
-  return amountPence - totalFeePence(amountPence);
+/** What the practice receives from a sale, given Stripe's actual fee. */
+export function practicePence(amountPence: number, stripeFeeActualPence = 0): number {
+  return amountPence - Math.max(totalFeePence(amountPence), stripeFeeActualPence);
 }
 
 /** Nullshift's cut once Stripe's actual fee for the payment is known
-   (from the balance transaction). Negative if Stripe charged more than
-   3% + 40p, for example on some international cards. */
+   (from the balance transaction). Never below zero. */
 export function nullshiftPence(amountPence: number, stripeFeeActualPence: number): number {
-  return totalFeePence(amountPence) - stripeFeeActualPence;
+  return Math.max(0, totalFeePence(amountPence) - stripeFeeActualPence);
 }
 
 /** The practice's Stripe connected account (acct_...), set in Vercel as
