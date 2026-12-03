@@ -201,6 +201,8 @@ export type LessonBlock =
       heading?: string;
       intro?: string;
       steps: { icon: string; title: string; body?: string }[];
+      /** Paragraph(s) shown below all the steps, not inside any one step. */
+      note?: string;
     }
   | {
       /** Short emphasised band. */

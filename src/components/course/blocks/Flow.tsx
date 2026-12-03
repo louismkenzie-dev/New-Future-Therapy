@@ -1,4 +1,5 @@
 import BlockHeading from "./BlockHeading";
+import RichText from "./RichText";
 import { courseIcon } from "./courseIcons";
 
 /* A numbered journey — reads left to right on desktop, top to bottom on a
@@ -7,10 +8,13 @@ export default function Flow({
   heading,
   intro,
   steps,
+  note,
 }: {
   heading?: string;
   intro?: string;
   steps: { icon: string; title: string; body?: string }[];
+  /** Paragraph(s) below the steps, e.g. a quote or a "Remember:" note. */
+  note?: string;
 }) {
   return (
     <div>
@@ -44,6 +48,11 @@ export default function Flow({
           );
         })}
       </ol>
+      {note && (
+        <div className="mt-10 max-w-2xl mx-auto rounded-xl bg-sage-pale border border-sage-light/50 px-6 py-5 sm:px-8 sm:py-6">
+          <RichText body={note} />
+        </div>
+      )}
     </div>
   );
 }
