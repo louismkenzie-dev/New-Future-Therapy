@@ -209,6 +209,13 @@ export const SECTION_SPECS: Record<string, SectionSpec> = {
         ],
         newItem: () => ({ icon: "leaf", title: "", body: "" }),
       },
+      {
+        type: "area",
+        key: "note",
+        label: "Text underneath the steps",
+        hint: `Optional. Shown below all the steps, not inside any one step. ${PARA_HINT} Put two stars either side of words to make them bold, like **Remember:**`,
+        rows: 3,
+      },
     ],
     template: () => ({ kind: "flow", heading: "", steps: [{ icon: "leaf", title: "" }] }),
   },

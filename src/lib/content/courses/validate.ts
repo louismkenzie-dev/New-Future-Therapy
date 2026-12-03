@@ -246,7 +246,7 @@ function normaliseBlock(raw: Obj, index: number): LessonBlock | null {
         .map((s) => ({ icon: str(s.icon, "leaf"), title: str(s.title), body: optStr(s.body) }))
         .filter((s) => s.title);
       if (!steps.length) return null;
-      return { kind, heading: optStr(raw.heading), intro: optStr(raw.intro), steps };
+      return { kind, heading: optStr(raw.heading), intro: optStr(raw.intro), steps, note: optStr(raw.note) };
     }
     case "callout": {
       const title = str(raw.title);

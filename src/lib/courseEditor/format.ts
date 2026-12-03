@@ -32,7 +32,7 @@ Reading
 
 Looking and tapping
 - iconCards: { kind:"iconCards", heading?:string, intro?:string, columns?:2|3|4, items:[{ icon:ICON, title:string, body?:string }] } — 3–6 short cards. Use for lists of themes, benefits, "what you will find".
-- flow: { kind:"flow", heading?:string, intro?:string, steps:[{ icon:ICON, title:string, body?:string }] } — a numbered journey of 3 steps (beginning/middle/now; answer/share/come back together).
+- flow: { kind:"flow", heading?:string, intro?:string, steps:[{ icon:ICON, title:string, body?:string }], note?:string } — a numbered journey of 3 steps (beginning/middle/now; answer/share/come back together). Text that sums up the whole journey goes in note (shown below the steps), not in the last step.
 - accordion: { kind:"accordion", heading?:string, intro?:string, items:[{ icon?:ICON, title:string, body:string }] } — click-to-open sections for cautions and "look after yourself" material.
 - contrast: { kind:"contrast", heading?:string, intro?:string, columns:[{ label:string, icon?:ICON, items:[string], tone?:"muted"|"sage" }, { ... }], note?:string } — two columns set against each other ("It is / It is not", "Instead of saying / Try"). Put the encouraged side second with tone "sage".
 - flipCards: { kind:"flipCards", heading?:string, intro?:string, items:[{ frontLabel?:string, front:string, backLabel?:string, back:string }] } — the same moment seen from each partner's side; tap to turn.

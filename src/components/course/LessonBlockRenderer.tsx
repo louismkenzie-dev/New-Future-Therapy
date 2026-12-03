@@ -301,7 +301,7 @@ export async function Block({
       return <FlipCards heading={block.heading} intro={block.intro} items={block.items} />;
 
     case "flow":
-      return <Flow heading={block.heading} intro={block.intro} steps={block.steps} />;
+      return <Flow heading={block.heading} intro={block.intro} steps={block.steps} note={block.note} />;
 
     case "callout":
       return (

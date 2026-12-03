@@ -1,5 +1,20 @@
+import type { ReactNode } from "react";
+
 /* Shared paragraph / "- " list renderer for the prose-style bodies inside
-   engagement blocks. Smaller type than the lesson prose. */
+   engagement blocks. Smaller type than the lesson prose. Words between
+   double stars (**Remember:**) show in bold. */
+
+function withBold(text: string): ReactNode[] {
+  return text.split(/(\*\*[^*\n]+\*\*)/g).map((part, i) =>
+    part.length > 4 && part.startsWith("**") && part.endsWith("**") ? (
+      <strong key={i} className="font-medium text-charcoal">
+        {part.slice(2, -2)}
+      </strong>
+    ) : (
+      part
+    ),
+  );
+}
 export default function RichText({
   body,
   className = "font-body text-base text-muted leading-relaxed",
@@ -17,7 +32,7 @@ export default function RichText({
               {lines.map((line) => (
                 <li key={line} className={`flex gap-3 ${className}`}>
                   <span className="mt-3 shrink-0 w-5 h-0.5 bg-sage" aria-hidden="true" />
-                  {line.slice(2)}
+                  {withBold(line.slice(2))}
                 </li>
               ))}
             </ul>
@@ -25,7 +40,7 @@ export default function RichText({
         }
         return (
           <p key={i} className={`${className} mb-4 last:mb-0`}>
-            {para}
+            {withBold(para)}
           </p>
         );
       })}
