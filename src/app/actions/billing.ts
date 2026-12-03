@@ -17,6 +17,8 @@ import {
   isSoldSeparately,
   modulePrice,
   PROGRAMME_PATH,
+  connectedAccountId,
+  totalFeePence,
 } from "@/lib/billing/programme";
 
 async function customerIdFor(
@@ -119,6 +121,10 @@ export async function buyProgramme(formData: FormData): Promise<void> {
   if (scope === "module" && (!module || !isSoldSeparately(course.id, module))) redirect(returnPath);
   const amountPence = module ? modulePrice(course.id, module.id) : fullProgrammePrice(course.id);
   if (amountPence === null) redirect(returnPath);
+  // Money goes to the practice's connected account; never take a payment
+  // into the platform account by mistake.
+  const destination = connectedAccountId();
+  if (!destination) throw new Error("STRIPE_CONNECTED_ACCOUNT_ID is not set");
 
   const nextPath = module ? `/learn/${course.id}#${module.id}` : `/learn/${course.id}`;
   const user = await requireUser(`${returnPath}#options`);
@@ -133,6 +139,8 @@ export async function buyProgramme(formData: FormData): Promise<void> {
     user.profile.stripeCustomerId
   );
 
+  // When referrals are switched on here, base the application fee below on
+  // the discounted amount, not the list price.
   const referralCode = REFERRALS_ON_PURCHASES ? ((await cookies()).get(REFERRAL_COOKIE)?.value ?? "") : "";
   const promotion = referralCode ? await partnerPromotionForCourse(referralCode, course.id) : null;
   const referral =
@@ -160,7 +168,14 @@ export async function buyProgramme(formData: FormData): Promise<void> {
       },
     ],
     metadata,
-    payment_intent_data: { metadata },
+    payment_intent_data: {
+      metadata,
+      // 3% + 40p in total, Stripe's fee included (see programme.ts).
+      application_fee_amount: totalFeePence(amountPence),
+      transfer_data: { destination },
+      // The customer's statement and receipt name the practice.
+      on_behalf_of: destination,
+    },
     ...(referral ? { discounts: [{ promotion_code: referral.promotionCodeId }] } : {}),
     success_url: `${siteUrl()}/learn/${course.id}?purchased=1${module ? `#${module.id}` : ""}`,
     cancel_url: `${siteUrl()}${returnPath}#options`,

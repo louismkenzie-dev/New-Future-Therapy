@@ -8,9 +8,8 @@
    considered). Until a price below is filled in, that option shows
    "price to be confirmed" and cannot be bought.
 
-   Prices are all-in: the customer pays exactly the figure shown, and the
-   practice absorbs Stripe's fee (3% + 20p, as agreed) rather than adding
-   it at checkout. stripeFeePence() and netPence() show what is kept. */
+   Prices are all-in: the customer pays exactly the figure shown, and no
+   fee is added at checkout. Fees are taken from the sale (see below). */
 
 /** The programme's own page: what it is, the modules, and how to buy. */
 export const PROGRAMME_PATH = "/couples-relationship-programme";
@@ -38,17 +37,46 @@ export const PROGRAMME_PRICES: Record<string, ProgrammePrices> = {
   },
 };
 
-/** The agreed Stripe fee for UK cards: 3% + 20p. */
-export const STRIPE_FEE_PERCENT = 3;
-export const STRIPE_FEE_FIXED_PENCE = 20;
+/* ---- Fees on each sale (agreed 3 Dec 2026) ----
 
-export function stripeFeePence(amountPence: number): number {
-  return Math.round((amountPence * STRIPE_FEE_PERCENT) / 100) + STRIPE_FEE_FIXED_PENCE;
+   Everything taken from a sale comes to 3% + 40p in total, and that
+   INCLUDES Stripe's own processing fee. Payments are taken by the
+   Nullshift platform account as destination charges: Stripe charges its
+   fee to the platform, the practice's connected account receives the sale
+   minus 3% + 40p, and Nullshift keeps whatever is left of the 3% + 40p
+   after Stripe's fee. So the practice always receives the same, known
+   amount, whatever card the customer used. */
+
+export const PLATFORM_FEE_PERCENT = 3;
+export const PLATFORM_FEE_FIXED_PENCE = 40;
+
+/** All fees on a sale, Stripe's included: 3% + 40p. Sent to Stripe as the
+   application fee, so it is exactly what the practice does not receive. */
+export function totalFeePence(amountPence: number): number {
+  if (amountPence <= 0) return 0;
+  return Math.min(
+    amountPence,
+    Math.round((amountPence * PLATFORM_FEE_PERCENT) / 100) + PLATFORM_FEE_FIXED_PENCE
+  );
 }
 
-/** What the practice keeps from a purchase after Stripe's fee. */
-export function netPence(amountPence: number): number {
-  return Math.max(0, amountPence - stripeFeePence(amountPence));
+/** What the practice receives from a sale. */
+export function practicePence(amountPence: number): number {
+  return amountPence - totalFeePence(amountPence);
+}
+
+/** Nullshift's cut once Stripe's actual fee for the payment is known
+   (from the balance transaction). Negative if Stripe charged more than
+   3% + 40p, for example on some international cards. */
+export function nullshiftPence(amountPence: number, stripeFeeActualPence: number): number {
+  return totalFeePence(amountPence) - stripeFeeActualPence;
+}
+
+/** The practice's Stripe connected account (acct_...), set in Vercel as
+   STRIPE_CONNECTED_ACCOUNT_ID. Read on the server only. */
+export function connectedAccountId(): string | null {
+  const id = process.env.STRIPE_CONNECTED_ACCOUNT_ID?.trim();
+  return id && id.startsWith("acct_") ? id : null;
 }
 
 export function fullProgrammePrice(courseId: string): number | null {
