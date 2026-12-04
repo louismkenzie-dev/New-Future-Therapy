@@ -1,5 +1,5 @@
+import BlockNote from "./BlockNote";
 import BlockHeading from "./BlockHeading";
-import RichText from "./RichText";
 import { courseIcon } from "./courseIcons";
 
 type Column = {
@@ -60,11 +60,7 @@ export default function Contrast({
           );
         })}
       </div>
-      {note && (
-        <div className="mt-6 max-w-2xl">
-          <RichText body={note} className="font-body text-base text-muted leading-relaxed" />
-        </div>
-      )}
+      <BlockNote note={note} />
     </div>
   );
 }

@@ -1,8 +1,7 @@
 import { redirect } from "next/navigation";
-import { courses } from "@/lib/content/courses";
+import { PROGRAMME_PATH } from "@/lib/billing/programme";
 
-/* One flagship course today — send visitors straight to it. When a second
-   course launches, replace this redirect with a course index page. */
+/* The programme has its own page now. */
 export default function CoursesPage() {
-  redirect(`/courses/${courses[0].id}`);
+  redirect(PROGRAMME_PATH);
 }

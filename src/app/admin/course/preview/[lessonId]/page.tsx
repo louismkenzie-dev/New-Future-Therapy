@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeft, Clock } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
+import LessonTimeSummary from "@/components/course/LessonTimeSummary";
 import LessonFinish from "@/components/course/LessonFinish";
 import { isAdmin } from "@/lib/adminAuth";
 import { courses, moduleLabel } from "@/lib/content/courses";
@@ -70,10 +71,7 @@ export default async function LessonPreviewPage({
           <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl font-light text-charcoal leading-tight">
             {lesson.title}
           </h1>
-          <span className="inline-flex items-center gap-1.5 font-body text-sm text-muted mt-5">
-            <Clock size={15} />
-            About {lesson.estimatedMinutes} minutes
-          </span>
+          <LessonTimeSummary lesson={lesson} />
         </div>
       </section>
       <section className="py-8 md:py-16 px-5 md:px-6 bg-cream">

@@ -31,11 +31,12 @@ Reading
 - photo: { kind:"photo", src:"/photos/twins-laptop.jpg", alt:string, caption?:string } — only this one photo path exists.
 
 Looking and tapping
-- iconCards: { kind:"iconCards", heading?:string, intro?:string, columns?:2|3|4, items:[{ icon:ICON, title:string, body?:string }] } — 3–6 short cards. Use for lists of themes, benefits, "what you will find".
+- iconCards: { kind:"iconCards", heading?:string, intro?:string, columns?:2|3|4, items:[{ icon:ICON, title:string, body?:string }], note?:string } — 3–6 short cards. Use for lists of themes, benefits, "what you will find".
 - flow: { kind:"flow", heading?:string, intro?:string, steps:[{ icon:ICON, title:string, body?:string }], note?:string } — a numbered journey of 3 steps (beginning/middle/now; answer/share/come back together). Text that sums up the whole journey goes in note (shown below the steps), not in the last step.
-- accordion: { kind:"accordion", heading?:string, intro?:string, items:[{ icon?:ICON, title:string, body:string }] } — click-to-open sections for cautions and "look after yourself" material.
+- accordion: { kind:"accordion", heading?:string, intro?:string, items:[{ icon?:ICON, title:string, body:string }], note?:string } — click-to-open sections for cautions and "look after yourself" material.
 - contrast: { kind:"contrast", heading?:string, intro?:string, columns:[{ label:string, icon?:ICON, items:[string], tone?:"muted"|"sage" }, { ... }], note?:string } — two columns set against each other ("It is / It is not", "Instead of saying / Try"). Put the encouraged side second with tone "sage".
-- flipCards: { kind:"flipCards", heading?:string, intro?:string, items:[{ frontLabel?:string, front:string, backLabel?:string, back:string }] } — the same moment seen from each partner's side; tap to turn.
+- flipCards: { kind:"flipCards", heading?:string, intro?:string, items:[{ frontLabel?:string, front:string, backLabel?:string, back:string }], note?:string } — the same moment seen from each partner's side; tap to turn.
+- note (on iconCards, flow, accordion, contrast, flipCards): a closing statement shown as ordinary text beneath the cards. Use it for a single concluding sentence instead of adding a card that is not really a card.
 - tapChoice: { kind:"tapChoice", exerciseId:string, title:string, intro?:string, questions:[{ id:string, text:string, options:[{ value:string, label:string, response:string }] }] } — one gentle question, 3–5 options, each with a warm one-or-two sentence response drawn from the material. Never scored. ONE question per block.
 
 Video
@@ -68,7 +69,7 @@ SHAPE OF A GOOD LESSON
 - Break every long stretch of text into things to look at, open or tap: iconCards for lists of themes, flow for journeys or how-it-works, accordion for cautions, contrast for "not this / but this", flipCards for two-sided moments, one tapChoice where the material invites the reader to notice something about themselves.
 - End activities with a pairedReflection (individual questions then together questions) whenever the material has them; use its closing for the therapists' final line.
 - 8–16 blocks for a full lesson; fewer for a short worksheet. Never a single giant prose block.
-- estimatedMinutes: reading ≈ 200 words/min; add 10–15 minutes per reflection activity; videos by their length if known.
+- estimatedMinutes: reading ≈ 125 words/min; add 3 minutes per written question and half a minute per tap or slider question; videos by their length if known. (The site recalculates this from the content; it is only a fallback.)
 - exerciseId and question ids: short kebab-case, unique within the lesson.
 `;
 

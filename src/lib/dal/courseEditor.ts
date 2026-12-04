@@ -198,3 +198,76 @@ export async function deleteEditorModule(moduleId: string): Promise<void> {
   const { error } = await supabaseAdmin().from("course_modules").delete().eq("id", moduleId);
   if (error) throw new Error(error.message);
 }
+
+/* ---- Earlier versions (course_lesson_versions, filled by a trigger) ---- */
+
+export interface LessonVersion {
+  id: string;
+  savedAt: string;
+  title: string;
+  /** Section headings/kinds in order, to recognise the version at a glance. */
+  sectionCount: number;
+  firstSections: string[];
+  change: "update" | "delete";
+}
+
+/** Recent copies of a lesson from before each change. Empty when the
+   history table has not been set up yet. */
+export async function listLessonVersions(lessonId: string, limit = 15): Promise<LessonVersion[]> {
+  const { data, error } = await supabaseAdmin()
+    .from("course_lesson_versions")
+    .select("id, saved_at, title, blocks, change")
+    .eq("lesson_id", lessonId)
+    .order("saved_at", { ascending: false })
+    .limit(limit);
+  if (error) {
+    // 42P01: the migration that adds history has not been applied yet.
+    if (error.code !== "42P01" && error.code !== "PGRST205") console.error("Lesson history unavailable:", error);
+    return [];
+  }
+  return (data ?? []).map((row) => {
+    const blocks = normaliseBlocks(row.blocks);
+    return {
+      id: row.id as string,
+      savedAt: row.saved_at as string,
+      title: row.title as string,
+      sectionCount: blocks.length,
+      firstSections: blocks.slice(0, 4).map(describeBlock),
+      change: row.change === "delete" ? "delete" : "update",
+    };
+  });
+}
+
+function describeBlock(block: LessonBlock): string {
+  const b = block as Record<string, unknown>;
+  const text = (b.heading ?? b.title ?? b.text ?? b.kind) as string;
+  return text.length > 48 ? `${text.slice(0, 47)}…` : text;
+}
+
+/** Put a lesson back to an earlier copy. The current state is itself kept
+   as a version by the trigger, so a restore can be undone the same way. */
+export async function restoreLessonVersion(lessonId: string, versionId: string): Promise<void> {
+  const admin = supabaseAdmin();
+  const { data, error } = await admin
+    .from("course_lesson_versions")
+    .select("lesson_id, course_id, module_id, title, summary, estimated_minutes, blocks, status, sort_order")
+    .eq("id", versionId)
+    .eq("lesson_id", lessonId)
+    .maybeSingle();
+  if (error) throw new Error(error.message);
+  if (!data) throw new Error("That earlier version could not be found.");
+  const { error: writeError } = await admin.from("course_lessons").upsert(
+    {
+      id: data.lesson_id,
+      course_id: data.course_id,
+      module_id: data.module_id,
+      title: data.title,
+      summary: data.summary,
+      estimated_minutes: data.estimated_minutes,
+      blocks: data.blocks,
+      sort_order: data.sort_order,
+    },
+    { onConflict: "id" }
+  );
+  if (writeError) throw new Error(writeError.message);
+}

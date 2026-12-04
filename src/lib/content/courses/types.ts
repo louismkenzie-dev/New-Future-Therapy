@@ -156,6 +156,8 @@ export type LessonBlock =
       intro?: string;
       columns?: 2 | 3 | 4;
       items: { icon: string; title: string; body?: string }[];
+      /** A statement shown beneath the cards (not a card of its own). */
+      note?: string;
     }
   | {
       /** Click-to-open sections; body uses prose conventions (paragraphs, "- " lists). */
@@ -163,6 +165,8 @@ export type LessonBlock =
       heading?: string;
       intro?: string;
       items: { icon?: string; title: string; body: string }[];
+      /** A statement shown beneath the cards (not a card of its own). */
+      note?: string;
     }
   | {
       /** Two columns set against each other, e.g. "Instead of… / Try…". */
@@ -181,6 +185,8 @@ export type LessonBlock =
       heading?: string;
       intro?: string;
       items: { frontLabel?: string; front: string; backLabel?: string; back: string }[];
+      /** A statement shown beneath the cards (not a card of its own). */
+      note?: string;
     }
   | {
       /** One-tap choice with a gentle written response. No right answers;

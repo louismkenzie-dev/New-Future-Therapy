@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { ArrowLeft, ExternalLink, Eye, Sparkles } from "lucide-react";
+import { ArrowLeft, ExternalLink, Eye, History, Sparkles } from "lucide-react";
 import { isAdmin } from "@/lib/adminAuth";
 import { courses, getLesson, moduleLabel } from "@/lib/content/courses";
 import { getLessonLive, loadCourse } from "@/lib/content/courses/live";
 import { standardFinish } from "@/lib/content/courses/finish";
-import { getEditorLesson } from "@/lib/dal/courseEditor";
+import { getEditorLesson, listLessonVersions } from "@/lib/dal/courseEditor";
+import LessonHistory from "@/components/admin/course/LessonHistory";
+import { lessonTime } from "@/lib/content/courses/timing";
 import LessonDetailsForm from "@/components/admin/course/LessonDetailsForm";
 import RefineForm from "@/components/admin/course/RefineForm";
 import BlocksEditor from "@/components/admin/course/BlocksEditor";
@@ -20,16 +22,17 @@ export default async function EditLessonPage({
   searchParams,
 }: {
   params: Promise<{ lessonId: string }>;
-  searchParams: Promise<{ created?: string }>;
+  searchParams: Promise<{ created?: string; restored?: string }>;
 }) {
   if (!(await isAdmin())) redirect("/admin/login");
   const { lessonId } = await params;
-  const { created } = await searchParams;
+  const { created, restored } = await searchParams;
 
-  const [lesson, course, live] = await Promise.all([
+  const [lesson, course, live, versions] = await Promise.all([
     getEditorLesson(lessonId),
     loadCourse(courses[0].id, { includeDrafts: true }),
     getLessonLive(courses[0].id, lessonId, { includeDrafts: true }),
+    listLessonVersions(lessonId),
   ]);
   if (!lesson || !course) notFound();
   /* What the end-of-lesson screen says when nothing custom is set. */
@@ -85,6 +88,16 @@ export default async function EditLessonPage({
           </div>
         </div>
 
+        {restored && (
+          <div className="mb-8 flex items-start gap-3 bg-sage-pale border border-sage-light/60 rounded-2xl p-5">
+            <History size={18} className="text-sage-dark shrink-0 mt-0.5" />
+            <p className="font-body text-sm text-sage-dark leading-relaxed">
+              The earlier version has been put back. The version you replaced is kept under Earlier Versions
+              if you need it again.
+            </p>
+          </div>
+        )}
+
         {created && (
           <div className="mb-8 flex items-start gap-3 bg-sage-pale border border-sage-light/60 rounded-2xl p-5">
             <Sparkles size={18} className="text-sage-dark shrink-0 mt-0.5" />
@@ -105,7 +118,7 @@ export default async function EditLessonPage({
 
             <div className="bg-white rounded-2xl border border-grey-light shadow-sm p-6 md:p-8">
               <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em] mb-4">Details</p>
-              <LessonDetailsForm lesson={lesson} modules={modules} />
+              <LessonDetailsForm lesson={lesson} modules={modules} time={lessonTime(lesson)} />
             </div>
 
             <div>
@@ -123,6 +136,10 @@ export default async function EditLessonPage({
             <div className="bg-white rounded-2xl border border-grey-light shadow-sm p-6 md:p-8">
               <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em] mb-4">Visibility</p>
               <LessonStatusButtons lessonId={lesson.id} status={lesson.status} replacesBuiltIn={replacesBuiltIn} />
+            </div>
+
+            <div className="bg-white rounded-2xl border border-grey-light shadow-sm p-6 md:p-8">
+              <LessonHistory lessonId={lesson.id} versions={versions} />
             </div>
           </div>
 

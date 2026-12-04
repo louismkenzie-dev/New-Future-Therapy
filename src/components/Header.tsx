@@ -76,14 +76,14 @@ export default function Header() {
           })}
           {COURSE_ENABLED && (
             <Link
-              href="/courses"
+              href="/couples-relationship-programme"
               className={`font-body text-sm tracking-wide transition-colors duration-200 ${
-                isActive(pathname, "/courses")
+                (isActive(pathname, "/couples-relationship-programme") || isActive(pathname, "/courses"))
                   ? "text-sage-dark border-b border-sage"
                   : "text-muted hover:text-charcoal"
               }`}
             >
-              Course
+              Couples Programme
             </Link>
           )}
           <Link
@@ -136,14 +136,14 @@ export default function Header() {
           })}
           {COURSE_ENABLED && (
             <Link
-              href="/courses"
+              href="/couples-relationship-programme"
               className={`font-body text-base transition-colors duration-200 ${
-                isActive(pathname, "/courses")
+                (isActive(pathname, "/couples-relationship-programme") || isActive(pathname, "/courses"))
                   ? "text-sage-dark font-medium"
                   : "text-muted hover:text-charcoal"
               }`}
             >
-              Course
+              Couples Programme
             </Link>
           )}
           <Link

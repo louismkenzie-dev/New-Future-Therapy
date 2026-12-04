@@ -200,6 +200,7 @@ function normaliseBlock(raw: Obj, index: number): LessonBlock | null {
         intro: optStr(raw.intro),
         columns: (columns === 2 || columns === 4 ? columns : 3) as 2 | 3 | 4,
         items,
+        note: optStr(raw.note),
       };
     }
     case "accordion": {
@@ -207,7 +208,7 @@ function normaliseBlock(raw: Obj, index: number): LessonBlock | null {
         .map((i) => ({ icon: optStr(i.icon), title: str(i.title), body: str(i.body) }))
         .filter((i) => i.title && i.body);
       if (!items.length) return null;
-      return { kind, heading: optStr(raw.heading), intro: optStr(raw.intro), items };
+      return { kind, heading: optStr(raw.heading), intro: optStr(raw.intro), items, note: optStr(raw.note) };
     }
     case "contrast": {
       const cols = objList(raw.columns)
@@ -226,7 +227,7 @@ function normaliseBlock(raw: Obj, index: number): LessonBlock | null {
         .map((i) => ({ frontLabel: optStr(i.frontLabel), front: str(i.front), backLabel: optStr(i.backLabel), back: str(i.back) }))
         .filter((i) => i.front && i.back);
       if (!items.length) return null;
-      return { kind, heading: optStr(raw.heading), intro: optStr(raw.intro), items };
+      return { kind, heading: optStr(raw.heading), intro: optStr(raw.intro), items, note: optStr(raw.note) };
     }
     case "tapChoice": {
       const questions = objList(raw.questions)
