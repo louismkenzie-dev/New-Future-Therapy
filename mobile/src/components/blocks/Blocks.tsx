@@ -2,15 +2,17 @@ import { useState, type ReactNode } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import Animated, { FadeIn, ReduceMotion } from "react-native-reanimated";
 import { Image } from "expo-image";
-import * as WebBrowser from "expo-web-browser";
-import { Check, ChevronDown, PenLine, RotateCw } from "lucide-react-native";
-import type { AppBlock } from "@/lib/api";
+import { Check, ChevronDown, RotateCw } from "lucide-react-native";
+import { sendExercise, type AppBlock, type AppExerciseState } from "@/lib/api";
 import { colors, fonts, radius, space } from "@/theme";
 import { Body, Button, Card, Dash, Eyebrow, Heading, Small } from "@/components/ui";
 import { courseIcon } from "@/components/icons";
 import { tap } from "@/lib/haptics";
 import RichText from "./RichText";
 import VideoBlock from "./VideoBlock";
+import { Checkin, Journal, Paired, Quiz, Worksheet } from "@/components/exercises/Exercises";
+import Download from "@/components/exercises/Download";
+import type { ExerciseContext } from "@/components/exercises/parts";
 
 /* One lesson step, drawn natively. Each kind matches a block kind in the
    website's course content (src/lib/content/courses/types.ts). */
@@ -136,10 +138,15 @@ function FlipCard({ item }: { item: { frontLabel?: string; front: string; backLa
 
 function TapQuestion({
   question,
+  saved,
+  onChoose,
 }: {
   question: { id: string; text: string; options: { value: string; label: string; response: string }[] };
+  /** The choice made last time, so it is still there on return. */
+  saved?: string;
+  onChoose: (value: string) => void;
 }) {
-  const [chosen, setChosen] = useState<string | null>(null);
+  const [chosen, setChosen] = useState<string | null>(saved ?? null);
   const answer = question.options.find((o) => o.value === chosen);
   return (
     <View style={{ gap: 12 }}>
@@ -155,6 +162,7 @@ function TapQuestion({
               onPress={() => {
                 tap();
                 setChosen(option.value);
+                onChoose(option.value);
               }}
               style={[styles.choice, selected && styles.choiceOn]}
             >
@@ -175,42 +183,35 @@ function TapQuestion({
   );
 }
 
-/** Reflections and worksheets are written on the website until the app's
-   second milestone. They save to the same account either way. */
-function OnTheWebsite({ title, intro, webUrl }: { title: string; intro?: string; webUrl: string }) {
-  return (
-    <Card tinted style={{ gap: 14 }}>
-      <View style={styles.badge}>
-        <PenLine size={22} color={colors.sageDark} strokeWidth={2} />
-      </View>
-      <Heading size={28}>{title}</Heading>
-      {intro && <RichText body={intro} />}
-      <Body>
-        For now, this reflection is completed on our website. It opens here in the app, and
-        everything you write is saved to your account.
-      </Body>
-      <Button
-        label="Open This Reflection"
-        variant="secondary"
-        onPress={() => void WebBrowser.openBrowserAsync(webUrl, { controlsColor: colors.sageDark })}
-      />
-    </Card>
-  );
-}
-
 export function Block({
   block,
   courseId,
   lessonId,
-  webUrl,
   startAt,
+  exercises,
+  partnerName,
+  viewerName,
+  onExerciseChange,
 }: {
   block: AppBlock;
   courseId: string;
   lessonId: string;
-  webUrl: string;
   startAt?: number | null;
+  /** What the member has saved in this lesson, by exercise id. */
+  exercises: Record<string, AppExerciseState>;
+  partnerName: string | null;
+  viewerName: string;
+  onExerciseChange: (exerciseId: string, state: AppExerciseState) => void;
 }): ReactNode {
+  const ctxFor = (exerciseId: string): ExerciseContext => ({
+    courseId,
+    lessonId,
+    exerciseId,
+    state: exercises[exerciseId],
+    partnerName,
+    onChange: (state) => onExerciseChange(exerciseId, state),
+  });
+
   switch (block.kind) {
     case "video":
     case "audio":
@@ -381,7 +382,23 @@ export function Block({
           <Intro heading={block.title} intro={block.intro} />
           <View style={{ gap: 28 }}>
             {block.questions.map((q) => (
-              <TapQuestion key={q.id} question={q} />
+              <TapQuestion
+                key={q.id}
+                question={q}
+                saved={exercises[block.exerciseId]?.own?.data.selections?.[q.id]}
+                onChoose={(value) => {
+                  // Saved quietly: a tap is the whole exercise.
+                  sendExercise({
+                    action: "save",
+                    courseId,
+                    lessonId,
+                    exerciseId: block.exerciseId,
+                    data: { selections: { [q.id]: value } },
+                  })
+                    .then((result) => onExerciseChange(block.exerciseId, result.state))
+                    .catch(() => {});
+                }}
+              />
             ))}
           </View>
         </View>
@@ -389,14 +406,18 @@ export function Block({
 
     case "journal":
     case "sharedJournal":
+      return <Journal block={block} ctx={ctxFor(block.exerciseId)} />;
     case "quiz":
+      return <Quiz block={block} ctx={ctxFor(block.exerciseId)} />;
     case "checkin":
+      return <Checkin block={block} ctx={ctxFor(block.exerciseId)} />;
     case "worksheet":
+      return <Worksheet block={block} ctx={ctxFor(block.exerciseId)} />;
     case "pairedReflection":
-      return <OnTheWebsite title={block.title} intro={block.intro} webUrl={webUrl} />;
+      return <Paired block={block} ctx={ctxFor(block.exerciseId)} viewerName={viewerName} />;
 
     case "download":
-      return <OnTheWebsite title={block.title} intro={block.description} webUrl={webUrl} />;
+      return <Download block={block} />;
 
     default:
       return null;

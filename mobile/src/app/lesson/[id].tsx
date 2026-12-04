@@ -23,7 +23,7 @@ export default function LessonScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
   const insets = useSafeAreaInsets();
-  const { markCompleted } = useSession();
+  const { markCompleted, home } = useSession();
 
   const [data, setData] = useState<AppLesson | null>(null);
   const [error, setError] = useState<unknown>(null);
@@ -126,6 +126,8 @@ export default function LessonScreen() {
         style={{ flex: 1 }}
         contentContainerStyle={{ paddingHorizontal: gutter, paddingTop: 12, paddingBottom: 32, flexGrow: 1 }}
         keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="interactive"
+        automaticallyAdjustKeyboardInsets
       >
         {step === 0 && (
           <Animated.View entering={FadeIn.duration(600).reduceMotion(ReduceMotion.System)} style={styles.titleBlock}>
@@ -144,8 +146,15 @@ export default function LessonScreen() {
               block={block}
               courseId={data.courseId}
               lessonId={data.lesson.id}
-              webUrl={data.webUrl}
               startAt={data.videoPositionSeconds}
+              exercises={data.exercises}
+              partnerName={data.partnerName}
+              viewerName={home?.member.displayName ?? ""}
+              onExerciseChange={(exerciseId, state) =>
+                setData((current) =>
+                  current ? { ...current, exercises: { ...current.exercises, [exerciseId]: state } } : current
+                )
+              }
             />
           </Animated.View>
         ) : (

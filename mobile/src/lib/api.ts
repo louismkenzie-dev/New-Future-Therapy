@@ -1,4 +1,13 @@
-import type { AppAgreement, AppHome, AppLesson } from "../../../src/lib/app/types";
+import type {
+  AppAccount,
+  AppAccountRequest,
+  AppAccountResult,
+  AppAgreement,
+  AppExerciseRequest,
+  AppExerciseResult,
+  AppHome,
+  AppLesson,
+} from "../../../src/lib/app/types";
 import { SITE_URL } from "./config";
 import { supabase } from "./supabase";
 
@@ -6,7 +15,10 @@ import { supabase } from "./supabase";
    root). The response types are imported from the website itself. */
 
 export type {
+  AppAccount,
   AppAgreement,
+  AppExerciseState,
+  AppResponseData,
   AppBlock,
   AppHome,
   AppLesson,
@@ -18,7 +30,9 @@ export type {
 export class ApiError extends Error {
   constructor(
     public status: number,
-    public code: string
+    public code: string,
+    /** A sentence from the website, already in the practice's voice. */
+    public detail?: string
   ) {
     super(code);
   }
@@ -44,8 +58,8 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
     throw new ApiError(0, "offline");
   }
   if (!response.ok) {
-    const body = (await response.json().catch(() => null)) as { error?: string } | null;
-    throw new ApiError(response.status, body?.error ?? "failed");
+    const body = (await response.json().catch(() => null)) as { error?: string; message?: string } | null;
+    throw new ApiError(response.status, body?.error ?? "failed", body?.message);
   }
   return (await response.json()) as T;
 }
@@ -71,8 +85,35 @@ export const acceptAgreement = (version: string) =>
     body: JSON.stringify({ agree: true, version }),
   });
 
+/** Save or share an exercise. Returns the exercise as it now stands. */
+export const sendExercise = (input: AppExerciseRequest) =>
+  request<AppExerciseResult>("/api/app/exercises", { method: "POST", body: JSON.stringify(input) });
+
+export const getAccount = () => request<AppAccount>("/api/app/account");
+
+export const sendAccount = (input: AppAccountRequest) =>
+  request<AppAccountResult>("/api/app/account", { method: "POST", body: JSON.stringify(input) });
+
+/** Asks for a password reset email. Works signed out. */
+export async function requestPasswordReset(email: string): Promise<string> {
+  let response: Response;
+  try {
+    response = await fetch(`${SITE_URL}/api/app/password-reset`, {
+      method: "POST",
+      headers: { Accept: "application/json", "Content-Type": "application/json" },
+      body: JSON.stringify({ email }),
+    });
+  } catch {
+    throw new ApiError(0, "offline");
+  }
+  const body = (await response.json().catch(() => null)) as { error?: string; message?: string } | null;
+  if (!response.ok) throw new ApiError(response.status, body?.error ?? "failed", body?.message);
+  return body?.message ?? "";
+}
+
 /** A plain sentence for anything that goes wrong, in the practice's voice. */
 export function friendlyError(error: unknown): string {
+  if (error instanceof ApiError && error.detail) return error.detail;
   if (error instanceof ApiError && error.code === "offline") {
     return "We could not reach New Future Therapy. Please check your connection and try again.";
   }

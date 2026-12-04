@@ -4,7 +4,9 @@ import { finishWording } from "@/lib/content/courses/finish";
 import { lessonThumbnailSrc } from "@/lib/content/courses/thumbnails";
 import { canOpenModule } from "@/lib/dal/entitlement";
 import { getPlaybackTokens } from "@/lib/mux";
+import { runAsMember } from "@/lib/supabase/server";
 import { getAppAccess, getAppMember, json, UNAUTHORISED } from "@/lib/app/auth";
+import { loadExerciseStates } from "@/lib/app/exercises";
 import type { AppBlock, AppLesson, AppLessonStatus } from "@/lib/app/types";
 
 export const dynamic = "force-dynamic";
@@ -70,6 +72,15 @@ export async function GET(
     .slice(entry.index + 1)
     .find((f) => canOpenModule(entitlement, f.module));
 
+  // What the member has already written here. A failure must not stop the
+  // lesson opening: it opens with empty exercises instead.
+  const saved = await runAsMember(member.supabase, () =>
+    loadExerciseStates({ id: member.id, name: member.displayName }, courseId, lessonId, entry.lesson.blocks)
+  ).catch((error) => {
+    console.error("App exercise load failed:", error);
+    return { partnerName: null, exercises: {} };
+  });
+
   const body: AppLesson = {
     courseId,
     lesson: {
@@ -93,6 +104,8 @@ export async function GET(
       entry.lesson.finish
     ),
     webUrl: `${origin}/learn/${courseId}/${lessonId}`,
+    partnerName: saved.partnerName,
+    exercises: saved.exercises,
   };
   return json(body);
 }
