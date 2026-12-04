@@ -20,6 +20,7 @@ import {
   connectedAccountId,
   totalFeePence,
 } from "@/lib/billing/programme";
+import { START_PATH, bundlePrice } from "@/lib/billing/bundles";
 
 async function customerIdFor(
   userId: string,
@@ -100,37 +101,64 @@ export async function startCheckout(formData: FormData): Promise<void> {
   redirect(session.url);
 }
 
-/* One-off purchase of the whole programme or of one module. The price is
-   all-in (Stripe's fee is absorbed), and nothing can be bought until its
-   price is confirmed in src/lib/billing/programme.ts. The purchase is
-   recorded by the webhook (checkout.session.completed, mode "payment"). */
+/* One-off purchase of the whole programme, of one module, or of a tailored
+   path (several modules bought together at a saving, chosen in the
+   "What brings you here today?" questions). The price is all-in (Stripe's
+   fee is absorbed), and nothing can be bought until its price is confirmed
+   in src/lib/billing/programme.ts. The purchase is recorded by the webhook
+   (checkout.session.completed, mode "payment"). */
 export async function buyProgramme(formData: FormData): Promise<void> {
   const courseId = formData.get("courseId")?.toString() ?? "";
-  const scope = formData.get("scope")?.toString() === "module" ? "module" : "programme";
+  const rawScope = formData.get("scope")?.toString();
+  const scope = rawScope === "module" || rawScope === "bundle" ? rawScope : "programme";
   const moduleId = formData.get("moduleId")?.toString() ?? "";
-  const from = formData.get("from")?.toString() === "learn" ? "learn" : "page";
-  const returnPath = from === "learn" ? `/learn/${encodeURIComponent(courseId)}` : PROGRAMME_PATH;
+  const rawFrom = formData.get("from")?.toString();
+  const from = rawFrom === "learn" || rawFrom === "start" ? rawFrom : "page";
+  const returnPath =
+    from === "learn" ? `/learn/${encodeURIComponent(courseId)}` : from === "start" ? START_PATH : PROGRAMME_PATH;
+  const returnAnchor = from === "start" ? "" : "#options";
 
   if (!SIGNUPS_OPEN) redirect(returnPath);
   // Digital content starts straight away, so the buyer agrees to that first.
-  if (formData.get("startNow") !== "on") redirect(`${returnPath}?consent=needed#options`);
+  if (formData.get("startNow") !== "on") redirect(`${returnPath}?consent=needed${returnAnchor}`);
 
   const course = getCourse(courseId);
   if (!course) redirect(returnPath);
   const module = scope === "module" ? course.modules.find((m) => m.id === moduleId) : undefined;
   if (scope === "module" && (!module || !isSoldSeparately(course.id, module))) redirect(returnPath);
-  const amountPence = module ? modulePrice(course.id, module.id) : fullProgrammePrice(course.id);
+
+  // A tailored path: the modules asked for, in programme order, each one
+  // checked against the programme rather than trusted from the form.
+  const wanted = new Set((formData.get("moduleIds")?.toString() ?? "").split(",").filter(Boolean));
+  const bundle = scope === "bundle" ? course.modules.filter((m) => wanted.has(m.id)) : [];
+  if (scope === "bundle" && (bundle.length !== wanted.size || bundle.some((m) => !isSoldSeparately(course.id, m)))) {
+    redirect(returnPath);
+  }
+
+  const amountPence =
+    scope === "bundle"
+      ? bundlePrice(
+          course.id,
+          bundle.map((m) => m.id)
+        )
+      : module
+        ? modulePrice(course.id, module.id)
+        : fullProgrammePrice(course.id);
   if (amountPence === null) redirect(returnPath);
   // Money goes to the practice's connected account; never take a payment
   // into the platform account by mistake.
   const destination = connectedAccountId();
   if (!destination) throw new Error("STRIPE_CONNECTED_ACCOUNT_ID is not set");
 
-  const nextPath = module ? `/learn/${course.id}#${module.id}` : `/learn/${course.id}`;
-  const user = await requireUser(`${returnPath}#options`);
+  const firstModule = module ?? bundle[0];
+  const nextPath = firstModule ? `/learn/${course.id}#${firstModule.id}` : `/learn/${course.id}`;
+  const user = await requireUser(`${returnPath}${returnAnchor}`);
   const entitlement = await getEntitlement(user.id, user.profile.complimentaryAccess);
   if (entitlement.modules === "all" && entitlement.active) redirect(`/learn?already-covered=1`);
   if (module && canOpenModule(entitlement, module)) redirect(nextPath);
+  // Someone who already has part of a path buys the rest one module at a
+  // time from their programme, so nothing is paid for twice.
+  if (bundle.some((m) => canOpenModule(entitlement, m))) redirect(`/learn/${course.id}?already-have=1`);
 
   const customerId = await customerIdFor(
     user.id,
@@ -151,11 +179,14 @@ export async function buyProgramme(formData: FormData): Promise<void> {
     course_id: course.id,
     purchase_scope: scope,
     ...(module ? { module_id: module.id } : {}),
+    ...(bundle.length ? { module_ids: bundle.map((m) => m.id).join(",") } : {}),
     ...(referral ? { referral_code: referralCode } : {}),
   };
-  const name = module
-    ? `${course.title}: Module ${module.number}, ${module.title} (with the Introduction)`
-    : `${course.title}: the full Couples Relationship Programme`;
+  const name = bundle.length
+    ? `${course.title}: your tailored path, Modules ${bundle.map((m) => m.number).join(", ")} (with the Introduction)`
+    : module
+      ? `${course.title}: Module ${module.number}, ${module.title} (with the Introduction)`
+      : `${course.title}: the full Couples Relationship Programme`;
 
   const session = await stripe().checkout.sessions.create({
     mode: "payment",
@@ -177,8 +208,8 @@ export async function buyProgramme(formData: FormData): Promise<void> {
       on_behalf_of: destination,
     },
     ...(referral ? { discounts: [{ promotion_code: referral.promotionCodeId }] } : {}),
-    success_url: `${siteUrl()}/learn/${course.id}?purchased=1${module ? `#${module.id}` : ""}`,
-    cancel_url: `${siteUrl()}${returnPath}#options`,
+    success_url: `${siteUrl()}/learn/${course.id}?purchased=1${firstModule ? `#${firstModule.id}` : ""}`,
+    cancel_url: `${siteUrl()}${returnPath}${returnAnchor}`,
   });
 
   if (!session.url) throw new Error("Stripe did not return a checkout URL");

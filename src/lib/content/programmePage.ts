@@ -53,6 +53,11 @@ export const PROGRAMME_ANSWERS: PageAnswer[] = [
 
 export const PROGRAMME_FAQS: { question: string; answer: string }[] = [
   {
+    question: "What is a tailored path?",
+    answer:
+      "A small group of modules chosen for what brings you here. You answer three short questions, we suggest the modules that fit and explain why, and you can take them together for less than buying each one separately. You can always choose the full programme instead, or add more modules later.",
+  },
+  {
     question: "Can I buy one module rather than the whole programme?",
     answer:
       "Yes. You can buy the full programme, or start with the module that feels most relevant to you. Every purchase includes the Introduction, and you can add other modules later.",

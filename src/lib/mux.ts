@@ -55,6 +55,29 @@ export async function getPlaybackTokens(
   }
 }
 
+/** A single frame from a signed video, as an image address that works for
+   six hours, or null when signing is not set up (local and preview
+   builds). The moment and width are part of the signature, so the address
+   cannot be changed to pull other frames. */
+export async function getVideoStill(
+  playbackId: string,
+  atSeconds: number,
+  width = 960
+): Promise<string | null> {
+  if (!playbackId || !signingConfigured()) return null;
+  try {
+    const token = await mux().jwt.signPlaybackId(playbackId, {
+      type: "thumbnail",
+      expiration: "6h",
+      params: { time: String(atSeconds), width: String(width) },
+    });
+    return `https://image.mux.com/${playbackId}/thumbnail.jpg?token=${token}`;
+  } catch (error) {
+    console.error("Mux still signing failed:", error);
+    return null;
+  }
+}
+
 /* The video's auto-generated English transcript, as timed cues — used to
    line visual-lesson graphics up with what is being said. Cached in memory
    per server instance; any failure simply returns null, and the graphics

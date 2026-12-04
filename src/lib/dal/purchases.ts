@@ -30,37 +30,63 @@ async function feesFor(
 
 /* One-off programme purchases, written only by the Stripe webhook. */
 
-/** Records a completed Checkout Session for the whole programme or one
-   module. Safe to call twice for the same session. */
+/** Shares a whole number of pence across `parts` rows so the rows add up
+   to exactly the total (the last row takes the remainder). */
+function share(total: number | null, parts: number): (number | null)[] {
+  if (total === null) return Array(parts).fill(null);
+  const each = Math.floor(total / parts);
+  return Array.from({ length: parts }, (_, i) => (i === parts - 1 ? total - each * (parts - 1) : each));
+}
+
+/** Records a completed Checkout Session for the whole programme, one
+   module, or a tailored path of several modules. Safe to call twice for
+   the same session.
+
+   A tailored path is stored as one row per module, each with scope
+   "module", so access works exactly as it does for modules bought one at a
+   time. The rows share the payment between them, so totals stay right.
+   The first row keeps the session id; the others carry it with the module
+   id after a colon, because the column is unique. */
 export async function recordPurchaseFromCheckout(session: Stripe.Checkout.Session): Promise<void> {
   const meta = session.metadata ?? {};
   const scope = meta.purchase_scope;
-  if (session.mode !== "payment" || (scope !== "programme" && scope !== "module")) return;
+  if (session.mode !== "payment" || (scope !== "programme" && scope !== "module" && scope !== "bundle")) return;
   if (session.payment_status !== "paid") return;
   const userId = meta.user_id ?? session.client_reference_id;
   if (!userId) throw new Error(`Checkout session ${session.id} has no member attached`);
 
+  const moduleIds: (string | null)[] =
+    scope === "bundle"
+      ? (meta.module_ids ?? "").split(",").filter(Boolean)
+      : [scope === "module" ? (meta.module_id ?? null) : null];
+  if (scope === "bundle" && moduleIds.length < 2) {
+    throw new Error(`Checkout session ${session.id} is a tailored path with no modules listed`);
+  }
+
   const paymentIntentId =
     typeof session.payment_intent === "string" ? session.payment_intent : (session.payment_intent?.id ?? null);
   const { totalFee, stripeFee, transferId } = await feesFor(paymentIntentId);
+  const amounts = share(session.amount_total ?? 0, moduleIds.length);
+  const totalFees = share(totalFee, moduleIds.length);
+  const stripeFees = share(stripeFee, moduleIds.length);
 
   const { data: inserted, error } = await supabaseAdmin()
     .from("programme_purchases")
     .upsert(
-      {
+      moduleIds.map((moduleId, i) => ({
         user_id: userId,
         course_id: meta.course_id,
-        scope,
-        module_id: scope === "module" ? meta.module_id : null,
-        stripe_checkout_session_id: session.id,
+        scope: scope === "programme" ? "programme" : "module",
+        module_id: moduleId,
+        stripe_checkout_session_id: i === 0 ? session.id : `${session.id}:${moduleId}`,
         stripe_payment_intent_id: paymentIntentId,
         stripe_customer_id: typeof session.customer === "string" ? session.customer : (session.customer?.id ?? null),
-        amount_pence: session.amount_total ?? 0,
+        amount_pence: amounts[i] ?? 0,
         currency: session.currency ?? "gbp",
         referral_code: meta.referral_code ?? null,
-        total_fee_pence: totalFee,
-        stripe_fee_pence: stripeFee,
-      },
+        total_fee_pence: totalFees[i],
+        stripe_fee_pence: stripeFees[i],
+      })),
       { onConflict: "stripe_checkout_session_id", ignoreDuplicates: true }
     )
     .select("id");
