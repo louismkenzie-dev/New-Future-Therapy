@@ -10,6 +10,7 @@ import {
   modulePrice,
 } from "@/lib/billing/programme";
 import BuyForm from "./BuyForm";
+import ModuleOverview from "./ModuleOverview";
 
 /** Shown in place of a lesson from a module the member has not bought:
    what the module covers, and the ways to open it. */
@@ -30,11 +31,16 @@ export default function LockedModule({
         </span>
         <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em] mb-2">{moduleLabel(module)}</p>
         <h1 className="font-heading text-3xl md:text-4xl font-light text-charcoal leading-tight">{module.title}</h1>
-        <p className="font-body text-base text-muted leading-relaxed mt-4">{module.lede}</p>
+        <p className="font-body text-base text-muted leading-relaxed mt-4">{module.overview?.tagline ?? module.lede}</p>
         <p className="font-body text-sm text-muted mt-4">
           {module.lessons.length} {module.lessons.length === 1 ? "lesson" : "lessons"} · about{" "}
           {formatMinutes(time.totalMinutes)} of video, reading and reflection
         </p>
+        {module.overview && (
+          <div className="mt-8 pt-8 border-t border-grey-light">
+            <ModuleOverview overview={module.overview} />
+          </div>
+        )}
         <p className="font-body text-base text-charcoal leading-relaxed mt-8">
           This module is not part of your programme yet. You can add it on its own, or open every module at
           once with the full programme.

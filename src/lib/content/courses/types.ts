@@ -258,6 +258,25 @@ export interface Lesson {
   finish?: LessonFinishText;
 }
 
+/* A module's overview for people choosing what to buy: Esther's own words,
+   shown on the programme page and on a locked module. The four section
+   headings are fixed (see components/programme/ModuleOverview.tsx) so every
+   module reads the same way; each list is that section's bullet points. */
+export interface ModuleOverview {
+  /** One or two sentences under the module title. */
+  tagline: string;
+  /** The line that opens "Who Would Benefit?", e.g. "Individuals and couples who:". */
+  audienceIntro?: string;
+  whoWouldBenefit: string[];
+  whatYouWillLearn: string[];
+  howItCanHelp: string[];
+  whatsIncluded: string[];
+  /** The closing line after the lists. */
+  closing?: string;
+  /** e.g. "Suitable as a standalone educational resource or alongside..." */
+  standaloneNote?: string;
+}
+
 export interface CourseModule {
   id: string;
   /** 0 is the Introduction that precedes Module One. */
@@ -266,6 +285,8 @@ export interface CourseModule {
   lede: string;
   /** One distilled line, mirroring helpAreas' essence. */
   essence: string;
+  /** Who it is for, what you learn, how it helps and what is included. */
+  overview?: ModuleOverview;
   lessons: Lesson[];
 }
 

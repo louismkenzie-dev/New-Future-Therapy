@@ -60,6 +60,43 @@ export const module02: CourseModule = {
   title: "Understanding Your Nervous System",
   lede: "Why we respond the way we do. Exploring your relationship through the lens of your nervous system, and what helps each of you find your way back to connection.",
   essence: "Not “Why am I reacting like this?” but “What is happening to my nervous system right now?”",
+  /* Esther's overview wording, word for word (3 Dec 2026). */
+  overview: {
+    tagline:
+      "Understand what happens beneath your emotional reactions and discover practical ways to feel more settled, supported and connected.",
+    audienceIntro: "Individuals and couples who:",
+    whoWouldBenefit: [
+      "Find themselves having the same arguments.",
+      "Become defensive, anxious, overwhelmed or shut down.",
+      "Struggle to communicate during conflict.",
+      "Feel misunderstood or disconnected from their partner.",
+      "Find it difficult to reconnect after disagreements.",
+    ],
+    whatYouWillLearn: [
+      "Recognise your fight, flight and shutdown responses.",
+      "Understand your emotional triggers and protective patterns.",
+      "Recognise how your nervous systems influence each other.",
+      "Develop practical self-regulation and co-regulation strategies.",
+      "Understand your own needs and those of your partner.",
+    ],
+    howItCanHelp: [
+      "Reduce blame and misunderstandings.",
+      "Recognise and interrupt unhelpful relationship patterns.",
+      "Develop greater self-awareness and compassion.",
+      "Navigate difficult conversations more effectively.",
+      "Build greater emotional safety and connection.",
+    ],
+    whatsIncluded: [
+      "Accessible educational content.",
+      "Individual nervous system mapping.",
+      "Guided couple conversations.",
+      "Practical regulation and breathing exercises.",
+      "A personalised regulation and reconnection plan.",
+    ],
+    closing: "Move away from blame and towards understanding, curiosity and connection.",
+    standaloneNote:
+      "Suitable as a standalone educational resource or alongside individual or couples counselling.",
+  },
   lessons: [
     {
       id: "understanding-your-nervous-system",
