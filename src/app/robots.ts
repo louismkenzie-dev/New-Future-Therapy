@@ -24,6 +24,7 @@ export default function robots(): MetadataRoute.Robots {
         "/auth",
         "/admin",
         "/api",
+        "/pricing-questions",
       ],
     },
     sitemap: `${SITE_URL}/sitemap.xml`,

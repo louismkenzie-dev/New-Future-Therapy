@@ -207,7 +207,7 @@ export type LessonBlock =
       heading?: string;
       intro?: string;
       steps: { icon: string; title: string; body?: string }[];
-      /** A statement shown beneath the cards (not a card of its own). */
+      /** Paragraph(s) shown below all the steps, not inside any one step. */
       note?: string;
     }
   | {

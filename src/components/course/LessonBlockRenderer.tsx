@@ -315,12 +315,7 @@ export async function Block({
       );
 
     case "flow":
-      return (
-        <>
-          <Flow heading={block.heading} intro={block.intro} steps={block.steps} />
-          <BlockNote note={block.note} />
-        </>
-      );
+      return <Flow heading={block.heading} intro={block.intro} steps={block.steps} note={block.note} />;
 
     case "callout":
       return (
