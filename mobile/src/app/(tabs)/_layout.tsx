@@ -2,7 +2,9 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 import { Tabs } from "expo-router/js-tabs";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { House, Route, UserRound, type LucideIcon } from "lucide-react-native";
+import Onboarding from "@/components/Onboarding";
 import { tap } from "@/lib/haptics";
+import { useSession } from "@/lib/session";
 import { colors, fonts, radius } from "@/theme";
 
 /* Three places, always one thumb-reach away. */
@@ -54,6 +56,9 @@ function TabBar({ state, navigateToTab }: TabBarProps) {
 }
 
 export default function TabsLayout() {
+  const { home } = useSession();
+  // First run: meet the programme and accept the agreement before the tabs.
+  if (home?.access.needsAgreement) return <Onboarding />;
   return (
     <Tabs
       tabBar={(props) => <TabBar {...props} />}

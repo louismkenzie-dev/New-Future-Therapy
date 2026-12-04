@@ -86,6 +86,7 @@ export function Button({
   loading,
   disabled,
   style,
+  labelColor,
 }: {
   label: string;
   onPress: () => void;
@@ -95,8 +96,10 @@ export function Button({
   loading?: boolean;
   disabled?: boolean;
   style?: StyleProp<ViewStyle>;
+  /** For a quiet button on a dark band. */
+  labelColor?: string;
 }) {
-  const fg = variant === "primary" ? colors.cream : colors.sageDark;
+  const fg = labelColor ?? (variant === "primary" ? colors.cream : colors.sageDark);
   return (
     <Pressable
       accessibilityRole="button"

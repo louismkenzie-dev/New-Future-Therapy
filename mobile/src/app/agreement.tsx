@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
-import { router } from "expo-router";
+import { router, useLocalSearchParams } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Check, CheckCircle2, WifiOff, X } from "lucide-react-native";
 import { Loading } from "@/components/States";
@@ -21,6 +21,7 @@ function longDate(iso: string) {
 export default function Agreement() {
   const insets = useSafeAreaInsets();
   const { refreshHome } = useSession();
+  const { from } = useLocalSearchParams<{ from?: string }>();
   const [agreement, setAgreement] = useState<AppAgreement | null>(null);
   const [loadError, setLoadError] = useState<unknown>(null);
   const [ticked, setTicked] = useState(false);
@@ -54,7 +55,9 @@ export default function Agreement() {
       await acceptAgreement(agreement.version);
       done();
       await refreshHome();
-      close();
+      // First run ends on a moment of welcome; a later re-acceptance just closes.
+      if (from === "onboarding") router.replace("/ready");
+      else close();
     } catch (error) {
       if (error instanceof ApiError && error.code === "agreement-changed") {
         // The wording was updated while this screen was open: show the new one.
