@@ -3,7 +3,7 @@ import { Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Animated, { Easing, FadeIn, FadeInDown, ReduceMotion } from "react-native-reanimated";
-import { ArrowLeft, X } from "lucide-react-native";
+import { ArrowLeft, MessageCircleHeart, X } from "lucide-react-native";
 import { Block, stepLabel } from "@/components/blocks/Blocks";
 import Decor from "@/components/Decor";
 import { Leaf } from "@/components/Logo";
@@ -11,6 +11,7 @@ import { Loading } from "@/components/States";
 import { Body, Button, Card, Eyebrow, Heading, Small } from "@/components/ui";
 import { ApiError, friendlyError, getLesson, saveProgress, type AppLesson } from "@/lib/api";
 import { done, tap } from "@/lib/haptics";
+import { lessonPrompts, reflectOn } from "@/lib/reflections/handoff";
 import { useSession } from "@/lib/session";
 import { colors, gutter, motion, radius, touch } from "@/theme";
 
@@ -166,6 +167,21 @@ export default function LessonScreen() {
               </Heading>
               <Body style={{ color: colors.sagePale, textAlign: "center" }}>{data.finish.message}</Body>
             </View>
+            <Button
+              label="Reflect on This Lesson"
+              variant="secondary"
+              icon={MessageCircleHeart}
+              style={{ marginTop: 16 }}
+              onPress={() => {
+                reflectOn({
+                  lessonId: data.lesson.id,
+                  lessonTitle: data.lesson.title,
+                  lessonSummary: data.lesson.summary,
+                  prompts: lessonPrompts(data.lesson.blocks),
+                });
+                router.navigate("/reflect");
+              }}
+            />
           </Animated.View>
         )}
       </ScrollView>

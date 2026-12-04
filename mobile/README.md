@@ -75,4 +75,35 @@ the link in that email still opens the website to choose the new password.
 Contact Us, the Privacy Policy and the Terms open the website inside the
 app. The website's "Shared With Me" list and Learning Path have no screen
 here yet (a partner's shared answers appear inside paired reflections).
-NewFuture Reflections is being built separately.
+
+## Reflections, on the phone
+
+The Reflect tab is NewFuture Reflections running on Apple's on-device
+model (Apple Intelligence, through the Foundation Models framework). What
+people write there never leaves the iPhone: no server, no storage, and the
+conversation is cleared when they start again or close the app. This is
+different from Reflections on the website, which runs on Claude and keeps
+encrypted transcripts.
+
+- `modules/reflections-model/` is a local Expo module (Swift) that checks
+  availability and holds model sessions. Expo autolinks it from `modules/`.
+  It needs a development or EAS build (not Expo Go), Xcode 26 or later to
+  build, and iOS 26 on an Apple Intelligence iPhone to run. The app still
+  installs on older iPhones: the framework is weak-linked.
+- `src/lib/reflections/instructions.ts` is a shorter version of the
+  website's Reflections prompt, sized for the model's 4,096-token context.
+- `src/lib/reflections/safety.ts` holds the safety rules: fixed crisis
+  phrases checked before the model sees a message, an on-device classifier
+  on every message, and a check on every reply (no helpline numbers,
+  labels, taking sides or dependence). Helplines appear only on the fixed
+  support card (`src/components/reflections/SupportCard.tsx`), copied from
+  the website's crisis screen; keep the two in step.
+- Phones without Apple Intelligence get an explanation (and how to switch
+  it on, where that is the reason) plus private written prompts.
+- "Reflect on This Lesson" at the end of every lesson opens the tab with
+  that lesson's summary and its own journal and worksheet prompts.
+
+## Not in the app yet
+
+Written reflections, worksheets, paired reflections, check-ins and
+downloads open the same lesson on the website inside the app.
