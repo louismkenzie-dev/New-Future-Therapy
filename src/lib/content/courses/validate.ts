@@ -120,6 +120,7 @@ function normaliseBlock(raw: Obj, index: number): LessonBlock | null {
           options: strList(f.options).length ? strList(f.options) : undefined,
           hint: optStr(f.hint),
           section: optStr(f.section),
+          sectionIntro: optStr(f.sectionIntro),
         }))
         .filter((f) => f.label);
       if (!fields.length) return null;
@@ -130,6 +131,7 @@ function normaliseBlock(raw: Obj, index: number): LessonBlock | null {
         exerciseId: exerciseId(),
         title: str(raw.title, "Worksheet"),
         intro: optStr(raw.intro),
+        note: optStr(raw.note),
         fields,
         coupleSection: cs
           ? {
@@ -143,7 +145,7 @@ function normaliseBlock(raw: Obj, index: number): LessonBlock | null {
           : undefined,
         partnerNote: str(raw.partnerNote, "Shared with you, in their own words."),
         closing: closing
-          ? { heading: str(closing.heading), body: str(closing.body), question: str(closing.question), pull: str(closing.pull) }
+          ? { heading: str(closing.heading), body: str(closing.body), question: optStr(closing.question), pull: optStr(closing.pull) }
           : undefined,
       };
     }

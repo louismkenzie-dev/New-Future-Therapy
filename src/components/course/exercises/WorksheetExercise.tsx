@@ -24,6 +24,7 @@ interface WorksheetField {
   options?: string[];
   hint?: string;
   section?: string;
+  sectionIntro?: string;
 }
 
 interface WorksheetExerciseProps {
@@ -32,6 +33,7 @@ interface WorksheetExerciseProps {
   exerciseId: string;
   title: string;
   intro?: string;
+  note?: string;
   fields: WorksheetField[];
   coupleSection?: {
     title: string;
@@ -40,7 +42,7 @@ interface WorksheetExerciseProps {
     fields: { id: string; label: string }[];
   };
   partnerNote: string;
-  closing?: { heading: string; body: string; question: string; pull: string };
+  closing?: { heading: string; body: string; question?: string; pull?: string };
   saved?: {
     responseId: string;
     texts: Record<string, string>;
@@ -50,6 +52,10 @@ interface WorksheetExerciseProps {
   partnerName: string | null;
   interactive: boolean;
 }
+
+/** Splits text into paragraphs on blank lines. */
+const paragraphs = (text: string) =>
+  text.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
 
 const fieldLabelClass =
   "block font-body text-sm font-medium text-charcoal mb-3 leading-relaxed";
@@ -97,6 +103,7 @@ export default function WorksheetExercise({
   exerciseId,
   title,
   intro,
+  note,
   fields,
   coupleSection,
   closing,
@@ -133,8 +140,20 @@ export default function WorksheetExercise({
           {title}
         </h3>
         {intro && (
-          <p className="font-body text-sm text-muted leading-relaxed mb-8">
-            {intro}
+          <div className="space-y-3 mb-8">
+            {paragraphs(intro).map((paragraph) => (
+              <p
+                key={paragraph}
+                className="font-body text-sm text-muted leading-relaxed"
+              >
+                {paragraph}
+              </p>
+            ))}
+          </div>
+        )}
+        {note && (
+          <p className="font-body text-sm text-charcoal leading-relaxed bg-white/70 border border-sage-light/60 rounded-xl px-5 py-4 -mt-4 mb-8 print:border-charcoal/30">
+            {note}
           </p>
         )}
 
@@ -153,6 +172,11 @@ export default function WorksheetExercise({
                       aria-hidden="true"
                     />
                     {field.section}
+                  </p>
+                )}
+                {field.section && field.sectionIntro && (
+                  <p className="font-body text-base text-charcoal leading-relaxed mb-5">
+                    {field.sectionIntro}
                   </p>
                 )}
                 <label className={fieldLabelClass} htmlFor={`field-${field.id}`}>
@@ -302,15 +326,26 @@ export default function WorksheetExercise({
             <p className="font-heading text-xl font-medium text-sage-dark mb-3">
               {closing.heading}
             </p>
-            <p className="font-body text-sm text-muted leading-relaxed max-w-xl mx-auto mb-5">
-              {closing.body}
-            </p>
-            <p className="font-heading text-xl md:text-2xl font-light italic text-charcoal leading-snug max-w-lg mx-auto mb-5">
-              &ldquo;{closing.question}&rdquo;
-            </p>
-            <p className="font-heading text-base italic text-sage-dark leading-relaxed max-w-md mx-auto">
-              {closing.pull}
-            </p>
+            <div className="space-y-3 max-w-xl mx-auto mb-5">
+              {paragraphs(closing.body).map((paragraph) => (
+                <p
+                  key={paragraph}
+                  className="font-body text-sm text-muted leading-relaxed"
+                >
+                  {paragraph}
+                </p>
+              ))}
+            </div>
+            {closing.question && (
+              <p className="font-heading text-xl md:text-2xl font-light italic text-charcoal leading-snug max-w-lg mx-auto mb-5">
+                &ldquo;{closing.question}&rdquo;
+              </p>
+            )}
+            {closing.pull && (
+              <p className="font-heading text-base italic text-sage-dark leading-relaxed max-w-md mx-auto">
+                {closing.pull}
+              </p>
+            )}
           </div>
         )}
       </div>

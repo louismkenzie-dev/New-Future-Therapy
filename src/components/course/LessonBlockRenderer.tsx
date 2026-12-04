@@ -254,6 +254,7 @@ export async function Block({
           exerciseId={block.exerciseId}
           title={block.title}
           intro={block.intro}
+          note={block.note}
           fields={block.fields}
           coupleSection={block.coupleSection}
           partnerNote={block.partnerNote}

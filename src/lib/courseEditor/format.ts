@@ -47,7 +47,7 @@ Reflection (saved to the member's account)
 - journal: { kind:"journal", exerciseId, title, intro?, prompts:[string] } — private free writing, 2–4 prompts. Use for individual-only reflection with no partner sharing.
 - sharedJournal: same shape plus partnerNote:string — free writing the member may share.
 - checkin: { kind:"checkin", exerciseId, title, intro?, cadence?:"once"|"weekly"|"monthly", fields:[{ id, label, type:"scale"|"text"|"choices", options?:[string] }] } — sliders and short answers, individual only.
-- worksheet: { kind:"worksheet", exerciseId, title, intro?, fields:[{ id, label, type:"text"|"scale"|"choices", options?, hint?, section? }], coupleSection?:{ title, intro, groundRules:[string], fields:[{ id, label }] }, partnerNote:string, closing?:{ heading, body, question, pull } } — a mixed-field worksheet; prefer pairedReflection for anything with an individual-then-together shape.
+- worksheet: { kind:"worksheet", exerciseId, title, intro?, note?, fields:[{ id, label, type:"text"|"scale"|"choices", options?, hint?, section?, sectionIntro? }], coupleSection?:{ title, intro, groundRules:[string], fields:[{ id, label }] }, partnerNote:string, closing?:{ heading, body, question?, pull? } } — a mixed-field worksheet; prefer pairedReflection for anything with an individual-then-together shape.
 
 ICON must be one of: book-open-text, calendar-clock, compass, ear, eye, flame, hand-heart, heart, heart-handshake, hourglass, leaf, lightbulb, lock, message-circle, messages-square, milestone, mountain, pause-circle, pen-line, refresh-cw, route, search, shield, shield-alert, shield-check, sparkles, sprout, sun, tree-deciduous, trending-up, users, wind.
 `;
