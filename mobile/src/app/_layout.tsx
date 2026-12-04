@@ -48,7 +48,7 @@ function Screens() {
 
   return (
     <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.cream } }}>
-      <Stack.Protected guard={signedIn}>
+      <Stack.Protected guard={signedIn} redirectTo="/welcome">
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="lesson/[id]" options={{ animation: "slide_from_bottom", gestureEnabled: false }} />
         <Stack.Screen name="agreement" options={{ animation: "slide_from_bottom" }} />
@@ -57,7 +57,8 @@ function Screens() {
         <Stack.Screen name="ready" options={{ animation: "fade", gestureEnabled: false }} />
       </Stack.Protected>
       <Stack.Protected guard={!signedIn}>
-        <Stack.Screen name="sign-in" options={{ animation: "fade" }} />
+        <Stack.Screen name="welcome" options={{ animation: "fade" }} />
+        <Stack.Screen name="sign-in" />
         <Stack.Screen name="forgot-password" />
       </Stack.Protected>
     </Stack>

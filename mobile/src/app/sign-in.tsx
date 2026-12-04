@@ -11,7 +11,7 @@ import {
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { router } from "expo-router";
-import { Eye, EyeOff } from "lucide-react-native";
+import { ChevronLeft, Eye, EyeOff } from "lucide-react-native";
 import Decor from "@/components/Decor";
 import Logo from "@/components/Logo";
 import { Body, Button, Eyebrow, Heading, Reveal, Small } from "@/components/ui";
@@ -61,6 +61,16 @@ export default function SignIn() {
       >
         <View style={[styles.band, { paddingTop: insets.top + 36 }]}>
           <Decor />
+          {router.canGoBack() && (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Back"
+              onPress={() => router.back()}
+              style={[styles.back, { top: insets.top + 4 }]}
+            >
+              <ChevronLeft size={22} color={colors.sageDark} strokeWidth={2} />
+            </Pressable>
+          )}
           <Reveal style={{ alignItems: "center", gap: 28 }}>
             <Logo scale={1.15} />
             <View style={{ alignItems: "center", gap: 12 }}>
@@ -158,6 +168,16 @@ const styles = StyleSheet.create({
     overflow: "hidden",
     borderBottomLeftRadius: radius.sheet,
     borderBottomRightRadius: radius.sheet,
+  },
+  back: {
+    position: "absolute",
+    left: gutter - 6,
+    width: touch,
+    height: touch,
+    borderRadius: radius.pill,
+    alignItems: "center",
+    justifyContent: "center",
+    zIndex: 1,
   },
   form: { paddingHorizontal: gutter, paddingTop: 32, gap: 20, width: "100%", maxWidth: 480, alignSelf: "center" },
   label: {
