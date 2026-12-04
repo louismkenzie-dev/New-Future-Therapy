@@ -1,8 +1,7 @@
 import { ActivityIndicator, StyleSheet, View } from "react-native";
-import * as WebBrowser from "expo-web-browser";
+import { router } from "expo-router";
 import { HeartHandshake, Sprout, WifiOff } from "lucide-react-native";
 import { friendlyError } from "@/lib/api";
-import { SITE_URL } from "@/lib/config";
 import { useSession } from "@/lib/session";
 import { colors, gutter } from "@/theme";
 import { Body, Button, Card, Heading } from "./ui";
@@ -52,14 +51,7 @@ export function useProgrammeGate() {
             Every couple reads and accepts our Participation Agreement before starting. It takes a
             few minutes, and there is no pressure to rush.
           </Body>
-          <Button
-            label="Read the Agreement"
-            onPress={async () => {
-              await WebBrowser.openBrowserAsync(`${SITE_URL}/learn/agreement`, { controlsColor: colors.sageDark });
-              void refreshHome();
-            }}
-          />
-          <Button label="I Have Accepted It" variant="quiet" arrow={false} onPress={() => void refreshHome()} loading={loadingHome} />
+          <Button label="Read the Agreement" onPress={() => router.push("/agreement")} />
         </Card>
       </View>
     );

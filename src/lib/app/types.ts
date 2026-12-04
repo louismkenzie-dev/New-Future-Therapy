@@ -1,4 +1,5 @@
 import type { LessonBlock } from "../content/courses/types";
+import type { AgreementSection } from "../content/participationAgreement";
 
 /* The shapes the iOS app receives from /api/app/*. The app imports these
    types directly (mobile/src/lib/api.ts), so the two cannot drift apart.
@@ -73,4 +74,16 @@ export interface AppLesson {
   finish: { heading: string; message: string; firstButton: string; returnButton: string };
   /** This lesson on the website, for the parts the app does not do yet. */
   webUrl: string;
+}
+
+/** The Couples Participation Agreement, with this member's acceptance. */
+export interface AppAgreement {
+  version: string;
+  /** "August 2026". */
+  updated: string;
+  sections: AgreementSection[];
+  confirmations: string[];
+  /** When the member accepted the current version, or null. */
+  acceptedAt: string | null;
+  memberName: string;
 }
