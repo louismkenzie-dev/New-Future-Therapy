@@ -51,6 +51,12 @@
       "typedRoutes": true,
       "reactCompiler": true
     },
-    "backgroundColor": "#F5F3EF"
+    "backgroundColor": "#F5F3EF",
+    "extra": {
+      "eas": {
+        "projectId": "40333282-a6f6-4969-9ba4-caefa7b1d204"
+      }
+    },
+    "owner": "nullshift-development-ltd"
   }
 }
