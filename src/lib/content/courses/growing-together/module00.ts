@@ -24,8 +24,10 @@ export const module00: CourseModule = {
         {
           kind: "video",
           title: "Welcome from Laura and Esther",
-          playbackId: "",
-          durationSeconds: 540,
+          /* Same video as the one uploaded in the course editor, so the
+             programme page has it even when the editor's copy cannot be read. */
+          playbackId: "gRcJxTjapn9F00wROnT7of5H28h6NrApHkVdPqCbyB8w",
+          durationSeconds: 632,
         },
         {
           kind: "prose",
