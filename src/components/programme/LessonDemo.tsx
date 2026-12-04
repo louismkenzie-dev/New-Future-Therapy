@@ -123,7 +123,7 @@ export default function LessonDemo({
       <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_1fr]">
         {/* The video side */}
         <div className="p-4 sm:p-6 lg:pr-3">
-          <div className="relative rounded-xl overflow-hidden bg-charcoal aspect-video">
+          <div className="relative rounded-xl overflow-hidden bg-charcoal aspect-video max-lg:hidden">
             <Image
               src={imageSrc}
               alt={imageAlt}
@@ -146,7 +146,7 @@ export default function LessonDemo({
             </span>
           </div>
           {/* Progress through the demo */}
-          <div className="mt-4 flex gap-1.5" aria-hidden>
+          <div className="lg:mt-4 flex gap-1.5" aria-hidden>
             {DEMO_SCENES.map((s, i) => (
               <span key={s.id} className="relative h-1 flex-1 rounded-full bg-grey-light overflow-hidden">
                 {i < active && <span className="absolute inset-0 bg-sage" />}
@@ -184,7 +184,7 @@ export default function LessonDemo({
 
         {/* The graphics side: the real lesson graphics, playing a demo */}
         <div className="p-4 sm:p-6 lg:pl-3 pt-0 lg:pt-6">
-          <div className="relative h-full min-h-[26rem] rounded-xl bg-sage-pale border border-sage-light/50 overflow-hidden">
+          <div className="relative h-full min-h-[24rem] lg:min-h-[26rem] rounded-xl bg-sage-pale border border-sage-light/50 overflow-hidden">
             <span className="pointer-events-none absolute -right-16 -top-20 w-64 h-64 rounded-full bg-sage-light/30 blur-2xl" aria-hidden />
             <div className="relative p-5 sm:p-7">
               <AnimatePresence mode="wait" initial={false}>

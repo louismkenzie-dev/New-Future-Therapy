@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
@@ -22,12 +23,14 @@ import {
   Unlink,
   UserRound,
   UsersRound,
+  X,
   CircleHelp,
   Route,
   Layers,
   type LucideIcon,
 } from "lucide-react";
 import ModuleEmblem from "@/components/course/ModuleEmblem";
+import BottomSheet from "@/components/ui/BottomSheet";
 import { buyProgramme } from "@/app/actions/billing";
 import {
   PATH_REASONS,
@@ -211,13 +214,67 @@ export default function StartingPointFunnel({
       };
 
   return (
-    <section className="relative bg-sage-pale px-6 pt-10 pb-24 min-h-[calc(100svh-5rem)] overflow-hidden">
+    <section className="relative bg-sage-pale px-4 md:px-6 pt-0 md:pt-10 pb-40 md:pb-24 min-h-[100svh] md:min-h-[calc(100svh-5rem)] overflow-clip">
       <span className="pointer-events-none absolute -left-40 -top-20 w-[30rem] h-[30rem] rounded-full bg-sage-light/40 blur-3xl" aria-hidden />
       <span className="pointer-events-none absolute -right-40 bottom-0 w-[28rem] h-[28rem] rounded-full bg-cream blur-3xl" aria-hidden />
       <div ref={top} className="relative scroll-mt-28">
-        {/* Progress */}
+        {/* Phones: the questions fill the screen, with their own bar at the
+            top (a way out, and how far along you are). */}
+        {step !== "shaping" && (
+          <div className="md:hidden sticky top-0 z-30 -mx-4 px-2 pt-[env(safe-area-inset-top,0px)] bg-sage-pale/95 backdrop-blur-sm mb-6">
+            <div className="flex items-center gap-2 h-14">
+              {questionIndex > 0 ? (
+                <button
+                  type="button"
+                  onClick={() => go(QUESTION_STEPS[questionIndex - 1])}
+                  aria-label="Back to the previous question"
+                  className="shrink-0 inline-flex items-center justify-center w-11 h-11 rounded-full text-charcoal active:bg-white"
+                >
+                  <ArrowLeft size={20} aria-hidden />
+                </button>
+              ) : (
+                <Link
+                  href="/couples-relationship-programme"
+                  aria-label="Close and return to the programme"
+                  className="shrink-0 inline-flex items-center justify-center w-11 h-11 rounded-full text-charcoal active:bg-white"
+                >
+                  <X size={20} aria-hidden />
+                </Link>
+              )}
+              {questionIndex >= 0 ? (
+                <>
+                  <div className="flex-1 flex gap-1.5" aria-hidden>
+                    {QUESTION_STEPS.map((s, i) => (
+                      <span key={s} className="h-2 flex-1 rounded-full bg-white overflow-hidden">
+                        <motion.span
+                          className="block h-full rounded-full bg-sage-dark origin-left"
+                          initial={false}
+                          animate={{ scaleX: i <= questionIndex ? 1 : 0 }}
+                          transition={{ duration: reduce ? 0 : 0.9, ease: EASE }}
+                        />
+                      </span>
+                    ))}
+                  </div>
+                  <p className="shrink-0 w-11 text-center font-body text-sm text-sage-dark" aria-live="polite">
+                    <span className="sr-only">Question </span>
+                    {questionIndex + 1}
+                    <span aria-hidden> / </span>
+                    <span className="sr-only"> of </span>
+                    {QUESTION_STEPS.length}
+                  </p>
+                </>
+              ) : (
+                <p className="flex-1 pr-11 text-center font-body text-xs text-sage-dark uppercase tracking-[0.25em]">
+                  Your Tailored Path
+                </p>
+              )}
+            </div>
+          </div>
+        )}
+
+        {/* Larger screens: progress */}
         {questionIndex >= 0 && (
-          <div className="max-w-3xl mx-auto mb-10">
+          <div className="hidden md:block max-w-3xl mx-auto mb-10">
             <div className="flex items-center justify-between gap-4 mb-3">
               {questionIndex > 0 ? (
                 <button
@@ -263,7 +320,7 @@ export default function StartingPointFunnel({
                 title="What Brings You Here Today?"
                 lede="Choose as many as feel true. There are no wrong answers, and nothing you choose here is shared with anyone."
               />
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" role="group" aria-label="What brings you here today?">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4" role="group" aria-label="What brings you here today?">
                 {PATH_REASONS.map((r) => {
                   const Icon = REASON_ICONS[r.icon];
                   const on = reasons.includes(r.id);
@@ -273,33 +330,39 @@ export default function StartingPointFunnel({
                       type="button"
                       aria-pressed={on}
                       onClick={() => setReasons((list) => (on ? list.filter((id) => id !== r.id) : [...list, r.id]))}
-                      className={`group relative text-left rounded-2xl border p-6 min-h-[44px] transition-all duration-500 hover:-translate-y-1 hover:shadow-xl ${
-                        on ? "bg-white border-sage-dark shadow-sm" : "bg-white/70 border-grey-light hover:border-sage-light hover:bg-white"
+                      className={`group relative flex items-center gap-4 md:block text-left rounded-2xl border p-4 md:p-6 min-h-[44px] transition-all duration-500 md:hover:-translate-y-1 md:hover:shadow-xl ${
+                        on ? "bg-white border-sage-dark shadow-sm" : "bg-white/70 border-grey-light md:hover:border-sage-light md:hover:bg-white"
                       }`}
                     >
                       <span
-                        className={`absolute right-5 top-5 inline-flex items-center justify-center w-6 h-6 rounded-full border transition-colors duration-300 ${
+                        className={`order-3 shrink-0 md:absolute md:right-5 md:top-5 inline-flex items-center justify-center w-7 h-7 md:w-6 md:h-6 rounded-full border transition-colors duration-300 ${
                           on ? "bg-sage-dark border-sage-dark text-cream" : "border-grey-light text-transparent"
                         }`}
                         aria-hidden
                       >
                         <Check size={14} strokeWidth={3} />
                       </span>
-                      <span className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-sage-pale text-sage-dark mb-4">
+                      <span
+                        className={`shrink-0 inline-flex items-center justify-center w-11 h-11 rounded-full md:mb-4 transition-colors duration-300 ${
+                          on ? "bg-sage-dark text-cream" : "bg-sage-pale text-sage-dark"
+                        }`}
+                      >
                         <Icon size={20} strokeWidth={1.75} aria-hidden />
                       </span>
-                      <span className="block font-body text-lg font-medium text-charcoal leading-snug pr-8 mb-1.5">{r.title}</span>
-                      <span className="block font-body text-base text-muted leading-relaxed">{r.body}</span>
+                      <span className="flex-1 min-w-0 block">
+                        <span className="block font-body text-base md:text-lg font-medium text-charcoal leading-snug md:pr-8 mb-1 md:mb-1.5">{r.title}</span>
+                        <span className="block font-body text-base text-muted leading-snug md:leading-relaxed">{r.body}</span>
+                      </span>
                     </button>
                   );
                 })}
               </div>
-              <div className="mt-10 flex flex-col items-center gap-4">
+              <div className="mt-6 md:mt-10 flex flex-col items-center gap-4">
                 <button
                   type="button"
                   disabled={!reasons.length}
                   onClick={() => go("who")}
-                  className="inline-flex items-center justify-center gap-2 min-h-[44px] font-body text-sm bg-sage-dark text-cream px-10 py-4 rounded-full hover:bg-charcoal transition-colors duration-200 disabled:bg-grey-light disabled:text-muted disabled:cursor-not-allowed"
+                  className="hidden md:inline-flex items-center justify-center gap-2 min-h-[44px] font-body text-sm bg-sage-dark text-cream px-10 py-4 rounded-full hover:bg-charcoal transition-colors duration-200 disabled:bg-grey-light disabled:text-muted disabled:cursor-not-allowed"
                 >
                   Continue
                   <ArrowRight size={16} aria-hidden />
@@ -386,16 +449,34 @@ export default function StartingPointFunnel({
           )}
         </AnimatePresence>
       </div>
+
+      {/* Phones: the way forward stays under the thumb. */}
+      {step === "reasons" && (
+        <div className="md:hidden fixed inset-x-0 bottom-0 z-30 bg-cream/95 backdrop-blur-sm border-t border-grey-light px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))]">
+          <p className="font-body text-sm text-muted text-center mb-2" aria-live="polite">
+            {reasons.length === 0 ? "Choose as many as feel true" : `${reasons.length} chosen`}
+          </p>
+          <button
+            type="button"
+            disabled={!reasons.length}
+            onClick={() => go("who")}
+            className="w-full inline-flex items-center justify-center gap-2 min-h-[52px] font-body text-sm bg-sage-dark text-cream px-8 rounded-full transition-colors duration-300 disabled:bg-grey-light disabled:text-muted"
+          >
+            Continue
+            <ArrowRight size={16} aria-hidden />
+          </button>
+        </div>
+      )}
     </section>
   );
 }
 
 function Question({ eyebrow, title, lede }: { eyebrow: string; title: string; lede: string }) {
   return (
-    <div className="text-center max-w-2xl mx-auto mb-10">
-      <p className="font-body text-sm text-sage-dark uppercase tracking-[0.25em] mb-4">{eyebrow}</p>
-      <h1 className="font-heading text-4xl sm:text-5xl md:text-6xl font-light text-charcoal leading-tight">{title}</h1>
-      <p className="font-body text-base text-muted leading-relaxed mt-5">{lede}</p>
+    <div className="text-center max-w-2xl mx-auto mb-7 md:mb-10">
+      <p className="font-body text-xs md:text-sm text-sage-dark uppercase tracking-[0.25em] mb-3 md:mb-4">{eyebrow}</p>
+      <h1 className="font-heading text-[2.1rem] sm:text-5xl md:text-6xl font-light text-charcoal leading-tight">{title}</h1>
+      <p className="font-body text-base text-muted leading-relaxed mt-4 md:mt-5">{lede}</p>
     </div>
   );
 }
@@ -410,7 +491,7 @@ function Choices<T extends string>({
   onChoose: (id: T) => void;
 }) {
   return (
-    <div className="grid gap-4">
+    <div className="grid gap-3 md:gap-4">
       {options.map((o) => {
         const on = chosen === o.id;
         return (
@@ -419,16 +500,16 @@ function Choices<T extends string>({
             type="button"
             aria-pressed={on}
             onClick={() => onChoose(o.id)}
-            className={`group flex items-center gap-5 text-left rounded-2xl border p-6 transition-all duration-500 hover:-translate-y-1 hover:shadow-xl ${
-              on ? "bg-white border-sage-dark shadow-sm" : "bg-white/70 border-grey-light hover:border-sage-light hover:bg-white"
+            className={`group flex items-center gap-4 md:gap-5 text-left rounded-2xl border p-4 md:p-6 transition-all duration-500 md:hover:-translate-y-1 md:hover:shadow-xl ${
+              on ? "bg-white border-sage-dark shadow-sm" : "bg-white/70 border-grey-light md:hover:border-sage-light md:hover:bg-white"
             }`}
           >
             <span className="shrink-0 inline-flex items-center justify-center w-12 h-12 rounded-full bg-sage-pale text-sage-dark">
               <o.icon size={22} strokeWidth={1.75} aria-hidden />
             </span>
             <span className="flex-1">
-              <span className="block font-body text-lg font-medium text-charcoal leading-snug mb-1">{o.title}</span>
-              <span className="block font-body text-base text-muted leading-relaxed">{o.body}</span>
+              <span className="block font-body text-base md:text-lg font-medium text-charcoal leading-snug mb-1">{o.title}</span>
+              <span className="block font-body text-base text-muted leading-snug md:leading-relaxed">{o.body}</span>
             </span>
             <ArrowRight size={18} className="shrink-0 text-sage-dark transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
           </button>
@@ -460,6 +541,13 @@ function Result({
   onStartAgain: () => void;
 }) {
   const reduce = useReducedMotion();
+  const [sheet, setSheet] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    setMounted(true);
+    // Back from checkout with the box unticked: on a phone, reopen the sheet.
+    if (consentNeeded && window.matchMedia("(max-width: 767px)").matches) setSheet(true);
+  }, [consentNeeded]);
   const rec = useMemo(
     () =>
       recommendPath(
@@ -551,12 +639,12 @@ function Result({
 
   return (
     <div className="max-w-6xl mx-auto">
-      <div className="text-center max-w-3xl mx-auto mb-14">
-        <p className="font-body text-sm text-sage-dark uppercase tracking-[0.25em] mb-4">Your Tailored Path</p>
-        <h1 className="font-heading text-4xl sm:text-5xl md:text-6xl font-light text-charcoal leading-tight">
+      <div className="text-center max-w-3xl mx-auto mb-8 md:mb-14">
+        <p className="max-md:hidden font-body text-sm text-sage-dark uppercase tracking-[0.25em] mb-4">Your Tailored Path</p>
+        <h1 className="font-heading text-[2.1rem] sm:text-5xl md:text-6xl font-light text-charcoal leading-tight">
           {lead === "full" ? "The Whole Journey, in Your Own Time" : "A Path Shaped Around You"}
         </h1>
-        <p className="font-body text-lg text-muted leading-relaxed mt-6">
+        <p className="font-body text-base md:text-lg text-muted leading-relaxed mt-4 md:mt-6">
           {chosen.length ? `Because you told us that ${joinWords(chosen.map((r) => r.echo))}, ` : ""}
           {lead === "full"
             ? "we would suggest the full programme, beginning with the modules below."
@@ -576,7 +664,7 @@ function Result({
         {/* The path */}
         <div>
           <ol className="relative">
-            <span className="absolute left-7 md:left-9 top-8 bottom-8 w-px bg-sage-light" aria-hidden />
+            <span className="absolute left-7 md:left-9 top-8 bottom-8 w-px bg-sage-light max-md:hidden" aria-hidden />
             <PathStop
               index={0}
               reduce={Boolean(reduce)}
@@ -630,7 +718,7 @@ function Result({
         </div>
 
         {/* Ways to begin */}
-        <div className="grid gap-6 lg:sticky lg:top-28">
+        <div className="hidden md:grid gap-6 lg:sticky lg:top-28">
           {lead === "bundle" ? [bundleCard, fullCard] : [fullCard, bundleCard]}
           {anyExample && (
             <p className="font-body text-sm text-muted leading-relaxed">
@@ -640,7 +728,58 @@ function Result({
         </div>
       </div>
 
-      <div className="mt-16 pt-10 border-t border-sage-light/60 grid grid-cols-1 md:grid-cols-3 gap-8">
+      {/* Phones: the price stays in reach, and the ways to begin open in a sheet. */}
+      {mounted &&
+        createPortal(
+          <div className="md:hidden fixed inset-x-0 bottom-0 z-30 bg-cream/95 backdrop-blur-sm border-t border-grey-light px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))]">
+            <div className="flex items-center gap-4">
+              <div className="flex-1 min-w-0">
+                <p className="font-body text-xs text-sage-dark uppercase tracking-[0.2em] truncate">
+                  {lead === "bundle" ? "Your Tailored Path" : "The Full Programme"}
+                  {(lead === "bundle" ? bundleExample : fullPrice.example) ? " · Example" : ""}
+                </p>
+                <p className="flex items-baseline gap-2">
+                  <span className="font-heading text-3xl font-light text-charcoal leading-none">
+                    {pounds(lead === "bundle" ? bundleShown : fullPrice.pence)}
+                  </span>
+                  {lead === "bundle" && (
+                    <span className="font-body text-sm text-muted">
+                      <span className="sr-only">instead of </span>
+                      <s>{pounds(oneByOne)}</s>
+                    </span>
+                  )}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSheet(true)}
+                aria-haspopup="dialog"
+                className="shrink-0 inline-flex items-center justify-center gap-2 min-h-[52px] font-body text-sm bg-sage-dark text-cream px-6 rounded-full"
+              >
+                Ways to Begin
+                <ArrowRight size={16} aria-hidden />
+              </button>
+            </div>
+          </div>,
+          document.body
+        )}
+      <BottomSheet open={sheet} onClose={() => setSheet(false)} eyebrow="No Pressure, No Timetable" title="Ways to Begin">
+        <div className="grid gap-4">
+          {consentNeeded && (
+            <p className="font-body text-sm text-charcoal bg-white border border-sage-light rounded-xl px-4 py-3" role="alert">
+              Please tick the box above the button to confirm you would like access straight away.
+            </p>
+          )}
+          {lead === "bundle" ? [bundleCard, fullCard] : [fullCard, bundleCard]}
+          {anyExample && (
+            <p className="font-body text-sm text-muted leading-relaxed">
+              Prices marked “Example price” are placeholders while Laura and Esther confirm the final figures.
+            </p>
+          )}
+        </div>
+      </BottomSheet>
+
+      <div className="mt-12 md:mt-16 pt-10 border-t border-sage-light/60 grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
         <FootNote icon={Lock} title="Your Answers Stay With You">
           What you chose here is kept on this device only. It is never sent to us or shared with anyone.
         </FootNote>
@@ -706,15 +845,15 @@ function PathStop({
 }) {
   return (
     <motion.li
-      className="relative flex gap-5 md:gap-6 pb-6 last:pb-0"
+      className="relative flex gap-3 md:gap-6 pb-4 md:pb-6 last:pb-0"
       initial={reduce ? false : { opacity: 0, y: 32 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.9, delay: 0.25 + index * 0.18, ease: EASE }}
     >
-      <span className="relative z-10 shrink-0 rounded-full bg-sage-pale">{emblem}</span>
-      <div className="flex-1 bg-white rounded-2xl border border-grey-light shadow-sm p-6">
-        <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em] mb-1.5">{label}</p>
-        <h2 className="font-body text-xl font-medium text-charcoal mb-2">{title}</h2>
+      <span className="relative z-10 shrink-0 rounded-full bg-sage-pale max-md:absolute max-md:-top-3 max-md:right-4 max-md:scale-[0.8] max-md:origin-top-right">{emblem}</span>
+      <div className="flex-1 min-w-0 bg-white rounded-2xl border border-grey-light shadow-sm p-5 md:p-6">
+        <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em] mb-1.5 max-md:pr-16">{label}</p>
+        <h2 className="font-body text-lg md:text-xl font-medium text-charcoal mb-2 max-md:pr-16">{title}</h2>
         <p className="font-body text-base text-muted leading-relaxed">{body}</p>
         {why && (
           <p className="font-body text-sm text-sage-dark bg-sage-pale border border-sage-light/50 rounded-xl px-4 py-2.5 mt-4">
@@ -761,7 +900,7 @@ function PriceCard({
   children: React.ReactNode;
 }) {
   return (
-    <div className={`rounded-2xl p-8 ${lead ? "bg-white border border-sage-dark shadow-sm" : "bg-white/70 border border-grey-light"}`}>
+    <div className={`rounded-2xl p-6 md:p-8 ${lead ? "bg-white border border-sage-dark shadow-sm" : "bg-white/70 border border-grey-light"}`}>
       <div className="flex items-center justify-between gap-3 mb-3">
         <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em]">{eyebrow}</p>
         {example && (
@@ -814,6 +953,7 @@ function PathBuyForm({
   signupsOpen: boolean;
   primary: boolean;
 }) {
+  const uid = useId();
   if (pricePence === null || !signupsOpen) {
     return (
       <p className="font-body text-sm text-sage-dark bg-sage-pale border border-sage-light/50 px-6 py-3 rounded-full text-center">
@@ -821,7 +961,7 @@ function PathBuyForm({
       </p>
     );
   }
-  const id = `start-now-${scope}`;
+  const id = `start-now-${scope}-${uid}`;
   return (
     <form action={buyProgramme} className="space-y-4">
       <input type="hidden" name="courseId" value={courseId} />

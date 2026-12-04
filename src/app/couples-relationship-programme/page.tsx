@@ -7,7 +7,7 @@ import Accordion from "@/components/Accordion";
 import FloatingLeaves from "@/components/FloatingLeaves";
 import Reveal, { StaggerGroup, StaggerItem } from "@/components/motion/Reveal";
 import ModuleEmblem from "@/components/course/ModuleEmblem";
-import TrailerPlayer from "@/components/course/TrailerPlayer";
+import LessonDemo from "@/components/programme/LessonDemo";
 import BuyForm from "@/components/programme/BuyForm";
 import AnimatedCounter from "@/components/motion/AnimatedCounter";
 import Parallax from "@/components/motion/Parallax";
@@ -15,6 +15,8 @@ import ProgrammeHero from "@/components/programme/ProgrammeHero";
 import WorksheetDemos from "@/components/programme/WorksheetDemos";
 import LessonMarquee from "@/components/programme/LessonMarquee";
 import YourPathCard from "@/components/programme/YourPathCard";
+import ModulePath from "@/components/programme/ModulePath";
+import StickyStart from "@/components/programme/StickyStart";
 import { ModuleOverviewToggle } from "@/components/programme/ModuleOverview";
 import { courses, countLessons, moduleLabel } from "@/lib/content/courses";
 import { loadCourse } from "@/lib/content/courses/live";
@@ -139,68 +141,54 @@ export default async function CouplesProgrammePage() {
             : "Laura and Esther looking at a laptop together, laughing"
         }
         remoteImage={Boolean(heroStill)}
+        playbackId={trailerId}
+        tokens={trailerTokens}
+        videoTitle={welcomeVideo?.title || "Welcome from Laura and Esther"}
       />
 
-      {/* A welcome from Laura and Esther */}
-      <section id="welcome" className="py-24 px-6 bg-cream relative overflow-hidden scroll-mt-24">
+      {/* What the programme is, with a working miniature of a lesson */}
+      <section className="py-16 md:py-24 px-6 bg-cream relative overflow-hidden">
         <FloatingLeaves />
-        <div className="max-w-6xl mx-auto relative z-10 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-          <Reveal>
-            <p className="font-body text-sm text-sage-dark uppercase tracking-[0.25em] mb-3">A Welcome</p>
+        <div className="max-w-6xl mx-auto relative z-10">
+          <Reveal className="text-center max-w-3xl mx-auto mb-10 md:mb-14">
+            <p className="font-body text-sm text-sage-dark uppercase tracking-[0.25em] mb-3">How It Feels</p>
             <h2 className="font-heading text-4xl md:text-5xl font-light text-charcoal mb-6">
               Guided by Laura and Esther, Wherever You Are
             </h2>
-            <p className="font-body text-base text-muted leading-relaxed mb-4">
+            <p className="font-body text-base text-muted leading-relaxed">
               Video lessons, guided reflections and practical exercises, created and recorded by Laura and
               Esther, BACP-registered couples therapists. Work through it together with linked accounts, at
               times that suit you, with everything you write kept private unless you choose to share it.
             </p>
-            <p className="font-body text-base text-muted leading-relaxed">
-              Take the full programme, or begin with a path of modules chosen for what brings you here.
-              Every purchase includes the Introduction.
-            </p>
-            <div className="flex flex-wrap gap-x-10 gap-y-6 mt-8">
+            <div className="grid grid-cols-3 gap-4 md:flex md:justify-center md:gap-x-14 mt-8 text-left md:text-center">
               <Stat value={modules.length} label="Modules" />
               <Stat value={lessonCount} label="Lessons" />
               <Stat value={Math.floor(all.totalMinutes / 60)} suffix="+" label="Hours of guided work" />
             </div>
-            <div className="flex flex-col sm:flex-row gap-4 mt-10">
+          </Reveal>
+          <Reveal delay={0.1}>
+            <LessonDemo
+              imageSrc={collage[0].src}
+              imageAlt={collage[0].alt}
+              remote={collage[0].remote}
+            />
+          </Reveal>
+          {previewLesson && (
+            <Reveal className="text-center mt-8">
               <Link
-                href={START_PATH}
-                className="inline-flex items-center justify-center gap-2 min-h-[44px] font-body text-sm bg-sage-dark text-cream px-8 py-4 rounded-full hover:bg-charcoal transition-colors duration-200"
+                href={`/learn/${course.id}/${previewLesson.id}`}
+                className="inline-flex items-center justify-center gap-2 min-h-[48px] font-body text-sm border border-grey-light bg-white text-charcoal px-8 rounded-full hover:border-sage-light hover:text-sage-dark transition-colors duration-200"
               >
-                Find Your Starting Point
+                Try the Free Preview
                 <ArrowRight size={16} aria-hidden />
               </Link>
-              {previewLesson && (
-                <Link
-                  href={`/learn/${course.id}/${previewLesson.id}`}
-                  className="inline-flex items-center justify-center gap-2 min-h-[44px] font-body text-sm border border-grey-light text-charcoal px-8 py-4 rounded-full hover:border-sage-light hover:text-sage-dark transition-colors duration-200"
-                >
-                  Try the Free Preview
-                </Link>
-              )}
-            </div>
-          </Reveal>
-          <Reveal delay={0.15}>
-            {trailerId ? (
-              <TrailerPlayer
-                playbackId={trailerId}
-                tokens={trailerTokens}
-                title={welcomeVideo?.title || "Welcome from Laura and Esther"}
-              />
-            ) : (
-              <div className="rounded-2xl border border-grey-light shadow-sm bg-sage-pale aspect-video flex flex-col items-center justify-center gap-3 text-sage-dark">
-                <PlayCircle size={48} strokeWidth={1.5} aria-hidden />
-                <p className="font-body text-sm">Programme trailer coming soon</p>
-              </div>
-            )}
-          </Reveal>
+            </Reveal>
+          )}
         </div>
       </section>
 
       {/* Inside the programme: moving demos */}
-      <section className="py-24 px-6 bg-sage-pale">
+      <section className="py-16 md:py-24 px-6 bg-sage-pale">
         <div className="max-w-6xl mx-auto">
           <Reveal className="text-center mb-16">
             <p className="font-body text-sm text-sage-dark uppercase tracking-[0.25em] mb-3">Inside the Programme</p>
@@ -217,7 +205,7 @@ export default async function CouplesProgrammePage() {
       </section>
 
       {/* Laura and Esther */}
-      <section className="py-24 px-6 bg-cream overflow-hidden">
+      <section className="py-16 md:py-24 px-6 bg-cream overflow-hidden">
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           <div className="relative h-[26rem] sm:h-[32rem]" aria-label={stills.length === 3 ? "Stills from the programme videos" : undefined}>
             <span className="pointer-events-none absolute left-6 top-10 w-72 h-72 rounded-full bg-sage-light/40 blur-3xl" aria-hidden />
@@ -272,7 +260,7 @@ export default async function CouplesProgrammePage() {
 
       {/* Lesson cards drifting past */}
       {marquee.length >= 4 && (
-        <section className="py-24 bg-sage-dark overflow-hidden">
+        <section className="py-16 md:py-24 bg-sage-dark overflow-hidden">
           <Reveal className="text-center mb-14 px-6">
             <p className="font-body text-sm text-sage-light uppercase tracking-[0.25em] mb-3">Every Lesson</p>
             <h2 className="font-heading text-4xl md:text-5xl font-light text-cream mb-4">
@@ -288,11 +276,11 @@ export default async function CouplesProgrammePage() {
       )}
 
       {/* Esther's answers: who it is for, what you practise, why choose it */}
-      <section className="py-24 px-6 bg-sage-pale">
+      <section className="py-16 md:py-24 px-6 bg-sage-pale">
         <div className="max-w-6xl mx-auto">
-          <StaggerGroup className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <StaggerGroup className="flex overflow-x-auto snap-x snap-mandatory gap-4 -mx-6 px-6 pb-4 [scrollbar-width:none] md:mx-0 md:px-0 md:pb-0 md:overflow-visible md:grid md:grid-cols-3 md:gap-8">
             {PROGRAMME_ANSWERS.filter((a) => a.heading !== "Why Laura and Esther").map((a) => (
-              <StaggerItem key={a.heading}>
+              <StaggerItem key={a.heading} className="snap-center shrink-0 w-[84%] md:w-auto">
                 <div className="bg-white rounded-2xl border border-grey-light shadow-sm p-8 h-full">
                   <span className="block w-8 h-0.5 bg-sage mb-5" aria-hidden />
                   <h2 className="font-heading text-3xl font-light text-charcoal mb-5">{a.heading}</h2>
@@ -312,7 +300,7 @@ export default async function CouplesProgrammePage() {
       </section>
 
       {/* The modules */}
-      <section id="modules" className="py-24 px-6 bg-cream scroll-mt-24">
+      <section id="modules" className="py-16 md:py-24 px-6 bg-cream scroll-mt-24">
         <div className="max-w-6xl mx-auto">
           <Reveal className="text-center mb-16">
             <p className="font-body text-sm text-sage-dark uppercase tracking-[0.25em] mb-3">What Each Module Offers</p>
@@ -326,7 +314,24 @@ export default async function CouplesProgrammePage() {
               Times include the videos, the reading and the reflections.
             </p>
           </Reveal>
-          <StaggerGroup className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {/* Phones: one path to follow, each stop opening a sheet. */}
+          <div className="md:hidden">
+            <ModulePath
+              modules={modules.map((m) => {
+                const price = shownModulePrice(course.id, m.id);
+                return {
+                  id: m.id,
+                  label: moduleLabel(m),
+                  title: m.title,
+                  tagline: m.overview?.tagline ?? m.lede,
+                  meta: `${m.lessons.length} ${m.lessons.length === 1 ? "lesson" : "lessons"} · about ${formatMinutes(totalTime(m.lessons).totalMinutes)}`,
+                  price: `On its own: ${formatPence(price.pence)}${price.example ? " (example price)" : ""}`,
+                  overview: m.overview,
+                };
+              })}
+            />
+          </div>
+          <StaggerGroup className="hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {modules.map((m) => {
               const t = totalTime(m.lessons);
               const price = shownModulePrice(course.id, m.id);
@@ -358,7 +363,7 @@ export default async function CouplesProgrammePage() {
       </section>
 
       {/* How it works, and ways to begin */}
-      <section id="options" className="py-24 px-6 bg-sage-pale scroll-mt-24">
+      <section id="options" className="py-16 md:py-24 px-6 bg-sage-pale scroll-mt-24">
         <div className="max-w-6xl mx-auto">
           <Reveal className="text-center mb-14">
             <p className="font-body text-sm text-sage-dark uppercase tracking-[0.25em] mb-3">Ways to Begin</p>
@@ -436,7 +441,7 @@ export default async function CouplesProgrammePage() {
       </section>
 
       {/* Everyone is welcome */}
-      <section className="py-24 px-6 bg-sage-dark relative overflow-hidden">
+      <section className="py-16 md:py-24 px-6 bg-sage-dark relative overflow-hidden">
         <div className="max-w-3xl mx-auto text-center relative z-10">
           <Reveal>
             <p className="font-body text-sm text-sage-light uppercase tracking-[0.25em] mb-6">Everyone Is Welcome Here</p>
@@ -454,7 +459,7 @@ export default async function CouplesProgrammePage() {
       </section>
 
       {/* FAQ */}
-      <section className="py-24 px-6 bg-cream">
+      <section className="py-16 md:py-24 px-6 bg-cream">
         <div className="max-w-3xl mx-auto">
           <Reveal className="text-center mb-12">
             <p className="font-body text-sm text-sage-dark uppercase tracking-[0.25em] mb-3">Questions, Answered</p>
@@ -472,7 +477,7 @@ export default async function CouplesProgrammePage() {
       </section>
 
       {/* Final CTA */}
-      <section className="py-24 px-6 bg-charcoal">
+      <section className="py-16 md:py-24 px-6 bg-charcoal">
         <div className="max-w-3xl mx-auto text-center">
           <Reveal>
             <h2 className="font-heading text-4xl md:text-5xl font-light text-cream mb-6">Growth Begins With Understanding</h2>
@@ -498,6 +503,7 @@ export default async function CouplesProgrammePage() {
           </Reveal>
         </div>
       </section>
+      <StickyStart note="Three short questions to find where to begin." />
     </>
   );
 }

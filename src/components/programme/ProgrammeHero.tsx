@@ -8,12 +8,15 @@ import FloatingLeaves from "@/components/FloatingLeaves";
 import { useAuthStatus } from "@/components/auth/useAuthStatus";
 import { riseStyle } from "@/lib/rise";
 import { START_PATH } from "@/lib/billing/bundles";
-import LessonDemo from "./LessonDemo";
+import HeroVideo from "./HeroVideo";
+import type { PlaybackTokens } from "@/lib/mux";
 
 /* The opening of the programme page: the centred sage-pale header band the
-   rest of the site uses (eyebrow, serif title, lede), followed by a working
-   miniature of a lesson with a few cards drifting around it. The words use
-   the CSS rise so they are there at first paint. */
+   rest of the site uses (eyebrow, serif title, lede), built around Laura and
+   Esther's welcome video with a few cards drifting around it. On a phone
+   the video comes straight after the title, nearly edge to edge, so it is
+   on the first screen. The words use the CSS rise so they are there at
+   first paint. */
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -25,10 +28,16 @@ export default function ProgrammeHero({
   imageSrc,
   imageAlt,
   remoteImage,
+  playbackId,
+  tokens,
+  videoTitle,
 }: {
   imageSrc: string;
   imageAlt: string;
   remoteImage: boolean;
+  playbackId?: string;
+  tokens?: PlaybackTokens;
+  videoTitle: string;
 }) {
   const signedIn = useAuthStatus();
   const reduce = useReducedMotion();
@@ -41,51 +50,61 @@ export default function ProgrammeHero({
         };
 
   return (
-    <section className="relative bg-sage-pale px-6 pt-14 pb-24 overflow-hidden">
+    <section className="relative bg-sage-pale px-6 pt-10 md:pt-14 pb-16 md:pb-24 overflow-hidden">
       <FloatingLeaves />
       <span className="pointer-events-none absolute -left-40 top-10 w-[30rem] h-[30rem] rounded-full bg-sage-light/40 blur-3xl" aria-hidden />
       <span className="pointer-events-none absolute -right-32 bottom-0 w-[26rem] h-[26rem] rounded-full bg-cream blur-3xl" aria-hidden />
 
-      <div className="relative max-w-4xl mx-auto text-center">
-        <p className="nf-rise font-body text-sm text-sage-dark uppercase tracking-[0.25em] mb-5" style={riseStyle(0, 16, 0.7)}>
-          The Couples Relationship Programme
-        </p>
-        <h1 className="font-heading text-5xl sm:text-6xl md:text-7xl font-light text-charcoal leading-[1.05]">
-          {TITLE.map((word, i) => (
-            <span key={i} className="inline-block overflow-hidden align-bottom pb-[0.14em] -mb-[0.14em]">
-              <span className="nf-word inline-block" style={riseStyle(0.1 + i * 0.07, 0, 1)}>
-                {word}
-                {i < TITLE.length - 1 ? " " : ""}
+      <div className="relative flex flex-col">
+        <div className="order-1 max-w-4xl mx-auto w-full text-center">
+          <p className="nf-rise font-body text-xs md:text-sm text-sage-dark uppercase tracking-[0.25em] mb-4 md:mb-5" style={riseStyle(0, 16, 0.7)}>
+            The Couples Relationship Programme
+          </p>
+          <h1 className="font-heading text-[2.75rem] sm:text-6xl md:text-7xl font-light text-charcoal leading-[1.05]">
+            {TITLE.map((word, i) => (
+              <span key={i} className="inline-block overflow-hidden align-bottom pb-[0.14em] -mb-[0.14em] mx-[0.11em]">
+                <span className="nf-word inline-block" style={riseStyle(0.1 + i * 0.07, 0, 1)}>
+                  {word}
+                </span>
               </span>
-            </span>
-          ))}
-        </h1>
-        <p className="nf-rise font-body text-lg text-muted leading-relaxed max-w-2xl mx-auto mt-7" style={riseStyle(0.6, 16, 0.8)}>
+            ))}
+          </h1>
+        </div>
+
+        <p
+          className="order-4 md:order-2 nf-rise font-body text-base md:text-lg text-muted leading-relaxed max-w-2xl mx-auto text-center mt-7"
+          style={riseStyle(0.6, 16, 0.8)}
+        >
           An online programme from Laura and Esther, couples therapists registered with BACP. Video lessons,
           private reflections and guided conversations, shaped around what brings you here, and taken at
           your own pace.
         </p>
 
-        <div className="nf-rise flex flex-col sm:flex-row gap-4 justify-center mt-10" style={riseStyle(0.75, 16, 0.8)}>
-          <Link
-            href={START_PATH}
-            className="inline-flex items-center justify-center gap-2 min-h-[44px] font-body text-sm bg-sage-dark text-cream px-8 py-4 rounded-full hover:bg-charcoal transition-colors duration-200"
-          >
-            Find Your Starting Point
-            <ArrowRight size={16} aria-hidden />
-          </Link>
-          <Link
-            href={signedIn ? "/learn" : "/login?next=/learn"}
-            className="inline-flex items-center justify-center gap-2 min-h-[44px] font-body text-sm bg-white/70 border border-grey-light text-charcoal px-8 py-4 rounded-full hover:border-sage-light hover:text-sage-dark transition-colors duration-200"
-          >
-            {signedIn ? "Continue Your Programme" : "Log In"}
-          </Link>
+        <div className="order-3 max-w-4xl mx-auto w-full text-center">
+          <div className="nf-rise flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center mt-6 md:mt-10" style={riseStyle(0.75, 16, 0.8)}>
+            <Link
+              href={START_PATH}
+              className="inline-flex items-center justify-center gap-2 min-h-[52px] font-body text-sm bg-sage-dark text-cream px-8 py-4 rounded-full hover:bg-charcoal transition-colors duration-200"
+            >
+              Find Your Starting Point
+              <ArrowRight size={16} aria-hidden />
+            </Link>
+            <Link
+              href={signedIn ? "/learn" : "/login?next=/learn"}
+              className="inline-flex items-center justify-center gap-2 min-h-[52px] font-body text-sm bg-white/70 border border-grey-light text-charcoal px-8 py-4 rounded-full hover:border-sage-light hover:text-sage-dark transition-colors duration-200"
+            >
+              {signedIn ? "Continue Your Programme" : "Log In"}
+            </Link>
+          </div>
+          <p className="nf-rise font-body text-sm text-muted mt-4 md:mt-5" style={riseStyle(0.85, 12, 0.8)}>
+            Three short questions, about a minute, and no account needed.
+          </p>
         </div>
-        <p className="nf-rise font-body text-sm text-muted mt-5" style={riseStyle(0.85, 12, 0.8)}>
-          Three short questions, about a minute, and no account needed.
-        </p>
 
-        <ul className="nf-rise flex flex-wrap justify-center gap-x-7 gap-y-2 mt-8" style={riseStyle(0.95, 12, 0.8)}>
+        <ul
+          className="order-5 md:order-4 nf-rise flex flex-col items-start sm:flex-row sm:flex-wrap sm:items-center sm:justify-center gap-x-7 gap-y-2.5 mt-7 md:mt-8 mx-auto"
+          style={riseStyle(0.95, 12, 0.8)}
+        >
           {PROMISES.map((p) => (
             <li key={p} className="inline-flex items-center gap-2 font-body text-sm text-charcoal">
               <Check size={16} className="text-sage-dark" aria-hidden />
@@ -93,16 +112,23 @@ export default function ProgrammeHero({
             </li>
           ))}
         </ul>
-      </div>
 
-      {/* The lesson in miniature, with cards drifting around it */}
-      <div className="relative max-w-6xl mx-auto mt-14">
+      {/* The welcome video, with cards drifting around it */}
+      <div className="order-2 md:order-5 relative w-full max-w-6xl mx-auto mt-7 md:mt-14">
         <motion.div
-          initial={reduce ? false : { opacity: 0, y: 48 }}
+          className="-mx-3 sm:mx-auto max-w-5xl"
+          initial={reduce ? false : { opacity: 0, y: 32 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.1, delay: 0.9, ease: EASE }}
+          transition={{ duration: 1.1, delay: 0.5, ease: EASE }}
         >
-          <LessonDemo imageSrc={imageSrc} imageAlt={imageAlt} remote={remoteImage} priority />
+          <HeroVideo
+            playbackId={playbackId}
+            tokens={tokens}
+            title={videoTitle}
+            poster={imageSrc}
+            posterAlt={imageAlt}
+            remotePoster={remoteImage}
+          />
         </motion.div>
 
         {/* Left: a check-in card */}
@@ -166,6 +192,7 @@ export default function ProgrammeHero({
             </motion.div>
           </motion.div>
         </Parallax>
+      </div>
       </div>
     </section>
   );

@@ -197,3 +197,15 @@ html.member-app main {
 @media (prefers-reduced-motion: reduce) {
   .nf-marquee { animation: none !important; }
 }
+
+/* Programme page: a slow breath around the welcome video's play button. */
+@keyframes nf-breathe {
+  0% { transform: scale(1); opacity: 0.55; }
+  70%, 100% { transform: scale(1.45); opacity: 0; }
+}
+.nf-breathe {
+  animation: nf-breathe 3.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .nf-breathe { animation: none !important; opacity: 0; }
+}

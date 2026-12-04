@@ -30,7 +30,7 @@ function DemoCard({
   className?: string;
 }) {
   return (
-    <StaggerItem className={className}>
+    <StaggerItem className={`snap-center shrink-0 w-[84%] md:w-auto ${className}`}>
       <article className="h-full flex flex-col bg-white rounded-2xl border border-grey-light shadow-sm overflow-hidden transition-all duration-500 hover:-translate-y-2 hover:shadow-xl hover:border-sage-light">
         <div className="relative bg-sage-pale border-b border-sage-light/50 p-6 min-h-[15rem] flex items-center justify-center overflow-hidden">
           <span className="pointer-events-none absolute -right-10 -top-12 w-40 h-40 rounded-full bg-sage-light/40 blur-2xl" aria-hidden />
@@ -234,7 +234,7 @@ function ReflectionsDemo() {
 
 export default function WorksheetDemos() {
   return (
-    <StaggerGroup className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-8">
+    <StaggerGroup className="flex overflow-x-auto snap-x snap-mandatory gap-4 -mx-6 px-6 pb-4 [scrollbar-width:none] md:mx-0 md:px-0 md:pb-0 md:overflow-visible md:grid md:grid-cols-2 lg:grid-cols-6 md:gap-8">
       <DemoCard
         className="lg:col-span-3"
         icon={SlidersHorizontal}
