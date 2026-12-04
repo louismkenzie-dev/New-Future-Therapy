@@ -1,0 +1,60 @@
+import { useEffect } from "react";
+import { Stack } from "expo-router";
+import * as SplashScreen from "expo-splash-screen";
+import { StatusBar } from "expo-status-bar";
+import { SafeAreaProvider } from "react-native-safe-area-context";
+import {
+  CormorantGaramond_300Light,
+  CormorantGaramond_300Light_Italic,
+  CormorantGaramond_500Medium,
+  CormorantGaramond_600SemiBold,
+  useFonts,
+} from "@expo-google-fonts/cormorant-garamond";
+import { DMSans_400Regular, DMSans_500Medium } from "@expo-google-fonts/dm-sans";
+import { SessionProvider, useSession } from "@/lib/session";
+import { colors } from "@/theme";
+
+void SplashScreen.preventAutoHideAsync();
+
+export default function RootLayout() {
+  return (
+    <SafeAreaProvider>
+      <SessionProvider>
+        <StatusBar style="dark" />
+        <Screens />
+      </SessionProvider>
+    </SafeAreaProvider>
+  );
+}
+
+function Screens() {
+  const { session } = useSession();
+  const [fontsLoaded] = useFonts({
+    CormorantGaramond_300Light,
+    CormorantGaramond_300Light_Italic,
+    CormorantGaramond_500Medium,
+    CormorantGaramond_600SemiBold,
+    DMSans_400Regular,
+    DMSans_500Medium,
+  });
+  const ready = fontsLoaded && session !== undefined;
+
+  useEffect(() => {
+    if (ready) void SplashScreen.hideAsync();
+  }, [ready]);
+
+  if (!ready) return null;
+  const signedIn = Boolean(session);
+
+  return (
+    <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.cream } }}>
+      <Stack.Protected guard={signedIn}>
+        <Stack.Screen name="(tabs)" />
+        <Stack.Screen name="lesson/[id]" options={{ animation: "slide_from_bottom", gestureEnabled: false }} />
+      </Stack.Protected>
+      <Stack.Protected guard={!signedIn}>
+        <Stack.Screen name="sign-in" options={{ animation: "fade" }} />
+      </Stack.Protected>
+    </Stack>
+  );
+}
