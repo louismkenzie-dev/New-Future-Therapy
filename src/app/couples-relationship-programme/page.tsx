@@ -22,6 +22,7 @@ import {
   modulePrice,
 } from "@/lib/billing/programme";
 import { formatPence } from "@/lib/billing/plans";
+import { getPlaybackTokens } from "@/lib/mux";
 
 export const metadata: Metadata = {
   title: "The Couples Relationship Programme",
@@ -31,6 +32,10 @@ export const metadata: Metadata = {
 };
 
 const COURSE_ID = courses[0].id;
+
+/* Rebuilt hourly so the signed video tokens (valid 6 hours) never go stale,
+   and so a new intro video uploaded in the course editor appears. */
+export const revalidate = 3600;
 
 export default async function CouplesProgrammePage() {
   const course = await loadCourse(COURSE_ID);
@@ -43,6 +48,13 @@ export default async function CouplesProgrammePage() {
   const fullPrice = fullProgrammePrice(course.id);
   const singles = modules.filter((m) => isSoldSeparately(course.id, m));
   const previewLesson = course.modules.flatMap((m) => m.lessons).find((l) => l.preview);
+  /* The video at the top is Laura and Esther's welcome from the
+     Introduction (the first video in the free preview lesson). */
+  const welcomeVideo = previewLesson?.blocks.find(
+    (b): b is Extract<typeof b, { kind: "video" }> => b.kind === "video" && Boolean(b.playbackId)
+  );
+  const trailerId = welcomeVideo?.playbackId || course.trailerPlaybackId;
+  const trailerTokens = trailerId ? await getPlaybackTokens(trailerId) : {};
 
   return (
     <>
@@ -94,8 +106,12 @@ export default async function CouplesProgrammePage() {
             </div>
           </Reveal>
           <Reveal delay={0.15}>
-            {course.trailerPlaybackId ? (
-              <TrailerPlayer playbackId={course.trailerPlaybackId} title="The Couples Relationship Programme" />
+            {trailerId ? (
+              <TrailerPlayer
+                playbackId={trailerId}
+                tokens={trailerTokens}
+                title={welcomeVideo?.title || "Welcome from Laura and Esther"}
+              />
             ) : (
               <div className="rounded-2xl border border-grey-light shadow-sm bg-sage-pale aspect-video flex flex-col items-center justify-center gap-3 text-sage-dark">
                 <PlayCircle size={48} strokeWidth={1.5} aria-hidden />

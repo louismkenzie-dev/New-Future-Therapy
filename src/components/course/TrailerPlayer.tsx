@@ -2,14 +2,18 @@
 
 import MuxPlayer from "@mux/mux-player-react";
 import { useAnalyticsConsent } from "@/lib/consent";
+import type { PlaybackTokens } from "@/lib/mux";
 
-/* Public-policy trailer on the course sales page — no signing needed.
-   Mux Data analytics only attaches with cookie consent. */
+/* The video at the top of the programme page. Course videos use Mux's
+   signed policy, so the page passes short-lived tokens signed on the
+   server. Mux Data analytics only attaches with cookie consent. */
 export default function TrailerPlayer({
   playbackId,
+  tokens,
   title,
 }: {
   playbackId: string;
+  tokens?: PlaybackTokens;
   title: string;
 }) {
   const analyticsAllowed = useAnalyticsConsent();
@@ -19,6 +23,7 @@ export default function TrailerPlayer({
       <MuxPlayer
         playbackId={playbackId}
         streamType="on-demand"
+        tokens={tokens}
         accentColor="#6B8C6F"
         envKey={analyticsAllowed ? process.env.NEXT_PUBLIC_MUX_DATA_ENV_KEY : undefined}
         metadata={{
