@@ -9,5 +9,13 @@ import { isAppRoute } from "@/lib/memberRoutes";
 export default function SiteFooter() {
   const pathname = usePathname();
   if (isAppRoute(pathname)) return null;
+  /* On phones the three questions fill the screen, like an app. */
+  if (pathname.startsWith("/couples-relationship-programme/start")) {
+    return (
+      <div className="max-md:hidden">
+        <Footer />
+      </div>
+    );
+  }
   return <Footer />;
 }

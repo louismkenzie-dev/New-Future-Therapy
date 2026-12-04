@@ -46,6 +46,9 @@ export default function Header() {
   return (
     <header
       className={`sticky top-0 z-50 transition-all duration-300 ${
+        /* On phones the three questions fill the screen, like an app. */
+        pathname.startsWith("/couples-relationship-programme/start") ? "max-md:hidden " : ""
+      }${
         scrolled || menuOpen
           ? "bg-cream/95 backdrop-blur-sm shadow-sm border-b border-grey-light"
           : "bg-transparent"
