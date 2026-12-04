@@ -58,8 +58,21 @@ Read and accepted in the app (`src/app/agreement.tsx`). The wording and
 the record of acceptance both come from the website (`/api/app/agreement`),
 so a change to the agreement there reaches the app without a new build.
 
+## Exercises, account and password
+
+Written reflections, the quiz, check-ins, worksheets, paired reflections
+and worksheet files are all native (`src/components/exercises/`). They save
+through `/api/app/exercises`, which applies the website's own rules and
+data layer, so answers move freely between the app and the website.
+
+Your Details, Your Partner (invite, accept, unlink) and Change Your
+Password are in the app too, through `/api/app/account`. "Forgotten Your
+Password?" sends the reset email from the app (`/api/app/password-reset`);
+the link in that email still opens the website to choose the new password.
+
 ## Not in the app yet
 
-Written reflections, worksheets, paired reflections, check-ins and
-downloads open the same lesson on the website inside the app. NewFuture
-Reflections (the chat beside each lesson) is not in the app yet.
+Contact Us, the Privacy Policy and the Terms open the website inside the
+app. The website's "Shared With Me" list and Learning Path have no screen
+here yet (a partner's shared answers appear inside paired reflections).
+NewFuture Reflections is being built separately.

@@ -10,12 +10,11 @@ import {
   View,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import * as WebBrowser from "expo-web-browser";
+import { router } from "expo-router";
 import { Eye, EyeOff } from "lucide-react-native";
 import Decor from "@/components/Decor";
 import Logo from "@/components/Logo";
 import { Body, Button, Eyebrow, Heading, Reveal, Small } from "@/components/ui";
-import { SITE_URL } from "@/lib/config";
 import { supabase } from "@/lib/supabase";
 import { colors, fonts, gutter, radius, touch } from "@/theme";
 
@@ -137,7 +136,7 @@ export default function SignIn() {
 
           <Pressable
             accessibilityRole="link"
-            onPress={() => void WebBrowser.openBrowserAsync(`${SITE_URL}/forgot-password`, { controlsColor: colors.sageDark })}
+            onPress={() => router.push("/forgot-password")}
             style={styles.link}
           >
             <Text style={styles.linkText}>Forgotten Your Password?</Text>
