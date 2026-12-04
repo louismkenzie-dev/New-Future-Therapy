@@ -51,6 +51,8 @@ function Screens() {
       <Stack.Protected guard={signedIn}>
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="lesson/[id]" options={{ animation: "slide_from_bottom", gestureEnabled: false }} />
+        <Stack.Screen name="agreement" options={{ animation: "slide_from_bottom" }} />
+        <Stack.Screen name="ready" options={{ animation: "fade", gestureEnabled: false }} />
       </Stack.Protected>
       <Stack.Protected guard={!signedIn}>
         <Stack.Screen name="sign-in" options={{ animation: "fade" }} />

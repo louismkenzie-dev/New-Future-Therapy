@@ -1,4 +1,4 @@
-import type { AppHome, AppLesson } from "../../../src/lib/app/types";
+import type { AppAgreement, AppHome, AppLesson } from "../../../src/lib/app/types";
 import { SITE_URL } from "./config";
 import { supabase } from "./supabase";
 
@@ -6,6 +6,7 @@ import { supabase } from "./supabase";
    root). The response types are imported from the website itself. */
 
 export type {
+  AppAgreement,
   AppBlock,
   AppHome,
   AppLesson,
@@ -61,6 +62,14 @@ export const saveProgress = (input: {
   videoPositionSeconds?: number;
 }) =>
   request<{ ok: true }>("/api/app/progress", { method: "POST", body: JSON.stringify(input) });
+
+export const getAgreement = () => request<AppAgreement>("/api/app/agreement");
+
+export const acceptAgreement = (version: string) =>
+  request<{ ok: true; acceptedAt: string }>("/api/app/agreement", {
+    method: "POST",
+    body: JSON.stringify({ agree: true, version }),
+  });
 
 /** A plain sentence for anything that goes wrong, in the practice's voice. */
 export function friendlyError(error: unknown): string {

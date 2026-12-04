@@ -52,9 +52,14 @@ Builds for a simulator, TestFlight and the App Store use EAS
 (`eas.json`). That needs an Expo account (`eas init` once, to link the
 project) and an Apple Developer account.
 
+## The Participation Agreement
+
+Read and accepted in the app (`src/app/agreement.tsx`). The wording and
+the record of acceptance both come from the website (`/api/app/agreement`),
+so a change to the agreement there reaches the app without a new build.
+
 ## Not in the app yet
 
 Written reflections, worksheets, paired reflections, check-ins and
-downloads open the same lesson on the website inside the app. The
-Participation Agreement is also accepted on the website. NewFuture
+downloads open the same lesson on the website inside the app. NewFuture
 Reflections (the chat beside each lesson) is not in the app yet.
