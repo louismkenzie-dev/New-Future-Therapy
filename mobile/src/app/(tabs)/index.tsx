@@ -1,0 +1,215 @@
+import { useCallback } from "react";
+import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native";
+import { useFocusEffect, useRouter } from "expo-router";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { Image } from "expo-image";
+import { Check, Clock, Lock } from "lucide-react-native";
+import Decor from "@/components/Decor";
+import Logo from "@/components/Logo";
+import ProgressRing from "@/components/ProgressRing";
+import { useProgrammeGate } from "@/components/States";
+import { Body, Button, Card, Dash, Eyebrow, Heading, ProgressBar, Reveal, Small } from "@/components/ui";
+import { tap } from "@/lib/haptics";
+import { useSession } from "@/lib/session";
+import { cardShadow, colors, fonts, gutter, heroShadow, radius } from "@/theme";
+
+export default function Home() {
+  const insets = useSafeAreaInsets();
+  const router = useRouter();
+  const { home, loadingHome, refreshHome } = useSession();
+  const gate = useProgrammeGate();
+
+  // Progress may have changed on the website or in a lesson.
+  useFocusEffect(
+    useCallback(() => {
+      void refreshHome();
+    }, [refreshHome])
+  );
+
+  if (gate || !home?.course) return gate;
+  const course = home.course;
+  const firstName = home.member.displayName.trim().split(" ")[0];
+  const all = course.modules.flatMap((m) => m.lessons.map((lesson) => ({ lesson, module: m })));
+  const next = all.find((x) => x.lesson.id === course.nextLessonId);
+  const started = course.completedLessons > 0 || all.some((x) => x.lesson.status === "in_progress");
+  const finished = !next && course.completedLessons > 0;
+
+  return (
+    <ScrollView
+      style={{ flex: 1, backgroundColor: colors.cream }}
+      contentContainerStyle={{ paddingBottom: 40 }}
+      refreshControl={<RefreshControl refreshing={loadingHome} onRefresh={() => void refreshHome()} tintColor={colors.sageDark} />}
+    >
+      {/* Header band: eyebrow, serif title, lede */}
+      <View style={[styles.band, { paddingTop: insets.top + 20 }]}>
+        <Decor />
+        <Logo scale={0.8} />
+        <Reveal style={{ alignItems: "center", gap: 10, marginTop: 28 }}>
+          <Eyebrow>Member Home</Eyebrow>
+          <Heading size={42} style={{ textAlign: "center" }}>
+            {started ? `Welcome Back${firstName ? `, ${firstName}` : ""}` : `Welcome${firstName ? `, ${firstName}` : ""}`}
+          </Heading>
+          <Body style={{ textAlign: "center", maxWidth: 320 }}>
+            {finished
+              ? "You have completed the programme. Everything stays here for you to return to."
+              : started
+                ? "Pick up wherever feels right. There is no pace to keep."
+                : "Your programme is ready whenever you are. Begin gently."}
+          </Body>
+        </Reveal>
+      </View>
+
+      {/* Continue: the one thing to do next */}
+      {next && (
+        <Reveal delay={120} style={styles.heroWrap}>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={`${started ? "Continue" : "Begin"}: ${next.lesson.title}`}
+            onPress={() => {
+              tap();
+              router.push(`/lesson/${next.lesson.id}`);
+            }}
+            style={styles.hero}
+          >
+            {next.lesson.thumbnail ? (
+              <Image source={next.lesson.thumbnail} style={styles.heroImage} contentFit="cover" transition={500} />
+            ) : (
+              <View style={[styles.heroImage, { backgroundColor: colors.sageDark, overflow: "hidden" }]}>
+                <Decor onDark />
+              </View>
+            )}
+            <View style={styles.heroBody}>
+              <Eyebrow>{started ? "Continue Where You Left Off" : "Begin Here"}</Eyebrow>
+              <Small>
+                {next.module.label} · {next.module.title}
+              </Small>
+              <Heading size={32}>{next.lesson.title}</Heading>
+              <View style={styles.meta}>
+                <Clock size={16} color={colors.muted} strokeWidth={2} />
+                <Small>About {next.lesson.minutes} minutes</Small>
+              </View>
+              <Button
+                label={started ? "Continue" : "Begin the Programme"}
+                onPress={() => router.push(`/lesson/${next.lesson.id}`)}
+                style={{ marginTop: 8 }}
+              />
+            </View>
+          </Pressable>
+        </Reveal>
+      )}
+
+      {/* Progress */}
+      <Reveal delay={220} style={{ paddingHorizontal: gutter, marginTop: 16 }}>
+        <Card style={styles.progress}>
+          <ProgressRing value={course.totalLessons ? course.completedLessons / course.totalLessons : 0} />
+          <View style={{ flex: 1, gap: 4 }}>
+            <Eyebrow>Your Progress</Eyebrow>
+            <Text style={styles.progressText}>
+              {course.completedLessons} of {course.totalLessons} lessons complete
+            </Text>
+            <Small>Every step counts, however small.</Small>
+          </View>
+        </Card>
+      </Reveal>
+
+      {/* Modules, side by side */}
+      <View style={{ marginTop: 36 }}>
+        <View style={{ paddingHorizontal: gutter, gap: 10 }}>
+          <Dash />
+          <Heading size={32}>Your Modules</Heading>
+        </View>
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          snapToInterval={252}
+          decelerationRate="fast"
+          contentContainerStyle={styles.rail}
+        >
+          {course.modules.map((m) => {
+            const done = m.lessons.filter((l) => l.status === "completed").length;
+            const complete = done === m.lessons.length;
+            return (
+              <Pressable
+                key={m.id}
+                accessibilityRole="button"
+                accessibilityLabel={`${m.label}: ${m.title}. ${m.locked ? "Not part of your programme" : `${done} of ${m.lessons.length} lessons complete`}`}
+                onPress={() => {
+                  tap();
+                  router.push({ pathname: "/programme", params: { module: m.id } });
+                }}
+                style={({ pressed }) => [styles.module, pressed && { borderColor: colors.sageLight }]}
+              >
+                <View style={styles.moduleTop}>
+                  <Eyebrow>{m.label}</Eyebrow>
+                  {m.locked ? (
+                    <Lock size={18} color={colors.muted} strokeWidth={2} />
+                  ) : complete ? (
+                    <View style={styles.tick}>
+                      <Check size={14} color={colors.cream} strokeWidth={3} />
+                    </View>
+                  ) : null}
+                </View>
+                <Heading size={26} numberOfLines={3} style={{ flex: 1 }}>
+                  {m.title}
+                </Heading>
+                <View style={{ gap: 8 }}>
+                  <ProgressBar value={m.lessons.length ? done / m.lessons.length : 0} />
+                  <Small>
+                    {m.locked ? "Not part of your programme" : `${done} of ${m.lessons.length} lessons`}
+                  </Small>
+                </View>
+              </Pressable>
+            );
+          })}
+        </ScrollView>
+      </View>
+
+      <Small style={styles.foot}>Growth begins with understanding.</Small>
+    </ScrollView>
+  );
+}
+
+const styles = StyleSheet.create({
+  band: {
+    backgroundColor: colors.sagePale,
+    paddingHorizontal: gutter,
+    paddingBottom: 72,
+    alignItems: "center",
+    overflow: "hidden",
+  },
+  heroWrap: { paddingHorizontal: gutter, marginTop: -44 },
+  hero: { backgroundColor: colors.white, borderRadius: radius.card, borderWidth: 1, borderColor: colors.greyLight, ...heroShadow },
+  heroImage: {
+    width: "100%",
+    aspectRatio: 16 / 9,
+    borderTopLeftRadius: radius.card - 1,
+    borderTopRightRadius: radius.card - 1,
+    backgroundColor: colors.sagePale,
+  },
+  heroBody: { padding: 22, gap: 8 },
+  meta: { flexDirection: "row", alignItems: "center", gap: 6 },
+  progress: { flexDirection: "row", alignItems: "center", gap: 18, padding: 20 },
+  progressText: { fontFamily: fonts.bodyMedium, fontSize: 17, lineHeight: 24, color: colors.charcoal },
+  rail: { paddingHorizontal: gutter, paddingTop: 18, paddingBottom: 8, gap: 12 },
+  module: {
+    width: 240,
+    height: 230,
+    backgroundColor: colors.white,
+    borderRadius: radius.card,
+    borderWidth: 1,
+    borderColor: colors.greyLight,
+    padding: 20,
+    gap: 12,
+    ...cardShadow,
+  },
+  moduleTop: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", minHeight: 24 },
+  tick: {
+    width: 24,
+    height: 24,
+    borderRadius: 12,
+    backgroundColor: colors.sageDark,
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  foot: { textAlign: "center", marginTop: 36, fontFamily: fonts.headingItalic, fontSize: 20, lineHeight: 26, color: colors.sageDark },
+});

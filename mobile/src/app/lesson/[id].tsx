@@ -1,0 +1,229 @@
+import { useEffect, useRef, useState } from "react";
+import { Pressable, ScrollView, StyleSheet, View } from "react-native";
+import { useLocalSearchParams, useRouter } from "expo-router";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import Animated, { Easing, FadeIn, FadeInDown, ReduceMotion } from "react-native-reanimated";
+import { ArrowLeft, X } from "lucide-react-native";
+import { Block, stepLabel } from "@/components/blocks/Blocks";
+import Decor from "@/components/Decor";
+import { Leaf } from "@/components/Logo";
+import { Loading } from "@/components/States";
+import { Body, Button, Card, Eyebrow, Heading, Small } from "@/components/ui";
+import { ApiError, friendlyError, getLesson, saveProgress, type AppLesson } from "@/lib/api";
+import { done, tap } from "@/lib/haptics";
+import { useSession } from "@/lib/session";
+import { colors, gutter, motion, radius, touch } from "@/theme";
+
+/* A lesson, one step at a time. A segmented bar across the top shows how
+   far through you are; one large button at the bottom moves you on. The
+   last step is the "Well Done" screen, which marks the lesson complete. */
+
+export default function LessonScreen() {
+  const { id } = useLocalSearchParams<{ id: string }>();
+  const router = useRouter();
+  const insets = useSafeAreaInsets();
+  const { markCompleted } = useSession();
+
+  const [data, setData] = useState<AppLesson | null>(null);
+  const [error, setError] = useState<unknown>(null);
+  const [step, setStep] = useState(0);
+  const [saving, setSaving] = useState(false);
+  const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
+
+  useEffect(() => {
+    let live = true;
+    setData(null);
+    setError(null);
+    setStep(0);
+    getLesson(id)
+      .then((lesson) => live && setData(lesson))
+      .catch((e) => live && setError(e));
+    return () => {
+      live = false;
+    };
+  }, [id]);
+
+  function close() {
+    if (router.canGoBack()) router.back();
+    else router.replace("/");
+  }
+
+  if (error) {
+    const locked = error instanceof ApiError && error.status === 403;
+    return (
+      <View style={[styles.fill, styles.centre, { paddingTop: insets.top }]}>
+        <Card style={{ gap: 16, alignItems: "center", maxWidth: 440 }}>
+          <Heading size={30} style={{ textAlign: "center" }}>
+            {locked ? "This Lesson Is Not Part of Your Programme" : "We Could Not Open This Lesson"}
+          </Heading>
+          <Body style={{ textAlign: "center" }}>
+            {locked ? "The lessons in your programme are all on your path." : friendlyError(error)}
+          </Body>
+          <Button label="Back to Your Path" variant="secondary" arrow={false} onPress={close} />
+        </Card>
+      </View>
+    );
+  }
+  if (!data) return <Loading />;
+
+  const blocks = data.lesson.blocks;
+  const total = blocks.length + 1; // the finish screen is the last step
+  const atFinish = step >= blocks.length;
+  const block = atFinish ? null : blocks[step];
+  const wasCompleted = data.status === "completed";
+
+  function go(to: number) {
+    tap();
+    setStep(Math.max(0, Math.min(total - 1, to)));
+    scroll.current?.scrollTo({ y: 0, animated: false });
+  }
+
+  async function finish() {
+    if (!data) return;
+    setSaving(true);
+    try {
+      if (!wasCompleted) {
+        await saveProgress({ courseId: data.courseId, lessonId: data.lesson.id, completed: true });
+        markCompleted(data.lesson.id);
+        done();
+      }
+      if (data.nextLessonId) router.replace(`/lesson/${data.nextLessonId}`);
+      else close();
+    } catch (e) {
+      setError(e);
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  const enter = FadeInDown.duration(motion.duration)
+    .easing(Easing.bezier(...motion.ease))
+    .withInitialValues({ opacity: 0, transform: [{ translateY: motion.rise }] })
+    .reduceMotion(ReduceMotion.System);
+
+  return (
+    <View style={styles.fill}>
+      {/* Top: close, and how far through */}
+      <View style={[styles.top, { paddingTop: insets.top + 6 }]}>
+        <Pressable accessibilityRole="button" accessibilityLabel="Close lesson" onPress={close} style={styles.round}>
+          <X size={22} color={colors.charcoal} strokeWidth={2} />
+        </Pressable>
+        <View
+          accessibilityRole="progressbar"
+          accessibilityLabel={`Step ${step + 1} of ${total}`}
+          accessibilityValue={{ min: 1, max: total, now: step + 1 }}
+          style={styles.segments}
+        >
+          {Array.from({ length: total }, (_, i) => (
+            <View key={i} style={[styles.segment, i <= step && { backgroundColor: colors.sageDark }]} />
+          ))}
+        </View>
+      </View>
+
+      <ScrollView
+        ref={scroll}
+        style={{ flex: 1 }}
+        contentContainerStyle={{ paddingHorizontal: gutter, paddingTop: 12, paddingBottom: 32, flexGrow: 1 }}
+        keyboardShouldPersistTaps="handled"
+      >
+        {step === 0 && (
+          <Animated.View entering={FadeIn.duration(600).reduceMotion(ReduceMotion.System)} style={styles.titleBlock}>
+            <Eyebrow>
+              {data.module.label} · {data.module.title}
+            </Eyebrow>
+            <Heading size={38}>{data.lesson.title}</Heading>
+            <Small>About {data.lesson.minutes} minutes{wasCompleted ? " · Completed" : ""}</Small>
+          </Animated.View>
+        )}
+
+        {block ? (
+          <Animated.View key={step} entering={enter} style={{ gap: 14 }}>
+            <Eyebrow>{stepLabel(block, step)}</Eyebrow>
+            <Block
+              block={block}
+              courseId={data.courseId}
+              lessonId={data.lesson.id}
+              webUrl={data.webUrl}
+              startAt={data.videoPositionSeconds}
+            />
+          </Animated.View>
+        ) : (
+          <Animated.View key="finish" entering={enter} style={styles.finish}>
+            <View style={styles.finishBand}>
+              <Decor onDark />
+              <Leaf height={72} fill={colors.sageLight} vein={colors.sageDark} />
+              <Heading size={40} style={{ color: colors.cream, textAlign: "center" }}>
+                {data.finish.heading}
+              </Heading>
+              <Body style={{ color: colors.sagePale, textAlign: "center" }}>{data.finish.message}</Body>
+            </View>
+          </Animated.View>
+        )}
+      </ScrollView>
+
+      {/* Bottom: back, and the one button that moves you on */}
+      <View style={[styles.bottom, { paddingBottom: Math.max(insets.bottom, 14) }]}>
+        {step > 0 && (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Previous step"
+            onPress={() => go(step - 1)}
+            style={[styles.round, styles.back]}
+          >
+            <ArrowLeft size={22} color={colors.sageDark} strokeWidth={2} />
+          </Pressable>
+        )}
+        {atFinish ? (
+          <Button
+            label={finishLabel(data, wasCompleted)}
+            onPress={() => void finish()}
+            loading={saving}
+            style={{ flex: 1 }}
+          />
+        ) : (
+          <Button label="Continue" onPress={() => go(step + 1)} style={{ flex: 1 }} />
+        )}
+      </View>
+    </View>
+  );
+}
+
+/* The website's wording for the last button, unless it is too long to sit
+   on one line beside the back button on a phone. */
+function finishLabel(data: AppLesson, wasCompleted: boolean): string {
+  if (!data.nextLessonId) return wasCompleted ? "Back to Your Path" : "Complete the Lesson";
+  const label = wasCompleted ? data.finish.returnButton : data.finish.firstButton;
+  if (label.length <= 22) return label;
+  return wasCompleted ? "Continue" : "Complete and Continue";
+}
+
+const styles = StyleSheet.create({
+  fill: { flex: 1, backgroundColor: colors.cream },
+  centre: { alignItems: "center", justifyContent: "center", padding: gutter },
+  top: { flexDirection: "row", alignItems: "center", gap: 12, paddingHorizontal: 12, paddingBottom: 8 },
+  round: { width: touch, height: touch, borderRadius: touch / 2, alignItems: "center", justifyContent: "center" },
+  segments: { flex: 1, flexDirection: "row", gap: 4, marginRight: 12 },
+  segment: { flex: 1, height: 6, borderRadius: radius.pill, backgroundColor: colors.greyLight },
+  titleBlock: { gap: 10, marginBottom: 28 },
+  finish: { flex: 1, justifyContent: "center" },
+  finishBand: {
+    backgroundColor: colors.sageDark,
+    borderRadius: radius.sheet,
+    paddingHorizontal: 28,
+    paddingVertical: 48,
+    alignItems: "center",
+    gap: 18,
+    overflow: "hidden",
+  },
+  bottom: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 12,
+    paddingHorizontal: gutter,
+    paddingTop: 12,
+    backgroundColor: colors.cream,
+    borderTopWidth: 1,
+    borderTopColor: colors.greyLight,
+  },
+  back: { width: 56, height: 56, borderRadius: 28, borderWidth: 1, borderColor: colors.greyLight, backgroundColor: colors.white },
+});

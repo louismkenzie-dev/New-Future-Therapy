@@ -1,0 +1,60 @@
+# New Future Therapy: iOS app
+
+The Couples Relationship Programme as a phone app. Built with Expo
+(React Native) and Expo Router. It lives beside the website so the two
+share one set of course content types and one Supabase project.
+
+## How it fits together
+
+- **Accounts.** The app signs in to the same Supabase project as the
+  website, so one email and password works in both. The session is kept in
+  the phone's Keychain (`src/lib/storage.ts`).
+- **Programme, access and progress.** The app never reads course tables
+  directly. It calls three website endpoints with the member's access
+  token (`Authorization: Bearer ...`):
+  - `GET /api/app/home`: who is signed in, what they can open, modules
+    and progress
+  - `GET /api/app/lessons/[lessonId]`: one lesson, with its videos signed
+    and ready to play
+  - `POST /api/app/progress`: mark a lesson complete, or save a video's place
+
+  These live in `src/app/api/app/` in the repository root and apply the
+  same checks as the website's lesson pages (signed in, access, agreement
+  accepted, module bought). The response types are in
+  `src/lib/app/types.ts` and are imported by the app, so they cannot drift.
+- **No buying in the app.** By decision (4 December 2026) the app is sign-in
+  only: no prices, no buy buttons and no links to checkout, anywhere. This
+  is what Apple's rules require of an app that does not use in-app
+  purchase. Do not add any without checking first.
+
+## Design
+
+`src/theme.ts` holds the design tokens and mirrors the website's. The hard
+rules in the root `AGENTS.md` apply here too: cream pages, one green
+family, Cormorant Garamond headings, DM Sans body, pill buttons, lucide
+icons only, no emoji, "slow exhale" motion that respects reduced motion,
+touch targets of at least 44px and body text of at least 16px.
+
+## Running it
+
+```bash
+cd mobile
+npm install
+npx expo start          # then press i for the iOS simulator (on a Mac)
+npx tsc --noEmit        # typecheck
+```
+
+To point the app somewhere other than production, set
+`EXPO_PUBLIC_SITE_URL`, `EXPO_PUBLIC_SUPABASE_URL` and
+`EXPO_PUBLIC_SUPABASE_KEY` (see `src/lib/config.ts`).
+
+Builds for a simulator, TestFlight and the App Store use EAS
+(`eas.json`). That needs an Expo account (`eas init` once, to link the
+project) and an Apple Developer account.
+
+## Not in the app yet
+
+Written reflections, worksheets, paired reflections, check-ins and
+downloads open the same lesson on the website inside the app. The
+Participation Agreement is also accepted on the website. NewFuture
+Reflections (the chat beside each lesson) is not in the app yet.
