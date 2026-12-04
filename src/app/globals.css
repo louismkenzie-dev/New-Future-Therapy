@@ -178,3 +178,22 @@ html.member-app main {
     animation: none !important;
   }
 }
+
+/* Programme page: rows of lesson cards drifting slowly sideways. Each row
+   holds its cards twice, so moving half its width loops without a seam. */
+@keyframes nf-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.nf-marquee {
+  animation: nf-marquee 70s linear infinite;
+}
+.nf-marquee-reverse {
+  animation-direction: reverse;
+}
+.nf-marquee-mask {
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .nf-marquee { animation: none !important; }
+}
