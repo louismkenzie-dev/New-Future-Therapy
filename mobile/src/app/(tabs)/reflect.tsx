@@ -13,13 +13,32 @@ import {
 import { useFocusEffect } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Animated, { Easing, FadeInDown, ReduceMotion } from "react-native-reanimated";
-import { ArrowRight, LifeBuoy, LockKeyhole, RotateCcw, X } from "lucide-react-native";
+import {
+  ArrowRight,
+  BookOpen,
+  ChevronRight,
+  HeartPulse,
+  LifeBuoy,
+  LockKeyhole,
+  MessagesSquare,
+  RotateCcw,
+  X,
+  type LucideIcon,
+} from "lucide-react-native";
 import Breathing from "@/components/Breathing";
 import { SupportCard, SupportNote } from "@/components/reflections/SupportCard";
 import { Body, Button, Card, Eyebrow, Heading, Small } from "@/components/ui";
 import { Companion, describeError, type Turn } from "@/lib/reflections/companion";
-import { takePendingContext } from "@/lib/reflections/handoff";
-import { GENERAL_PROMPTS, type ReflectContext } from "@/lib/reflections/instructions";
+import { getLesson } from "@/lib/api";
+import { lessonPrompts, takePendingContext } from "@/lib/reflections/handoff";
+import {
+  firstPrompt,
+  GENERAL_PROMPTS,
+  openingQuestion,
+  type ReflectContext,
+  type StartKind,
+} from "@/lib/reflections/instructions";
+import { useSession } from "@/lib/session";
 import { screenMessage } from "@/lib/reflections/safety";
 import { tap } from "@/lib/haptics";
 import { colors, fonts, gutter, motion, radius, touch } from "@/theme";
@@ -31,6 +50,33 @@ import { getAvailability, type ModelAvailability } from "../../../modules/reflec
    Safety rules live in src/lib/reflections/safety.ts. */
 
 type ShownTurn = Turn & { supportNote?: boolean };
+
+/** Where this conversation started, and the app's own first question. */
+interface Start {
+  kind: StartKind;
+  question: string;
+}
+
+const STARTS: { kind: StartKind; icon: LucideIcon; title: string; detail: string }[] = [
+  {
+    kind: "lesson",
+    icon: BookOpen,
+    title: "A Lesson From the Programme",
+    detail: "Something from a lesson that stayed with you.",
+  },
+  {
+    kind: "event",
+    icon: MessagesSquare,
+    title: "Something That Happened",
+    detail: "A conversation, an argument or a moment with your partner.",
+  },
+  {
+    kind: "feeling",
+    icon: HeartPulse,
+    title: "A Feeling I Have Noticed",
+    detail: "Something you keep feeling and would like to understand.",
+  },
+];
 
 const MAX_CHARS = 1500;
 
@@ -44,6 +90,8 @@ export default function ReflectScreen() {
   const [error, setError] = useState<string | null>(null);
   const [crisis, setCrisis] = useState(false);
   const [support, setSupport] = useState(false);
+  const [start, setStart] = useState<Start | null>(null);
+  const [picking, setPicking] = useState(false);
   const companion = useRef<Companion | null>(null);
   const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
 
@@ -67,6 +115,17 @@ export default function ReflectScreen() {
     setError(null);
     setCrisis(false);
     setSupport(false);
+    setStart(null);
+    setPicking(false);
+  }, []);
+
+  /** Starts a conversation from one of the three starting points. The
+     app asks the first question itself, so it is always concrete. */
+  const begin = useCallback((kind: StartKind, ctx: ReflectContext | null, question?: string) => {
+    const q = question ?? openingQuestion(kind, ctx);
+    setPicking(false);
+    setStart({ kind, question: q });
+    setTurns([{ role: "companion", text: q, fixed: true }]);
   }, []);
 
   // A lesson can hand over its context ("Reflect on This Lesson").
@@ -74,8 +133,11 @@ export default function ReflectScreen() {
     useCallback(() => {
       setAvailability(getAvailability());
       const pending = takePendingContext();
-      if (pending) restart(pending);
-    }, [restart])
+      if (pending) {
+        restart(pending);
+        begin("lesson", pending);
+      }
+    }, [restart, begin])
   );
 
   // Make the model session as soon as Reflections can be used, so the first
@@ -95,11 +157,13 @@ export default function ReflectScreen() {
     tap();
     setDraft("");
     setError(null);
+    const answeringOpener = Boolean(start) && !turns.some((t) => t.role === "person");
     setTurns((t) => [...t, { role: "person", text: message }]);
     setBusy(true);
     try {
       if (!companion.current) companion.current = new Companion(context);
-      const outcome = await companion.current.send(message);
+      const prompt = start && answeringOpener ? firstPrompt(start.kind, start.question, message) : message;
+      const outcome = await companion.current.send(message, prompt);
       if (outcome.kind === "crisis") {
         setCrisis(true);
         // The conversation does not continue beneath the support card.
@@ -125,7 +189,30 @@ export default function ReflectScreen() {
     .withInitialValues({ opacity: 0, transform: [{ translateY: 12 }] })
     .reduceMotion(ReduceMotion.System);
 
-  const prompts = context?.prompts.length ? context.prompts : GENERAL_PROMPTS;
+  async function chooseLesson(lessonId: string) {
+    tap();
+    setPicking(false);
+    let ctx: ReflectContext | null = null;
+    try {
+      const data = await getLesson(lessonId);
+      ctx = {
+        lessonId,
+        lessonTitle: data.lesson.title,
+        lessonSummary: data.lesson.summary,
+        prompts: lessonPrompts(data.lesson.blocks),
+      };
+    } catch {
+      setError("We could not open that lesson just now. You can still tell me about it in your own words.");
+    }
+    restart(ctx);
+    begin("lesson", ctx);
+  }
+
+  const showStarts = turns.length === 0 && !crisis;
+  const lessonQuestions =
+    start?.kind === "lesson" && context?.prompts.length && !turns.some((t) => t.role === "person")
+      ? context.prompts.filter((p) => p !== start.question).slice(0, 4)
+      : [];
 
   return (
     <KeyboardAvoidingView style={styles.fill} behavior={Platform.OS === "ios" ? "padding" : undefined}>
@@ -170,25 +257,46 @@ export default function ReflectScreen() {
           <NotAvailable availability={availability} onRetry={() => setAvailability(getAvailability())} />
         ) : (
           <>
-            {turns.length === 0 && !crisis && (
-              <View style={{ gap: 10 }}>
-                <Body>
-                  You can write about anything from the programme, or begin with one of these. There is no right
-                  answer, and no rush.
-                </Body>
-                {prompts.map((p) => (
+            {showStarts && !picking && (
+              <View style={{ gap: 12 }}>
+                <Card style={{ gap: 8 }}>
+                  <Text style={styles.cardTitle}>What Reflect Is For</Text>
+                  <Body>
+                    Reflect helps you think through your relationship and what you are learning on the programme. It
+                    asks one simple question at a time, to help you notice what you feel and what you need. It will
+                    not give advice or take sides, and it is not therapy.
+                  </Body>
+                </Card>
+                <Eyebrow style={{ marginTop: 8 }}>Where Would You Like to Start?</Eyebrow>
+                {STARTS.map(({ kind, icon: Icon, title, detail }) => (
                   <Pressable
-                    key={p}
+                    key={kind}
                     accessibilityRole="button"
-                    accessibilityHint="Starts a reflection with this prompt"
-                    onPress={() => void send(`I would like to reflect on this: ${p}`)}
-                    style={({ pressed }) => [styles.prompt, pressed && styles.promptPressed]}
+                    accessibilityLabel={title}
+                    accessibilityHint={detail}
+                    onPress={() => {
+                      tap();
+                      if (kind === "lesson" && !context) setPicking(true);
+                      else begin(kind, context);
+                    }}
+                    style={({ pressed }) => [styles.start, pressed && styles.promptPressed]}
                   >
-                    <Text style={styles.promptText}>{p}</Text>
-                    <ArrowRight size={18} color={colors.sageDark} strokeWidth={2} />
+                    <View style={styles.startIcon}>
+                      <Icon size={22} color={colors.sageDark} strokeWidth={2} />
+                    </View>
+                    <View style={{ flex: 1, gap: 2 }}>
+                      <Text style={styles.cardTitle}>{title}</Text>
+                      <Small>{detail}</Small>
+                    </View>
+                    <ChevronRight size={20} color={colors.sageDark} strokeWidth={2} />
                   </Pressable>
                 ))}
+                <Small>Or simply write below, in your own words.</Small>
               </View>
+            )}
+
+            {showStarts && picking && (
+              <LessonPicker onPick={(id) => void chooseLesson(id)} onAny={() => begin("lesson", null)} />
             )}
 
             {turns.map((turn, i) => (
@@ -199,6 +307,27 @@ export default function ReflectScreen() {
                 {turn.supportNote && <SupportNote onOpen={() => setSupport(true)} />}
               </Animated.View>
             ))}
+
+            {lessonQuestions.length > 0 && (
+              <View style={{ gap: 8 }}>
+                <Small>Or answer one of the lesson's own questions:</Small>
+                {lessonQuestions.map((p) => (
+                  <Pressable
+                    key={p}
+                    accessibilityRole="button"
+                    accessibilityHint="Asks this question instead"
+                    onPress={() => {
+                      tap();
+                      begin("lesson", context, p);
+                    }}
+                    style={({ pressed }) => [styles.prompt, pressed && styles.promptPressed]}
+                  >
+                    <Text style={styles.promptText}>{p}</Text>
+                    <ArrowRight size={18} color={colors.sageDark} strokeWidth={2} />
+                  </Pressable>
+                ))}
+              </View>
+            )}
 
             {busy && (
               <View style={styles.thinking} accessibilityLiveRegion="polite" accessibilityLabel="Reflecting">
@@ -278,6 +407,39 @@ export default function ReflectScreen() {
         </View>
       )}
     </KeyboardAvoidingView>
+  );
+}
+
+/* The member's lessons, to choose one to reflect on: the ones they have
+   started or finished, or else the next one on their path. */
+function LessonPicker({ onPick, onAny }: { onPick: (lessonId: string) => void; onAny: () => void }) {
+  const { home } = useSession();
+  const lessons = (home?.course?.modules ?? [])
+    .filter((m) => !m.locked)
+    .flatMap((m) => m.lessons.map((l) => ({ ...l, module: m.label })));
+  const started = lessons.filter((l) => l.status !== "not_started");
+  const next = lessons.find((l) => l.id === home?.course?.nextLessonId);
+  const shown = (started.length ? started : next ? [next] : []).slice(-8).reverse();
+
+  return (
+    <View style={{ gap: 10 }}>
+      <Eyebrow>Which Lesson?</Eyebrow>
+      {shown.map((l) => (
+        <Pressable
+          key={l.id}
+          accessibilityRole="button"
+          onPress={() => onPick(l.id)}
+          style={({ pressed }) => [styles.start, pressed && styles.promptPressed]}
+        >
+          <View style={{ flex: 1, gap: 2 }}>
+            <Small>{l.module}</Small>
+            <Text style={styles.cardTitle}>{l.title}</Text>
+          </View>
+          <ChevronRight size={20} color={colors.sageDark} strokeWidth={2} />
+        </Pressable>
+      ))}
+      <Button label="Another Part of the Programme" variant="quiet" arrow={false} onPress={onAny} />
+    </View>
   );
 }
 
@@ -372,6 +534,27 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: colors.greyLight,
     borderRadius: radius.card,
+  },
+  cardTitle: { fontFamily: fonts.bodyMedium, fontSize: 17, lineHeight: 23, color: colors.charcoal },
+  start: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 14,
+    minHeight: 64,
+    paddingVertical: 14,
+    paddingHorizontal: 16,
+    backgroundColor: colors.white,
+    borderWidth: 1,
+    borderColor: colors.greyLight,
+    borderRadius: radius.card,
+  },
+  startIcon: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: colors.sagePale,
+    alignItems: "center",
+    justifyContent: "center",
   },
   promptPressed: { borderColor: colors.sageLight, backgroundColor: colors.sagePale },
   promptText: { flex: 1, fontFamily: fonts.body, fontSize: 16, lineHeight: 23, color: colors.charcoal },
