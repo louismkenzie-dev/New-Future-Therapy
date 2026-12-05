@@ -1,13 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
-import { ArrowRight, ChevronRight, Clock } from "lucide-react";
+import { ChevronRight, Clock } from "lucide-react";
 import ModuleEmblem from "@/components/course/ModuleEmblem";
 import BottomSheet from "@/components/ui/BottomSheet";
 import ModuleOverview from "@/components/programme/ModuleOverview";
 import type { ModuleOverview as Overview } from "@/lib/content/courses";
-import { START_PATH } from "@/lib/billing/bundles";
+import { ModuleDetailsFooter } from "@/components/programme/ModuleDetails";
 
 /* The modules on a phone: a single path to follow with a thumb, rather
    than a stack of tall cards. Each stop opens a sheet with what the module
@@ -60,15 +59,7 @@ export default function ModulePath({ modules }: { modules: PathModule[] }) {
         onClose={() => setOpenId(null)}
         eyebrow={open?.label}
         title={open?.title ?? ""}
-        footer={
-          <Link
-            href={START_PATH}
-            className="w-full inline-flex items-center justify-center gap-2 min-h-[48px] font-body text-sm bg-sage-dark text-cream px-8 rounded-full"
-          >
-            Find Your Starting Point
-            <ArrowRight size={16} aria-hidden />
-          </Link>
-        }
+        footer={<ModuleDetailsFooter price={open?.price ?? ""} onNavigate={() => setOpenId(null)} />}
       >
         {open && (
           <div>
@@ -78,7 +69,6 @@ export default function ModulePath({ modules }: { modules: PathModule[] }) {
                 <Clock size={15} aria-hidden />
                 {open.meta}
               </span>
-              <span className="text-charcoal">{open.price}</span>
             </p>
             {open.overview && (
               <div className="mt-6 pt-6 border-t border-grey-light">

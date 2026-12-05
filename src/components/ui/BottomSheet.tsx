@@ -72,7 +72,7 @@ export default function BottomSheet({
             aria-modal="true"
             aria-labelledby={titleId}
             tabIndex={-1}
-            className="relative w-full md:max-w-xl max-h-[90dvh] flex flex-col bg-cream rounded-t-2xl md:rounded-2xl border border-grey-light shadow-xl outline-none"
+            className="relative w-full md:max-w-2xl max-h-[90dvh] md:max-h-[85dvh] flex flex-col bg-cream rounded-t-2xl md:rounded-2xl border border-grey-light shadow-xl outline-none"
             initial={reduce ? { opacity: 0 } : { y: "100%" }}
             animate={reduce ? { opacity: 1 } : { y: 0 }}
             exit={reduce ? { opacity: 0 } : { y: "100%" }}
