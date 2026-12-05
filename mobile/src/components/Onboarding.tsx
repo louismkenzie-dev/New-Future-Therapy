@@ -20,6 +20,7 @@ import Breathing from "@/components/Breathing";
 import { Leaf } from "@/components/Logo";
 import { Body, Button, Eyebrow, Heading } from "@/components/ui";
 import { tap } from "@/lib/haptics";
+import { intro } from "@/lib/intro";
 import { useSession } from "@/lib/session";
 import { colors, fonts, gutter, motion, radius, touch } from "@/theme";
 
@@ -51,7 +52,7 @@ function Chip({ icon: Icon, label, delay }: { icon: LucideIcon; label: string; d
 /* Step pictures. Each is a small scene drawn from the design system's own
    shapes: circles, the leaf, lucide icons. */
 
-function WelcomeArt() {
+export function WelcomeArt() {
   return (
     <Breathing size={248}>
       <Animated.View entering={fade(300)}>
@@ -61,7 +62,7 @@ function WelcomeArt() {
   );
 }
 
-function StepsArt() {
+export function StepsArt() {
   const stones: { icon: LucideIcon; label: string; shift: number }[] = [
     { icon: Play, label: "Watch", shift: -64 },
     { icon: BookOpen, label: "Read", shift: 48 },
@@ -81,7 +82,7 @@ function StepsArt() {
   );
 }
 
-function TogetherArt() {
+export function TogetherArt() {
   return (
     <View style={styles.venn}>
       <Animated.View entering={fade(200)} style={[styles.vennCircle, { left: 0, backgroundColor: "rgba(196,217,198,0.55)" }]}>
@@ -97,7 +98,7 @@ function TogetherArt() {
   );
 }
 
-function PaceArt() {
+export function PaceArt() {
   return (
     <View style={{ gap: 12, alignSelf: "stretch" }}>
       <Chip icon={Timer} label="Lessons of a few minutes each" delay={200} />
@@ -117,7 +118,7 @@ function AgreementArt() {
   );
 }
 
-interface Step {
+export interface Step {
   eyebrow: string;
   title: string;
   body: string;
@@ -126,9 +127,7 @@ interface Step {
 }
 
 export default function Onboarding() {
-  const insets = useSafeAreaInsets();
   const { home, signOut } = useSession();
-  const [step, setStep] = useState(0);
   const firstName = (home?.member.displayName ?? "").trim().split(/\s+/)[0];
 
   const steps: Step[] = [
@@ -169,6 +168,37 @@ export default function Onboarding() {
     },
   ];
 
+  return (
+    <StepPager
+      steps={intro.seen ? [steps[0], steps[steps.length - 1]] : steps}
+      actions={({ last, step, next }) =>
+        last ? (
+          <>
+            <Button
+              label="Read the Agreement"
+              onPress={() => router.push({ pathname: "/agreement", params: { from: "onboarding" } })}
+            />
+            <Button label="Sign Out" variant="quiet" arrow={false} onPress={() => void signOut()} />
+          </>
+        ) : (
+          <Button label={step === 0 ? "Begin" : "Continue"} onPress={next} />
+        )
+      }
+    />
+  );
+}
+
+/* The shared page-at-a-time frame: progress, back, skip, one step and the
+   actions under it. */
+export function StepPager({
+  steps,
+  actions,
+}: {
+  steps: Step[];
+  actions: (state: { last: boolean; step: number; next: () => void }) => ReactNode;
+}) {
+  const insets = useSafeAreaInsets();
+  const [step, setStep] = useState(0);
   const last = step === steps.length - 1;
   const current = steps[step];
   const Art = current.art;
@@ -241,17 +271,7 @@ export default function Onboarding() {
       </ScrollView>
 
       <View style={styles.actions}>
-        {last ? (
-          <>
-            <Button
-              label="Read the Agreement"
-              onPress={() => router.push({ pathname: "/agreement", params: { from: "onboarding" } })}
-            />
-            <Button label="Sign Out" variant="quiet" arrow={false} onPress={() => void signOut()} />
-          </>
-        ) : (
-          <Button label={step === 0 ? "Begin" : "Continue"} onPress={() => setStep(step + 1)} />
-        )}
+        {actions({ last, step, next: () => setStep(step + 1) })}
       </View>
     </View>
   );
