@@ -52,7 +52,8 @@ export const revalidate = 3600;
    else (and if a video is missing) the practice photographs are used.
    Set to false to always use the photographs. */
 const VIDEO_STILLS = true;
-const WELCOME_STILL_AT = 12;
+/* The very first frame, chosen by Louis: both looking at the camera. */
+const WELCOME_STILL_AT = 0;
 const LESSON_STILL_AT = 40;
 
 const PHOTOS = [
