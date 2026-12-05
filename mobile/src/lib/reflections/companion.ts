@@ -18,8 +18,8 @@ export type Outcome =
   | { kind: "reply"; text: string; fixed: boolean; tier: Tier }
   | { kind: "crisis" };
 
-const REPLY_TEMPERATURE = 0.6;
-const REPLY_TOKENS = 260;
+const REPLY_TEMPERATURE = 0.3;
+const REPLY_TOKENS = 180;
 
 let counter = 0;
 const newId = (prefix: string) => `${prefix}-${Date.now().toString(36)}-${(counter++).toString(36)}`;
@@ -61,7 +61,10 @@ export class Companion {
     return id;
   }
 
-  async send(message: string): Promise<Outcome> {
+  /** `prompt` is what the model receives, when it differs from what the
+     person wrote (the first answer after the app's opening question). The
+     safety checks always run on the person's own words. */
+  async send(message: string, prompt: string = message): Promise<Outcome> {
     // Layer 1: fixed phrases, before the model sees anything.
     let tier = screenMessage(message);
     if (tier === "immediate") return { kind: "crisis" };
@@ -72,7 +75,7 @@ export class Companion {
 
     // The companion's reply, with layer 3 on the way out.
     try {
-      const text = await this.reply(message);
+      const text = tidy(await this.reply(prompt));
       const checked = checkReply(text);
       this.lastPerson = message;
       return { kind: "reply", text: checked, fixed: checked !== text.trim(), tier };
@@ -106,6 +109,15 @@ export class Companion {
     this.sessionId = null;
     if (id) await Model.endSession(id);
   }
+}
+
+/** Drops a speaker label the model may copy from the examples, and joins
+   the sentences into one paragraph. */
+function tidy(text: string): string {
+  return text
+    .replace(/^\s*(reflect|you)\s*:\s*/i, "")
+    .replace(/\s*\n+\s*/g, " ")
+    .trim();
 }
 
 /** Friendly words for a model error. */
