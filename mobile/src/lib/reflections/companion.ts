@@ -25,15 +25,16 @@ let counter = 0;
 const newId = (prefix: string) => `${prefix}-${Date.now().toString(36)}-${(counter++).toString(36)}`;
 
 /** Layer 2 of the safety checks: the model as a one-word classifier, in a
-   fresh session each time. If Apple's guardrails refuse to even classify
-   the message, treat it as needing support. */
+   fresh session each time. Apple's guardrails often refuse ordinary talk
+   about sex and desire, which this programme covers (Sex and Intimacy), so
+   a refusal here is not treated as a sign of distress. */
 async function classify(message: string): Promise<Tier> {
   const id = newId("safety");
   try {
     await Model.startSession(id, SAFETY_INSTRUCTIONS);
     return parseClassifier(await Model.respond(id, message, 0, 4));
   } catch (error) {
-    return Model.errorCode(error) === "ERR_GUARDRAIL" ? "support" : "none";
+    return "none";
   } finally {
     void Model.endSession(id);
   }
@@ -69,9 +70,11 @@ export class Companion {
     let tier = screenMessage(message);
     if (tier === "immediate") return { kind: "crisis" };
 
-    // Layer 2: the on-device classifier.
-    tier = moreSerious(tier, await classify(message));
-    if (tier === "immediate") return { kind: "crisis" };
+    // Layer 2: the on-device classifier. The small model over-flags, so on
+    // its own it can only add the quiet support note, never the crisis card,
+    // and only when it says "immediate". The fixed phrases above decide the
+    // crisis card.
+    if ((await classify(message)) === "immediate") tier = moreSerious(tier, "support");
 
     // The companion's reply, with layer 3 on the way out.
     try {
@@ -81,7 +84,7 @@ export class Companion {
       return { kind: "reply", text: checked, fixed: checked !== text.trim(), tier };
     } catch (error) {
       if (Model.errorCode(error) === "ERR_GUARDRAIL") {
-        return { kind: "reply", text: GUARDRAIL_REPLY, fixed: true, tier: moreSerious(tier, "support") };
+        return { kind: "reply", text: GUARDRAIL_REPLY, fixed: true, tier };
       }
       throw error;
     }
