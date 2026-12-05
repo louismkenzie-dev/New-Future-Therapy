@@ -1,16 +1,17 @@
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { Tabs } from "expo-router/js-tabs";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { House, MessageCircleHeart, Route, UserRound, type LucideIcon } from "lucide-react-native";
+import { HeartHandshake, House, MessageCircleHeart, Route, UserRound, type LucideIcon } from "lucide-react-native";
 import Onboarding from "@/components/Onboarding";
 import { tap } from "@/lib/haptics";
 import { useSession } from "@/lib/session";
 import { colors, fonts, radius } from "@/theme";
 
-/* Four places, always one thumb-reach away. */
+/* Five places, always one thumb-reach away. */
 const TABS: Record<string, { label: string; icon: LucideIcon }> = {
   index: { label: "Home", icon: House },
   programme: { label: "Programme", icon: Route },
+  together: { label: "Together", icon: HeartHandshake },
   reflect: { label: "Reflect", icon: MessageCircleHeart },
   account: { label: "Account", icon: UserRound },
 };
@@ -67,6 +68,7 @@ export default function TabsLayout() {
     >
       <Tabs.Screen name="index" />
       <Tabs.Screen name="programme" />
+      <Tabs.Screen name="together" />
       <Tabs.Screen name="reflect" />
       <Tabs.Screen name="account" />
     </Tabs>
@@ -84,7 +86,7 @@ const styles = StyleSheet.create({
   },
   tab: { flex: 1, alignItems: "center", gap: 3, minHeight: 52 },
   pill: {
-    width: 60,
+    width: 56,
     height: 32,
     borderRadius: radius.pill,
     alignItems: "center",

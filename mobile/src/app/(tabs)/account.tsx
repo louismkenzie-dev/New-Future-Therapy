@@ -3,7 +3,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { router } from "expo-router";
 import * as WebBrowser from "expo-web-browser";
 import Constants from "expo-constants";
-import { ChevronRight, FileText, HeartHandshake, LifeBuoy, LogOut, ShieldCheck, UserRound, Users, type LucideIcon } from "lucide-react-native";
+import { Bell, ChevronRight, Download, FileText, HeartHandshake, LifeBuoy, LogOut, ShieldCheck, UserRound, Users, type LucideIcon } from "lucide-react-native";
 import Decor from "@/components/Decor";
 import { Body, Button, Card, Eyebrow, Heading, Small } from "@/components/ui";
 import { SITE_URL } from "@/lib/config";
@@ -53,6 +53,8 @@ export default function Account() {
         <Card style={{ padding: 0, overflow: "hidden" }}>
           <Row icon={UserRound} label="Your Details" onPress={() => router.push("/details")} />
           <Row icon={Users} label="Your Partner" onPress={() => router.push("/partner")} />
+          <Row icon={Bell} label="Reminders and Sharing" onPress={() => router.push("/reminders")} />
+          <Row icon={Download} label="Saved for Offline" onPress={() => router.push("/downloads")} />
           <Row icon={HeartHandshake} label="Participation Agreement" onPress={() => router.push("/agreement")} />
           <Row icon={LifeBuoy} label="Contact Us" onPress={() => open("/contact")} />
           <Row icon={ShieldCheck} label="Privacy Policy" onPress={() => open("/privacy-policy")} />

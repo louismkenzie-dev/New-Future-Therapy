@@ -7,10 +7,12 @@ import { ArrowLeft, MessageCircleHeart, X } from "lucide-react-native";
 import { Block, stepLabel } from "@/components/blocks/Blocks";
 import Decor from "@/components/Decor";
 import { Leaf } from "@/components/Logo";
+import SaveOffline from "@/components/SaveOffline";
 import { Loading } from "@/components/States";
 import { Body, Button, Card, Eyebrow, Heading, Small } from "@/components/ui";
 import { ApiError, friendlyError, getLesson, saveProgress, type AppLesson } from "@/lib/api";
 import { done, tap } from "@/lib/haptics";
+import { isDownloaded, queueCompletion, removeDownload, savedLesson, withSavedMedia } from "@/lib/offline";
 import { lessonPrompts, reflectOn } from "@/lib/reflections/handoff";
 import { useSession } from "@/lib/session";
 import { colors, gutter, motion, radius, touch } from "@/theme";
@@ -29,6 +31,7 @@ export default function LessonScreen() {
   const [error, setError] = useState<unknown>(null);
   const [step, setStep] = useState(0);
   const [saving, setSaving] = useState(false);
+  const [offline, setOffline] = useState(false);
   const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
 
   useEffect(() => {
@@ -36,9 +39,23 @@ export default function LessonScreen() {
     setData(null);
     setError(null);
     setStep(0);
+    setOffline(false);
     getLesson(id)
-      .then((lesson) => live && setData(lesson))
-      .catch((e) => live && setError(e));
+      .then((lesson) => live && setData(withSavedMedia(lesson)))
+      .catch(async (e) => {
+        // Access has ended: the saved copy goes too.
+        if (e instanceof ApiError && e.status === 403 && isDownloaded(id)) await removeDownload(id);
+        // No connection: open the copy saved for offline, if there is one.
+        if (e instanceof ApiError && e.code === "offline") {
+          const saved = await savedLesson(id);
+          if (saved && live) {
+            setOffline(true);
+            setData(saved);
+            return;
+          }
+        }
+        if (live) setError(e);
+      });
     return () => {
       live = false;
     };
@@ -84,11 +101,17 @@ export default function LessonScreen() {
     setSaving(true);
     try {
       if (!wasCompleted) {
-        await saveProgress({ courseId: data.courseId, lessonId: data.lesson.id, completed: true });
+        try {
+          await saveProgress({ courseId: data.courseId, lessonId: data.lesson.id, completed: true });
+        } catch (e) {
+          // Offline: remember it and send it once the phone is back online.
+          if (!(e instanceof ApiError && e.code === "offline")) throw e;
+          await queueCompletion(data.courseId, data.lesson.id);
+        }
         markCompleted(data.lesson.id);
         done();
       }
-      if (data.nextLessonId) router.replace(`/lesson/${data.nextLessonId}`);
+      if (data.nextLessonId && (!offline || isDownloaded(data.nextLessonId))) router.replace(`/lesson/${data.nextLessonId}`);
       else close();
     } catch (e) {
       setError(e);
@@ -135,7 +158,19 @@ export default function LessonScreen() {
               {data.module.label} · {data.module.title}
             </Eyebrow>
             <Heading size={38}>{data.lesson.title}</Heading>
-            <Small>About {data.lesson.minutes} minutes{wasCompleted ? " · Completed" : ""}</Small>
+            <Small>
+              About {data.lesson.minutes} minutes{wasCompleted ? " · Completed" : ""}
+              {offline ? " · Offline copy" : ""}
+            </Small>
+            {!offline && (
+              <SaveOffline
+                lessonId={data.lesson.id}
+                hasMedia={data.lesson.blocks.some((b) => (b.kind === "video" || b.kind === "audio") && b.streamUrl)}
+              />
+            )}
+            {offline && (
+              <Small>You are offline. Exercises open again once you are back online.</Small>
+            )}
           </Animated.View>
         )}
 

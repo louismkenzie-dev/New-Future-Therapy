@@ -1,7 +1,13 @@
 import { createContext, use, useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import type { Session } from "@supabase/supabase-js";
 import { ApiError, getHome, type AppHome } from "./api";
+import { clearCompanion } from "./companion";
+import { removeAllDownloads } from "./offline";
+import { unregisterPush } from "./push";
+import { clearReminders } from "./reminders";
+import { forgetTogether } from "./together";
 import { supabase } from "./supabase";
+import { clearWidget } from "./widget";
 
 /* Who is signed in, and their programme. One copy for the whole app, so
    Home, the path and the lesson player always agree on progress. */
@@ -82,6 +88,11 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const signOut = useCallback(async () => {
+    // Leave nothing of this member on the phone: nudges, reminders,
+    // downloaded lessons, the widget and the saved card words.
+    await Promise.allSettled([unregisterPush(), clearReminders(), removeAllDownloads(), clearWidget()]);
+    clearCompanion();
+    forgetTogether();
     await supabase.auth.signOut();
   }, []);
 

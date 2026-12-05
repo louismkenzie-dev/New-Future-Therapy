@@ -10,7 +10,7 @@ import {
   TextInput,
   View,
 } from "react-native";
-import { useFocusEffect } from "expo-router";
+import { router, useFocusEffect } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Animated, { Easing, FadeInDown, ReduceMotion } from "react-native-reanimated";
 import {
@@ -234,6 +234,13 @@ export default function ReflectScreen() {
               sent to us or anyone else.
             </Small>
           </View>
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => router.push("/calm")}
+            style={({ pressed }) => [styles.calmLink, pressed && { backgroundColor: colors.sagePale }]}
+          >
+            <Small style={{ color: colors.sageDark, fontFamily: fonts.bodyMedium }}>Feeling overwhelmed? Take a calmer moment</Small>
+          </Pressable>
         </View>
 
         {context && (
@@ -516,6 +523,7 @@ function NotAvailable({ availability, onRetry }: { availability: ModelAvailabili
 }
 
 const styles = StyleSheet.create({
+  calmLink: { minHeight: 44, justifyContent: "center", alignSelf: "flex-start", borderRadius: 999, paddingHorizontal: 4 },
   fill: { flex: 1, backgroundColor: colors.cream },
   header: { gap: 10, paddingBottom: 4 },
   privacy: { flexDirection: "row", gap: 8, alignItems: "flex-start" },

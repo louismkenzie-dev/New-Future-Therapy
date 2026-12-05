@@ -11,6 +11,7 @@ import {
   useFonts,
 } from "@expo-google-fonts/cormorant-garamond";
 import { DMSans_400Regular, DMSans_500Medium } from "@expo-google-fonts/dm-sans";
+import { useEngagement } from "@/lib/engagement";
 import { SessionProvider, useSession } from "@/lib/session";
 import { colors } from "@/theme";
 
@@ -29,6 +30,7 @@ export default function RootLayout() {
 
 function Screens() {
   const { session } = useSession();
+  useEngagement();
   const [fontsLoaded] = useFonts({
     CormorantGaramond_300Light,
     CormorantGaramond_300Light_Italic,
@@ -55,6 +57,12 @@ function Screens() {
         <Stack.Screen name="details" />
         <Stack.Screen name="partner" />
         <Stack.Screen name="ready" options={{ animation: "fade", gestureEnabled: false }} />
+        <Stack.Screen name="calm" options={{ animation: "fade" }} />
+        <Stack.Screen name="cards" options={{ animation: "slide_from_bottom" }} />
+        <Stack.Screen name="checkin" options={{ presentation: "modal" }} />
+        <Stack.Screen name="shared/[id]" />
+        <Stack.Screen name="reminders" />
+        <Stack.Screen name="downloads" />
       </Stack.Protected>
       <Stack.Protected guard={!signedIn}>
         <Stack.Screen name="welcome" options={{ animation: "fade" }} />
