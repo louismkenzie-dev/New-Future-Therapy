@@ -45,6 +45,54 @@
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 120
         }
+      ],
+      [
+        "expo-notifications",
+        {
+          "mode": "production",
+          "enableBackgroundRemoteNotifications": false
+        }
+      ],
+      [
+        "expo-widgets",
+        {
+          "widgets": [
+            {
+              "name": "NextStep",
+              "displayName": "Your Next Step",
+              "description": "Your next lesson, or a question to talk through together.",
+              "ios": {
+                "supportedFamilies": [
+                  "systemSmall",
+                  "systemMedium",
+                  "accessoryRectangular"
+                ],
+                "initialLayout": "./src/widgets/NextStep.tsx",
+                "configuration": {
+                  "title": "What to Show",
+                  "description": "Choose what the widget shows.",
+                  "parameters": {
+                    "show": {
+                      "title": "Show",
+                      "type": "enum",
+                      "values": [
+                        {
+                          "name": "Your next lesson",
+                          "value": "lesson"
+                        },
+                        {
+                          "name": "A conversation card",
+                          "value": "card"
+                        }
+                      ],
+                      "default": "lesson"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
       ]
     ],
     "experiments": {

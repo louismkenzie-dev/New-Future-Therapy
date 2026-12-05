@@ -3,6 +3,12 @@ import type {
   AppAccountRequest,
   AppAccountResult,
   AppAgreement,
+  AppCompanion,
+  AppDeviceRequest,
+  AppOfflineLesson,
+  AppTogether,
+  AppTogetherRequest,
+  AppTogetherResult,
   AppExerciseRequest,
   AppExerciseResult,
   AppHome,
@@ -25,6 +31,17 @@ export type {
   AppLessonStatus,
   AppLessonSummary,
   AppModule,
+  AppCalmState,
+  AppCardDeck,
+  AppCheckin,
+  AppCompanion,
+  AppConversationCard,
+  AppMilestone,
+  AppOfflineLesson,
+  AppReactionType,
+  AppSettings,
+  AppSharedItem,
+  AppTogether,
 } from "../../../src/lib/app/types";
 
 export class ApiError extends Error {
@@ -93,6 +110,19 @@ export const getAccount = () => request<AppAccount>("/api/app/account");
 
 export const sendAccount = (input: AppAccountRequest) =>
   request<AppAccountResult>("/api/app/account", { method: "POST", body: JSON.stringify(input) });
+
+export const getTogether = () => request<AppTogether>("/api/app/together");
+
+export const sendTogether = (input: AppTogetherRequest) =>
+  request<AppTogetherResult>("/api/app/together", { method: "POST", body: JSON.stringify(input) });
+
+export const getCompanion = () => request<AppCompanion>("/api/app/companion");
+
+export const sendDevice = (input: AppDeviceRequest) =>
+  request<{ ok: true }>("/api/app/devices", { method: "POST", body: JSON.stringify(input) });
+
+export const getOfflineLesson = (lessonId: string) =>
+  request<AppOfflineLesson>(`/api/app/lessons/${encodeURIComponent(lessonId)}/offline`);
 
 /** Asks for a password reset email. Works signed out. */
 export async function requestPasswordReset(email: string): Promise<string> {

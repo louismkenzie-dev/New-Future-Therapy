@@ -191,3 +191,153 @@ export interface AppAccountResult {
   inviteUrl?: string;
   account: AppAccount;
 }
+
+/* ---- Engagement: reminders, partner nudges, milestones, check-ins ---- */
+
+/** What a member wants to hear about, and what their partner may see. */
+export interface AppSettings {
+  nudgeShares: boolean;
+  nudgeMilestones: boolean;
+  nudgeResponses: boolean;
+  nudgePauses: boolean;
+  shareMilestones: boolean;
+  shareCheckins: boolean;
+}
+
+/** Sent to POST /api/app/devices. */
+export type AppDeviceRequest =
+  | { action: "register"; token: string; platform: "ios" | "android" }
+  | { action: "remove"; token: string };
+
+export type AppReactionType = "i_hear_you" | "thank_you" | "this_moved_me" | "lets_talk";
+
+/** Something a partner has shared, flattened to question and answer pairs. */
+export interface AppSharedItem {
+  responseId: string;
+  lessonId: string;
+  lessonTitle: string;
+  /** "Module 3 · Attachment". */
+  moduleTitle: string;
+  exerciseTitle: string;
+  items: { prompt: string; answer: string }[];
+  sharedAt: string | null;
+  /** This member's response to it, if they have sent one. */
+  reaction: { type: AppReactionType; reply: string | null } | null;
+}
+
+export interface AppMilestone {
+  id: string;
+  title: string;
+  detail: string;
+  /** When it was reached. */
+  at: string;
+  /** Whose milestone: this member, their partner, or both of them. */
+  who: "me" | "partner" | "both";
+}
+
+/** One day's check-in. 1..5 on each scale. */
+export interface AppCheckin {
+  date: string;
+  wellbeing: number;
+  connection: number;
+  shared: boolean;
+}
+
+/** Everything the Together tab shows. */
+export interface AppTogether {
+  partner: { name: string } | null;
+  /** Can this member invite a partner (Joint Couples)? */
+  canInvitePartner: boolean;
+  practice: {
+    /** Weeks (Monday to Sunday, UK time) in which either partner practised. */
+    weeks: number;
+    /** Has there been practice this week? */
+    thisWeek: boolean;
+    /** The Monday of the week practice began, or null. */
+    since: string | null;
+  };
+  milestones: AppMilestone[];
+  shared: AppSharedItem[];
+  checkins: {
+    mine: AppCheckin[];
+    /** Only the check-ins the partner chose to share. */
+    partner: AppCheckin[];
+  };
+  settings: AppSettings;
+}
+
+/** Sent to POST /api/app/together. */
+export type AppTogetherRequest =
+  | { action: "react"; responseId: string; reaction: AppReactionType; reply?: string }
+  /** Shared or not follows the member's shareCheckins setting. */
+  | { action: "checkin"; date: string; wellbeing: number; connection: number }
+  | { action: "pause" }
+  | { action: "settings"; settings: Partial<AppSettings> };
+
+export interface AppTogetherResult {
+  message: string;
+  together: AppTogether;
+}
+
+/* ---- Companion content: conversation cards and the calm-down tool ---- */
+
+export interface AppConversationCard {
+  id: string;
+  prompt: string;
+  /** "Module 4, Part 2: The Importance of Appreciation". */
+  source: string;
+  lessonId: string;
+}
+
+export interface AppCardDeck {
+  moduleId: string;
+  /** "Module 4". */
+  label: string;
+  title: string;
+  /** Sensitive decks are never shown in the home-screen widget. */
+  private: boolean;
+  cards: AppConversationCard[];
+}
+
+export interface AppCalmState {
+  id: "ventral" | "sympathetic" | "dorsal";
+  title: string;
+  body: string;
+  /** What may help in this state. */
+  helps: string[];
+}
+
+export interface AppCompanion {
+  cards: {
+    intro: string;
+    howTo: string[];
+    decks: AppCardDeck[];
+  };
+  calm: {
+    pause: { title: string; body: string; source: string };
+    ladder: { question: string; states: AppCalmState[]; source: string };
+    breathing: { title: string; steps: string[]; inSeconds: number; outSeconds: number; breaths: number; gentler: string; source: string };
+    notice: { title: string; intro: string; items: { title: string; body: string }[]; source: string };
+    returning: { title: string; body: string; source: string };
+    support: string;
+  };
+  /** The member's own Regulation and Reconnection Plan, if they saved one. */
+  plan: {
+    lessonId: string;
+    title: string;
+    /** One section per state, as the worksheet groups them. */
+    sections: { title: string; items: { label: string; answer: string }[] }[];
+  } | null;
+}
+
+/** GET /api/app/lessons/[lessonId]/offline */
+export interface AppOfflineLesson {
+  /** Each video block, by its position in the lesson's blocks. */
+  videos: {
+    blockIndex: number;
+    status: "ready" | "preparing" | "unavailable";
+    /** A signed MP4 address, good for a few hours. */
+    url: string | null;
+    bytes: number | null;
+  }[];
+}

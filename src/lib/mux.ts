@@ -152,3 +152,54 @@ export async function getTranscriptCues(
   });
   return cues;
 }
+
+export interface OfflineFile {
+  status: "ready" | "preparing" | "unavailable";
+  /** Signed MP4 (or M4A for audio) address, good for six hours. */
+  url: string | null;
+  bytes: number | null;
+}
+
+/** A downloadable copy of a signed video (720p MP4) or audio practice
+   (M4A), for watching offline in the app. Mux makes the copy the first
+   time anyone asks for it, so the first request returns "preparing" and
+   the app tries again shortly. A 720p copy is skipped by Mux when the
+   video is smaller than 720p; the "highest" copy is asked for instead. */
+export async function getOfflineFile(playbackId: string, audioOnly: boolean): Promise<OfflineFile> {
+  const none: OfflineFile = { status: "unavailable", url: null, bytes: null };
+  if (!playbackId || !signingConfigured() || !process.env.MUX_TOKEN_ID) return none;
+  try {
+    const client = mux();
+    const playback = await client.video.playbackIds.retrieve(playbackId);
+    if (playback.object.type !== "asset") return none;
+    const assetId = playback.object.id;
+    const asset = await client.video.assets.retrieve(assetId);
+    const files = asset.static_renditions?.files ?? [];
+
+    const wanted = audioOnly ? ["audio-only"] : ["720p", "highest"];
+    for (const resolution of wanted) {
+      const file = files.find((f) => f.resolution === resolution);
+      if (file?.status === "ready" && file.name) {
+        const token = await client.jwt.signPlaybackId(playbackId, { type: "video", expiration: "6h" });
+        return {
+          status: "ready",
+          url: `https://stream.mux.com/${playbackId}/${file.name}?token=${token}`,
+          bytes: file.filesize ? Number(file.filesize) : null,
+        };
+      }
+      if (file?.status === "preparing") return { status: "preparing", url: null, bytes: null };
+      if (!file) {
+        await client.video.assets.createStaticRendition(assetId, {
+          resolution: resolution as "720p" | "highest" | "audio-only",
+          passthrough: "app-offline",
+        });
+        return { status: "preparing", url: null, bytes: null };
+      }
+      // skipped or errored: try the next resolution.
+    }
+    return none;
+  } catch (error) {
+    console.error("Mux offline copy failed:", error);
+    return none;
+  }
+}

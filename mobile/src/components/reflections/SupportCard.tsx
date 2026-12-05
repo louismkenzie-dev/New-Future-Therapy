@@ -40,14 +40,25 @@ const CONTACTS: { icon: LucideIcon; name: string; detail: string; url: string; l
   },
 ];
 
-export function SupportCard({ onClose, urgent }: { onClose: () => void; urgent?: boolean }) {
+export function SupportCard({
+  onClose,
+  urgent,
+  from = "reflections",
+}: {
+  onClose: () => void;
+  urgent?: boolean;
+  /** Where it is opened: Reflections, or the calm-down tool. */
+  from?: "reflections" | "calm";
+}) {
   return (
     <Card style={styles.card}>
       <Heading size={28}>{urgent ? "Support From a Person" : "Support Is Available"}</Heading>
       <Body>
         {urgent
           ? "Thank you for telling me. Reflections cannot help in an emergency and cannot assess risk. Support from a person is the right next step, and you deserve that support now."
-          : "Reflections is a companion to the course, not emergency support. If you need to talk to someone, these services are free and confidential."}
+          : from === "calm"
+            ? "This app is a companion to the course, not emergency support. If you need to talk to someone, these services are free and confidential."
+            : "Reflections is a companion to the course, not emergency support. If you need to talk to someone, these services are free and confidential."}
       </Body>
       <View style={{ gap: 8 }}>
         {CONTACTS.map(({ icon: Icon, name, detail, url, label }) => (

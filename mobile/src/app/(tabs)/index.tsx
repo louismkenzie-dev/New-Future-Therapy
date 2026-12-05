@@ -1,15 +1,16 @@
-import { useCallback } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from "react-native";
 import { useFocusEffect, useRouter } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Image } from "expo-image";
-import { Check, Clock, Lock } from "lucide-react-native";
+import { Bell, Check, Clock, Lock, Wind } from "lucide-react-native";
 import Decor from "@/components/Decor";
 import Logo from "@/components/Logo";
 import ProgressRing from "@/components/ProgressRing";
 import { useProgrammeGate } from "@/components/States";
 import { Body, Button, Card, Dash, Eyebrow, Heading, ProgressBar, Reveal, Small } from "@/components/ui";
 import { tap } from "@/lib/haptics";
+import { loadReminders, saveReminders, supported as remindersSupported } from "@/lib/reminders";
 import { useSession } from "@/lib/session";
 import { cardShadow, colors, fonts, gutter, heroShadow, radius } from "@/theme";
 
@@ -18,6 +19,19 @@ export default function Home() {
   const router = useRouter();
   const { home, loadingHome, refreshHome } = useSession();
   const gate = useProgrammeGate();
+  const [offerReminders, setOfferReminders] = useState(false);
+  const completed = home?.course?.completedLessons ?? 0;
+
+  // After the first lesson, offer gentle reminders once.
+  useEffect(() => {
+    if (!remindersSupported || completed < 1) return;
+    void loadReminders().then((r) => setOfferReminders(!r.offered && !r.weekly.on && !r.evening.on));
+  }, [completed]);
+
+  async function dismissOffer() {
+    setOfferReminders(false);
+    await saveReminders({ ...(await loadReminders()), offered: true });
+  }
 
   // Progress may have changed on the website or in a lesson.
   useFocusEffect(
@@ -110,6 +124,43 @@ export default function Home() {
             <Small>Every step counts, however small.</Small>
           </View>
         </Card>
+      </Reveal>
+
+      {offerReminders && (
+        <Reveal delay={260} style={{ paddingHorizontal: gutter, marginTop: 16 }}>
+          <Card tinted style={{ gap: 12 }}>
+            <Bell size={24} color={colors.sageDark} strokeWidth={2} />
+            <Heading size={26}>Would a Gentle Reminder Help?</Heading>
+            <Body>
+              A weekly nudge towards your next lesson, and an evening check-in if you would like one. You choose
+              the day and time, and you can turn them off at any time.
+            </Body>
+            <Button label="Choose Reminders" onPress={() => {
+              void dismissOffer();
+              router.push("/reminders");
+            }} />
+            <Button label="Not Now" variant="quiet" arrow={false} onPress={() => void dismissOffer()} />
+          </Card>
+        </Reveal>
+      )}
+
+      {/* A calmer moment, always one tap away */}
+      <Reveal delay={280} style={{ paddingHorizontal: gutter, marginTop: 16 }}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="A calmer moment. Pause, breathe and find your way back."
+          onPress={() => {
+            tap();
+            router.push("/calm");
+          }}
+          style={({ pressed }) => [styles.calm, pressed && { backgroundColor: colors.charcoal }]}
+        >
+          <Wind size={24} color={colors.sageLight} strokeWidth={2} />
+          <View style={{ flex: 1, gap: 2 }}>
+            <Text style={styles.calmTitle}>A Calmer Moment</Text>
+            <Small style={{ color: colors.sagePale }}>Pause, breathe and find your way back.</Small>
+          </View>
+        </Pressable>
       </Reveal>
 
       {/* Modules, side by side */}
@@ -211,5 +262,15 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
+  calm: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 14,
+    padding: 18,
+    minHeight: 72,
+    borderRadius: radius.card,
+    backgroundColor: colors.sageDark,
+  },
+  calmTitle: { fontFamily: fonts.bodyMedium, fontSize: 17, color: colors.cream },
   foot: { textAlign: "center", marginTop: 36, fontFamily: fonts.headingItalic, fontSize: 20, lineHeight: 26, color: colors.sageDark },
 });

@@ -13,6 +13,7 @@ import { getReactionsForResponses } from "@/lib/dal/reactions";
 import { getBookmarkedResponseIds } from "@/lib/dal/learningPath";
 import { moduleLabel } from "@/lib/content/courses";
 import { findExerciseLive, getLessonLive } from "@/lib/content/courses/live";
+import { flattenSharedAnswers } from "@/lib/content/courses/sharedAnswers";
 
 export const dynamic = "force-dynamic";
 
@@ -88,48 +89,9 @@ export default async function SharedWithYouPage() {
     );
     if (!lessonEntry || !block) continue;
 
-    /* Both shareable kinds flatten to prompt/answer pairs for the card. */
-    let prompts: string[];
-    let answers: string[];
-    if (block.kind === "sharedJournal") {
-      prompts = block.prompts;
-      answers = response.data.answers ?? [];
-    } else if (block.kind === "worksheet") {
-      prompts = [];
-      answers = [];
-      const texts = response.data.texts ?? {};
-      const choices = response.data.choices ?? {};
-      const allFields = [
-        ...block.fields.map((f) => ({ id: f.id, label: f.label })),
-        ...(block.coupleSection?.fields ?? []),
-      ];
-      for (const field of allFields) {
-        const value = texts[field.id] ?? choices[field.id]?.join(", ");
-        if (value) {
-          prompts.push(field.label);
-          answers.push(value);
-        }
-      }
-      if (prompts.length === 0) continue;
-    } else if (block.kind === "pairedReflection") {
-      prompts = [];
-      answers = [];
-      const texts = response.data.texts ?? {};
-      const scales = response.data.scales ?? {};
-      for (const question of block.individual.questions) {
-        const scale =
-          scales[question.id] !== undefined ? `${scales[question.id]} out of 10` : "";
-        const text = texts[question.id] ?? "";
-        const value = [scale, text].filter(Boolean).join(" — ");
-        if (value) {
-          prompts.push(question.label);
-          answers.push(value);
-        }
-      }
-      if (prompts.length === 0) continue;
-    } else {
-      continue;
-    }
+    const flat = flattenSharedAnswers(block, response.data);
+    if (!flat) continue;
+    const { prompts, answers } = flat;
 
     const own = (reactions.get(response.id) ?? []).find(
       (r) => r.reactorId === user.id
