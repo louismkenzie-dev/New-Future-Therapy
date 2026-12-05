@@ -1,10 +1,12 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { after } from "next/server";
 import { redirect } from "next/navigation";
 import { createServerSupabase } from "@/lib/supabase/server";
 import { getUser } from "@/lib/auth/session";
 import { getLessonLive } from "@/lib/content/courses/live";
+import { nudgeIfModuleFinished } from "@/lib/app/push";
 
 /* Lesson progress writes go through the RLS-enforced client — a member can
    only ever touch their own rows. Signed-out viewers of preview lessons are
@@ -49,6 +51,7 @@ export async function setLessonComplete(formData: FormData): Promise<void> {
     },
     { onConflict: "user_id,course_id,lesson_id" }
   );
+  if (completed) after(() => nudgeIfModuleFinished(user.id, courseId, lessonId));
 
   revalidatePath("/learn");
   revalidatePath(`/learn/${courseId}`);
@@ -73,6 +76,7 @@ export async function markLessonCompleteFromPlayer(
     },
     { onConflict: "user_id,course_id,lesson_id" }
   );
+  after(() => nudgeIfModuleFinished(user.id, courseId, lessonId));
 
   revalidatePath("/learn");
   revalidatePath(`/learn/${courseId}`);
@@ -100,6 +104,7 @@ export async function completeAndContinue(formData: FormData): Promise<void> {
       },
       { onConflict: "user_id,course_id,lesson_id" }
     );
+    after(() => nudgeIfModuleFinished(user.id, courseId, lessonId));
     revalidatePath("/learn");
     revalidatePath(`/learn/${courseId}`);
     revalidatePath(`/learn/${courseId}/${lessonId}`);

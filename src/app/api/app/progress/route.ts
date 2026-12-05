@@ -1,6 +1,8 @@
+import { after } from "next/server";
 import { getLessonLive } from "@/lib/content/courses/live";
 import { canOpenModule } from "@/lib/dal/entitlement";
 import { getAppAccess, getAppMember, json, UNAUTHORISED } from "@/lib/app/auth";
+import { nudgeIfModuleFinished } from "@/lib/app/push";
 
 export const dynamic = "force-dynamic";
 
@@ -48,5 +50,6 @@ export async function POST(request: Request) {
     console.error("App progress save failed:", error);
     return json({ error: "save-failed" }, 500);
   }
+  if (input.completed === true) after(() => nudgeIfModuleFinished(member.id, courseId, lessonId));
   return json({ ok: true });
 }

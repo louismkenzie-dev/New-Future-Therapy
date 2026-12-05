@@ -1,6 +1,8 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { after } from "next/server";
+import { nudgeShared } from "@/lib/app/push";
 import { MAX, clean } from "@/lib/limits";
 import { createServerSupabase } from "@/lib/supabase/server";
 import { requireUser } from "@/lib/auth/session";
@@ -336,7 +338,7 @@ export async function toggleResponseShare(formData: FormData): Promise<void> {
   if (!responseId) return;
 
   const supabase = await createServerSupabase();
-  await supabase
+  const { data: updated } = await supabase
     .from("exercise_responses")
     .update({
       is_shared: share,
@@ -344,7 +346,14 @@ export async function toggleResponseShare(formData: FormData): Promise<void> {
     })
     .eq("id", responseId)
     .eq("user_id", user.id)
-    .in("exercise_kind", ["shared_journal", "worksheet", "paired_reflection"]);
+    .in("exercise_kind", ["shared_journal", "worksheet", "paired_reflection"])
+    .select("course_id, lesson_id, exercise_id");
+
+  // Let the partner's phone know, if they have the app.
+  const row = updated?.[0];
+  if (share && row) {
+    after(() => nudgeShared(user.id, row.course_id as string, row.lesson_id as string, row.exercise_id as string));
+  }
 
   revalidatePath(`/learn/${courseId}/${lessonId}`);
   revalidatePath("/learn/shared");

@@ -1,8 +1,10 @@
+import { after } from "next/server";
 import { findExerciseLive, getLessonLive } from "@/lib/content/courses/live";
 import { canOpenModule } from "@/lib/dal/entitlement";
 import { runAsMember } from "@/lib/supabase/server";
 import { getAppAccess, getAppMember, json, UNAUTHORISED } from "@/lib/app/auth";
 import { loadExerciseState, saveExercise } from "@/lib/app/exercises";
+import { nudgeShared } from "@/lib/app/push";
 import type { AppExerciseRequest, AppExerciseResult } from "@/lib/app/types";
 
 export const dynamic = "force-dynamic";
@@ -54,6 +56,7 @@ export async function POST(request: Request) {
           .select("id");
         if (error) throw error;
         if (!rows?.length) return json({ error: "nothing-to-share", message: "Save your answers before sharing them." }, 400);
+        if (share) after(() => nudgeShared(member.id, courseId, lessonId, exerciseId));
         message = share ? "Shared with your partner." : "No longer shared. This is private to you again.";
       } else if (input.action === "save") {
         const part = input.part === "together" ? "together" : input.part === "individual" ? "individual" : undefined;

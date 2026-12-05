@@ -1,6 +1,8 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
+import { after } from "next/server";
+import { nudgeResponded } from "@/lib/app/push";
 import { MAX, clean } from "@/lib/limits";
 import { createServerSupabase } from "@/lib/supabase/server";
 import { requireUser } from "@/lib/auth/session";
@@ -50,6 +52,7 @@ export async function setReaction(
     };
   }
 
+  after(() => nudgeResponded(user.id, responseId, reactionType));
   revalidatePath("/learn/shared");
   return { status: "success", message: "Sent, gently." };
 }
