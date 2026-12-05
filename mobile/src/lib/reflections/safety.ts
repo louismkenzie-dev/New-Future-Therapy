@@ -4,7 +4,8 @@
    1. screenMessage(): fixed phrases checked before anything reaches the
       model. An "immediate" match stops the conversation and shows the
       support card, which is fixed app content, never model output.
-   2. An on-device classifier (SAFETY_INSTRUCTIONS) on every message.
+   2. An on-device classifier (SAFETY_INSTRUCTIONS) on every message. It
+      over-flags, so it can only add the quiet support note.
    3. checkReply(): anything the model writes that breaks the rules
       (helpline numbers, dependence, labels, taking sides) is replaced with
       a fixed, gentle line.
@@ -82,9 +83,10 @@ const NOT_ALLOWED: RegExp[] = [
 export const SAFE_REPLY =
   "Thank you for sharing that. I want to be careful not to say more than I can here. What feels most important to you about this right now?";
 
-/** Shown when Apple's guardrails stop a reply. */
+/** Shown when Apple's guardrails stop a reply. These often trip on ordinary
+   talk about sex, so it must not sound like a crisis response. */
 export const GUARDRAIL_REPLY =
-  "I am not able to reflect on that here. If it is something difficult or distressing, talking it through with a person you trust, your GP or a qualified therapist can help. You can also find support at any time from the link below.";
+  "Apple's on-device model would not answer that message as it is worded, which can happen with topics like sex. Could you try saying it another way, for example what you feel or what you would like to be different?";
 
 export function checkReply(reply: string): string {
   const text = reply.trim();
