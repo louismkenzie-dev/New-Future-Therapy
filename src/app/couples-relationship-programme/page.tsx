@@ -17,7 +17,7 @@ import LessonMarquee from "@/components/programme/LessonMarquee";
 import YourPathCard from "@/components/programme/YourPathCard";
 import ModulePath from "@/components/programme/ModulePath";
 import StickyStart from "@/components/programme/StickyStart";
-import { ModuleOverviewToggle } from "@/components/programme/ModuleOverview";
+import ModuleDetails from "@/components/programme/ModuleDetails";
 import { courses, countLessons, moduleLabel } from "@/lib/content/courses";
 import { loadCourse } from "@/lib/content/courses/live";
 import { formatMinutes, totalTime } from "@/lib/content/courses/timing";
@@ -52,7 +52,8 @@ export const revalidate = 3600;
    else (and if a video is missing) the practice photographs are used.
    Set to false to always use the photographs. */
 const VIDEO_STILLS = true;
-const WELCOME_STILL_AT = 12;
+/* The very first frame, chosen by Louis: both looking at the camera. */
+const WELCOME_STILL_AT = 0;
 const LESSON_STILL_AT = 40;
 
 const PHOTOS = [
@@ -353,7 +354,16 @@ export default async function CouplesProgrammePage() {
                       On its own: {formatPence(price.pence)}
                       {price.example ? " (example price)" : ""}
                     </p>
-                    {m.overview && <ModuleOverviewToggle overview={m.overview} />}
+                    {m.overview && (
+                      <ModuleDetails
+                        label={moduleLabel(m)}
+                        title={m.title}
+                        tagline={m.overview.tagline ?? m.lede}
+                        meta={`${m.lessons.length} ${m.lessons.length === 1 ? "lesson" : "lessons"} · about ${formatMinutes(t.totalMinutes)}`}
+                        price={`On its own: ${formatPence(price.pence)}${price.example ? " (example price)" : ""}`}
+                        overview={m.overview}
+                      />
+                    )}
                   </article>
                 </StaggerItem>
               );

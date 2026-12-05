@@ -1,4 +1,4 @@
-import { Check, ChevronDown } from "lucide-react";
+import { Check } from "lucide-react";
 import type { ModuleOverview as Overview } from "@/lib/content/courses";
 
 /* A module's overview in Esther's words: who would benefit, what you will
@@ -46,21 +46,5 @@ export default function ModuleOverview({ overview }: { overview: Overview }) {
         <p className="font-body text-sm text-muted leading-relaxed mt-4">{overview.standaloneNote}</p>
       )}
     </div>
-  );
-}
-
-/** The overview folded away behind a "See What This Module Offers" toggle,
-   for module cards. */
-export function ModuleOverviewToggle({ overview }: { overview: Overview }) {
-  return (
-    <details className="group mt-5 rounded-xl border border-sage-light/50 bg-sage-pale">
-      <summary className="flex items-center justify-between gap-3 cursor-pointer list-none min-h-[44px] px-5 py-3 font-body text-sm text-sage-dark">
-        See What This Module Offers
-        <ChevronDown size={16} aria-hidden className="transition-transform duration-300 group-open:rotate-180" />
-      </summary>
-      <div className="px-5 pb-6 pt-1">
-        <ModuleOverview overview={overview} />
-      </div>
-    </details>
   );
 }
