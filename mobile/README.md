@@ -107,3 +107,27 @@ encrypted transcripts.
 
 Written reflections, worksheets, paired reflections, check-ins and
 downloads open the same lesson on the website inside the app.
+
+## Engagement features (December 2026)
+
+- **Reminders** (`src/lib/reminders.ts`): local notifications on the
+  phone, a weekly nudge towards the next lesson and an optional evening
+  check-in. Chosen in Account > Reminders and Sharing.
+- **Partner nudges**: push notifications sent by the website
+  (`src/lib/app/push.ts` in the repository root) through Expo's push
+  service when a partner shares, finishes a module, responds, or asks for
+  a pause. The phone registers its token at `/api/app/devices`
+  (`src/lib/push.ts`). Notifications never contain anything anyone wrote.
+  The build needs an Apple push key on EAS (`eas credentials`).
+- **Together tab** (`/api/app/together`): weeks of practice (never a
+  streak to lose), milestones, check-ins over time, and what a partner has
+  shared, with the website's four gentle responses.
+- **Conversation cards and the calm-down tool** (`/api/app/companion`):
+  the words live in `src/lib/content/app/companion.ts` in the repository
+  root, so they change without a new app build.
+- **Offline lessons** (`src/lib/offline.ts`, `/api/app/lessons/[id]/offline`):
+  720p MP4 copies made by Mux on first request, saved inside the app,
+  removed on sign-out or when access ends.
+- **Widget** (`src/widgets/NextStep.tsx`, `expo-widgets`): the next
+  lesson or a conversation card (never from Sex and Intimacy). The widget
+  body runs in its own small runtime: no hooks, no outside variables.
