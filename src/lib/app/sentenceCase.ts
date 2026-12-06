@@ -69,12 +69,12 @@ export function toSentenceCase(text: string): string {
   let startOfClause = true;
   let keepNext = false;
   const lowerWord = (w: string) => w.split("-").map((part) => part.charAt(0).toLowerCase() + part.slice(1)).join("-");
-  const out = working.replace(/(\u0000\d+\u0000)|([A-Za-z][A-Za-z'’-]*(?:–[A-Za-z][A-Za-z'’-]*)?)|([:?!.·]| [—–] )/g, (match, token, word, stop, offset: number) => {
+  const out = working.replace(/(\u0000\d+\u0000)|([A-Za-z][A-Za-z'’-]*(?:–[A-Za-z][A-Za-z'’-]*)?)|([:?!.·]| [—–] )/g, (match: string, token: string | undefined, word: string | undefined, stop: string | undefined, offset: number): string => {
     if (token) {
       startOfClause = false;
       return token;
     }
-    if (stop) {
+    if (stop || !word) {
       startOfClause = true;
       return match;
     }
@@ -85,7 +85,7 @@ export function toSentenceCase(text: string): string {
     if (startOfClause) {
       startOfClause = false;
       keepNext = spelled;
-      return word.split(/(?=[-–])/).map((part, i) => (i === 0 ? part : part.charAt(0) + lowerWord(part.slice(1)))).join("");
+      return word.split(/(?=[-–])/).map((part: string, i: number) => (i === 0 ? part : part.charAt(0) + lowerWord(part.slice(1)))).join("");
     }
     if (keepNext) {
       keepNext = false;
