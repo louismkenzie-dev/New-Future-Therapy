@@ -1,5 +1,6 @@
 import type { LessonBlock } from "../content/courses/types";
 import type { AgreementSection } from "../content/participationAgreement";
+import type { IdentityAnswers, IdentityOption } from "../identity";
 
 /* The shapes the iOS app receives from /api/app/*. The app imports these
    types directly (mobile/src/lib/api.ts), so the two cannot drift apart.
@@ -166,6 +167,26 @@ export interface AppExerciseResult {
 export interface AppAccount {
   displayName: string;
   pronouns: string;
+  /** Gender and sexual orientation, optional and private to the member.
+     Null until the database table exists (the app hides the section). */
+  identity: {
+    answers: IdentityAnswers;
+    consentedAt: string | null;
+  } | null;
+  /** The pick-lists and wording, from src/lib/identity.ts, so the app and
+     website always offer the same choices. */
+  choices: {
+    pronouns: IdentityOption[];
+    gender: IdentityOption[];
+    orientation: IdentityOption[];
+    selfDescribe: { value: string; label: string };
+    preferNot: { value: string; label: string };
+    consentText: string;
+    privacyNote: string;
+  };
+  /** What Reflections may know about how they describe themselves, in
+     plain sentences, or null. Built only from what they chose to share. */
+  reflectionsNote: string | null;
   email: string;
   /** What the member has, in words. Never a price. */
   plan: string;
@@ -180,6 +201,8 @@ export interface AppAccount {
 /** Sent to POST /api/app/account. */
 export type AppAccountRequest =
   | { action: "profile"; name: string; pronouns: string }
+  | ({ action: "identity"; consent: boolean } & IdentityAnswers)
+  | { action: "identity-remove" }
   | { action: "password"; password: string }
   | { action: "invite" }
   | { action: "accept"; token: string }

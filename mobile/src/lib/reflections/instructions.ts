@@ -74,12 +74,17 @@ Reflect: So it is not new, it is something that keeps coming back for you. When 
 Person: The lesson said we each have a stress response. I think mine is shutting down.
 Reflect: So when things get tense, you tend to go quiet or switch off. What usually happens just before you shut down, and how does your partner tend to react?`;
 
-export function companionInstructions(context: ReflectContext | null): string {
-  if (!context) return COMPANION;
+/** `about` is what the member chose to share on their account (pronouns,
+   gender, sexual orientation), as plain sentences from the website
+   (AppAccount.reflectionsNote). It was already on their account, so using
+   it here sends nothing new anywhere. */
+export function companionInstructions(context: ReflectContext | null, about?: string | null): string {
+  const base = about ? `${COMPANION}\n\nAbout the person you are talking with: ${about}` : COMPANION;
+  if (!context) return base;
   const prompts = context.prompts.length
     ? `\nQuestions from this lesson you can draw on:\n${context.prompts.map((p) => `- ${p}`).join("\n")}`
     : "";
-  return `${COMPANION}
+  return `${base}
 
 This conversation is about the lesson "${context.lessonTitle}". What it covers: ${context.lessonSummary}${prompts}
 Link your questions to this lesson and to their own relationship.`;

@@ -6,6 +6,9 @@ import MemberNav from "@/components/course/MemberNav";
 import AppShell from "@/components/course/AppShell";
 import ProfileForm from "@/components/account/ProfileForm";
 import PartnerCard from "@/components/account/PartnerCard";
+import IdentityForm from "@/components/account/IdentityForm";
+import { getIdentity } from "@/lib/dal/identity";
+import { createServerSupabase } from "@/lib/supabase/server";
 import { requireUser } from "@/lib/auth/session";
 import { getEntitlement } from "@/lib/dal/entitlement";
 import { getCoupleState } from "@/lib/dal/couples";
@@ -36,9 +39,10 @@ function planLabel(
 
 export default async function AccountPage() {
   const user = await requireUser("/account");
-  const [entitlement, couple] = await Promise.all([
+  const [entitlement, couple, identity] = await Promise.all([
     getEntitlement(user.id, user.profile.complimentaryAccess),
     getCoupleState(user.id),
+    createServerSupabase().then((supabase) => getIdentity(supabase, user.id)),
   ]);
 
   return (
@@ -53,18 +57,35 @@ export default async function AccountPage() {
 
       <section className="py-24 px-6 bg-cream">
         <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
-          <div className="bg-white rounded-2xl border border-grey-light shadow-sm p-8">
-            <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em] mb-3">
-              Your Details
-            </p>
-            <h2 className="font-heading text-2xl font-light text-charcoal mb-6">
-              Who You Are
-            </h2>
-            <ProfileForm
-              defaultName={user.profile.displayName}
-              defaultPronouns={user.profile.pronouns ?? ""}
-              email={user.email}
-            />
+          <div className="space-y-8">
+            <div className="bg-white rounded-2xl border border-grey-light shadow-sm p-8">
+              <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em] mb-3">
+                Your Details
+              </p>
+              <h2 className="font-heading text-2xl font-light text-charcoal mb-6">
+                Who You Are
+              </h2>
+              <ProfileForm
+                defaultName={user.profile.displayName}
+                defaultPronouns={user.profile.pronouns ?? ""}
+                email={user.email}
+              />
+            </div>
+
+            {identity.available && (
+              <div className="bg-white rounded-2xl border border-grey-light shadow-sm p-8">
+                <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em] mb-3">
+                  About You
+                </p>
+                <h2 className="font-heading text-2xl font-light text-charcoal mb-6">
+                  Gender and Orientation
+                </h2>
+                <IdentityForm
+                  saved={identity.answers}
+                  consented={Boolean(identity.consentedAt)}
+                />
+              </div>
+            )}
           </div>
 
           <div className="space-y-8">
@@ -82,10 +103,13 @@ export default async function AccountPage() {
                       {entitlement.cancelAtPeriodEnd
                         ? "Your plan is set to end on "
                         : "Your plan renews on "}
-                      {new Date(entitlement.currentPeriodEnd).toLocaleDateString(
-                        "en-GB",
-                        { day: "numeric", month: "long", year: "numeric" }
-                      )}
+                      {new Date(
+                        entitlement.currentPeriodEnd,
+                      ).toLocaleDateString("en-GB", {
+                        day: "numeric",
+                        month: "long",
+                        year: "numeric",
+                      })}
                       .
                     </p>
                   )}
@@ -152,8 +176,9 @@ export default async function AccountPage() {
                 What We Each Agreed To
               </h2>
               <p className="font-body text-sm text-muted leading-relaxed mb-6">
-                The Couples Participation Agreement you accepted before starting — educational
-                not counselling, what stays private, and how we treat each other.
+                The Couples Participation Agreement you accepted before starting
+                — educational not counselling, what stays private, and how we
+                treat each other.
               </p>
               <Link
                 href="/learn/agreement"
