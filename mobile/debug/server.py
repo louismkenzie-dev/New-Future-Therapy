@@ -8,6 +8,7 @@ class H(http.server.BaseHTTPRequestHandler):
         print("GET", self.path, flush=True)
         if self.path.startswith("/api/app/home"): return self._send(200, HOME)
         if self.path.startswith("/auth/v1/user"): return self._send(200, USER)
+        if self.path.startswith("/api/app/together"): return self._send(200, json.dumps({"partner": {"name": "Alex"}, "canInvitePartner": True, "practice": {"weeks": 1, "thisWeek": True, "since": "2026-11-30"}, "milestones": [], "shared": [], "checkins": {"mine": [], "partner": []}, "settings": {"nudgeShares": True, "nudgeMilestones": True, "nudgeResponses": True, "nudgePauses": True, "shareMilestones": True, "shareCheckins": False}}))
         return self._send(404, '{"error":"mock"}')
     def do_POST(self):
         print("POST", self.path, flush=True); return self._send(404, '{"error":"mock"}')

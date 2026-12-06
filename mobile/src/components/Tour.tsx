@@ -459,6 +459,14 @@ function TourOverlay() {
     setStep(Math.max(0, to));
   };
 
+  // DEBUG ONLY: play the tour by itself so a simulator can record it.
+  useEffect(() => {
+    if (!placement) return;
+    const t = setTimeout(() => (step < STEPS.length - 1 ? go(step + 1) : undefined), 4200);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line
+  }, [placement, step]);
+
   const first = step === 0;
   const last = step === STEPS.length - 1;
   const centred = placement?.card === "centre";
