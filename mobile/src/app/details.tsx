@@ -29,7 +29,7 @@ export default function Details() {
 
   if (!account) {
     return loadError ? (
-      <FormScreen eyebrow="Your Account" title="Your Details" lede={friendlyError(loadError)}>
+      <FormScreen eyebrow="Your account" title="Your details" lede={friendlyError(loadError)}>
         <View />
       </FormScreen>
     ) : (
@@ -67,13 +67,13 @@ export default function Details() {
   }
 
   return (
-    <FormScreen eyebrow="Your Account" title="Your Details" lede={`You are signed in as ${account.email}.`}>
+    <FormScreen eyebrow="Your account" title="Your details" lede={`You are signed in as ${account.email}.`}>
       <Card style={{ gap: 20 }}>
         <View style={{ gap: 6 }}>
-          <Eyebrow>Who You Are</Eyebrow>
-          <Heading size={26}>How We Address You</Heading>
+          <Eyebrow>Who you are</Eyebrow>
+          <Heading size={26}>How we address you</Heading>
         </View>
-        <Field label="Your Name" value={name} onChangeText={setName} autoComplete="name" textContentType="name" maxLength={100} />
+        <Field label="Your name" value={name} onChangeText={setName} autoComplete="name" textContentType="name" maxLength={100} />
         <Field
           label="Pronouns"
           optional
@@ -84,24 +84,24 @@ export default function Details() {
           hint="Share these only if you would like to. We use them to address you as you wish."
         />
         {note?.on === "profile" && <Message ok={note.ok}>{note.text}</Message>}
-        <Button label="Save My Details" arrow={false} onPress={saveProfile} loading={busy === "profile"} />
+        <Button label="Save my details" arrow={false} onPress={saveProfile} loading={busy === "profile"} />
       </Card>
 
       <Card style={{ gap: 20 }}>
         <View style={{ gap: 6 }}>
-          <Eyebrow>Your Programme</Eyebrow>
+          <Eyebrow>Your programme</Eyebrow>
           <Heading size={26}>{account.plan}</Heading>
         </View>
       </Card>
 
       <Card style={{ gap: 20 }}>
         <View style={{ gap: 6 }}>
-          <Eyebrow>Signing In</Eyebrow>
-          <Heading size={26}>Change Your Password</Heading>
+          <Eyebrow>Signing in</Eyebrow>
+          <Heading size={26}>Change your password</Heading>
           <Body>Choose a password of at least eight characters. We will email you to confirm the change.</Body>
         </View>
         <Field
-          label="New Password"
+          label="New password"
           value={password}
           onChangeText={setPassword}
           secureTextEntry
@@ -111,7 +111,7 @@ export default function Details() {
           maxLength={200}
         />
         {note?.on === "password" && <Message ok={note.ok}>{note.text}</Message>}
-        <Button label="Change My Password" variant="secondary" arrow={false} onPress={savePassword} loading={busy === "password"} />
+        <Button label="Change my password" variant="secondary" arrow={false} onPress={savePassword} loading={busy === "password"} />
       </Card>
     </FormScreen>
   );

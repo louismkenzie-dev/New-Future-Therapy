@@ -44,7 +44,7 @@ export default function ProgressRing({
         />
       </Svg>
       <View style={[StyleSheet.absoluteFill, styles.centre]}>
-        <Text allowFontScaling={false} style={[styles.figure, { fontSize: size * 0.3 }, onDark && { color: colors.cream }]}>
+        <Text allowFontScaling={false} style={[styles.figure, { fontSize: size * 0.22 }, onDark && { color: colors.cream }]}>
           {Math.round(pct * 100)}%
         </Text>
       </View>
@@ -54,5 +54,7 @@ export default function ProgressRing({
 
 const styles = StyleSheet.create({
   centre: { alignItems: "center", justifyContent: "center" },
-  figure: { fontFamily: fonts.heading, color: colors.charcoal },
+  /* DM Sans lining figures: the serif's old-style figures sat at uneven
+     heights and never looked centred in the ring. */
+  figure: { fontFamily: fonts.bodyMedium, fontVariant: ["lining-nums", "tabular-nums"], includeFontPadding: false, color: colors.charcoal },
 });

@@ -133,31 +133,31 @@ export default function Onboarding() {
   const steps: Step[] = [
     {
       eyebrow: "Welcome",
-      title: firstName ? `We Are Glad You Are Here, ${firstName}` : "We Are Glad You Are Here",
+      title: firstName ? `We’re glad you’re here, ${firstName}` : "We’re glad you’re here",
       body: "Growth begins with understanding. This is a calm space to explore your relationship with compassion, curiosity and connection.",
       art: WelcomeArt,
     },
     {
-      eyebrow: "How It Works",
-      title: "One Small Step at a Time",
+      eyebrow: "How it works",
+      title: "One small step at a time",
       body: "Each lesson is a short path of steps: something to watch, something to read, and something to reflect on. You only ever see one at a time.",
       art: StepsArt,
     },
     {
-      eyebrow: "Yours and Shared",
-      title: "Your Own Space, and a Space Together",
+      eyebrow: "Yours and shared",
+      title: "Your own space, and a space together",
       body: "Each partner has a separate account. What you write stays private to you, unless you choose to share it. Whoever you are and however you love, you are welcome here.",
       art: TogetherArt,
     },
     {
-      eyebrow: "No Pressure",
-      title: "Move at a Pace That Feels Right",
+      eyebrow: "No pressure",
+      title: "Move at a pace that feels right",
       body: "There are no streaks to keep and no deadlines to meet. Take a breath, go gently, and come back whenever you are ready.",
       art: PaceArt,
     },
     {
-      eyebrow: "One Last Step",
-      title: "Our Participation Agreement",
+      eyebrow: "One last step",
+      title: "Our participation agreement",
       body: "Before you begin, every partner reads and accepts our agreement in their own account. It takes a few minutes.",
       art: AgreementArt,
       points: [
@@ -175,10 +175,10 @@ export default function Onboarding() {
         last ? (
           <>
             <Button
-              label="Read the Agreement"
+              label="Read the agreement"
               onPress={() => router.push({ pathname: "/agreement", params: { from: "onboarding" } })}
             />
-            <Button label="Sign Out" variant="quiet" arrow={false} onPress={() => void signOut()} />
+            <Button label="Sign out" variant="quiet" arrow={false} onPress={() => void signOut()} />
           </>
         ) : (
           <Button label={step === 0 ? "Begin" : "Continue"} onPress={next} />

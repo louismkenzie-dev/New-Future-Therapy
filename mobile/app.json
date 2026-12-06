@@ -59,7 +59,7 @@
           "widgets": [
             {
               "name": "NextStep",
-              "displayName": "Your Next Step",
+              "displayName": "Your next step",
               "description": "Your next lesson, or a question to talk through together.",
               "ios": {
                 "supportedFamilies": [

@@ -27,8 +27,8 @@ export default function ForgotPassword() {
 
   return (
     <FormScreen
-      eyebrow="Your Account"
-      title="Reset Your Password"
+      eyebrow="Your account"
+      title="Reset your password"
       lede="Tell us the email address you use with us, and we will send you a link to choose a new password."
     >
       {sent ? (
@@ -38,12 +38,12 @@ export default function ForgotPassword() {
             Open the link in that email to choose your new password, then come back here to sign in.
             The link works for one hour.
           </Body>
-          <Button label="Back to Sign In" onPress={() => router.back()} />
+          <Button label="Back to sign in" onPress={() => router.back()} />
         </Card>
       ) : (
         <>
           <Field
-            label="Email Address"
+            label="Email address"
             value={email}
             onChangeText={setEmail}
             autoCapitalize="none"
@@ -55,7 +55,7 @@ export default function ForgotPassword() {
             placeholder="you@example.com"
           />
           <Message>{problem}</Message>
-          <Button label="Send the Link" onPress={submit} loading={busy} />
+          <Button label="Send the link" onPress={submit} loading={busy} />
         </>
       )}
     </FormScreen>

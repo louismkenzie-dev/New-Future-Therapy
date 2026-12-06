@@ -200,7 +200,7 @@ export async function loadTogether(member: AppMember): Promise<AppTogether> {
   if (firstMoment) {
     milestones.push({
       id: "began",
-      title: "You Began the Programme",
+      title: "You began the programme",
       detail: "The first step is often the hardest.",
       at: firstMoment,
       who: "me",
@@ -219,17 +219,17 @@ export async function loadTogether(member: AppMember): Promise<AppTogether> {
     if (me && them) {
       milestones.push({
         id: `module-${module.id}-both`,
-        title: `You Both Finished ${label}`,
+        title: `You both finished ${label}`,
         detail: module.title,
         at: latest([me, them]),
         who: "both",
       });
     } else if (me) {
-      milestones.push({ id: `module-${module.id}`, title: `You Finished ${label}`, detail: module.title, at: me, who: "me" });
+      milestones.push({ id: `module-${module.id}`, title: `You finished ${label}`, detail: module.title, at: me, who: "me" });
     } else if (them) {
       milestones.push({
         id: `module-${module.id}-partner`,
-        title: `${partnerName} Finished ${label}`,
+        title: `${partnerName} finished ${label}`,
         detail: module.title,
         at: them,
         who: "partner",
@@ -239,7 +239,7 @@ export async function loadTogether(member: AppMember): Promise<AppTogether> {
   if (mine.firstCheckin) {
     milestones.push({
       id: "first-checkin",
-      title: "Your First Check-In",
+      title: "Your first check-in",
       detail: "Noticing how you are is where understanding begins.",
       at: mine.firstCheckin,
       who: "me",
@@ -249,7 +249,7 @@ export async function loadTogether(member: AppMember): Promise<AppTogether> {
     if (orderedWeeks.length >= count) {
       milestones.push({
         id: `weeks-${count}`,
-        title: `${count} Weeks of Practice`,
+        title: `${count} weeks of practice`,
         detail: partner ? "Weeks you have made time for your relationship." : "Weeks you have made time for this.",
         at: `${orderedWeeks[count - 1]}T12:00:00Z`,
         who: partner ? "both" : "me",

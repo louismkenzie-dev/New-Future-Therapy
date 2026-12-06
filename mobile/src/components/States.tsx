@@ -28,10 +28,10 @@ export function useProgrammeGate() {
           <Card style={styles.card}>
             <WifiOff size={28} color={colors.sageDark} strokeWidth={2} />
             <Heading size={30} style={styles.text}>
-              We Could Not Load Your Programme
+              We could not load your programme
             </Heading>
             <Body style={styles.text}>{friendlyError(homeError)}</Body>
-            <Button label="Try Again" onPress={() => void refreshHome()} loading={loadingHome} arrow={false} />
+            <Button label="Try again" onPress={() => void refreshHome()} loading={loadingHome} arrow={false} />
           </Card>
         </View>
       );
@@ -45,13 +45,13 @@ export function useProgrammeGate() {
         <Card style={styles.card}>
           <HeartHandshake size={28} color={colors.sageDark} strokeWidth={2} />
           <Heading size={30} style={styles.text}>
-            One Step Before You Begin
+            One step before you begin
           </Heading>
           <Body style={styles.text}>
             Every couple reads and accepts our Participation Agreement before starting. It takes a
             few minutes, and there is no pressure to rush.
           </Body>
-          <Button label="Read the Agreement" onPress={() => router.push("/agreement")} />
+          <Button label="Read the agreement" onPress={() => router.push("/agreement")} />
         </Card>
       </View>
     );
@@ -63,13 +63,13 @@ export function useProgrammeGate() {
         <Card style={styles.card}>
           <Sprout size={28} color={colors.sageDark} strokeWidth={2} />
           <Heading size={30} style={styles.text}>
-            Your Programme Will Appear Here
+            Your programme will appear here
           </Heading>
           <Body style={styles.text}>
             This account is not part of the Couples Relationship Programme yet. Once it is, your
             lessons will be waiting for you here.
           </Body>
-          <Button label="Check Again" variant="secondary" arrow={false} onPress={() => void refreshHome()} loading={loadingHome} />
+          <Button label="Check again" variant="secondary" arrow={false} onPress={() => void refreshHome()} loading={loadingHome} />
         </Card>
       </View>
     );

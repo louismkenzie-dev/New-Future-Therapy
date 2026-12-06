@@ -99,10 +99,10 @@ export default function Agreement() {
             <Card style={styles.errorCard}>
               <WifiOff size={28} color={colors.sageDark} strokeWidth={2} />
               <Heading size={30} style={styles.centreText}>
-                We Could Not Load the Agreement
+                We could not load the agreement
               </Heading>
               <Body style={styles.centreText}>{friendlyError(loadError)}</Body>
-              <Button label="Try Again" arrow={false} onPress={() => void load()} />
+              <Button label="Try again" arrow={false} onPress={() => void load()} />
             </Card>
           </View>
         ) : (
@@ -119,9 +119,9 @@ export default function Agreement() {
     <View style={{ flex: 1, backgroundColor: colors.cream }}>
       <ScrollView contentContainerStyle={{ paddingBottom: insets.bottom + 40 }}>
         <View style={[styles.band, { paddingTop: insets.top + 64 }]}>
-          <Eyebrow style={styles.centreText}>Before You Begin</Eyebrow>
+          <Eyebrow style={styles.centreText}>Before you begin</Eyebrow>
           <Heading size={40} style={styles.centreText}>
-            Couples Participation Agreement
+            Couples participation agreement
           </Heading>
           {accepted ? (
             <View style={styles.acceptedLine}>
@@ -196,7 +196,7 @@ export default function Agreement() {
                     {message}
                   </Text>
                 )}
-                <Button label="I Agree and Continue" onPress={() => void accept()} loading={saving} />
+                <Button label="I agree and continue" onPress={() => void accept()} loading={saving} />
                 <Small>
                   Your agreement is recorded against your account with today's date. You can read
                   this agreement again at any time from your account.

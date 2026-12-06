@@ -27,7 +27,7 @@ function planLabel(entitlement: Entitlement): string {
       ? "The full programme"
       : `${entitlement.modules.length} ${entitlement.modules.length === 1 ? "module" : "modules"} and the Introduction`;
   }
-  return entitlement.plan === "couples" ? "Joint Couples" : "Individual";
+  return entitlement.plan === "couples" ? "Joint couples" : "Individual";
 }
 
 async function loadAccount(member: AppMember): Promise<AppAccount> {

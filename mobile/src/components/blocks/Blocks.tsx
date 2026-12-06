@@ -27,7 +27,7 @@ export function stepLabel(block: AppBlock, index: number): string {
     case "prose":
       return index === 0 ? "Introduction" : "Read";
     case "quote":
-      return "A Thought to Hold";
+      return "A thought to hold";
     case "photo":
       return "Laura and Esther";
     case "iconCards":
@@ -39,7 +39,7 @@ export function stepLabel(block: AppBlock, index: number): string {
     case "callout":
       return "Remember";
     case "tapChoice":
-      return "Your Turn";
+      return "Your turn";
     case "download":
       return "Worksheet";
     default:
@@ -123,7 +123,7 @@ function FlipCard({ item }: { item: { frontLabel?: string; front: string; backLa
         entering={FadeIn.duration(450).reduceMotion(ReduceMotion.System)}
         style={{ gap: 10 }}
       >
-        <Eyebrow onDark={turned}>{(turned ? item.backLabel : item.frontLabel) ?? (turned ? "And" : "Tap to Turn")}</Eyebrow>
+        <Eyebrow onDark={turned}>{(turned ? item.backLabel : item.frontLabel) ?? (turned ? "And" : "Tap to turn")}</Eyebrow>
         <Text style={[styles.flipText, turned && { color: colors.cream }]}>{turned ? item.back : item.front}</Text>
       </Animated.View>
       <View style={styles.flipHint}>

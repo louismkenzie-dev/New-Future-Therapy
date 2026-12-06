@@ -9,7 +9,7 @@ import {
 } from "@expo/ui/swift-ui/modifiers";
 import { createWidget, type WidgetEnvironment } from "expo-widgets";
 
-/* "Your Next Step": the home-screen and lock-screen widget. Shows the
+/* "Your next step": the home-screen and lock-screen widget. Shows the
    member's next lesson, or a conversation card, as they choose when they
    add it. Never anything anyone wrote, and never a card from Sex and
    Intimacy (the app leaves those out before it gets here).

@@ -2,6 +2,7 @@ import "server-only";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { getEntitlement, type Entitlement } from "@/lib/dal/entitlement";
 import { hasAcceptedAgreement } from "@/lib/dal/agreement";
+import { sentenceCaseTitles } from "./sentenceCase";
 
 /* Sign-in for the iOS app. The app signs in to Supabase itself and sends the
    member's access token as "Authorization: Bearer ...". Nothing here reads
@@ -69,7 +70,7 @@ export async function getAppAccess(member: AppMember): Promise<AppAccess> {
 }
 
 export function json(body: unknown, status = 200): Response {
-  return Response.json(body, {
+  return Response.json(sentenceCaseTitles(body), {
     status,
     headers: { "Cache-Control": "private, no-store" },
   });

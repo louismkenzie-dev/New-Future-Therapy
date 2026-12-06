@@ -113,7 +113,7 @@ function Stone({
         {current && (
           <View style={styles.tag}>
             <Text maxFontSizeMultiplier={1.2} style={styles.tagText}>
-              {lesson.status === "in_progress" ? "Continue" : "Up Next"}
+              {lesson.status === "in_progress" ? "Continue" : "Up next"}
             </Text>
           </View>
         )}
@@ -206,7 +206,7 @@ export default function Programme() {
     >
       <View style={[styles.band, { paddingTop: insets.top + 28 }]}>
         <Decor />
-        <Eyebrow>Your Path</Eyebrow>
+        <Eyebrow>Your path</Eyebrow>
         <Heading size={42} style={{ textAlign: "center" }}>
           {course.title}
         </Heading>
@@ -263,7 +263,19 @@ const styles = StyleSheet.create({
   nodeDone: { backgroundColor: colors.sage, borderColor: colors.sage },
   nodeCurrent: { backgroundColor: colors.sageDark, borderColor: colors.sageDark },
   nodeLocked: { backgroundColor: colors.cream, borderColor: colors.greyLight },
-  nodeNumber: { fontFamily: fonts.heading, fontSize: 28, color: colors.sageDark },
+  /* DM Sans, not the serif: Cormorant's old-style figures sit at different
+     heights (1 small, 3/4/5 dropping below the line), so the numbers looked
+     randomly placed. DM Sans digits are lining and tabular; a line height
+     equal to the cap box keeps each one in the optical centre. */
+  nodeNumber: {
+    fontFamily: fonts.bodyMedium,
+    fontSize: 22,
+    lineHeight: 26,
+    textAlign: "center",
+    fontVariant: ["lining-nums", "tabular-nums"],
+    includeFontPadding: false,
+    color: colors.sageDark,
+  },
   halo: {
     position: "absolute",
     left: -8,

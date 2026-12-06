@@ -23,31 +23,31 @@ function SignInArt() {
 const steps: Step[] = [
   {
     eyebrow: "Couples Relationship Programme",
-    title: "Growth Begins With Understanding",
+    title: "Growth begins with understanding",
     body: "A calm space to explore your relationship with compassion, curiosity and connection, guided by the therapists at NewFuture Therapy.",
     art: WelcomeArt,
   },
   {
-    eyebrow: "How It Works",
-    title: "One Small Step at a Time",
+    eyebrow: "How it works",
+    title: "One small step at a time",
     body: "Each lesson is a short path of steps: something to watch, something to read, and something to reflect on. You only ever see one at a time.",
     art: StepsArt,
   },
   {
-    eyebrow: "Yours and Shared",
-    title: "Your Own Space, and a Space Together",
+    eyebrow: "Yours and shared",
+    title: "Your own space, and a space together",
     body: "Each partner has a separate account. What you write stays private to you, unless you choose to share it. Whoever you are and however you love, you are welcome here.",
     art: TogetherArt,
   },
   {
-    eyebrow: "No Pressure",
-    title: "Move at a Pace That Feels Right",
+    eyebrow: "No pressure",
+    title: "Move at a pace that feels right",
     body: "There are no streaks to keep and no deadlines to meet. Take a breath, go gently, and come back whenever you are ready.",
     art: PaceArt,
   },
   {
     eyebrow: "Welcome",
-    title: "Sign In to Begin",
+    title: "Sign in to begin",
     body: "Use the email address and password from your NewFuture Therapy account. Your place in the programme is kept for you.",
     art: SignInArt,
   },
@@ -65,7 +65,7 @@ export default function Welcome() {
             <Button label={step === 0 ? "Begin" : "Continue"} onPress={next} />
             {step === 0 && (
               <Button
-                label="I Already Have an Account"
+                label="I already have an account"
                 variant="quiet"
                 arrow={false}
                 onPress={() => router.push("/sign-in")}
@@ -82,5 +82,5 @@ function SignIn() {
   useEffect(() => {
     intro.seen = true;
   }, []);
-  return <Button label="Sign In" onPress={() => router.push("/sign-in")} />;
+  return <Button label="Sign in" onPress={() => router.push("/sign-in")} />;
 }
