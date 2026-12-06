@@ -7,7 +7,7 @@ import ReflectionsPanel, { type PanelMessage } from "@/components/reflections/Re
 import type { VisualSceneEvent } from "@/components/course/visuals/VisualPanel";
 
 /* NewFuture Reflections, docked beside every lesson. A tab on the right
-   edge (laptops) or a "Reflect" button above the tab bar (phones); it never
+   edge (laptops) or a "Be Curious" button above the tab bar (phones); it never
    opens by itself. Opening it pauses any lesson video. It knows which
    visual-lesson moment was on screen, and "Your turn" graphics can open it
    with a ready-made starter. One conversation per lesson, carried over
@@ -89,7 +89,7 @@ export default function ReflectionsDock({
       >
         <Leaf size={16} />
         <span className="font-body text-sm tracking-wide [writing-mode:vertical-rl] rotate-180">
-          Reflect
+          Be Curious
         </span>
       </button>
 
@@ -102,7 +102,7 @@ export default function ReflectionsDock({
           className="md:hidden fixed right-4 bottom-[calc(72px+env(safe-area-inset-bottom,0px))] z-[85] inline-flex items-center gap-2 min-h-[48px] px-5 rounded-full bg-sage-dark text-cream shadow-sm font-body text-sm print:hidden"
         >
           <Leaf size={16} />
-          Reflect
+          Be Curious
         </button>
       )}
 
@@ -127,7 +127,7 @@ export default function ReflectionsDock({
           id="reflections-dock"
           role="dialog"
           aria-modal="true"
-          aria-label="NewFuture Reflections"
+          aria-label="Be Curious"
           initial={false}
           animate={open ? "open" : "closed"}
           variants={{
@@ -141,7 +141,7 @@ export default function ReflectionsDock({
           <div className="flex items-start justify-between gap-4 px-6 pt-5 pb-4 border-b border-grey-light">
             <div className="min-w-0">
               <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em] mb-1">
-                Reflections
+                Be Curious
               </p>
               <p className="font-heading text-2xl font-light text-charcoal leading-tight truncate">
                 {lessonTitle}
@@ -151,7 +151,7 @@ export default function ReflectionsDock({
               ref={closeRef}
               type="button"
               onClick={() => setOpen(false)}
-              aria-label="Close Reflections"
+              aria-label="Close Be Curious"
               className="inline-flex items-center justify-center w-11 h-11 -mr-2 rounded-full text-muted hover:text-charcoal hover:bg-sage-pale transition-colors duration-200 shrink-0"
             >
               <X size={20} />

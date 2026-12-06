@@ -252,7 +252,7 @@ You may also find it helpful to keep a journal as you go — here in Your Learni
           eyebrow: "Module 1 · Part 1",
           title: "In the Beginning",
           individual: {
-            title: "Individual Reflection",
+            title: "Questions For You",
             intro:
               "Complete these questions separately before sharing your answers with your partner. Write what you remember, what it meant to you and how you experienced it — not the version you think your partner wants.",
             questions: [
@@ -284,7 +284,7 @@ You may also find it helpful to keep a journal as you go — here in Your Learni
             ],
           },
           together: {
-            title: "Coming Back Together",
+            title: "Questions Together",
             intro:
               "Once you have both completed and shared your four individual questions, come back together. This is where the really interesting part of the activity begins.",
             steps: COMING_BACK_TOGETHER_STEPS,
@@ -414,7 +414,7 @@ You do not need to resolve every disagreement or revisit every detail. For now, 
           eyebrow: "Module 1 · Part 2",
           title: "Building Our Relationship",
           individual: {
-            title: "Individual Reflection",
+            title: "Questions For You",
             intro:
               "Complete these four questions individually before coming back together with your partner. Take your time and reflect on the experiences that have helped shape your relationship: happy memories, significant decisions, challenges and everyday moments. You will have the opportunity to choose which answers you would like to share.",
             questions: [
@@ -445,7 +445,7 @@ You do not need to resolve every disagreement or revisit every detail. For now, 
             ],
           },
           together: {
-            title: "Couple Conversation: Coming Back Together",
+            title: "Questions Together",
             intro:
               "Once you have both completed your Individual Reflections, come back together to share the answers you have chosen to share. Take turns speaking and listening, remembering that you may have experienced the same events differently. You do not need to agree on every detail. The aim is to understand each other's experiences with curiosity.",
             steps: COMING_BACK_TOGETHER_STEPS,
@@ -582,7 +582,7 @@ Relationships change because people change. The person sitting beside you is not
           eyebrow: "Module 1 · Part 3",
           title: "Looking at Us Today",
           individual: {
-            title: "Individual Reflection",
+            title: "Questions For You",
             intro:
               "Some of these questions may feel easier to answer than others, particularly if your relationship is going through a difficult time. There is no need to force a positive answer. Complete these four questions individually; as before, you choose which answers to share.",
             questions: [
@@ -613,7 +613,7 @@ Relationships change because people change. The person sitting beside you is not
             ],
           },
           together: {
-            title: "Couple Conversation: Coming Back Together",
+            title: "Questions Together",
             intro:
               "Once you have both completed your Individual Reflections, come back together to share the answers you have chosen to share. Take turns speaking and listening. You do not need to agree on every detail; the aim is to understand each other's experiences with curiosity.",
             steps: COMING_BACK_TOGETHER_STEPS,
@@ -739,7 +739,7 @@ You do not need to solve anything or make immediate changes. Sometimes simply re
             ],
           },
           together: {
-            title: "Reflect Together",
+            title: "Questions Together",
             intro:
               "Once you have both shared, you might like to talk about these. The aim is not to judge how well your relationship is doing, but to develop greater awareness of yourselves and each other.",
             questions: [
