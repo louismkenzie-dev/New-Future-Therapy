@@ -6,16 +6,35 @@ import { Phone, MessageSquareText, HeartHandshake } from "lucide-react";
    the interface — never model output — so a helpline number can never be
    improvised or paraphrased. Shown when the safety layer detects an
    immediate concern; the conversation does not continue beneath it.
-   Contacts are on the practice's periodic signposting review cycle. */
+   Contacts are on the practice's periodic signposting review cycle.
 
-export default function CrisisScreen({ onClose }: { onClose: () => void }) {
+   The "unchecked" variant is shown when the safety check could not run on
+   a message: Reflections declines to reply, and the same support contacts
+   are shown in case they are needed. */
+
+export default function CrisisScreen({
+  onClose,
+  variant = "crisis",
+}: {
+  onClose: () => void;
+  variant?: "crisis" | "unchecked";
+}) {
   return (
     <div className="bg-white border border-sage-light rounded-2xl p-8">
-      <p className="font-body text-base text-charcoal leading-relaxed mb-6">
-        Thank you for telling me. This tool cannot help in an emergency and
-        cannot assess risk — support from a person is the right next step, and
-        you deserve that support now.
-      </p>
+      {variant === "unchecked" ? (
+        <p className="font-body text-base text-charcoal leading-relaxed mb-6">
+          Reflections cannot reply to that message just now, because the
+          safety check that every message goes through could not run. Your
+          message has not been sent or saved. If you are struggling, please do
+          not wait for Reflections: these services can help you now.
+        </p>
+      ) : (
+        <p className="font-body text-base text-charcoal leading-relaxed mb-6">
+          Thank you for telling me. This tool cannot help in an emergency and
+          cannot assess risk — support from a person is the right next step,
+          and you deserve that support now.
+        </p>
+      )}
 
       <ul className="space-y-4 mb-6">
         <li className="flex items-start gap-3">
@@ -66,7 +85,9 @@ export default function CrisisScreen({ onClose }: { onClose: () => void }) {
         onClick={onClose}
         className="inline-flex items-center gap-2 min-h-[44px] font-body text-sm border border-sage text-sage-dark px-6 py-3 rounded-full hover:bg-sage-pale transition-colors duration-200"
       >
-        I am okay to close this for now
+        {variant === "unchecked"
+          ? "Go Back and Try Again"
+          : "I am okay to close this for now"}
       </button>
     </div>
   );

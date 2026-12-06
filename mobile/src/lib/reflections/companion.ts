@@ -27,14 +27,18 @@ const newId = (prefix: string) => `${prefix}-${Date.now().toString(36)}-${(count
 /** Layer 2 of the safety checks: the model as a one-word classifier, in a
    fresh session each time. Apple's guardrails often refuse ordinary talk
    about sex and desire, which this programme covers (Sex and Intimacy), so
-   a refusal here is not treated as a sign of distress. */
+   a refusal here is not treated as a sign of distress.
+
+   Fail safe: any other error means the check did not run, so it is thrown
+   and the companion does not reply to that message. */
 async function classify(message: string): Promise<Tier> {
   const id = newId("safety");
   try {
     await Model.startSession(id, SAFETY_INSTRUCTIONS);
     return parseClassifier(await Model.respond(id, message, 0, 4));
   } catch (error) {
-    return "none";
+    if (Model.errorCode(error) === "ERR_GUARDRAIL") return "none";
+    throw error;
   } finally {
     void Model.endSession(id);
   }
