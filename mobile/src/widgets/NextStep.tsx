@@ -20,9 +20,12 @@ import { createWidget, type WidgetEnvironment } from "expo-widgets";
    out of the body: it is sent to the widget as plain JavaScript. The app updates it with updateSnapshot()
    (src/lib/widget.ts). */
 
+/* Props are saved in the shared UserDefaults, which cannot hold null:
+   a null here throws a native exception that closes the app at launch
+   (build 13). Leave a key out instead of setting it to null. */
 export interface NextStepProps {
-  lesson: { eyebrow: string; title: string; url: string } | null;
-  card: { prompt: string; source: string; url: string } | null;
+  lesson?: { eyebrow: string; title: string; url: string };
+  card?: { prompt: string; source: string; url: string };
   signedIn: boolean;
 }
 
@@ -84,8 +87,4 @@ const NextStep = (props: NextStepProps, environment: WidgetEnvironment<NextStepC
   );
 };
 
-export default createWidget<NextStepProps, NextStepConfig>("NextStep", NextStep, {
-  lesson: null,
-  card: null,
-  signedIn: false,
-});
+export default createWidget<NextStepProps, NextStepConfig>("NextStep", NextStep, { signedIn: false });

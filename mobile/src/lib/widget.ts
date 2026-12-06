@@ -18,7 +18,7 @@ async function widget() {
 export async function updateWidget(home: AppHome | null): Promise<void> {
   const w = await widget();
   if (!w) return;
-  const props: NextStepProps = { lesson: null, card: null, signedIn: Boolean(home) };
+  const props: NextStepProps = { signedIn: Boolean(home) };
   const course = home?.course;
   if (course?.nextLessonId) {
     for (const module of course.modules) {
@@ -41,10 +41,7 @@ export async function updateWidget(home: AppHome | null): Promise<void> {
       const card = cardOfTheDay(companion, date);
       return {
         date,
-        props: {
-          ...props,
-          card: card ? { prompt: card.prompt, source: card.source, url: "newfuturetherapy://cards" } : null,
-        },
+        props: card ? { ...props, card: { prompt: card.prompt, source: card.source, url: "newfuturetherapy://cards" } } : props,
       };
     });
     w.updateTimeline(entries);
@@ -56,7 +53,7 @@ export async function updateWidget(home: AppHome | null): Promise<void> {
 export async function clearWidget(): Promise<void> {
   const w = await widget();
   try {
-    w?.updateSnapshot({ lesson: null, card: null, signedIn: false });
+    w?.updateSnapshot({ signedIn: false });
   } catch {
     // Nothing to clear.
   }
