@@ -266,7 +266,7 @@ The aim is to understand yourselves and each other more fully, so that intimacy 
           intro:
             "Complete these questions separately. Share only what you choose. You can leave out anything you would prefer not to explore.",
           individual: {
-            title: "Individual Reflection",
+            title: "Questions For You",
             intro: "Answer these on your own first, then come back together to reflect.",
             questions: [
               { id: "first-things", label: "What were the first things I learnt about sex, pleasure and my body?" },
@@ -959,7 +959,7 @@ Our experiences of desire can change throughout life and may be influenced by st
           title: "How Desire Begins for Me",
           intro: "Answer on your own first, and share only what you choose.",
           individual: {
-            title: "Individual Reflection",
+            title: "Questions For You",
             questions: [
               {
                 id: "which-type",
@@ -1374,7 +1374,7 @@ And perhaps most importantly, it is about learning to respond to ourselves and e
           title: "What I Am Taking Forward",
           intro: "Reflect on your own first, then share your individual insights, choosing what you share.",
           individual: {
-            title: "Final Individual Reflection",
+            title: "Final Questions For You",
             questions: [
               { id: "learned", label: "What have I learnt about my own sexuality that I did not understand before?" },
               {

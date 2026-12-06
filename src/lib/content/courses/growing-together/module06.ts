@@ -325,7 +325,7 @@ How we communicate our boundaries can also make a significant difference. This c
           intro:
             "Understanding and respecting each other's boundaries is an important part of developing a healthy relationship built on mutual respect, trust and consideration.",
           individual: {
-            title: "Individual Reflection",
+            title: "Questions For You",
             intro: "Take a few moments to consider these questions independently, and give examples.",
             questions: [
               {
@@ -656,7 +656,7 @@ The aim is to develop shared agreements that both partners understand and respec
           fields: [
             {
               id: "privacy-means",
-              section: "Individual Reflection",
+              section: "Questions For You",
               label: "What does having privacy in a relationship mean to me?",
               type: "text",
             },

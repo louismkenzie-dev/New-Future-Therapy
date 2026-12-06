@@ -44,6 +44,7 @@ import {
   type PathReason,
   type PathWho,
   type ShownPrice,
+  onItsOwnLabel,
 } from "@/lib/billing/bundles";
 
 /* "What brings you here today?": three short questions, then a tailored
@@ -693,7 +694,7 @@ function Result({
                     .filter((r): r is PathReason => Boolean(r) && answers.reasons.includes(r!.id))
                     .map((r) => r.title)
                 )}
-                price={`On its own: ${pounds(m.price.pence)}${m.price.example ? " (example)" : ""}`}
+                price={onItsOwnLabel(m.price, "example")}
               />
             ))}
           </ol>

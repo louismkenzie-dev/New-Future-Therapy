@@ -307,6 +307,11 @@ export function Block({
                     {Icon && <Icon size={18} color={colors.sageDark} strokeWidth={2} />}
                     <Eyebrow>{column.label}</Eyebrow>
                   </View>
+                  {column.description ? (
+                    <View style={[styles.columnDescription, sage && { backgroundColor: "rgba(255,255,255,0.7)" }]}>
+                      <Body>{column.description}</Body>
+                    </View>
+                  ) : null}
                   {column.items.map((line, j) => (
                     <View key={j} style={styles.columnItem}>
                       <View style={[styles.dot, sage && { backgroundColor: colors.sageDark }]} />
@@ -401,6 +406,11 @@ export function Block({
               />
             ))}
           </View>
+          {block.closing ? (
+            <View style={styles.tapClosing}>
+              <RichText body={block.closing} style={{ color: colors.charcoal }} />
+            </View>
+          ) : null}
         </View>
       );
 
@@ -503,6 +513,15 @@ const styles = StyleSheet.create({
     padding: space.xl,
     gap: 12,
   },
+  columnDescription: {
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: colors.greyLight,
+    backgroundColor: colors.cream,
+    paddingHorizontal: 14,
+    paddingVertical: 10,
+  },
+  tapClosing: { marginTop: 24, paddingTop: 16, borderTopWidth: 1, borderTopColor: colors.sageLight },
   columnSage: { backgroundColor: colors.sagePale, borderColor: "rgba(196,217,198,0.5)" },
   columnHead: { flexDirection: "row", alignItems: "center", gap: 8, marginBottom: 2 },
   columnItem: { flexDirection: "row", gap: 12 },

@@ -10,6 +10,24 @@ export interface PairedQuestion {
   scale?: { low: string; high: string };
 }
 
+/** One column of a two-column ("contrast") section. */
+export interface ContrastColumn {
+  label: string;
+  /** Optional sentence-case description in its own box under the title. */
+  description?: string;
+  icon?: string;
+  items: string[];
+  tone?: "muted" | "sage";
+}
+
+/** A button back to one of the member's own earlier answers. */
+export interface LookBackLink {
+  /** The button's wording, e.g. "Part 2 Answers". */
+  label: string;
+  /** The earlier exercise (exercise ids are unique across the course). */
+  exerciseId: string;
+}
+
 export type LessonBlock =
   | {
       kind: "video";
@@ -40,6 +58,9 @@ export type LessonBlock =
       title: string;
       intro?: string;
       prompts: string[];
+      /** Buttons that open the member's own earlier answers, read-only,
+          so a reflection can ask them to look back without leaving. */
+      lookBack?: LookBackLink[];
     }
   | {
       /** Journaling a member may choose to share with their linked partner. */
@@ -48,6 +69,9 @@ export type LessonBlock =
       title: string;
       intro?: string;
       prompts: string[];
+      /** Buttons that open the member's own earlier answers, read-only,
+          so a reflection can ask them to look back without leaving. */
+      lookBack?: LookBackLink[];
       /** Shown to the partner alongside the shared response. */
       partnerNote: string;
     }
@@ -174,8 +198,8 @@ export type LessonBlock =
       heading?: string;
       intro?: string;
       columns: [
-        { label: string; icon?: string; items: string[]; tone?: "muted" | "sage" },
-        { label: string; icon?: string; items: string[]; tone?: "muted" | "sage" },
+        ContrastColumn,
+        ContrastColumn,
       ];
       note?: string;
     }
@@ -200,6 +224,8 @@ export type LessonBlock =
         text: string;
         options: { value: string; label: string; response: string }[];
       }[];
+      /** Ordinary text at the bottom of the card, after the questions. */
+      closing?: string;
     }
   | {
       /** Numbered horizontal journey of steps. */

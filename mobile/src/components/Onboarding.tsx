@@ -133,7 +133,7 @@ export default function Onboarding() {
   const steps: Step[] = [
     {
       eyebrow: "Welcome",
-      title: firstName ? `We're glad you're here, ${firstName}` : "We're glad you're here",
+      title: firstName ? `We’re glad you’re here, ${firstName}` : "We’re glad you’re here",
       body: "Growth begins with understanding. This is a calm space to explore your relationship with compassion, curiosity and connection.",
       art: WelcomeArt,
     },

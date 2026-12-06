@@ -115,10 +115,15 @@ export default function WorksheetExercise({
 
   return (
     <div className="space-y-8">
-      <div className="bg-sage-pale/60 rounded-2xl border border-sage-light/40 p-5 sm:p-8 print:border-none print:p-0">
+      <div className="bg-sage-pale/60 rounded-2xl border border-sage-light/40 p-4 sm:p-8 print:border-none print:p-0">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-2">
-          <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em]">
-            Reflection Worksheet · Shareable
+          {/* Two pieces rather than "Worksheet · Shareable", so on a phone the
+              separator dot is never left stranded at the start of a line. */}
+          <p className="flex flex-wrap items-center gap-x-3 gap-y-2 font-body text-xs text-sage-dark uppercase tracking-[0.25em]">
+            Reflection Worksheet
+            <span className="inline-flex items-center rounded-full border border-sage-light bg-white/70 px-3 py-1 text-[11px] tracking-[0.2em]">
+              Shareable
+            </span>
           </p>
           <button
             type="button"

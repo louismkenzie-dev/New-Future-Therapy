@@ -862,7 +862,7 @@ For this next activity, we want you to zoom out a little. Rather than focusing o
           eyebrow: "Module 3 · Part 5",
           title: "Mapping Your Attachment Cycle",
           individual: {
-            title: "Individual Reflection",
+            title: "Questions For You",
             intro:
               "Start by thinking of a specific disagreement and describe it in as much detail as you can. Complete these questions separately before sharing them with your partner.",
             questions: [
@@ -1372,7 +1372,7 @@ But the meaning you have attached to what happened may or may not be true. The d
           intro:
             "Take a little time to reflect on what you have learned throughout this module. You might like to think about the questions individually first, then share your answers with each other.",
           individual: {
-            title: "Individual Reflection",
+            title: "Questions For You",
             questions: [
               {
                 id: "learned-self",
@@ -1386,7 +1386,7 @@ But the meaning you have attached to what happened may or may not be true. The d
             ],
           },
           together: {
-            title: "Coming Back Together",
+            title: "Questions Together",
             intro:
               "As you share, try to listen with curiosity and focus on understanding each other.",
             steps: COMING_BACK_TOGETHER_STEPS,

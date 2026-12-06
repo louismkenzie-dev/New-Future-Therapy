@@ -1,13 +1,7 @@
 import BlockNote from "./BlockNote";
 import BlockHeading from "./BlockHeading";
 import { courseIcon } from "./courseIcons";
-
-type Column = {
-  label: string;
-  icon?: string;
-  items: string[];
-  tone?: "muted" | "sage";
-};
+import type { ContrastColumn as Column } from "@/lib/content/courses/types";
 
 export default function Contrast({
   heading,
@@ -44,6 +38,15 @@ export default function Contrast({
                 <Icon size={15} />
                 {column.label}
               </p>
+              {column.description && (
+                <p
+                  className={`font-body text-base text-charcoal leading-relaxed whitespace-pre-line rounded-xl border px-4 py-3 -mt-2 mb-5 ${
+                    sage ? "bg-white/70 border-sage-light/60" : "bg-cream border-grey-light"
+                  }`}
+                >
+                  {column.description}
+                </p>
+              )}
               <ul className="space-y-4">
                 {column.items.map((item) => (
                   <li

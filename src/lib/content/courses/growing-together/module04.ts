@@ -171,7 +171,7 @@ Ask each other: “What small things help you feel valued and connected?”`,
           intro:
             "Think about your interactions over the last 24 hours. Approach this reflection with honesty and curiosity, and try to be honest without blaming yourselves or each other.",
           individual: {
-            title: "Individual Reflection",
+            title: "Questions For You",
             intro: "Answer these on your own first, then come back together to share.",
             questions: [
               {
@@ -191,7 +191,7 @@ Ask each other: “What small things help you feel valued and connected?”`,
             ],
           },
           together: {
-            title: "Reflect Together",
+            title: "Questions Together",
             intro: "Give each other time to speak, and listen to understand.",
             steps: TAKE_TURNS_STEPS,
             questions: [
@@ -410,7 +410,7 @@ Appreciation helps us feel noticed and valued. Research also indicates that show
             ],
           },
           together: {
-            title: "Reflect Together",
+            title: "Questions Together",
             questions: [
               { id: "give-receive", label: "What was it like to give and receive appreciation?" },
               { id: "surprise", label: "Did anything surprise you?" },
@@ -889,7 +889,7 @@ Protecting each other's dignity during disagreements is really important. We can
           fields: [
             {
               id: "recognise",
-              section: "Individual Reflection",
+              section: "Questions For You",
               type: "choices",
               label: "Which of the Four Horsemen do I recognise in myself during disagreements?",
               options: ["Criticism", "Defensiveness", "Contempt", "Stonewalling"],
@@ -1169,7 +1169,7 @@ If either of you becomes overwhelmed, it is okay to pause and return when you ar
           title: "Speaker–Listener Reflection",
           intro: "Once you have both had a turn as speaker and listener, take a few moments to reflect.",
           individual: {
-            title: "Individual Reflection",
+            title: "Questions For You",
             questions: [
               { id: "talking", label: "What was it like to talk while my partner listened?" },
               { id: "reflected", label: "How did I feel when my partner reflected back what I said?" },
@@ -1177,7 +1177,7 @@ If either of you becomes overwhelmed, it is okay to pause and return when you ar
             ],
           },
           together: {
-            title: "Reflect Together",
+            title: "Questions Together",
             steps: TAKE_TURNS_STEPS,
             questions: [
               { id: "everyday", label: "What might help us use this technique in everyday conversations?" },
@@ -1347,7 +1347,7 @@ We cannot demand that our partner feels better immediately or accepts our attemp
           intro:
             "Think of a recent, manageable disagreement. Listen without interrupting, and pause if either of you becomes overwhelmed.",
           individual: {
-            title: "Individual Reflection",
+            title: "Questions For You",
             intro: "Answer these on your own first, then take turns sharing.",
             questions: [
               { id: "tried-repair", label: "Was there a moment when either of us tried to repair the conversation?" },

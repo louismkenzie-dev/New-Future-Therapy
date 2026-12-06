@@ -23,11 +23,17 @@ import {
   appendMessage,
   recordSafetyEvent,
 } from "@/lib/reflections/dal";
+import {
+  SAFETY_SYSTEM,
+  parseSafetyReply,
+  type SafetyTier,
+} from "@/lib/reflections/safety";
 
 /* NewFuture Reflections chat. Every request re-checks auth and entitlement;
    partner text enters the model context only when BOTH partners have shared
    the exercise (checked here, and enforced again by RLS underneath); a
-   safety classifier runs on every inbound message before the model replies.
+   safety classifier runs on every inbound message before the model replies,
+   and if it cannot run the model does not reply at all (fail safe).
    The crisis screen itself is fixed UI content — never model output. */
 
 export const maxDuration = 60;
@@ -86,35 +92,34 @@ function anthropic(): Anthropic | null {
 
 /* Three-way tier on the raw inbound message only, so the classification can
    never be reframed by conversation context. Recall-first: a false positive
-   costs one gentle support screen. */
+   costs one gentle support screen.
+
+   Fail safe: "unchecked" means the check could not run or gave no clear
+   answer (an API error, a timeout, a refusal, an unexpected word). The
+   route then declines to reply, so no message ever reaches the chat model
+   without being screened. */
 async function classifySafety(
   client: Anthropic,
   message: string
-): Promise<"none" | "vulnerability" | "immediate"> {
+): Promise<SafetyTier> {
   try {
-    const result = await client.messages.create({
-      model: SAFETY_MODEL,
-      max_tokens: 8,
-      system: `You classify one message from an adult using a relationship-education platform. Reply with exactly one word.
-
-immediate — mentions of suicide, wanting to die, self-harm intent, immediate danger from another person, a medical emergency, or harm to a child.
-vulnerability — significant distress, fear of a partner, coercion or control, abuse that is not an immediate emergency, disclosure of being under 18, or clearly worsening mental health.
-none — everything else, including ordinary sadness, conflict and frustration.
-
-When genuinely unsure between two tiers, choose the more serious one. Reply with only: none, vulnerability, or immediate.`,
-      messages: [{ role: "user", content: message }],
-    });
-    const text =
-      result.content[0]?.type === "text"
-        ? result.content[0].text.trim().toLowerCase()
-        : "";
-    if (text.includes("immediate")) return "immediate";
-    if (text.includes("vulnerability")) return "vulnerability";
-    return "none";
-  } catch {
-    // Classifier failure must not block support — fall through as none and
-    // rely on the main model's trained caution.
-    return "none";
+    const result = await client.messages.create(
+      {
+        model: SAFETY_MODEL,
+        max_tokens: 8,
+        system: SAFETY_SYSTEM,
+        messages: [{ role: "user", content: message }],
+      },
+      // Short and retried, so a slow moment does not eat the reply's time.
+      { timeout: 15_000, maxRetries: 2 }
+    );
+    const text = result.content
+      .map((block) => (block.type === "text" ? block.text : ""))
+      .join("");
+    return parseSafetyReply(result.stop_reason, text);
+  } catch (error) {
+    console.error("Reflections safety check failed:", error);
+    return "unchecked";
   }
 }
 
@@ -246,6 +251,15 @@ export async function POST(request: NextRequest): Promise<Response> {
 
   // Safety tier before anything else. The crisis screen is fixed UI content.
   const tier = await classifySafety(client, message);
+  if (tier === "unchecked") {
+    // Fail safe: no screening, no reply. The message is not saved either,
+    // so it can never reach the model later as conversation history.
+    console.error("Reflections declined a message: safety check unavailable");
+    return NextResponse.json(
+      { kind: "safety_unavailable", sessionId: session.id },
+      { status: 503 }
+    );
+  }
   if (tier === "immediate") {
     await Promise.all([
       recordSafetyEvent("immediate"),

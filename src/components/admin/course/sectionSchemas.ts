@@ -22,6 +22,14 @@ type BaseField =
       choices: (root: Obj) => { value: string; label: string }[];
     }
   | { type: "icon"; key: string; label: string; required?: boolean }
+  | {
+      /** A pick-list of the course's written reflections (journals and
+          worksheets), from the whole course rather than this section. */
+      type: "exercise";
+      key: string;
+      label: string;
+      hint?: string;
+    }
   | { type: "photo"; key: string; label: string }
   | {
       /** A list of short pieces of text. */
@@ -59,6 +67,12 @@ export type FieldSpec = BaseField & {
   showIf?: (item: Obj) => boolean;
 };
 
+/** A written reflection elsewhere in the course, for "exercise" fields. */
+export interface ExerciseChoice {
+  value: string;
+  label: string;
+}
+
 export interface Photo {
   src: string;
   label: string;
@@ -95,6 +109,20 @@ const noteBelow = (what: string): FieldSpec => ({
   rows: 3,
 });
 const title = (label = "Title"): FieldSpec => ({ type: "text", key: "title", label, required: true });
+
+/** Buttons that open the member's own answers to an earlier exercise. */
+const lookBack = (): FieldSpec => ({
+  type: "list",
+  key: "lookBack",
+  label: "Buttons back to earlier answers",
+  itemLabel: "Button",
+  hint: "Optional. Each button opens the member's own saved answers to an earlier reflection, in a pop-up they can read without leaving this lesson.",
+  fields: [
+    { type: "text", key: "label", label: "Button wording", required: true, placeholder: "e.g. My Part 2 Answers" },
+    { type: "exercise", key: "exerciseId", label: "Which earlier reflection it opens" },
+  ],
+  newItem: () => ({ label: "", exerciseId: "" }),
+});
 
 const fieldTypeOptions = (withChoices = true) => [
   { value: "text", label: "Written answer" },
@@ -264,7 +292,14 @@ export const SECTION_SPECS: Record<string, SectionSpec> = {
         itemLabel: "Column",
         fixed: true,
         fields: [
-          { type: "text", key: "label", label: "Column title", required: true },
+          { type: "text", key: "label", label: "Column title", required: true, hint: "Keep it short, e.g. “Deposits”. It shows in small capital letters." },
+          {
+            type: "area",
+            key: "description",
+            label: "Description under the title",
+            hint: `Optional. Shown in its own small box under the column title, in ordinary sentence-case text. ${LINE_HINT}`,
+            rows: 2,
+          },
           { type: "lines", key: "items", label: "Points", itemLabel: "Point", required: true },
           {
             type: "select",
@@ -345,6 +380,13 @@ export const SECTION_SPECS: Record<string, SectionSpec> = {
           options: [{ value: newId("answer"), label: "", response: "" }],
         }),
       },
+      {
+        type: "area",
+        key: "closing",
+        label: "Closing note at the bottom",
+        hint: `Optional. Shown as ordinary text at the bottom of the card, after the answers. ${LINE_HINT}`,
+        rows: 3,
+      },
     ],
     template: () => ({
       kind: "tapChoice",
@@ -374,7 +416,7 @@ export const SECTION_SPECS: Record<string, SectionSpec> = {
         key: "individual",
         label: "On Your Own",
         fields: [
-          { type: "text", key: "title", label: "Title", required: true, placeholder: "Individual Reflection" },
+          { type: "text", key: "title", label: "Title", required: true, placeholder: "Questions For You" },
           { type: "area", key: "intro", label: "Introduction", hint: "Optional.", rows: 2 },
           {
             type: "list",
@@ -403,9 +445,9 @@ export const SECTION_SPECS: Record<string, SectionSpec> = {
       {
         type: "group",
         key: "together",
-        label: "Coming Back Together",
+        label: "Together",
         fields: [
-          { type: "text", key: "title", label: "Title", required: true, placeholder: "Coming Back Together" },
+          { type: "text", key: "title", label: "Title", required: true, placeholder: "Questions Together" },
           { type: "area", key: "intro", label: "Introduction", hint: "Optional.", rows: 2 },
           { type: "lines", key: "steps", label: "How to come back together", itemLabel: "Step", hint: "Optional." },
           {
@@ -434,8 +476,8 @@ export const SECTION_SPECS: Record<string, SectionSpec> = {
       kind: "pairedReflection",
       exerciseId: newId("reflection"),
       title: "",
-      individual: { title: "Individual Reflection", questions: [{ id: newId("q"), label: "" }] },
-      together: { title: "Coming Back Together", questions: [] },
+      individual: { title: "Questions For You", questions: [{ id: newId("q"), label: "" }] },
+      together: { title: "Questions Together", questions: [] },
     }),
   },
   journal: {
@@ -445,6 +487,7 @@ export const SECTION_SPECS: Record<string, SectionSpec> = {
       title(),
       intro(),
       { type: "lines", key: "prompts", label: "Writing prompts", itemLabel: "Prompt", required: true },
+      lookBack(),
     ],
     template: () => ({ kind: "journal", exerciseId: newId("journal"), title: "", prompts: [""] }),
   },
@@ -456,6 +499,7 @@ export const SECTION_SPECS: Record<string, SectionSpec> = {
       intro(),
       { type: "lines", key: "prompts", label: "Writing prompts", itemLabel: "Prompt", required: true },
       { type: "text", key: "partnerNote", label: "Note shown to the partner", placeholder: "Shared with you, in their own words." },
+      lookBack(),
     ],
     template: () => ({
       kind: "sharedJournal",
