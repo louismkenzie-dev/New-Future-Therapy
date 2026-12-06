@@ -79,7 +79,7 @@ export default function LessonFinish({
           </p>
           {crossesModule ? (
             next.module.lede && (
-              <p className="font-body text-sm text-cream/80 leading-relaxed mt-3">{next.module.lede}</p>
+              <p className="font-body text-sm text-cream/80 leading-relaxed mt-3 whitespace-pre-line">{next.module.lede}</p>
             )
           ) : (
             next.lesson.summary && (

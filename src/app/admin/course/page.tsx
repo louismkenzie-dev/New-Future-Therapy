@@ -107,7 +107,7 @@ export default async function AdminCoursePage() {
                     <h2 className="font-heading text-xl md:text-2xl font-medium text-charcoal">
                       {module.title}
                     </h2>
-                    <p className="font-body text-sm text-muted mt-2 leading-relaxed">{module.lede}</p>
+                    <p className="font-body text-sm text-muted mt-2 leading-relaxed whitespace-pre-line">{module.lede}</p>
                     <p className="font-body text-xs text-grey-mid mt-3 uppercase tracking-widest">
                       {moduleLabel(module)} · {module.lessons.length} lesson{module.lessons.length === 1 ? "" : "s"}
                       {!builtInModuleIds.has(module.id) && " · added in the editor"}
@@ -132,10 +132,21 @@ export default async function AdminCoursePage() {
                   </div>
                 </div>
 
-                {!builtInModuleIds.has(module.id) && editable && (
+                {builtInModuleIds.has(module.id) ? (
                   <div className="px-6 md:px-8 pb-6">
-                    <ModuleForm module={editable} nextNumber={nextNumber} />
+                    {/* The live wording: the editor's copy if there is one, else the built-in text. */}
+                    <ModuleForm
+                      module={{ id: module.id, number: module.number, title: module.title, lede: module.lede, essence: module.essence }}
+                      nextNumber={nextNumber}
+                      builtIn
+                    />
                   </div>
+                ) : (
+                  editable && (
+                    <div className="px-6 md:px-8 pb-6">
+                      <ModuleForm module={editable} nextNumber={nextNumber} />
+                    </div>
+                  )
                 )}
 
                 <ul className="border-t border-grey-light divide-y divide-grey-light">

@@ -26,8 +26,16 @@ import {
   getCoupleResponse,
   getPartnerExerciseStatus,
   getPartnerSharedResponse,
+  getOwnResponsesForLesson,
   type ResponseRecord,
 } from "@/lib/dal/responses";
+import LookBackButtons, {
+  type LookBackEntry,
+  type LookBackItem,
+} from "@/components/course/exercises/LookBackButtons";
+import { loadCourse } from "@/lib/content/courses/live";
+import { findLookBackSource } from "@/lib/content/courses/lookBack";
+import type { LookBackLink } from "@/lib/content/courses/types";
 
 /* Renders one lesson block. Shared by the member lesson page and the admin
    preview (which passes interactive=false, so every exercise renders in its
@@ -200,8 +208,14 @@ export async function Block({
     case "journal":
     case "sharedJournal": {
       const saved = responses.get(block.exerciseId);
+      const lookBack = block.lookBack?.length
+        ? await lookBackItems(block.lookBack, courseId, viewer)
+        : [];
       return (
         <JournalExercise
+          lookBack={
+            lookBack.length ? <LookBackButtons items={lookBack} preview={!viewer} /> : undefined
+          }
           courseId={courseId}
           lessonId={lessonId}
           exerciseId={block.exerciseId}
@@ -349,6 +363,7 @@ export async function Block({
           title={block.title}
           intro={block.intro}
           questions={block.questions}
+          closing={block.closing}
           saved={saved?.data.selections}
           interactive={interactive}
         />
@@ -496,4 +511,67 @@ export async function Block({
     default:
       return null;
   }
+}
+
+/* The member's own answers behind each "back to earlier answers" button. */
+async function lookBackItems(
+  links: LookBackLink[],
+  courseId: string,
+  viewer: { id: string } | null
+): Promise<LookBackItem[]> {
+  const course = await loadCourse(courseId);
+  if (!course) return [];
+  const items = await Promise.all(
+    links.map(async (link): Promise<LookBackItem | null> => {
+      const source = findLookBackSource(course, link.exerciseId);
+      if (!source) return null;
+      const { lesson, block } = source;
+      let entries: LookBackEntry[] | null = null;
+      if (viewer) {
+        try {
+          const saved = (await getOwnResponsesForLesson(viewer.id, courseId, lesson.id)).get(block.exerciseId);
+          if (saved) entries = answeredEntries(block, saved.data);
+        } catch (error) {
+          console.error("Earlier answers unavailable:", error);
+        }
+      }
+      return {
+        label: link.label,
+        title: block.title,
+        lessonTitle: lesson.title,
+        lessonHref: `/learn/${courseId}/${lesson.id}`,
+        entries,
+      };
+    })
+  );
+  return items.filter((i): i is LookBackItem => i !== null);
+}
+
+/* Only the questions the member actually answered, in the order asked. */
+function answeredEntries(
+  block: NonNullable<ReturnType<typeof findLookBackSource>>["block"],
+  data: ResponseRecord["data"]
+): LookBackEntry[] {
+  if (block.kind === "worksheet") {
+    const out: LookBackEntry[] = [];
+    let pendingSection: string | undefined;
+    for (const field of block.fields) {
+      if (field.section) pendingSection = field.section;
+      const answer =
+        field.type === "text"
+          ? (data.texts?.[field.id] ?? "").trim()
+          : (data.choices?.[field.id] ?? []).join("\n");
+      if (!answer) continue;
+      out.push({ section: pendingSection, question: field.label, answer });
+      pendingSection = undefined;
+    }
+    for (const field of block.coupleSection?.fields ?? []) {
+      const answer = (data.texts?.[field.id] ?? "").trim();
+      if (answer) out.push({ question: field.label, answer });
+    }
+    return out;
+  }
+  return block.prompts
+    .map((question, i) => ({ question, answer: (data.answers?.[i] ?? "").trim() }))
+    .filter((e) => e.answer);
 }

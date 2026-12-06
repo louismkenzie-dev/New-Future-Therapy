@@ -49,7 +49,7 @@ export default function ModuleCard({
           </h2>
         </div>
         <div className="col-span-2 md:col-span-1 md:col-start-2 min-w-0">
-          <p className="font-body text-sm text-muted mt-3 md:mt-2 leading-relaxed">
+          <p className="font-body text-sm text-muted mt-3 md:mt-2 leading-relaxed whitespace-pre-line">
             {module.lede}
           </p>
           {locked ? (

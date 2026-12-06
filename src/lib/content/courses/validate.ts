@@ -1,4 +1,4 @@
-import type { LessonBlock, LessonFinishText } from "./types";
+import type { LessonBlock, LessonFinishText, LookBackLink } from "./types";
 
 /* Turns untrusted JSON (from the editor, or from the AI formatter) into a
    list of well-formed lesson blocks. Anything it cannot make sense of is
@@ -24,6 +24,14 @@ export function slugify(input: string): string {
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "")
     .slice(0, 60);
+}
+
+/* Buttons back to earlier answers: each needs wording and an exercise. */
+function lookBackList(v: unknown): LookBackLink[] | undefined {
+  const links = objList(v)
+    .map((l) => ({ label: str(l.label).trim(), exerciseId: str(l.exerciseId).trim() }))
+    .filter((l) => l.label && l.exerciseId);
+  return links.length ? links : undefined;
 }
 
 let seq = 0;
@@ -70,6 +78,7 @@ function normaliseBlock(raw: Obj, index: number): LessonBlock | null {
         title: str(raw.title, "Reflection"),
         intro: optStr(raw.intro),
         prompts,
+        lookBack: lookBackList(raw.lookBack),
       };
       return kind === "journal"
         ? { kind, ...base }
@@ -214,6 +223,7 @@ function normaliseBlock(raw: Obj, index: number): LessonBlock | null {
       const cols = objList(raw.columns)
         .map((c) => ({
           label: str(c.label),
+          description: optStr(c.description),
           icon: optStr(c.icon),
           items: strList(c.items),
           tone: (str(c.tone) === "sage" ? "sage" : undefined) as "sage" | undefined,
@@ -240,7 +250,14 @@ function normaliseBlock(raw: Obj, index: number): LessonBlock | null {
         }))
         .filter((q) => q.text && q.options.length);
       if (!questions.length) return null;
-      return { kind, exerciseId: exerciseId(), title: str(raw.title, "A moment to notice"), intro: optStr(raw.intro), questions };
+      return {
+        kind,
+        exerciseId: exerciseId(),
+        title: str(raw.title, "A moment to notice"),
+        intro: optStr(raw.intro),
+        questions,
+        closing: optStr(raw.closing),
+      };
     }
     case "flow": {
       const steps = objList(raw.steps)

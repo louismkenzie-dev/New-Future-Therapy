@@ -23,6 +23,7 @@ export default function TapChoice({
   title,
   intro,
   questions,
+  closing,
   saved,
   interactive,
 }: {
@@ -32,6 +33,8 @@ export default function TapChoice({
   title: string;
   intro?: string;
   questions: Question[];
+  /** Ordinary text at the bottom of the card. */
+  closing?: string;
   saved?: Record<string, string>;
   interactive: boolean;
 }) {
@@ -94,6 +97,12 @@ export default function TapChoice({
           );
         })}
       </form>
+
+      {closing && (
+        <p className="font-body text-base text-charcoal leading-relaxed whitespace-pre-line mt-10 pt-6 border-t border-sage-light/60">
+          {closing}
+        </p>
+      )}
     </div>
   );
 }

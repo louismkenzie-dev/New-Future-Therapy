@@ -62,7 +62,7 @@ export default function CourseModulesAccordion({
                 <h3 className="font-heading text-xl md:text-2xl font-medium text-charcoal group-hover:text-sage-dark transition-colors duration-200">
                   {module.title}
                 </h3>
-                <p className="font-body text-sm text-muted mt-2 leading-relaxed">
+                <p className="font-body text-sm text-muted mt-2 leading-relaxed whitespace-pre-line">
                   {module.lede}
                 </p>
                 <p className="font-body text-xs text-grey-mid mt-3 uppercase tracking-widest">

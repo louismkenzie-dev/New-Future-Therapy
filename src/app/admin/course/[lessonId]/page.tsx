@@ -5,6 +5,7 @@ import { isAdmin } from "@/lib/adminAuth";
 import { courses, getLesson, moduleLabel } from "@/lib/content/courses";
 import { getLessonLive, loadCourse } from "@/lib/content/courses/live";
 import { standardFinish } from "@/lib/content/courses/finish";
+import { lookBackChoices } from "@/lib/content/courses/lookBack";
 import { getEditorLesson, listLessonVersions } from "@/lib/dal/courseEditor";
 import LessonHistory from "@/components/admin/course/LessonHistory";
 import { lessonTime } from "@/lib/content/courses/timing";
@@ -130,6 +131,7 @@ export default async function EditLessonPage({
                 finishDefaults={finishDefaults}
                 nextTitle={nextTitle}
                 nextCrossesModule={Boolean(live?.next && live.next.module.id !== live.module.id)}
+                exerciseChoices={lookBackChoices(course)}
               />
             </div>
 
