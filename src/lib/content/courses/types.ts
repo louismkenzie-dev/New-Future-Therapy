@@ -109,7 +109,10 @@ export type LessonBlock =
       kind: "worksheet";
       exerciseId: string;
       title: string;
+      /** Paragraphs separated by blank lines. */
       intro?: string;
+      /** A gentle note shown in a soft panel beneath the introduction. */
+      note?: string;
       fields: {
         id: string;
         label: string;
@@ -119,6 +122,8 @@ export type LessonBlock =
         hint?: string;
         /** Optional section heading rendered above this field. */
         section?: string;
+        /** Optional lead-in line beneath the section heading. */
+        sectionIntro?: string;
       }[];
       coupleSection?: {
         title: string;
@@ -128,11 +133,13 @@ export type LessonBlock =
       };
       /** Shown beside the share toggle when a partner is linked. */
       partnerNote: string;
+      /** body is paragraphs separated by blank lines; question and pull
+         are left out when empty. */
       closing?: {
         heading: string;
         body: string;
-        question: string;
-        pull: string;
+        question?: string;
+        pull?: string;
       };
     }
   | {

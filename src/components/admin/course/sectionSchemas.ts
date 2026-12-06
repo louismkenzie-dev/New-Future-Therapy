@@ -558,6 +558,7 @@ export const SECTION_SPECS: Record<string, SectionSpec> = {
     fields: [
       title(),
       intro(),
+      { type: "area", key: "note", label: "Note beneath the introduction", hint: "Optional. Shown in a soft panel.", rows: 2 },
       {
         type: "list",
         key: "fields",
@@ -565,6 +566,7 @@ export const SECTION_SPECS: Record<string, SectionSpec> = {
         itemLabel: "Question",
         fields: [
           { type: "text", key: "section", label: "Section heading above this question", hint: "Optional." },
+          { type: "area", key: "sectionIntro", label: "Line beneath the section heading", hint: "Optional.", rows: 2, showIf: (f) => Boolean(f.section) },
           { type: "area", key: "label", label: "Question", required: true, rows: 2 },
           { type: "area", key: "hint", label: "Hint", hint: "Optional. Shown smaller beneath the question.", rows: 2 },
           { type: "select", key: "type", label: "How they answer", options: fieldTypeOptions() },
@@ -608,8 +610,8 @@ export const SECTION_SPECS: Record<string, SectionSpec> = {
         fields: [
           { type: "text", key: "heading", label: "Heading" },
           { type: "area", key: "body", label: "Text", rows: 3 },
-          { type: "area", key: "question", label: "Question to take away", rows: 2 },
-          { type: "area", key: "pull", label: "Final line", rows: 2 },
+          { type: "area", key: "question", label: "Question to take away", hint: "Optional.", rows: 2 },
+          { type: "area", key: "pull", label: "Final line", hint: "Optional.", rows: 2 },
         ],
         optional: {
           addLabel: "Add a Closing",
