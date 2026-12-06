@@ -12,6 +12,7 @@ import { Body, Button, Card, Dash, Eyebrow, Heading, ProgressBar, Reveal, Small 
 import { tap } from "@/lib/haptics";
 import { loadReminders, saveReminders, supported as remindersSupported } from "@/lib/reminders";
 import { useSession } from "@/lib/session";
+import { useTourScroll, useTourTarget } from "@/lib/tour";
 import { cardShadow, colors, fonts, gutter, heroShadow, radius } from "@/theme";
 
 export default function Home() {
@@ -23,6 +24,10 @@ export default function Home() {
   const rail = useRef<React.ComponentRef<typeof ScrollView>>(null);
   const [railIndex, setRailIndex] = useState(0);
   const completed = home?.course?.completedLessons ?? 0;
+  const tourScroll = useTourScroll("index");
+  const nextRef = useTourTarget("home.next");
+  const progressRef = useTourTarget("home.progress");
+  const calmRef = useTourTarget("home.calm");
 
   // After the first lesson, offer gentle reminders once.
   useEffect(() => {
@@ -52,6 +57,7 @@ export default function Home() {
 
   return (
     <ScrollView
+      {...tourScroll}
       style={{ flex: 1, backgroundColor: colors.cream }}
       contentContainerStyle={{ paddingBottom: 40 }}
       refreshControl={<RefreshControl refreshing={loadingHome} onRefresh={() => void refreshHome()} tintColor={colors.sageDark} />}
@@ -94,7 +100,7 @@ export default function Home() {
                 <Decor onDark />
               </View>
             )}
-            <View style={styles.heroBody}>
+            <View ref={nextRef} collapsable={false} style={styles.heroBody}>
               <Eyebrow>{started ? "Continue where you left off" : "Begin here"}</Eyebrow>
               <Small>
                 {next.module.label} · {next.module.title}
@@ -116,6 +122,7 @@ export default function Home() {
 
       {/* Progress */}
       <Reveal delay={220} style={{ paddingHorizontal: gutter, marginTop: 16 }}>
+        <View ref={progressRef} collapsable={false}>
         <Card style={styles.progress}>
           <ProgressRing value={course.totalLessons ? course.completedLessons / course.totalLessons : 0} />
           <View style={{ flex: 1, gap: 4 }}>
@@ -126,6 +133,7 @@ export default function Home() {
             <Small>Every step counts, however small.</Small>
           </View>
         </Card>
+        </View>
       </Reveal>
 
       {offerReminders && (
@@ -149,6 +157,8 @@ export default function Home() {
       {/* A calmer moment, always one tap away */}
       <Reveal delay={280} style={{ paddingHorizontal: gutter, marginTop: 16 }}>
         <Pressable
+          ref={calmRef}
+          collapsable={false}
           accessibilityRole="button"
           accessibilityLabel="A calmer moment. Pause, breathe and find your way back."
           onPress={() => {

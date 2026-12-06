@@ -10,6 +10,7 @@ import { Body, Dash, Eyebrow, Heading, ProgressBar, Small } from "@/components/u
 import type { AppLessonSummary, AppModule } from "@/lib/api";
 import { tap } from "@/lib/haptics";
 import { useSession } from "@/lib/session";
+import { useTourScroll, useTourTarget } from "@/lib/tour";
 import { colors, fonts, gutter, radius } from "@/theme";
 
 /* The whole programme as a path you walk: one stepping stone per lesson,
@@ -70,6 +71,7 @@ function Stone({
   onPress: () => void;
 }) {
   const done = lesson.status === "completed";
+  const tourRef = useTourTarget(current ? "programme.next" : `programme.lesson.${lesson.id}`);
   return (
     <Pressable
       accessibilityRole="button"
@@ -82,6 +84,8 @@ function Stone({
         tap();
         onPress();
       }}
+      ref={tourRef}
+      collapsable={false}
       style={({ pressed }) => [styles.row, pressed && { opacity: 0.75 }]}
     >
       <View style={{ width: SWAY[2] + NODE }}>
@@ -183,6 +187,7 @@ export default function Programme() {
   const gate = useProgrammeGate();
   const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
   const offsets = useRef(new Map<string, number>());
+  const tourScroll = useTourScroll("programme", scroll);
 
   // Arriving from a module card on Home: bring that module to the top.
   useEffect(() => {
@@ -199,7 +204,7 @@ export default function Programme() {
 
   return (
     <ScrollView
-      ref={scroll}
+      {...tourScroll}
       style={{ flex: 1, backgroundColor: colors.cream }}
       contentContainerStyle={{ paddingBottom: 48 }}
       refreshControl={<RefreshControl refreshing={loadingHome} onRefresh={() => void refreshHome()} tintColor={colors.sageDark} />}

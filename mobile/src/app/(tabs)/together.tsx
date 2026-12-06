@@ -20,15 +20,19 @@ import { Body, Button, Card, Dash, Eyebrow, Heading, Reveal, Small } from "@/com
 import { friendlyError } from "@/lib/api";
 import { tap } from "@/lib/haptics";
 import { useTogether } from "@/lib/together";
+import { useTourScroll, useTourTarget } from "@/lib/tour";
 import { cardShadow, colors, fonts, gutter, radius } from "@/theme";
 
 /* Together: the couple's shared space in the app. Weeks of practice (never
    a streak to lose), three small tools, check-ins over time, what a
    partner has chosen to share, and calm milestones. */
 
-function Tool({ icon: Icon, label, detail, onPress }: { icon: LucideIcon; label: string; detail: string; onPress: () => void }) {
+function Tool({ icon: Icon, label, detail, onPress, tourId }: { icon: LucideIcon; label: string; detail: string; onPress: () => void; tourId: string }) {
+  const ref = useTourTarget(tourId);
   return (
     <Pressable
+      ref={ref}
+      collapsable={false}
       accessibilityRole="button"
       accessibilityLabel={`${label}. ${detail}`}
       onPress={() => {
@@ -56,6 +60,8 @@ export default function Together() {
   const router = useRouter();
   const gate = useProgrammeGate();
   const { data, error, loading, refresh } = useTogether();
+  const tourScroll = useTourScroll("together");
+  const sharedRef = useTourTarget("together.shared");
 
   useFocusEffect(
     useCallback(() => {
@@ -69,6 +75,7 @@ export default function Together() {
 
   return (
     <ScrollView
+      {...tourScroll}
       style={{ flex: 1, backgroundColor: colors.cream }}
       contentContainerStyle={{ paddingBottom: 48 }}
       refreshControl={<RefreshControl refreshing={loading && Boolean(data)} onRefresh={() => void refresh()} tintColor={colors.sageDark} />}
@@ -114,9 +121,9 @@ export default function Together() {
 
         {/* Three small tools */}
         <Reveal delay={160} style={styles.tools}>
-          <Tool icon={SunMedium} label="Check in" detail="How are you both?" onPress={() => router.push("/checkin")} />
-          <Tool icon={Layers} label="Talk" detail="Conversation cards" onPress={() => router.push("/cards")} />
-          <Tool icon={Wind} label="Pause" detail="A calmer moment" onPress={() => router.push("/calm")} />
+          <Tool icon={SunMedium} label="Check in" detail="How are you both?" onPress={() => router.push("/checkin")} tourId="together.checkin" />
+          <Tool icon={Layers} label="Talk" detail="Conversation cards" onPress={() => router.push("/cards")} tourId="together.cards" />
+          <Tool icon={Wind} label="Pause" detail="A calmer moment" onPress={() => router.push("/calm")} tourId="together.calm" />
         </Reveal>
 
         {/* Check-ins over time */}
@@ -140,8 +147,10 @@ export default function Together() {
 
         {/* Shared with you */}
         <Reveal delay={260} style={{ gap: 12, marginTop: 12 }}>
-          <Dash />
-          <Heading size={32}>{partner ? `From ${partner.name}` : "Shared with you"}</Heading>
+          <View ref={sharedRef} collapsable={false} style={{ gap: 12 }}>
+            <Dash />
+            <Heading size={32}>{partner ? `From ${partner.name}` : "Shared with you"}</Heading>
+          </View>
           {!partner ? (
             <Card tinted style={{ gap: 12 }}>
               <Users size={26} color={colors.sageDark} strokeWidth={1.75} />

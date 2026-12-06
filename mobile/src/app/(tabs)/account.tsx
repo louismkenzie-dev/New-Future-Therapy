@@ -3,21 +3,37 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { router } from "expo-router";
 import * as WebBrowser from "expo-web-browser";
 import Constants from "expo-constants";
-import { Bell, ChevronRight, Download, FileText, HeartHandshake, LifeBuoy, LogOut, ShieldCheck, UserRound, Users, type LucideIcon } from "lucide-react-native";
+import { Bell, ChevronRight, Compass, Download, FileText, HeartHandshake, LifeBuoy, LogOut, ShieldCheck, UserRound, Users, type LucideIcon } from "lucide-react-native";
 import Decor from "@/components/Decor";
 import { Body, Button, Card, Eyebrow, Heading, Small } from "@/components/ui";
 import { SITE_URL } from "@/lib/config";
 import { tap } from "@/lib/haptics";
 import { useSession } from "@/lib/session";
+import { useTour, useTourScroll, useTourTarget } from "@/lib/tour";
 import { colors, fonts, gutter, touch } from "@/theme";
 
 function open(path: string) {
   void WebBrowser.openBrowserAsync(`${SITE_URL}${path}`, { controlsColor: colors.sageDark });
 }
 
-function Row({ icon: Icon, label, onPress, last }: { icon: LucideIcon; label: string; onPress: () => void; last?: boolean }) {
+function Row({
+  icon: Icon,
+  label,
+  onPress,
+  last,
+  tourId,
+}: {
+  icon: LucideIcon;
+  label: string;
+  onPress: () => void;
+  last?: boolean;
+  tourId?: string;
+}) {
+  const ref = useTourTarget(tourId ?? `account.${label}`);
   return (
     <Pressable
+      ref={ref}
+      collapsable={false}
       accessibilityRole="button"
       onPress={() => {
         tap();
@@ -37,9 +53,11 @@ export default function Account() {
   const { session, home, signOut } = useSession();
   const name = home?.member.displayName ?? "";
   const email = home?.member.email ?? session?.user.email ?? "";
+  const tour = useTour();
+  const tourScroll = useTourScroll("account");
 
   return (
-    <ScrollView style={{ flex: 1, backgroundColor: colors.cream }} contentContainerStyle={{ paddingBottom: 48 }}>
+    <ScrollView {...tourScroll} style={{ flex: 1, backgroundColor: colors.cream }} contentContainerStyle={{ paddingBottom: 48 }}>
       <View style={[styles.band, { paddingTop: insets.top + 28 }]}>
         <Decor />
         <Eyebrow>Your account</Eyebrow>
@@ -52,9 +70,12 @@ export default function Account() {
       <View style={{ paddingHorizontal: gutter, paddingTop: 28, gap: 20 }}>
         <Card style={{ padding: 0, overflow: "hidden" }}>
           <Row icon={UserRound} label="Your details" onPress={() => router.push("/details")} />
-          <Row icon={Users} label="Your partner" onPress={() => router.push("/partner")} />
-          <Row icon={Bell} label="Reminders and sharing" onPress={() => router.push("/reminders")} />
-          <Row icon={Download} label="Saved for offline" onPress={() => router.push("/downloads")} />
+          <Row icon={Users} label="Your partner" onPress={() => router.push("/partner")} tourId="account.partner" />
+          <Row icon={Bell} label="Reminders and sharing" onPress={() => router.push("/reminders")} tourId="account.reminders" />
+          <Row icon={Download} label="Saved for offline" onPress={() => router.push("/downloads")} tourId="account.downloads" />
+          {tour && home?.course ? (
+            <Row icon={Compass} label="Take the app tour" onPress={() => tour.start()} tourId="account.tour" />
+          ) : null}
           <Row icon={HeartHandshake} label="Participation agreement" onPress={() => router.push("/agreement")} />
           <Row icon={LifeBuoy} label="Contact us" onPress={() => open("/contact")} />
           <Row icon={ShieldCheck} label="Privacy policy" onPress={() => open("/privacy-policy")} />
