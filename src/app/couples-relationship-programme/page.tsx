@@ -28,6 +28,7 @@ import {
   START_PATH,
   shownFullPrice,
   shownModulePrice,
+  onItsOwnLabel,
 } from "@/lib/billing/bundles";
 import { formatPence } from "@/lib/billing/plans";
 import { lessonThumbnailSrc } from "@/lib/content/courses/thumbnails";
@@ -326,7 +327,7 @@ export default async function CouplesProgrammePage() {
                   title: m.title,
                   tagline: m.overview?.tagline ?? m.lede,
                   meta: `${m.lessons.length} ${m.lessons.length === 1 ? "lesson" : "lessons"} · about ${formatMinutes(totalTime(m.lessons).totalMinutes)}`,
-                  price: `On its own: ${formatPence(price.pence)}${price.example ? " (example price)" : ""}`,
+                  price: onItsOwnLabel(price),
                   overview: m.overview,
                 };
               })}
@@ -351,8 +352,7 @@ export default async function CouplesProgrammePage() {
                       {formatMinutes(t.totalMinutes)}
                     </p>
                     <p className="mt-2 font-body text-sm text-charcoal">
-                      On its own: {formatPence(price.pence)}
-                      {price.example ? " (example price)" : ""}
+                      {onItsOwnLabel(price)}
                     </p>
                     {m.overview && (
                       <ModuleDetails
@@ -360,7 +360,7 @@ export default async function CouplesProgrammePage() {
                         title={m.title}
                         tagline={m.overview.tagline ?? m.lede}
                         meta={`${m.lessons.length} ${m.lessons.length === 1 ? "lesson" : "lessons"} · about ${formatMinutes(t.totalMinutes)}`}
-                        price={`On its own: ${formatPence(price.pence)}${price.example ? " (example price)" : ""}`}
+                        price={onItsOwnLabel(price)}
                         overview={m.overview}
                       />
                     )}

@@ -10,7 +10,7 @@
 
    Safe to import on the client: no secrets, no server code. */
 
-import { fullProgrammePrice, modulePrice } from "./programme";
+import { PROGRAMME_PRICES, fullProgrammePrice, modulePrice } from "./programme";
 
 export interface PathReason {
   id: string;
@@ -209,11 +209,24 @@ export interface ShownPrice {
   pence: number;
   /** True when this is a placeholder, not a confirmed price. */
   example: boolean;
+  /** True when the module is only sold as part of the full programme. */
+  notSold?: boolean;
 }
 
 export function shownModulePrice(courseId: string, moduleId: string): ShownPrice {
   const real = modulePrice(courseId, moduleId);
-  return real === null ? { pence: EXAMPLE_MODULE_PENCE, example: true } : { pence: real, example: false };
+  if (real !== null) return { pence: real, example: false };
+  /* Once real module prices are set, a module without one is simply not
+     sold on its own (Bringing It All Together): it adds nothing to "one by
+     one" totals and is shown as part of the full programme. */
+  const anyReal = Object.values(PROGRAMME_PRICES[courseId]?.modulePence ?? {}).some((p) => p !== null);
+  return anyReal ? { pence: 0, example: false, notSold: true } : { pence: EXAMPLE_MODULE_PENCE, example: true };
+}
+
+/** "On its own: £52", or the full-programme note for a module not sold alone. */
+export function onItsOwnLabel(price: ShownPrice, exampleWord = "example price"): string {
+  if (price.notSold) return "Included with the full programme";
+  return `On its own: £${(price.pence / 100).toLocaleString("en-GB", { maximumFractionDigits: 2 })}${price.example ? ` (${exampleWord})` : ""}`;
 }
 
 export function shownFullPrice(courseId: string): ShownPrice {
