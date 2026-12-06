@@ -29,7 +29,7 @@ import Breathing from "@/components/Breathing";
 import { SupportCard, SupportNote } from "@/components/reflections/SupportCard";
 import { Body, Button, Card, Eyebrow, Heading, Small } from "@/components/ui";
 import { Companion, describeError, type Turn } from "@/lib/reflections/companion";
-import { getLesson } from "@/lib/api";
+import { getAccount, getLesson } from "@/lib/api";
 import { lessonPrompts, takePendingContext } from "@/lib/reflections/handoff";
 import {
   firstPrompt,
@@ -140,14 +140,31 @@ export default function ReflectScreen() {
     }, [restart, begin])
   );
 
+  // What they chose to share on their account (pronouns, gender, sexual
+  // orientation), so Reflect does not make assumptions. Already on their
+  // account; nothing they write here leaves the phone. Undefined while
+  // loading; null if there is nothing (or no connection).
+  const [about, setAbout] = useState<string | null | undefined>(undefined);
+  useFocusEffect(
+    useCallback(() => {
+      let live = true;
+      getAccount()
+        .then((a) => live && setAbout(a.reflectionsNote ?? null))
+        .catch(() => live && setAbout((v) => v ?? null));
+      return () => {
+        live = false;
+      };
+    }, [])
+  );
+
   // Make the model session as soon as Reflections can be used, so the first
   // reply is quicker.
   useEffect(() => {
-    if (!ready || companion.current) return;
-    const c = new Companion(context);
+    if (!ready || companion.current || about === undefined) return;
+    const c = new Companion(context, about);
     companion.current = c;
     c.warm().catch(() => undefined);
-  }, [ready, context]);
+  }, [ready, context, about]);
 
   useEffect(() => () => void companion.current?.end(), []);
 
@@ -161,7 +178,7 @@ export default function ReflectScreen() {
     setTurns((t) => [...t, { role: "person", text: message }]);
     setBusy(true);
     try {
-      if (!companion.current) companion.current = new Companion(context);
+      if (!companion.current) companion.current = new Companion(context, about ?? null);
       const prompt = start && answeringOpener ? firstPrompt(start.kind, start.question, message) : message;
       const outcome = await companion.current.send(message, prompt);
       if (outcome.kind === "crisis") {

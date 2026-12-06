@@ -45,8 +45,8 @@ export class Companion {
   private readonly instructions: string;
   private lastPerson: string | null = null;
 
-  constructor(context: ReflectContext | null) {
-    this.instructions = companionInstructions(context);
+  constructor(context: ReflectContext | null, about?: string | null) {
+    this.instructions = companionInstructions(context, about);
   }
 
   /** Opens the model session early so the first reply comes sooner. */

@@ -1,8 +1,8 @@
 import { useState, type ReactNode } from "react";
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View, type TextInputProps } from "react-native";
+import { KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View, type TextInputProps } from "react-native";
 import { router } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { ChevronLeft } from "lucide-react-native";
+import { Check, ChevronDown, ChevronLeft } from "lucide-react-native";
 import { Body, Eyebrow, Heading } from "@/components/ui";
 import { tap } from "@/lib/haptics";
 import { colors, fonts, gutter, radius, touch } from "@/theme";
@@ -39,6 +39,89 @@ export function Field({
         style={[styles.input, focused && { borderColor: colors.sage }, input.style]}
       />
       {hint ? <Text style={styles.hint}>{hint}</Text> : null}
+    </View>
+  );
+}
+
+export interface SelectOption {
+  value: string;
+  label: string;
+}
+
+/** A field that opens a sheet of choices, the app's drop-down. The first
+   choice is always "Not chosen", so every answer can be taken back. */
+export function Select({
+  label,
+  optional,
+  hint,
+  value,
+  options,
+  onChange,
+}: {
+  label: string;
+  optional?: boolean;
+  hint?: string;
+  value: string;
+  options: SelectOption[];
+  onChange: (value: string) => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const insets = useSafeAreaInsets();
+  const all: SelectOption[] = [{ value: "", label: "Not chosen" }, ...options];
+  const current = all.find((o) => o.value === value) ?? all[0];
+  const pick = (v: string) => {
+    tap();
+    onChange(v);
+    setOpen(false);
+  };
+  return (
+    <View style={{ gap: 8 }}>
+      <Text style={styles.label}>
+        {label}
+        {optional ? <Text style={styles.optional}>  Optional</Text> : null}
+      </Text>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={`${label}: ${current.label}`}
+        accessibilityHint="Opens a list of choices"
+        onPress={() => {
+          tap();
+          setOpen(true);
+        }}
+        style={({ pressed }) => [styles.input, styles.select, (pressed || open) && { borderColor: colors.sage }]}
+      >
+        <Text style={[styles.selectText, !current.value && { color: colors.muted }]} numberOfLines={1}>
+          {current.label}
+        </Text>
+        <ChevronDown size={20} color={colors.muted} strokeWidth={2} />
+      </Pressable>
+      {hint ? <Text style={styles.hint}>{hint}</Text> : null}
+      <Modal visible={open} transparent animationType="slide" onRequestClose={() => setOpen(false)}>
+        <Pressable accessibilityLabel="Close" style={styles.scrim} onPress={() => setOpen(false)} />
+        <View style={[styles.sheet, { paddingBottom: insets.bottom + 16 }]}>
+          <View style={styles.grabber} />
+          <Text style={[styles.label, { textAlign: "center", marginBottom: 8 }]}>{label}</Text>
+          <ScrollView style={{ maxHeight: 460 }}>
+            {all.map((o) => {
+              const chosen = o.value === current.value;
+              return (
+                <Pressable
+                  key={o.value || "none"}
+                  accessibilityRole="radio"
+                  accessibilityState={{ selected: chosen }}
+                  onPress={() => pick(o.value)}
+                  style={({ pressed }) => [styles.choice, (pressed || chosen) && { backgroundColor: colors.sagePale }]}
+                >
+                  <Text style={[styles.choiceText, chosen && { color: colors.sageDark, fontFamily: fonts.bodyMedium }]}>
+                    {o.label}
+                  </Text>
+                  {chosen ? <Check size={20} color={colors.sageDark} strokeWidth={2} /> : null}
+                </Pressable>
+              );
+            })}
+          </ScrollView>
+        </View>
+      </Modal>
     </View>
   );
 }
@@ -116,6 +199,28 @@ const styles = StyleSheet.create({
     fontSize: 17,
     color: colors.charcoal,
   },
+  select: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 12 },
+  selectText: { flex: 1, fontFamily: fonts.body, fontSize: 17, color: colors.charcoal },
+  scrim: { flex: 1, backgroundColor: "rgba(45, 41, 38, 0.35)" },
+  sheet: {
+    backgroundColor: colors.cream,
+    borderTopLeftRadius: radius.sheet,
+    borderTopRightRadius: radius.sheet,
+    paddingTop: 10,
+    paddingHorizontal: gutter,
+  },
+  grabber: { alignSelf: "center", width: 40, height: 4, borderRadius: radius.pill, backgroundColor: colors.greyLight, marginBottom: 14 },
+  choice: {
+    minHeight: touch,
+    paddingHorizontal: 16,
+    paddingVertical: 12,
+    borderRadius: radius.panel,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: 12,
+  },
+  choiceText: { flex: 1, fontFamily: fonts.body, fontSize: 17, lineHeight: 24, color: colors.charcoal },
   hint: { fontFamily: fonts.body, fontSize: 14, lineHeight: 21, color: colors.muted },
   message: { fontFamily: fonts.body, fontSize: 16, lineHeight: 24, color: colors.error },
   band: { backgroundColor: colors.sagePale, paddingHorizontal: gutter, paddingBottom: 32, alignItems: "center", gap: 12 },

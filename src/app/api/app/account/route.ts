@@ -11,6 +11,20 @@ import { acceptInviteFor, createInviteFor, unlinkFor } from "@/lib/couples/linki
 import { runAsMember } from "@/lib/supabase/server";
 import { getAppMember, json, UNAUTHORISED, type AppMember } from "@/lib/app/auth";
 import type { AppAccount, AppAccountRequest, AppAccountResult } from "@/lib/app/types";
+import { getIdentity, removeIdentity, saveIdentity } from "@/lib/dal/identity";
+import {
+  GENDER_OPTIONS,
+  IDENTITY_CONSENT_TEXT,
+  IDENTITY_PRIVACY_NOTE,
+  ORIENTATION_OPTIONS,
+  PREFER_NOT_LABEL,
+  PRONOUN_OPTIONS,
+  SELF_DESCRIBE,
+  SELF_DESCRIBE_LABEL,
+  PREFER_NOT,
+  cleanIdentity,
+  describeForReflections,
+} from "@/lib/identity";
 
 export const dynamic = "force-dynamic";
 
@@ -31,14 +45,27 @@ function planLabel(entitlement: Entitlement): string {
 }
 
 async function loadAccount(member: AppMember): Promise<AppAccount> {
-  const [{ data: profile }, entitlement, couple] = await Promise.all([
+  const [{ data: profile }, entitlement, couple, identity] = await Promise.all([
     member.supabase.from("profiles").select("display_name, pronouns").eq("id", member.id).maybeSingle(),
     getEntitlement(member.id, member.complimentaryAccess),
     runAsMember(member.supabase, () => getCoupleState(member.id)),
+    getIdentity(member.supabase, member.id),
   ]);
+  const pronouns = (profile?.pronouns as string | null | undefined) ?? "";
   return {
     displayName: (profile?.display_name as string | undefined) ?? member.displayName,
-    pronouns: (profile?.pronouns as string | null | undefined) ?? "",
+    pronouns,
+    identity: identity.available ? { answers: identity.answers, consentedAt: identity.consentedAt } : null,
+    choices: {
+      pronouns: PRONOUN_OPTIONS,
+      gender: GENDER_OPTIONS,
+      orientation: ORIENTATION_OPTIONS,
+      selfDescribe: { value: SELF_DESCRIBE, label: SELF_DESCRIBE_LABEL },
+      preferNot: { value: PREFER_NOT, label: PREFER_NOT_LABEL },
+      consentText: IDENTITY_CONSENT_TEXT,
+      privacyNote: IDENTITY_PRIVACY_NOTE,
+    },
+    reflectionsNote: describeForReflections(pronouns, identity.available ? identity.answers : null),
     email: member.email,
     plan: planLabel(entitlement),
     canInvitePartner: entitlement.canInvitePartner,
@@ -95,6 +122,22 @@ export async function POST(request: Request) {
         return fail("Something went wrong saving your details. Please try again.", 500);
       }
       message = "Your details have been saved.";
+      break;
+    }
+
+    case "identity": {
+      const answers = cleanIdentity(input);
+      if (!answers) return fail("Please choose from the list, or describe it in your own words.");
+      const result = await saveIdentity(member.supabase, member.id, answers, input.consent === true);
+      if (!result.ok) return fail(result.message);
+      message = result.message;
+      break;
+    }
+
+    case "identity-remove": {
+      const result = await removeIdentity(member.supabase, member.id);
+      if (!result.ok) return fail(result.message, 500);
+      message = result.message;
       break;
     }
 

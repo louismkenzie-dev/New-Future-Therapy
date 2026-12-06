@@ -2,6 +2,8 @@ import { NextResponse, type NextRequest } from "next/server";
 import Anthropic from "@anthropic-ai/sdk";
 import { createServerSupabase } from "@/lib/supabase/server";
 import { getUser } from "@/lib/auth/session";
+import { getIdentity } from "@/lib/dal/identity";
+import { describeForReflections } from "@/lib/identity";
 import { LIMITS, rateLimit } from "@/lib/rateLimit";
 import { getEntitlement } from "@/lib/dal/entitlement";
 import { getLessonLive, findExerciseLive } from "@/lib/content/courses/live";
@@ -276,9 +278,15 @@ export async function POST(request: NextRequest): Promise<Response> {
     });
   }
   if (user.profile.displayName) {
+    // Only what they chose to share on their account (src/lib/identity.ts).
+    const identity = await getIdentity(await createServerSupabase(), user.id);
+    const about =
+      describeForReflections(user.profile.pronouns, identity.available ? identity.answers : null) ??
+      "";
+    const pronounsLine = /pronouns|use their name/.test(about) ? "" : " Their pronouns are not stated — use they/them.";
     systemBlocks.push({
       type: "text",
-      text: `# Participant\nThey have asked to be called ${user.profile.displayName}. Their pronouns are ${user.profile.pronouns ?? "not stated — use they/them"}.`,
+      text: `# Participant\nThey have asked to be called ${user.profile.displayName}.${pronounsLine}${about ? ` ${about}` : ""}`,
     });
   }
 
