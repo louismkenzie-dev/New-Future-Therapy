@@ -242,7 +242,7 @@ export default function ReflectScreen() {
       >
         {/* Header */}
         <View style={styles.header}>
-          <Eyebrow>Reflections</Eyebrow>
+          <Eyebrow>Be curious</Eyebrow>
           <Heading size={38}>Reflect in your own words</Heading>
           <View style={styles.privacy}>
             <LockKeyhole size={16} color={colors.sageDark} strokeWidth={2} />

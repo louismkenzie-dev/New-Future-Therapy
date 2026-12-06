@@ -12,7 +12,7 @@ const TABS: Record<string, { label: string; icon: LucideIcon }> = {
   index: { label: "Home", icon: House },
   programme: { label: "Programme", icon: Route },
   together: { label: "Together", icon: HeartHandshake },
-  reflect: { label: "Reflect", icon: MessageCircleHeart },
+  reflect: { label: "Be curious", icon: MessageCircleHeart },
   account: { label: "Account", icon: UserRound },
 };
 
