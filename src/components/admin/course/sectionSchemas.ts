@@ -374,7 +374,7 @@ export const SECTION_SPECS: Record<string, SectionSpec> = {
         key: "individual",
         label: "On Your Own",
         fields: [
-          { type: "text", key: "title", label: "Title", required: true, placeholder: "Individual Reflection" },
+          { type: "text", key: "title", label: "Title", required: true, placeholder: "Questions For You" },
           { type: "area", key: "intro", label: "Introduction", hint: "Optional.", rows: 2 },
           {
             type: "list",
@@ -403,9 +403,9 @@ export const SECTION_SPECS: Record<string, SectionSpec> = {
       {
         type: "group",
         key: "together",
-        label: "Coming Back Together",
+        label: "Together",
         fields: [
-          { type: "text", key: "title", label: "Title", required: true, placeholder: "Coming Back Together" },
+          { type: "text", key: "title", label: "Title", required: true, placeholder: "Questions Together" },
           { type: "area", key: "intro", label: "Introduction", hint: "Optional.", rows: 2 },
           { type: "lines", key: "steps", label: "How to come back together", itemLabel: "Step", hint: "Optional." },
           {
@@ -434,8 +434,8 @@ export const SECTION_SPECS: Record<string, SectionSpec> = {
       kind: "pairedReflection",
       exerciseId: newId("reflection"),
       title: "",
-      individual: { title: "Individual Reflection", questions: [{ id: newId("q"), label: "" }] },
-      together: { title: "Coming Back Together", questions: [] },
+      individual: { title: "Questions For You", questions: [{ id: newId("q"), label: "" }] },
+      together: { title: "Questions Together", questions: [] },
     }),
   },
   journal: {

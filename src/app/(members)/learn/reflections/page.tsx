@@ -16,7 +16,7 @@ import {
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Reflections",
+  title: "Be Curious",
   robots: { index: false },
 };
 
@@ -50,7 +50,7 @@ export default async function ReflectionsPage({
     <>
       <PageHeader
         eyebrow="Your Reflective Companion"
-        title="Reflections"
+        title="Be Curious"
         lede="A space to think out loud about your programme — your exercises, your progress, and whatever the course is stirring for you. Not counselling or therapy, and never a substitute for human support — just a gentle companion for the work you are already doing."
       />
 

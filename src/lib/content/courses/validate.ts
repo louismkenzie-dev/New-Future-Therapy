@@ -176,9 +176,9 @@ function normaliseBlock(raw: Obj, index: number): LessonBlock | null {
         title: str(raw.title, "Reflection"),
         intro: optStr(raw.intro),
         order: str(raw.order) === "togetherFirst" ? "togetherFirst" : undefined,
-        individual: { title: str(ind.title, "Individual Reflection"), intro: optStr(ind.intro), questions },
+        individual: { title: str(ind.title, "Questions For You"), intro: optStr(ind.intro), questions },
         together: {
-          title: str(tog.title, "Coming Back Together"),
+          title: str(tog.title, "Questions Together"),
           intro: optStr(tog.intro),
           steps: strList(tog.steps).length ? strList(tog.steps) : undefined,
           questions: togetherQuestions,
