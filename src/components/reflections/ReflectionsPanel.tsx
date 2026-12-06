@@ -41,6 +41,9 @@ export default function ReflectionsPanel({
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const [crisis, setCrisis] = useState(false);
+  // The safety check could not run: no reply, and the unsent message waits
+  // to be tried again.
+  const [unchecked, setUnchecked] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const sessionRef = useRef<string | undefined>(initialSessionId);
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -83,6 +86,11 @@ export default function ReflectionsPanel({
         if (payload.sessionId) sessionRef.current = payload.sessionId;
         if (payload.kind === "crisis") {
           setCrisis(true);
+        } else if (payload.kind === "safety_unavailable") {
+          // The message was neither answered nor saved: take it back out of
+          // the conversation so it can be sent again.
+          setMessages((prev) => prev.slice(0, -1));
+          setUnchecked(message);
         } else if (payload.kind === "rate_limited") {
           setNotice(
             "You have written a lot to Reflections in a short time. Please take a pause and come back a little later."
@@ -127,6 +135,20 @@ export default function ReflectionsPanel({
       setBusy(false);
       scrollDown();
     }
+  }
+
+  if (unchecked !== null) {
+    return (
+      <div className="mt-6">
+        <CrisisScreen
+          variant="unchecked"
+          onClose={() => {
+            setInput(unchecked);
+            setUnchecked(null);
+          }}
+        />
+      </div>
+    );
   }
 
   if (crisis) {
