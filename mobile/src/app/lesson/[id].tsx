@@ -33,6 +33,8 @@ export default function LessonScreen() {
   const [saving, setSaving] = useState(false);
   const [offline, setOffline] = useState(false);
   const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
+  const scrollY = useRef(0);
+  const topBar = useRef(0);
 
   useEffect(() => {
     let live = true;
@@ -120,6 +122,17 @@ export default function LessonScreen() {
     }
   }
 
+  function reflect() {
+    if (!data) return;
+    reflectOn({
+      lessonId: data.lesson.id,
+      lessonTitle: data.lesson.title,
+      lessonSummary: data.lesson.summary,
+      prompts: lessonPrompts(data.lesson.blocks),
+    });
+    router.navigate("/reflect");
+  }
+
   const enter = FadeInDown.duration(motion.duration)
     .easing(Easing.bezier(...motion.ease))
     .withInitialValues({ opacity: 0, transform: [{ translateY: motion.rise }] })
@@ -128,7 +141,12 @@ export default function LessonScreen() {
   return (
     <View style={styles.fill}>
       {/* Top: close, and how far through */}
-      <View style={[styles.top, { paddingTop: insets.top + 6 }]}>
+      <View
+        style={[styles.top, { paddingTop: insets.top + 6 }]}
+        onLayout={(e) => {
+          topBar.current = e.nativeEvent.layout.y + e.nativeEvent.layout.height;
+        }}
+      >
         <Pressable accessibilityRole="button" accessibilityLabel="Close lesson" onPress={close} style={styles.round}>
           <X size={22} color={colors.charcoal} strokeWidth={2} />
         </Pressable>
@@ -149,6 +167,10 @@ export default function LessonScreen() {
         style={{ flex: 1 }}
         contentContainerStyle={{ paddingHorizontal: gutter, paddingTop: 12, paddingBottom: 32, flexGrow: 1 }}
         keyboardShouldPersistTaps="handled"
+        onScroll={(e) => {
+          scrollY.current = e.nativeEvent.contentOffset.y;
+        }}
+        scrollEventThrottle={64}
         keyboardDismissMode="interactive"
         automaticallyAdjustKeyboardInsets
       >
@@ -185,6 +207,13 @@ export default function LessonScreen() {
               exercises={data.exercises}
               partnerName={data.partnerName}
               viewerName={home?.member.displayName ?? ""}
+              onReflect={reflect}
+              onPlay={(windowY) => {
+                // Slide the playing video up under the top bar, so its
+                // graphics sit in view beneath it.
+                const y = scrollY.current + windowY - topBar.current - 12;
+                if (y > 8) scroll.current?.scrollTo({ y, animated: true });
+              }}
               onExerciseChange={(exerciseId, state) =>
                 setData((current) =>
                   current ? { ...current, exercises: { ...current.exercises, [exerciseId]: state } } : current
@@ -207,15 +236,7 @@ export default function LessonScreen() {
               variant="secondary"
               icon={MessageCircleHeart}
               style={{ marginTop: 16 }}
-              onPress={() => {
-                reflectOn({
-                  lessonId: data.lesson.id,
-                  lessonTitle: data.lesson.title,
-                  lessonSummary: data.lesson.summary,
-                  prompts: lessonPrompts(data.lesson.blocks),
-                });
-                router.navigate("/reflect");
-              }}
+              onPress={reflect}
             />
           </Animated.View>
         )}

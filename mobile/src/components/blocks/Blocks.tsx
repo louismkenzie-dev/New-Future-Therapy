@@ -192,6 +192,8 @@ export function Block({
   partnerName,
   viewerName,
   onExerciseChange,
+  onReflect,
+  onPlay,
 }: {
   block: AppBlock;
   courseId: string;
@@ -202,6 +204,10 @@ export function Block({
   partnerName: string | null;
   viewerName: string;
   onExerciseChange: (exerciseId: string, state: AppExerciseState) => void;
+  /** Opens Reflections about this lesson. */
+  onReflect?: () => void;
+  /** A video started playing; its top edge from the top of the window. */
+  onPlay?: (windowY: number) => void;
 }): ReactNode {
   const ctxFor = (exerciseId: string): ExerciseContext => ({
     courseId,
@@ -226,6 +232,9 @@ export function Block({
             audioOnly={block.kind === "audio"}
             startAt={block.kind === "video" ? startAt : null}
             track={block.kind === "video" ? { courseId, lessonId } : undefined}
+            visuals={block.kind === "video" ? block.visuals : null}
+            onReflect={onReflect}
+            onPlay={onPlay}
           />
         </View>
       );

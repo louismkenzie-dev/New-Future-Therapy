@@ -201,7 +201,9 @@ const styles = StyleSheet.create({
     textTransform: "uppercase",
     color: colors.sageDark,
   },
-  heading: { fontFamily: fonts.heading, color: colors.charcoal },
+  /* Lining figures: Cormorant's default old-style figures sit at uneven
+     heights ("Part 1" looked like "Part I"); its lnum feature lines them up. */
+  heading: { fontFamily: fonts.heading, color: colors.charcoal, fontVariant: ["lining-nums"] },
   body: { fontFamily: fonts.body, fontSize: 16, lineHeight: 26, color: colors.muted },
   small: { fontFamily: fonts.body, fontSize: 14, lineHeight: 21, color: colors.muted },
   card: {

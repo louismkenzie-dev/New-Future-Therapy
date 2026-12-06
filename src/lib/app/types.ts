@@ -1,6 +1,7 @@
 import type { LessonBlock } from "../content/courses/types";
 import type { AgreementSection } from "../content/participationAgreement";
 import type { IdentityAnswers, IdentityOption } from "../identity";
+import type { VisualScene } from "../content/courses/visuals";
 
 /* The shapes the iOS app receives from /api/app/*. The app imports these
    types directly (mobile/src/lib/api.ts), so the two cannot drift apart.
@@ -55,8 +56,20 @@ export type AppBlock =
       /** HLS address, already signed. null while the video is not recorded. */
       streamUrl: string | null;
       posterUrl: string | null;
+      /** The animated graphics that play beside a video, in step with it:
+         the same scenes as the website, with each scene's start time in
+         seconds. Absent for audio, and when a lesson has none. */
+      visuals?: AppVisuals | null;
     })
   | Exclude<LessonBlock, { kind: "video" | "audio" }>;
+
+export type { VisualScene as AppVisualScene, VisualItem as AppVisualItem } from "../content/courses/visuals";
+
+export interface AppVisuals {
+  scenes: VisualScene[];
+  /** Start time of each scene, in seconds, in the same order. */
+  times: number[];
+}
 
 export interface AppLesson {
   courseId: string;

@@ -3,11 +3,12 @@ import { getLessonLive } from "@/lib/content/courses/live";
 import { finishWording } from "@/lib/content/courses/finish";
 import { lessonThumbnailSrc } from "@/lib/content/courses/thumbnails";
 import { canOpenModule } from "@/lib/dal/entitlement";
-import { getPlaybackTokens } from "@/lib/mux";
+import { getPlaybackTokens, getTranscriptCues } from "@/lib/mux";
+import { resolveSceneTimes, scenesForVideo } from "@/lib/content/courses/visuals";
 import { runAsMember } from "@/lib/supabase/server";
 import { getAppAccess, getAppMember, json, UNAUTHORISED } from "@/lib/app/auth";
 import { loadExerciseStates } from "@/lib/app/exercises";
-import type { AppBlock, AppLesson, AppLessonStatus } from "@/lib/app/types";
+import type { AppBlock, AppLesson, AppLessonStatus, AppVisuals } from "@/lib/app/types";
 
 export const dynamic = "force-dynamic";
 
@@ -37,6 +38,14 @@ export async function GET(
     entry.lesson.blocks.map(async (block): Promise<AppBlock> => {
       if (block.kind === "video" || block.kind === "audio") {
         let streamUrl: string | null = null;
+        // The website's animated graphics for this video, timed to what is
+        // said in it. APP_VIDEO_VISUALS_OFF=1 in Vercel switches them off
+        // in the app without a new app release.
+        const scenes =
+          block.kind === "video" && process.env.APP_VIDEO_VISUALS_OFF !== "1"
+            ? scenesForVideo(entry.lesson.blocks, block, entry.lesson.title)
+            : null;
+        const cuesPromise = scenes ? getTranscriptCues(block.playbackId) : Promise.resolve(null);
         if (block.playbackId) {
           const tokens = await getPlaybackTokens(block.playbackId);
           // Course videos use signed playback: without a token there is
@@ -45,10 +54,16 @@ export async function GET(
             streamUrl = `https://stream.mux.com/${block.playbackId}.m3u8?token=${tokens.playback}`;
           }
         }
+        let visuals: AppVisuals | null = null;
+        if (scenes && streamUrl) {
+          const cues = await cuesPromise.catch(() => null);
+          visuals = { scenes, times: resolveSceneTimes(scenes, cues, block.durationSeconds || 0) };
+        }
         return {
           ...block,
           streamUrl,
           posterUrl: block.kind === "video" && thumbnail ? `${origin}${thumbnail}` : null,
+          visuals,
         };
       }
       if (block.kind === "photo" && block.src.startsWith("/")) {
