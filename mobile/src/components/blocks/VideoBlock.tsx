@@ -223,7 +223,7 @@ function Player({
           contentFit="contain"
           allowsPictureInPicture
           startsPictureInPictureAutomatically={!audioOnly}
-          fullscreenOptions={{ enable: true }}
+          fullscreenOptions={{ enable: true, orientation: "landscape", autoExitOnRotate: true }}
         />
         {!started && (
           <Pressable
