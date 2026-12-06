@@ -180,6 +180,12 @@ export function recommendPath(answers: PathAnswers, order: string[]): PathRecomm
 export const EXAMPLE_FULL_PROGRAMME_PENCE = 49500;
 export const EXAMPLE_MODULE_PENCE = 9500;
 
+/** Tailored paths cannot be bought until Esther and Laura confirm the
+   savings below (Louis, 6 Dec 2026). While false, a path shows its example
+   price and "price to be confirmed", and checkout refuses it. Single
+   modules and the full programme are unaffected. */
+export const BUNDLE_SAVINGS_CONFIRMED = false;
+
 /** Saving for buying modules together, by how many are in the path. */
 export const BUNDLE_DISCOUNT_PERCENT: Record<number, number> = { 2: 10, 3: 15, 4: 20 };
 
@@ -198,6 +204,7 @@ export function discountedTotal(pricesPence: number[]): number {
 /** The real price of buying these modules together, or null while any of
    them has no confirmed price. This is the only figure checkout uses. */
 export function bundlePrice(courseId: string, moduleIds: string[]): number | null {
+  if (!BUNDLE_SAVINGS_CONFIRMED) return null;
   const unique = [...new Set(moduleIds)];
   if (unique.length < 2 || unique.length > MAX_BUNDLE_MODULES) return null;
   const prices = unique.map((id) => modulePrice(courseId, id));
