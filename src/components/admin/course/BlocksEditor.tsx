@@ -8,7 +8,8 @@ import type { LessonBlock, LessonFinishText } from "@/lib/content/courses";
 import type { FinishWording } from "@/lib/content/courses/finish";
 import { normaliseBlocks } from "@/lib/content/courses/validate";
 import { inputClass, labelClass, primaryButton, secondaryButton } from "./formStyles";
-import { GrowingArea, SectionForm } from "./SectionFields";
+import { ExerciseChoicesContext, GrowingArea, SectionForm } from "./SectionFields";
+import type { ExerciseChoice } from "./sectionSchemas";
 import { PRACTICE_PHOTOS, SECTION_SPECS, newSection, sectionLabel } from "./sectionSchemas";
 import VideoUploader from "./VideoUploader";
 import SubtitlesButton from "./SubtitlesButton";
@@ -78,6 +79,7 @@ export default function BlocksEditor({
   finishDefaults,
   nextTitle,
   nextCrossesModule,
+  exerciseChoices = [],
 }: {
   lessonId: string;
   initialBlocks: LessonBlock[];
@@ -90,6 +92,8 @@ export default function BlocksEditor({
   /** What the "Up Next" card on that screen points to. */
   nextTitle?: string;
   nextCrossesModule?: boolean;
+  /** The course's written reflections, for buttons back to earlier answers. */
+  exerciseChoices?: ExerciseChoice[];
 }) {
   const [blocks, setBlocks] = useState<LessonBlock[]>(initialBlocks);
   const [open, setOpen] = useState<number | null>(null);
@@ -216,6 +220,7 @@ export default function BlocksEditor({
   const serialised = jsonMode ? jsonText : JSON.stringify(blocks);
 
   return (
+    <ExerciseChoicesContext.Provider value={exerciseChoices}>
     <form action={formAction} onSubmit={checkBeforeSave} className="space-y-6">
       <input type="hidden" name="lessonId" value={lessonId} />
       <input type="hidden" name="blocks" value={serialised} />
@@ -418,6 +423,7 @@ export default function BlocksEditor({
         </div>
       </details>
     </form>
+    </ExerciseChoicesContext.Provider>
   );
 }
 
@@ -532,8 +538,7 @@ function FinishPanel({
           <p className="font-body text-sm text-muted leading-relaxed rounded-xl bg-sage-pale/60 border border-sage-light/50 px-4 py-3">
             The “Up Next” card shows {nextCrossesModule ? "the next module" : "the next lesson"}, “{nextTitle}”, with its{" "}
             {nextCrossesModule ? "introduction" : "one-line summary"}. To change that wording, open{" "}
-            {nextCrossesModule ? "that module" : "that lesson"} in the course editor and edit its{" "}
-            {nextCrossesModule ? "details" : "Details box"}.
+            {nextCrossesModule ? "the Course Editor page and use “Edit Title and Introduction” on that module" : "that lesson in the course editor and edit its Details box"}.
           </p>
         )}
         {custom && (

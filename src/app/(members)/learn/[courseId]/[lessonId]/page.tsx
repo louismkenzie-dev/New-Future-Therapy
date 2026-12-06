@@ -158,7 +158,7 @@ export default async function LessonPage({
       </section>
 
       {/* One snippet at a time */}
-      <section className="py-8 md:py-16 px-5 md:px-6 bg-cream">
+      <section className="pt-6 pb-8 md:py-16 px-5 md:px-6 bg-cream">
         <div className="max-w-3xl mx-auto">
           <LessonStepper
             lessonId={lessonId}

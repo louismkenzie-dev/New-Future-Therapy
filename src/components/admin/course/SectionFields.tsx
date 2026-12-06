@@ -1,16 +1,19 @@
 "use client";
 
-import { useId } from "react";
+import { createContext, useContext, useId } from "react";
 import { ArrowDown, ArrowUp, Plus, Trash2 } from "lucide-react";
 import { COURSE_ICONS, courseIcon } from "@/components/course/blocks/courseIcons";
 import { inputClass, labelClass } from "./formStyles";
-import { SECTION_SPECS, type FieldSpec, type Photo } from "./sectionSchemas";
+import { SECTION_SPECS, type ExerciseChoice, type FieldSpec, type Photo } from "./sectionSchemas";
 
 /* Renders a lesson section as plain labelled boxes, from the descriptions in
    sectionSchemas.ts. Every change produces a new copy of the section, with
    any keys the form does not show (ids, playback ids) carried across. */
 
 type Obj = Record<string, unknown>;
+
+/** The course's written reflections, for "Which earlier reflection it opens". */
+export const ExerciseChoicesContext = createContext<ExerciseChoice[]>([]);
 
 const ICON_NAMES = Object.keys(COURSE_ICONS).sort();
 const iconLabel = (name: string) => {
@@ -193,6 +196,9 @@ function Field({
         </div>
       );
     }
+
+    case "exercise":
+      return <ExercisePicker id={id} spec={spec} value={value} onChange={onChange} />;
 
     case "icon": {
       const current = typeof value === "string" ? value : "";
@@ -400,6 +406,37 @@ function MoveButtons({
       <button type="button" onClick={onRemove} aria-label={`Remove ${noun} ${index + 1}`} title="Remove" className={`${smallButton} hover:text-red-600`}>
         <Trash2 size={16} />
       </button>
+    </div>
+  );
+}
+
+function ExercisePicker({
+  id,
+  spec,
+  value,
+  onChange,
+}: {
+  id: string;
+  spec: Extract<FieldSpec, { type: "exercise" }>;
+  value: unknown;
+  onChange: (v: unknown) => void;
+}) {
+  const choices = useContext(ExerciseChoicesContext);
+  const current = typeof value === "string" ? value : "";
+  const known = choices.some((c) => c.value === current);
+  return (
+    <div>
+      <Label htmlFor={id} text={spec.label} required />
+      <select id={id} value={current} onChange={(e) => onChange(e.target.value)} className={`${inputClass} text-base`}>
+        <option value="">Choose…</option>
+        {!known && current !== "" && <option value={current}>A reflection that is no longer in the course</option>}
+        {choices.map((c) => (
+          <option key={c.value} value={c.value}>
+            {c.label}
+          </option>
+        ))}
+      </select>
+      <Hint text={spec.hint} />
     </div>
   );
 }

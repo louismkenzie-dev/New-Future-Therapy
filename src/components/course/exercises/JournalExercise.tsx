@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, type ReactNode } from "react";
 import Link from "next/link";
 import { Heart, Lock, PenLine, Users } from "lucide-react";
 import {
@@ -42,6 +42,8 @@ interface JournalExerciseProps {
   /** false on the free preview for signed-out visitors. */
   interactive: boolean;
   reactions?: ReceivedReaction[];
+  /** Buttons back to the member's earlier answers, under the introduction. */
+  lookBack?: ReactNode;
 }
 
 export default function JournalExercise({
@@ -56,6 +58,7 @@ export default function JournalExercise({
   partnerName,
   interactive,
   reactions = [],
+  lookBack,
 }: JournalExerciseProps) {
   const [state, formAction, isPending] = useActionState(
     saveJournalResponse,
@@ -78,6 +81,7 @@ export default function JournalExercise({
           {intro}
         </p>
       )}
+      {lookBack}
 
       {!interactive ? (
         <div>

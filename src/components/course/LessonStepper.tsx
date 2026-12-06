@@ -67,7 +67,7 @@ export default function LessonStepper({
   return (
     <div ref={topRef} className="scroll-mt-28">
       {/* Progress */}
-      <div className="flex items-center gap-3 sm:gap-4 mb-8 md:mb-10">
+      <div className="flex items-center gap-3 sm:gap-4 mb-6 md:mb-10">
         <div
           className="flex-1 h-2 rounded-full bg-sage-pale overflow-hidden"
           role="progressbar"
