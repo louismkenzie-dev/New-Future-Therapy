@@ -57,7 +57,7 @@ export default function Download({ block }: { block: Extract<AppBlock, { kind: "
           {problem}
         </Body>
       )}
-      <Button label="Open the Worksheet" variant="secondary" icon={FileDown} arrow={false} loading={busy} onPress={() => void open()} />
+      <Button label="Open the worksheet" variant="secondary" icon={FileDown} arrow={false} loading={busy} onPress={() => void open()} />
       <Small>{block.fileLabel}</Small>
     </Card>
   );

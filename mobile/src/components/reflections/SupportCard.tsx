@@ -52,7 +52,7 @@ export function SupportCard({
 }) {
   return (
     <Card style={styles.card}>
-      <Heading size={28}>{urgent ? "Support From a Person" : "Support Is Available"}</Heading>
+      <Heading size={28}>{urgent ? "Support from a person" : "Support is available"}</Heading>
       <Body>
         {urgent
           ? "Thank you for telling me. Reflections cannot help in an emergency and cannot assess risk. Support from a person is the right next step, and you deserve that support now."
@@ -84,7 +84,7 @@ export function SupportCard({
           can return to the course whenever you feel ready.
         </Small>
       </View>
-      <Button label="I Am Okay to Close This for Now" variant="secondary" arrow={false} onPress={onClose} />
+      <Button label="I am okay to close this for now" variant="secondary" arrow={false} onPress={onClose} />
     </Card>
   );
 }
@@ -98,7 +98,7 @@ export function SupportNote({ onOpen }: { onOpen: () => void }) {
         It sounds as though things may be hard right now. Reflections cannot give the support a person can. If it
         would help to talk to someone, free and confidential support is available.
       </Small>
-      <Button label="See Support Options" variant="secondary" onPress={onOpen} />
+      <Button label="See support options" variant="secondary" onPress={onOpen} />
     </Card>
   );
 }

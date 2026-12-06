@@ -22,8 +22,8 @@ export default function Downloads() {
 
   return (
     <FormScreen
-      eyebrow="Your Account"
-      title="Saved for Offline"
+      eyebrow="Your account"
+      title="Saved for offline"
       lede="Lessons you have saved to watch without a connection, on this phone only. They are removed when you sign out."
     >
       {!offlineSupported ? (
@@ -33,7 +33,7 @@ export default function Downloads() {
       ) : lessons && lessons.length === 0 ? (
         <Card tinted style={{ gap: 12 }}>
           <Body>Nothing saved yet. Open a lesson and choose Save for Offline, under its title.</Body>
-          <Button label="Your Programme" variant="secondary" onPress={() => router.navigate("/programme")} />
+          <Button label="Your programme" variant="secondary" onPress={() => router.navigate("/programme")} />
         </Card>
       ) : (
         <>
@@ -69,7 +69,7 @@ export default function Downloads() {
           {total > 0 && <Small>Using {formatBytes(total)} on this phone.</Small>}
           {(lessons?.length ?? 0) > 1 && (
             <Button
-              label="Remove All"
+              label="Remove all"
               variant="secondary"
               arrow={false}
               onPress={() => void removeAllDownloads().then(() => setLessons([]))}

@@ -7,7 +7,7 @@ import { tap } from "@/lib/haptics";
 import { downloadLesson, isDownloaded, offlineSupported, removeDownload } from "@/lib/offline";
 import { colors, fonts, radius } from "@/theme";
 
-/* "Save for Offline" on a lesson. The first time anyone saves a lesson the
+/* "Save for offline" on a lesson. The first time anyone saves a lesson the
    website asks for a downloadable copy of its videos; until that is ready
    this keeps trying, quietly, while the lesson is open. */
 export default function SaveOffline({ lessonId, hasMedia }: { lessonId: string; hasMedia: boolean }) {
@@ -76,7 +76,7 @@ export default function SaveOffline({ lessonId, hasMedia }: { lessonId: string; 
           style={({ pressed }) => [styles.row, styles.save, pressed && { backgroundColor: colors.sagePale }]}
         >
           <Download size={18} color={colors.sageDark} strokeWidth={2} />
-          <Text style={styles.buttonText}>Save for Offline</Text>
+          <Text style={styles.buttonText}>Save for offline</Text>
         </Pressable>
       ) : (
         <View style={{ gap: 6 }} accessibilityLiveRegion="polite">

@@ -113,7 +113,7 @@ function Stone({
         {current && (
           <View style={styles.tag}>
             <Text maxFontSizeMultiplier={1.2} style={styles.tagText}>
-              {lesson.status === "in_progress" ? "Continue" : "Up Next"}
+              {lesson.status === "in_progress" ? "Continue" : "Up next"}
             </Text>
           </View>
         )}
@@ -206,7 +206,7 @@ export default function Programme() {
     >
       <View style={[styles.band, { paddingTop: insets.top + 28 }]}>
         <Decor />
-        <Eyebrow>Your Path</Eyebrow>
+        <Eyebrow>Your path</Eyebrow>
         <Heading size={42} style={{ textAlign: "center" }}>
           {course.title}
         </Heading>

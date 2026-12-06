@@ -152,7 +152,7 @@ export default function Cards() {
     return error ? (
       <View style={[styles.fill, { padding: gutter, paddingTop: insets.top + 80 }]}>
         <Card style={{ gap: 12 }}>
-          <Heading size={28}>We Could Not Open the Cards</Heading>
+          <Heading size={28}>We could not open the cards</Heading>
           <Body>{friendlyError(error)}</Body>
         </Card>
       </View>
@@ -187,8 +187,8 @@ export default function Cards() {
         </View>
 
         <View style={{ paddingHorizontal: gutter, gap: 10 }}>
-          <Eyebrow>Talk Together</Eyebrow>
-          <Heading size={38}>Conversation Cards</Heading>
+          <Eyebrow>Talk together</Eyebrow>
+          <Heading size={38}>Conversation cards</Heading>
           <Body>{data.cards.intro}</Body>
           {showHow && (
             <Card tinted style={{ gap: 8 }}>
@@ -208,7 +208,7 @@ export default function Cards() {
         ) : (
           <>
             <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
-              {[{ moduleId: "all", label: "All Modules" }, ...decks.map((d) => ({ moduleId: d.moduleId, label: d.label === "Introduction" ? d.title : `${d.label}: ${d.title}` }))].map(
+              {[{ moduleId: "all", label: "All modules" }, ...decks.map((d) => ({ moduleId: d.moduleId, label: d.label === "Introduction" ? d.title : `${d.label}: ${d.title}` }))].map(
                 (d) => {
                   const on = deckId === d.moduleId;
                   return (

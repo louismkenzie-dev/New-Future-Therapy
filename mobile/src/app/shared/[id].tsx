@@ -44,7 +44,7 @@ export default function SharedItem() {
   if (!data) return <Loading />;
   if (!item) {
     return (
-      <FormScreen eyebrow="Shared With You" title="No Longer Shared" lede={`${partner} has made this private again.`}>
+      <FormScreen eyebrow="Shared with you" title="No longer shared" lede={`${partner} has made this private again.`}>
         <View />
       </FormScreen>
     );
@@ -75,7 +75,7 @@ export default function SharedItem() {
       ))}
 
       <Card tinted style={{ gap: 14 }}>
-        <Eyebrow>Respond Gently</Eyebrow>
+        <Eyebrow>Respond gently</Eyebrow>
         <View style={{ gap: 8 }}>
           {RESPONSES.map(({ type, label, icon: Icon }) => {
             const on = chosen === type;
@@ -98,7 +98,7 @@ export default function SharedItem() {
           })}
         </View>
         <Field
-          label="A Few Words Back"
+          label="A few words back"
           optional
           value={reply}
           onChangeText={setReply}
@@ -107,7 +107,7 @@ export default function SharedItem() {
           hint="Optional. Sent with the response you choose."
         />
         {chosen && reply.trim() !== (item.reaction?.reply ?? "") && (
-          <Button label="Send Your Words" variant="secondary" loading={busy} onPress={() => void respond(chosen)} />
+          <Button label="Send your words" variant="secondary" loading={busy} onPress={() => void respond(chosen)} />
         )}
         <Message ok={note?.ok}>{note?.text}</Message>
         <Small>{partner} will see your response on the website and in the app.</Small>

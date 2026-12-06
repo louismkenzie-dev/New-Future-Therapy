@@ -33,9 +33,9 @@ export default function Ready() {
           </Animated.View>
         </Breathing>
         <Animated.View entering={rise(300)} style={{ gap: 12, alignItems: "center" }}>
-          <Eyebrow onDark>Thank You</Eyebrow>
+          <Eyebrow onDark>Thank you</Eyebrow>
           <Heading size={44} style={styles.title}>
-            You Are Ready to Begin
+            You are ready to begin
           </Heading>
         </Animated.View>
         <Animated.View entering={rise(500)}>
@@ -48,7 +48,7 @@ export default function Ready() {
       <Animated.View entering={rise(700)} style={styles.actions}>
         {next && (
           <Button
-            label={started ? "Continue Your Programme" : "Start Your First Lesson"}
+            label={started ? "Continue your programme" : "Start your first lesson"}
             variant="onDark"
             onPress={() => {
               router.replace("/");
@@ -57,7 +57,7 @@ export default function Ready() {
           />
         )}
         <Button
-          label="Look Around First"
+          label="Look around first"
           variant="quiet"
           arrow={false}
           onPress={() => router.replace("/")}

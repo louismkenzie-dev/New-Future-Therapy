@@ -78,7 +78,7 @@ export default function Together() {
         <Reveal style={{ alignItems: "center", gap: 10 }}>
           <Eyebrow>Together</Eyebrow>
           <Heading size={42} style={{ textAlign: "center" }}>
-            {partner ? `You and ${partner.name}` : "Your Practice"}
+            {partner ? `You and ${partner.name}` : "Your practice"}
           </Heading>
           <Body style={{ textAlign: "center", maxWidth: 320 }}>
             Small, regular moments of attention are what help a relationship grow.
@@ -96,7 +96,7 @@ export default function Together() {
               </Text>
             </View>
             <View style={{ flex: 1, gap: 4 }}>
-              <Eyebrow>{weeks === 1 ? "Week of Practice" : "Weeks of Practice"}</Eyebrow>
+              <Eyebrow>{weeks === 1 ? "Week of practice" : "Weeks of practice"}</Eyebrow>
               <Body>
                 {!data
                   ? error
@@ -114,7 +114,7 @@ export default function Together() {
 
         {/* Three small tools */}
         <Reveal delay={160} style={styles.tools}>
-          <Tool icon={SunMedium} label="Check In" detail="How are you both?" onPress={() => router.push("/checkin")} />
+          <Tool icon={SunMedium} label="Check in" detail="How are you both?" onPress={() => router.push("/checkin")} />
           <Tool icon={Layers} label="Talk" detail="Conversation cards" onPress={() => router.push("/cards")} />
           <Tool icon={Wind} label="Pause" detail="A calmer moment" onPress={() => router.push("/calm")} />
         </Reveal>
@@ -124,7 +124,7 @@ export default function Together() {
           <Card style={{ gap: 16 }}>
             <View style={{ gap: 8 }}>
               <Dash />
-              <Heading size={28}>Check-Ins Over Time</Heading>
+              <Heading size={28}>Check-ins over time</Heading>
               {partner && !data?.checkins.partner.length ? (
                 <Small>
                   {partner.name}&apos;s line appears here if they choose to share their check-ins.
@@ -134,14 +134,14 @@ export default function Together() {
             {data && (
               <CheckinChart mine={data.checkins.mine} partner={data.checkins.partner} partnerName={partner?.name ?? null} />
             )}
-            <Button label="Check In Today" variant="secondary" onPress={() => router.push("/checkin")} />
+            <Button label="Check in today" variant="secondary" onPress={() => router.push("/checkin")} />
           </Card>
         </Reveal>
 
         {/* Shared with you */}
         <Reveal delay={260} style={{ gap: 12, marginTop: 12 }}>
           <Dash />
-          <Heading size={32}>{partner ? `From ${partner.name}` : "Shared With You"}</Heading>
+          <Heading size={32}>{partner ? `From ${partner.name}` : "Shared with you"}</Heading>
           {!partner ? (
             <Card tinted style={{ gap: 12 }}>
               <Users size={26} color={colors.sageDark} strokeWidth={1.75} />
@@ -150,7 +150,7 @@ export default function Together() {
                 here, and you can respond gently.
               </Body>
               {data?.canInvitePartner && (
-                <Button label="Your Partner" variant="secondary" onPress={() => router.push("/partner")} />
+                <Button label="Your partner" variant="secondary" onPress={() => router.push("/partner")} />
               )}
             </Card>
           ) : !data?.shared.length ? (
@@ -219,7 +219,7 @@ export default function Together() {
         )}
 
         <Button
-          label="Reminders and Sharing"
+          label="Reminders and sharing"
           variant="quiet"
           icon={Bell}
           arrow={false}

@@ -42,7 +42,7 @@ export default function Account() {
     <ScrollView style={{ flex: 1, backgroundColor: colors.cream }} contentContainerStyle={{ paddingBottom: 48 }}>
       <View style={[styles.band, { paddingTop: insets.top + 28 }]}>
         <Decor />
-        <Eyebrow>Your Account</Eyebrow>
+        <Eyebrow>Your account</Eyebrow>
         <Heading size={42} style={{ textAlign: "center" }}>
           {name || "Account"}
         </Heading>
@@ -51,25 +51,25 @@ export default function Account() {
 
       <View style={{ paddingHorizontal: gutter, paddingTop: 28, gap: 20 }}>
         <Card style={{ padding: 0, overflow: "hidden" }}>
-          <Row icon={UserRound} label="Your Details" onPress={() => router.push("/details")} />
-          <Row icon={Users} label="Your Partner" onPress={() => router.push("/partner")} />
-          <Row icon={Bell} label="Reminders and Sharing" onPress={() => router.push("/reminders")} />
-          <Row icon={Download} label="Saved for Offline" onPress={() => router.push("/downloads")} />
-          <Row icon={HeartHandshake} label="Participation Agreement" onPress={() => router.push("/agreement")} />
-          <Row icon={LifeBuoy} label="Contact Us" onPress={() => open("/contact")} />
-          <Row icon={ShieldCheck} label="Privacy Policy" onPress={() => open("/privacy-policy")} />
+          <Row icon={UserRound} label="Your details" onPress={() => router.push("/details")} />
+          <Row icon={Users} label="Your partner" onPress={() => router.push("/partner")} />
+          <Row icon={Bell} label="Reminders and sharing" onPress={() => router.push("/reminders")} />
+          <Row icon={Download} label="Saved for offline" onPress={() => router.push("/downloads")} />
+          <Row icon={HeartHandshake} label="Participation agreement" onPress={() => router.push("/agreement")} />
+          <Row icon={LifeBuoy} label="Contact us" onPress={() => open("/contact")} />
+          <Row icon={ShieldCheck} label="Privacy policy" onPress={() => open("/privacy-policy")} />
           <Row icon={FileText} label="Terms" onPress={() => open("/terms")} last />
         </Card>
 
         <Card tinted style={{ gap: 8 }}>
-          <Eyebrow>Everyone Is Welcome Here</Eyebrow>
+          <Eyebrow>Everyone is welcome here</Eyebrow>
           <Body>
             Whoever you are and however you love, this programme is for you. If anything in it does
             not feel right for you, please tell us.
           </Body>
         </Card>
 
-        <Button label="Sign Out" variant="secondary" icon={LogOut} arrow={false} onPress={() => void signOut()} />
+        <Button label="Sign out" variant="secondary" icon={LogOut} arrow={false} onPress={() => void signOut()} />
 
         <Small style={{ textAlign: "center" }}>
           New Future Therapy · Wakefield & Online{"\n"}Version {Constants.expoConfig?.version ?? "1.0.0"}

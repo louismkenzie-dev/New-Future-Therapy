@@ -79,7 +79,7 @@ function Breathe({ calm }: { calm: AppCompanion["calm"]["breathing"] }) {
         </Body>
       ))}
       <Button
-        label={running ? "Stop" : finished ? "Breathe Again" : "Start Breathing"}
+        label={running ? "Stop" : finished ? "Breathe again" : "Start breathing"}
         variant={running ? "secondary" : "primary"}
         arrow={false}
         onPress={() => {
@@ -129,7 +129,7 @@ export default function Calm() {
     return error ? (
       <View style={[styles.fill, { padding: gutter, paddingTop: insets.top + 80 }]}>
         <Card style={{ gap: 12 }}>
-          <Heading size={28}>Take a Slow Breath</Heading>
+          <Heading size={28}>Take a slow breath</Heading>
           <Body>Breathe in gently, and out slowly, a little longer than you breathed in. {friendlyError(error)}</Body>
           <Button label="Close" variant="secondary" arrow={false} onPress={() => router.back()} />
         </Card>
@@ -195,7 +195,7 @@ export default function Calm() {
           <SupportCard from="calm" onClose={() => setSupport(false)} />
         ) : current === "pause" ? (
           <View style={{ gap: 18 }}>
-            <Eyebrow>A Calmer Moment</Eyebrow>
+            <Eyebrow>A calmer moment</Eyebrow>
             <Heading size={38}>{calm.pause.title}</Heading>
             <Body style={styles.big}>{calm.pause.body}</Body>
             <Small>From {calm.pause.source}</Small>
@@ -203,7 +203,7 @@ export default function Calm() {
               <Card tinted style={{ gap: 12 }}>
                 <Body>If you are in a conversation with {partner}, you can let them know you need a pause and will come back.</Body>
                 <Button
-                  label={`Let ${partner} Know`}
+                  label={`Let ${partner} know`}
                   variant="secondary"
                   arrow={false}
                   loading={pausing}
@@ -216,7 +216,7 @@ export default function Calm() {
           </View>
         ) : current === "ladder" ? (
           <View style={{ gap: 14 }}>
-            <Eyebrow>Your Ladder</Eyebrow>
+            <Eyebrow>Your ladder</Eyebrow>
             <Heading size={34}>{calm.ladder.question}</Heading>
             {calm.ladder.states.map((s) => {
               const Icon = STATE_ICONS[s.id];
@@ -264,8 +264,8 @@ export default function Calm() {
           </View>
         ) : current === "helps" ? (
           <View style={{ gap: 14 }}>
-            <Eyebrow>What May Help</Eyebrow>
-            <Heading size={34}>{chosen ? chosen.title : "What May Help Right Now"}</Heading>
+            <Eyebrow>What may help</Eyebrow>
+            <Heading size={34}>{chosen ? chosen.title : "What may help right now"}</Heading>
             {(chosen ? [chosen] : calm.ladder.states.filter((s) => s.id !== "ventral")).map((s) => (
               <Card key={s.id} tinted style={{ gap: 8 }}>
                 {!chosen && <Text style={styles.optionTitle}>{s.title}</Text>}
@@ -276,7 +276,7 @@ export default function Calm() {
             ))}
             {data.plan && (
               <Card style={{ gap: 12 }}>
-                <Eyebrow>Your Plan</Eyebrow>
+                <Eyebrow>Your plan</Eyebrow>
                 <Heading size={26}>{data.plan.title}</Heading>
                 {data.plan.sections
                   .filter((section) =>
@@ -302,13 +302,13 @@ export default function Calm() {
           </View>
         ) : (
           <View style={{ gap: 18 }}>
-            <Eyebrow>Coming Back</Eyebrow>
+            <Eyebrow>Coming back</Eyebrow>
             <Heading size={38}>{calm.returning.title}</Heading>
             <Body style={styles.big}>{calm.returning.body}</Body>
             <Small>From {calm.returning.source}</Small>
             <Card tinted style={{ gap: 10 }}>
               <Body>{calm.support}</Body>
-              <Button label="Support From a Person" variant="secondary" icon={LifeBuoy} arrow={false} onPress={() => setSupport(true)} />
+              <Button label="Support from a person" variant="secondary" icon={LifeBuoy} arrow={false} onPress={() => setSupport(true)} />
             </Card>
           </View>
         )}
@@ -321,7 +321,7 @@ export default function Calm() {
             <Button label={step === 0 ? "Begin" : "Continue"} onPress={() => go(step + 1)} style={{ flex: 2 }} />
           ) : (
             <Button
-              label="I Feel Ready"
+              label="I feel ready"
               arrow={false}
               onPress={() => {
                 done();

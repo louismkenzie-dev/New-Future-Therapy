@@ -130,7 +130,7 @@ export default function RemindersScreen() {
   const partner = data?.partner?.name ?? "your partner";
 
   return (
-    <FormScreen eyebrow="Your Account" title="Reminders and Sharing" lede="Gentle nudges, only if you want them. Nothing here ever shows what anyone wrote.">
+    <FormScreen eyebrow="Your account" title="Reminders and sharing" lede="Gentle nudges, only if you want them. Nothing here ever shows what anyone wrote.">
       {!supported ? (
         <Card tinted>
           <Body>Reminders and notifications work in the iPhone app.</Body>
@@ -138,7 +138,7 @@ export default function RemindersScreen() {
       ) : !allowed ? (
         <Card tinted style={{ gap: 12 }}>
           <Body>Notifications are switched off for New Future Therapy. You can allow them in Settings.</Body>
-          <Button label="Open Settings" variant="secondary" arrow={false} onPress={() => void Linking.openSettings()} />
+          <Button label="Open settings" variant="secondary" arrow={false} onPress={() => void Linking.openSettings()} />
         </Card>
       ) : null}
 
@@ -202,7 +202,7 @@ export default function RemindersScreen() {
 
       {settings && (
         <>
-          <Section title="Hear From Your Partner">
+          <Section title="Hear from your partner">
             <Row label="When they share a reflection" value={settings.nudgeShares} onChange={(v) => void updateSetting({ nudgeShares: v })} />
             <Row label="When they finish a module" value={settings.nudgeMilestones} onChange={(v) => void updateSetting({ nudgeMilestones: v })} />
             <Row label="When they respond to you" value={settings.nudgeResponses} onChange={(v) => void updateSetting({ nudgeResponses: v })} />
@@ -215,7 +215,7 @@ export default function RemindersScreen() {
             />
           </Section>
 
-          <Section title="What Your Partner Sees">
+          <Section title="What your partner sees">
             <Row
               label="My milestones"
               detail={`Lets ${partner} see when you finish a module, and counts your practice in your weeks together.`}
@@ -235,7 +235,7 @@ export default function RemindersScreen() {
       )}
       <Message ok={note?.ok}>{note?.text}</Message>
 
-      <Button label="Lessons Saved for Offline" variant="quiet" onPress={() => router.push("/downloads")} />
+      <Button label="Lessons saved for offline" variant="quiet" onPress={() => router.push("/downloads")} />
     </FormScreen>
   );
 }

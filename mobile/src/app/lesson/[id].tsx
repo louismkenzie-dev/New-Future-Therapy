@@ -19,7 +19,7 @@ import { colors, gutter, motion, radius, touch } from "@/theme";
 
 /* A lesson, one step at a time. A segmented bar across the top shows how
    far through you are; one large button at the bottom moves you on. The
-   last step is the "Well Done" screen, which marks the lesson complete. */
+   last step is the "Well done" screen, which marks the lesson complete. */
 
 export default function LessonScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -72,12 +72,12 @@ export default function LessonScreen() {
       <View style={[styles.fill, styles.centre, { paddingTop: insets.top }]}>
         <Card style={{ gap: 16, alignItems: "center", maxWidth: 440 }}>
           <Heading size={30} style={{ textAlign: "center" }}>
-            {locked ? "This Lesson Is Not Part of Your Programme" : "We Could Not Open This Lesson"}
+            {locked ? "This lesson is not part of your programme" : "We could not open this lesson"}
           </Heading>
           <Body style={{ textAlign: "center" }}>
             {locked ? "The lessons in your programme are all on your path." : friendlyError(error)}
           </Body>
-          <Button label="Back to Your Path" variant="secondary" arrow={false} onPress={close} />
+          <Button label="Back to your path" variant="secondary" arrow={false} onPress={close} />
         </Card>
       </View>
     );
@@ -203,7 +203,7 @@ export default function LessonScreen() {
               <Body style={{ color: colors.sagePale, textAlign: "center" }}>{data.finish.message}</Body>
             </View>
             <Button
-              label="Reflect on This Lesson"
+              label="Reflect on this lesson"
               variant="secondary"
               icon={MessageCircleHeart}
               style={{ marginTop: 16 }}
@@ -251,10 +251,10 @@ export default function LessonScreen() {
 /* The website's wording for the last button, unless it is too long to sit
    on one line beside the back button on a phone. */
 function finishLabel(data: AppLesson, wasCompleted: boolean): string {
-  if (!data.nextLessonId) return wasCompleted ? "Back to Your Path" : "Complete the Lesson";
+  if (!data.nextLessonId) return wasCompleted ? "Back to your path" : "Complete the lesson";
   const label = wasCompleted ? data.finish.returnButton : data.finish.firstButton;
   if (label.length <= 22) return label;
-  return wasCompleted ? "Continue" : "Complete and Continue";
+  return wasCompleted ? "Continue" : "Complete and continue";
 }
 
 const styles = StyleSheet.create({

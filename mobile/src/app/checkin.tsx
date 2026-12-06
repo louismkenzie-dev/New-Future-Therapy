@@ -98,7 +98,7 @@ export default function CheckIn() {
     <View style={{ flex: 1, backgroundColor: colors.cream }}>
       <ScrollView contentContainerStyle={{ padding: gutter, paddingTop: 24, paddingBottom: insets.bottom + 120, gap: 28 }}>
         <View style={styles.top}>
-          <Eyebrow>Check In</Eyebrow>
+          <Eyebrow>Check in</Eyebrow>
           <Pressable accessibilityRole="button" accessibilityLabel="Close" onPress={() => router.back()} style={styles.close}>
             <X size={22} color={colors.charcoal} strokeWidth={2} />
           </Pressable>
@@ -119,7 +119,7 @@ export default function CheckIn() {
       </ScrollView>
       <View style={[styles.bottom, { paddingBottom: Math.max(insets.bottom, 16) }]}>
         <Button
-          label={existing ? "Update Today's Check-In" : "Save My Check-In"}
+          label={existing ? "Update today's check-in" : "Save my check-in"}
           onPress={() => void save()}
           loading={busy}
           disabled={!wellbeing || !connection}

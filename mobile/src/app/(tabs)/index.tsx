@@ -59,9 +59,9 @@ export default function Home() {
         <Decor />
         <Logo scale={0.8} />
         <Reveal style={{ alignItems: "center", gap: 10, marginTop: 28 }}>
-          <Eyebrow>Member Home</Eyebrow>
+          <Eyebrow>Member home</Eyebrow>
           <Heading size={42} style={{ textAlign: "center" }}>
-            {started ? `Welcome Back${firstName ? `, ${firstName}` : ""}` : `Welcome${firstName ? `, ${firstName}` : ""}`}
+            {started ? `Welcome back${firstName ? `, ${firstName}` : ""}` : `Welcome${firstName ? `, ${firstName}` : ""}`}
           </Heading>
           <Body style={{ textAlign: "center", maxWidth: 320 }}>
             {finished
@@ -93,7 +93,7 @@ export default function Home() {
               </View>
             )}
             <View style={styles.heroBody}>
-              <Eyebrow>{started ? "Continue Where You Left Off" : "Begin Here"}</Eyebrow>
+              <Eyebrow>{started ? "Continue where you left off" : "Begin here"}</Eyebrow>
               <Small>
                 {next.module.label} · {next.module.title}
               </Small>
@@ -103,7 +103,7 @@ export default function Home() {
                 <Small>About {next.lesson.minutes} minutes</Small>
               </View>
               <Button
-                label={started ? "Continue" : "Begin the Programme"}
+                label={started ? "Continue" : "Begin the programme"}
                 onPress={() => router.push(`/lesson/${next.lesson.id}`)}
                 style={{ marginTop: 8 }}
               />
@@ -117,7 +117,7 @@ export default function Home() {
         <Card style={styles.progress}>
           <ProgressRing value={course.totalLessons ? course.completedLessons / course.totalLessons : 0} />
           <View style={{ flex: 1, gap: 4 }}>
-            <Eyebrow>Your Progress</Eyebrow>
+            <Eyebrow>Your progress</Eyebrow>
             <Text style={styles.progressText}>
               {course.completedLessons} of {course.totalLessons} lessons complete
             </Text>
@@ -130,16 +130,16 @@ export default function Home() {
         <Reveal delay={260} style={{ paddingHorizontal: gutter, marginTop: 16 }}>
           <Card tinted style={{ gap: 12 }}>
             <Bell size={24} color={colors.sageDark} strokeWidth={2} />
-            <Heading size={26}>Would a Gentle Reminder Help?</Heading>
+            <Heading size={26}>Would a gentle reminder help?</Heading>
             <Body>
               A weekly nudge towards your next lesson, and an evening check-in if you would like one. You choose
               the day and time, and you can turn them off at any time.
             </Body>
-            <Button label="Choose Reminders" onPress={() => {
+            <Button label="Choose reminders" onPress={() => {
               void dismissOffer();
               router.push("/reminders");
             }} />
-            <Button label="Not Now" variant="quiet" arrow={false} onPress={() => void dismissOffer()} />
+            <Button label="Not now" variant="quiet" arrow={false} onPress={() => void dismissOffer()} />
           </Card>
         </Reveal>
       )}
@@ -157,7 +157,7 @@ export default function Home() {
         >
           <Wind size={24} color={colors.sageLight} strokeWidth={2} />
           <View style={{ flex: 1, gap: 2 }}>
-            <Text style={styles.calmTitle}>A Calmer Moment</Text>
+            <Text style={styles.calmTitle}>A calmer moment</Text>
             <Small style={{ color: colors.sagePale }}>Pause, breathe and find your way back.</Small>
           </View>
         </Pressable>
@@ -167,7 +167,7 @@ export default function Home() {
       <View style={{ marginTop: 36 }}>
         <View style={{ paddingHorizontal: gutter, gap: 10 }}>
           <Dash />
-          <Heading size={32}>Your Modules</Heading>
+          <Heading size={32}>Your modules</Heading>
         </View>
         <ScrollView
           horizontal

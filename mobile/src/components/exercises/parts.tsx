@@ -275,7 +275,7 @@ export function SharePanel({
       <View style={styles.shareHead}>
         <HeartHandshake size={18} color={colors.sageDark} strokeWidth={2} />
         <Text style={styles.shareTitle}>
-          {shared && first ? `Shared with ${first}` : "Sharing Is Your Choice"}
+          {shared && first ? `Shared with ${first}` : "Sharing is your choice"}
         </Text>
       </View>
       {!first ? (
@@ -293,7 +293,7 @@ export function SharePanel({
               : (note ?? `This is private to you unless you choose to share it with ${first}.`)}
           </Body>
           <Button
-            label={shared ? "Stop Sharing" : `Share With ${first}`}
+            label={shared ? "Stop sharing" : `Share with ${first}`}
             variant="secondary"
             arrow={false}
             loading={busy}

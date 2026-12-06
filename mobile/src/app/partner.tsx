@@ -26,7 +26,7 @@ export default function Partner() {
 
   if (!account) {
     return loadError ? (
-      <FormScreen eyebrow="Your Account" title="Your Partner" lede={friendlyError(loadError)}>
+      <FormScreen eyebrow="Your account" title="Your partner" lede={friendlyError(loadError)}>
         <View />
       </FormScreen>
     ) : (
@@ -64,14 +64,14 @@ export default function Partner() {
 
   return (
     <FormScreen
-      eyebrow="Your Account"
-      title="Your Partner"
+      eyebrow="Your account"
+      title="Your partner"
       lede="Each of you keeps your own private space. Only the reflections you each choose to share are visible to the other."
     >
       {couple?.status === "active" ? (
         <Card style={{ gap: 16 }}>
           <HeartHandshake size={28} color={colors.sageDark} strokeWidth={1.5} />
-          <Heading size={28}>Linked With {couple.partnerName ?? "Your Partner"}</Heading>
+          <Heading size={28}>Linked with {couple.partnerName ?? "Your partner"}</Heading>
           <Body>You are learning side by side.</Body>
           <Message ok={note?.ok}>{note?.text}</Message>
           {confirmingUnlink ? (
@@ -80,16 +80,16 @@ export default function Partner() {
                 Unlinking ends all sharing between your accounts immediately. Nothing either of you
                 wrote is deleted. Shared reflections simply become private again. Are you sure?
               </Body>
-              <Button label="Yes, Unlink Our Accounts" icon={Unlink} arrow={false} onPress={() => void run("unlink")} loading={busy === "unlink"} />
-              <Button label="Keep the Link" variant="quiet" arrow={false} onPress={() => setConfirmingUnlink(false)} />
+              <Button label="Yes, unlink our accounts" icon={Unlink} arrow={false} onPress={() => void run("unlink")} loading={busy === "unlink"} />
+              <Button label="Keep the link" variant="quiet" arrow={false} onPress={() => setConfirmingUnlink(false)} />
             </>
           ) : (
-            <Button label="Unlink Accounts" variant="secondary" icon={Unlink} arrow={false} onPress={() => setConfirmingUnlink(true)} />
+            <Button label="Unlink accounts" variant="secondary" icon={Unlink} arrow={false} onPress={() => setConfirmingUnlink(true)} />
           )}
         </Card>
       ) : couple?.status === "suspended" ? (
         <Card style={{ gap: 12 }}>
-          <Heading size={28}>Link Paused</Heading>
+          <Heading size={28}>Link paused</Heading>
           <Body>
             Sharing between your accounts is paused for now. Everything you both wrote is safe, and
             your shared space will return exactly as it was.
@@ -100,8 +100,8 @@ export default function Partner() {
           {account.canInvitePartner && (
             <Card style={{ gap: 16 }}>
               <View style={{ gap: 6 }}>
-                <Eyebrow>Invite Your Partner</Eyebrow>
-                <Heading size={28}>{couple?.status === "pending" ? "Invitation Waiting" : "Learn Side by Side"}</Heading>
+                <Eyebrow>Invite your partner</Eyebrow>
+                <Heading size={28}>{couple?.status === "pending" ? "Invitation waiting" : "Learn side by side"}</Heading>
               </View>
               <Body>
                 {couple?.status === "pending"
@@ -113,12 +113,12 @@ export default function Partner() {
                   <Text selectable style={styles.link}>
                     {inviteUrl}
                   </Text>
-                  <Button label="Send the Invitation" icon={Send} arrow={false} onPress={sendInvite} />
+                  <Button label="Send the invitation" icon={Send} arrow={false} onPress={sendInvite} />
                 </View>
               )}
               {busy !== "accept" && <Message ok={note?.ok}>{note?.text}</Message>}
               <Button
-                label={inviteUrl || couple?.status === "pending" ? "Create a Fresh Link" : "Create My Invitation Link"}
+                label={inviteUrl || couple?.status === "pending" ? "Create a fresh link" : "Create my invitation link"}
                 variant={inviteUrl ? "quiet" : "primary"}
                 icon={Link2}
                 arrow={false}
@@ -126,7 +126,7 @@ export default function Partner() {
                 loading={busy === "invite"}
               />
               {couple?.status === "pending" && (
-                <Button label="Cancel the Invitation" variant="quiet" arrow={false} onPress={() => void run("unlink")} loading={busy === "unlink"} />
+                <Button label="Cancel the invitation" variant="quiet" arrow={false} onPress={() => void run("unlink")} loading={busy === "unlink"} />
               )}
             </Card>
           )}
@@ -134,12 +134,12 @@ export default function Partner() {
           {couple?.status !== "pending" && (
             <Card tinted style={{ gap: 16 }}>
               <View style={{ gap: 6 }}>
-                <Eyebrow>Been Invited?</Eyebrow>
-                <Heading size={28}>Accept an Invitation</Heading>
+                <Eyebrow>Been invited?</Eyebrow>
+                <Heading size={28}>Accept an invitation</Heading>
               </View>
               <Body>Paste the invitation link your partner sent you, and your accounts will be linked.</Body>
               <Field
-                label="Invitation Link"
+                label="Invitation link"
                 value={token}
                 onChangeText={setToken}
                 autoCapitalize="none"
@@ -147,7 +147,7 @@ export default function Partner() {
                 placeholder="Paste the link here"
               />
               {!account.canInvitePartner && <Message ok={note?.ok}>{note?.text}</Message>}
-              <Button label="Link Our Accounts" arrow={false} onPress={() => void run("accept")} loading={busy === "accept"} disabled={!token.trim()} />
+              <Button label="Link our accounts" arrow={false} onPress={() => void run("accept")} loading={busy === "accept"} disabled={!token.trim()} />
             </Card>
           )}
         </>

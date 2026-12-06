@@ -63,7 +63,7 @@ export function Journal({ block, ctx }: { block: Of<"journal"> | Of<"sharedJourn
       ))}
       <Notice notice={notice} />
       <Button
-        label={own ? "Update My Reflection" : "Save My Reflection"}
+        label={own ? "Update my reflection" : "Save my reflection"}
         arrow={false}
         loading={busy === "save"}
         onPress={() => void save({ answers }, undefined, clear)}
@@ -113,14 +113,14 @@ export function Quiz({ block, ctx }: { block: Of<"quiz">; ctx: ExerciseContext }
       ))}
       <Notice notice={notice} />
       <Button
-        label={own ? "Update My Answers" : "See My Reflection"}
+        label={own ? "Update my answers" : "See my reflection"}
         arrow={false}
         loading={busy === "save"}
         onPress={() => void save({ selections }, undefined, clear)}
       />
       {results.map((profile) => (
         <Card key={profile.id} tinted style={{ gap: 10 }}>
-          <Eyebrow>Your Reflection</Eyebrow>
+          <Eyebrow>Your reflection</Eyebrow>
           <Heading size={26}>{profile.title}</Heading>
           <Body style={{ color: colors.charcoal }}>{profile.description}</Body>
         </Card>
@@ -167,7 +167,7 @@ export function Checkin({ block, ctx }: { block: Of<"checkin">; ctx: ExerciseCon
       ))}
       <Notice notice={notice} />
       <Button
-        label={own ? "Update My Check-In" : "Save My Check-In"}
+        label={own ? "Update my check-in" : "Save my check-in"}
         arrow={false}
         loading={busy === "save"}
         onPress={() => void save(draft, undefined, clear)}
@@ -244,7 +244,7 @@ export function Worksheet({ block, ctx }: { block: Of<"worksheet">; ctx: Exercis
 
       <Notice notice={notice} />
       <Button
-        label={own ? "Update My Worksheet" : "Save My Worksheet"}
+        label={own ? "Update my worksheet" : "Save my worksheet"}
         arrow={false}
         loading={busy === "save"}
         onPress={() => void save(draft, undefined, clear)}
@@ -326,7 +326,7 @@ export function Paired({
   const individual = (
     <Card key="individual" style={{ gap: 20 }}>
       <View style={{ gap: 8 }}>
-        <Eyebrow>On Your Own</Eyebrow>
+        <Eyebrow>On your own</Eyebrow>
         <Heading size={26}>{block.individual.title}</Heading>
         {block.individual.intro && <RichText body={block.individual.intro} />}
       </View>
@@ -350,7 +350,7 @@ export function Paired({
       ))}
       {savedPart === "individual" && <Notice notice={notice} />}
       <Button
-        label={own ? "Update My Answers" : "Save My Answers"}
+        label={own ? "Update my answers" : "Save my answers"}
         arrow={false}
         loading={busy === "save" && savedPart === "individual"}
         onPress={() => {
@@ -366,7 +366,7 @@ export function Paired({
     <Card key="sharing" tinted style={{ gap: 14 }}>
       <View style={styles.inline}>
         <Users size={18} color={colors.sageDark} strokeWidth={2} />
-        <Eyebrow>Sharing Your Answers</Eyebrow>
+        <Eyebrow>Sharing your answers</Eyebrow>
       </View>
       {!partner || !them ? (
         <Body>
@@ -392,7 +392,7 @@ export function Paired({
                 <Text style={styles.sharedText}>You have shared your answers with {them}</Text>
               </View>
               <Button
-                label="Stop Sharing"
+                label="Stop sharing"
                 variant="quiet"
                 arrow={false}
                 loading={busy === "share"}
@@ -407,7 +407,7 @@ export function Paired({
                 reads the other first. You can stop sharing at any time.
               </Body>
               <Button
-                label={`Share My Answers With ${them}`}
+                label={`Share my answers with ${them}`}
                 icon={HeartHandshake}
                 arrow={false}
                 loading={busy === "share"}
@@ -425,7 +425,7 @@ export function Paired({
           )}
           {bothShared && (
             <View style={{ gap: 14, marginTop: 6 }}>
-              <Heading size={26}>Side by Side</Heading>
+              <Heading size={26}>Side by side</Heading>
               {block.individual.questions.map((q) => {
                 const theirId = block.compare?.[q.id] ?? q.id;
                 const theirQuestion = block.individual.questions.find((x) => x.id === theirId) ?? q;
@@ -483,7 +483,7 @@ export function Paired({
       ))}
       {savedPart === "together" && <Notice notice={notice} />}
       <Button
-        label={together ? "Update Our Answers" : partner ? "Save for Both of Us" : "Save My Answers"}
+        label={together ? "Update our answers" : partner ? "Save for both of us" : "Save my answers"}
         arrow={false}
         loading={busy === "save" && savedPart === "together"}
         onPress={() => {

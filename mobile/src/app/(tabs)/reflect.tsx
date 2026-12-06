@@ -61,19 +61,19 @@ const STARTS: { kind: StartKind; icon: LucideIcon; title: string; detail: string
   {
     kind: "lesson",
     icon: BookOpen,
-    title: "A Lesson From the Programme",
+    title: "A lesson from the programme",
     detail: "Something from a lesson that stayed with you.",
   },
   {
     kind: "event",
     icon: MessagesSquare,
-    title: "Something That Happened",
+    title: "Something that happened",
     detail: "A conversation, an argument or a moment with your partner.",
   },
   {
     kind: "feeling",
     icon: HeartPulse,
-    title: "A Feeling I Have Noticed",
+    title: "A feeling I have noticed",
     detail: "Something you keep feeling and would like to understand.",
   },
 ];
@@ -226,7 +226,7 @@ export default function ReflectScreen() {
         {/* Header */}
         <View style={styles.header}>
           <Eyebrow>Reflections</Eyebrow>
-          <Heading size={38}>Reflect in Your Own Words</Heading>
+          <Heading size={38}>Reflect in your own words</Heading>
           <View style={styles.privacy}>
             <LockKeyhole size={16} color={colors.sageDark} strokeWidth={2} />
             <Small style={{ flex: 1, color: colors.sageDark }}>
@@ -246,7 +246,7 @@ export default function ReflectScreen() {
         {context && (
           <Card tinted style={styles.context}>
             <View style={{ flex: 1, gap: 4 }}>
-              <Eyebrow>Reflecting On</Eyebrow>
+              <Eyebrow>Reflecting on</Eyebrow>
               <Text style={styles.contextTitle}>{context.lessonTitle}</Text>
             </View>
             <Pressable
@@ -267,14 +267,14 @@ export default function ReflectScreen() {
             {showStarts && !picking && (
               <View style={{ gap: 12 }}>
                 <Card style={{ gap: 8 }}>
-                  <Text style={styles.cardTitle}>What Reflect Is For</Text>
+                  <Text style={styles.cardTitle}>What Reflect is for</Text>
                   <Body>
                     Reflect helps you think through your relationship and what you are learning on the programme. It
                     asks one simple question at a time, to help you notice what you feel and what you need. It will
                     not give advice or take sides, and it is not therapy.
                   </Body>
                 </Card>
-                <Eyebrow style={{ marginTop: 8 }}>Where Would You Like to Start?</Eyebrow>
+                <Eyebrow style={{ marginTop: 8 }}>Where would you like to start?</Eyebrow>
                 {STARTS.map(({ kind, icon: Icon, title, detail }) => (
                   <Pressable
                     key={kind}
@@ -430,7 +430,7 @@ function LessonPicker({ onPick, onAny }: { onPick: (lessonId: string) => void; o
 
   return (
     <View style={{ gap: 10 }}>
-      <Eyebrow>Which Lesson?</Eyebrow>
+      <Eyebrow>Which lesson?</Eyebrow>
       {shown.map((l) => (
         <Pressable
           key={l.id}
@@ -445,7 +445,7 @@ function LessonPicker({ onPick, onAny }: { onPick: (lessonId: string) => void; o
           <ChevronRight size={20} color={colors.sageDark} strokeWidth={2} />
         </Pressable>
       ))}
-      <Button label="Another Part of the Programme" variant="quiet" arrow={false} onPress={onAny} />
+      <Button label="Another part of the programme" variant="quiet" arrow={false} onPress={onAny} />
     </View>
   );
 }
@@ -462,25 +462,25 @@ function NotAvailable({ availability, onRetry }: { availability: ModelAvailabili
   const copy: Record<ModelAvailability, { title: string; body: string; retry?: boolean }> = {
     available: { title: "", body: "" },
     appleIntelligenceNotEnabled: {
-      title: "Turn On Apple Intelligence",
+      title: "Turn on Apple Intelligence",
       body: "Reflections uses Apple Intelligence, so everything stays on your iPhone. You can switch it on in Settings, under Apple Intelligence & Siri, then come back here.",
       retry: true,
     },
     modelNotReady: {
-      title: "Apple Intelligence Is Getting Ready",
+      title: "Apple Intelligence is getting ready",
       body: "Your iPhone is still preparing Apple Intelligence, which can take a while after it is first switched on. Please try again a little later.",
       retry: true,
     },
     deviceNotEligible: {
-      title: "Reflections Needs Apple Intelligence",
+      title: "Reflections needs Apple Intelligence",
       body: "The reflective companion runs on Apple Intelligence, which this iPhone does not support. You can still reflect privately with the prompts below.",
     },
     unsupportedOS: {
-      title: "Reflections Needs Apple Intelligence",
+      title: "Reflections needs Apple Intelligence",
       body: "The reflective companion runs on Apple Intelligence, which needs iOS 26 or later on a supported iPhone. You can still reflect privately with the prompts below.",
     },
     unavailable: {
-      title: "Reflections Is Not Available Just Now",
+      title: "Reflections is not available just now",
       body: "Apple Intelligence is not available on this iPhone at the moment. You can still reflect privately with the prompts below.",
       retry: true,
     },
@@ -492,11 +492,11 @@ function NotAvailable({ availability, onRetry }: { availability: ModelAvailabili
       <Card style={{ gap: 12 }}>
         <Heading size={26}>{c.title}</Heading>
         <Body>{c.body}</Body>
-        {c.retry && <Button label="Check Again" variant="secondary" arrow={false} onPress={onRetry} />}
+        {c.retry && <Button label="Check again" variant="secondary" arrow={false} onPress={onRetry} />}
       </Card>
 
       <Card tinted style={{ gap: 12 }}>
-        <Eyebrow>A Prompt to Reflect On</Eyebrow>
+        <Eyebrow>A prompt to reflect on</Eyebrow>
         <Text style={styles.guidedPrompt}>{prompt}</Text>
         <TextInput
           value={note}
@@ -508,7 +508,7 @@ function NotAvailable({ availability, onRetry }: { availability: ModelAvailabili
           accessibilityLabel="Your private reflection"
         />
         <Button
-          label="Another Prompt"
+          label="Another prompt"
           variant="secondary"
           onPress={() => {
             setNote("");

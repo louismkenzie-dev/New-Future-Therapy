@@ -76,7 +76,7 @@ export default function SignIn() {
             <View style={{ alignItems: "center", gap: 12 }}>
               <Eyebrow>Couples Relationship Programme</Eyebrow>
               <Heading size={44} style={{ textAlign: "center" }}>
-                Welcome Back
+                Welcome back
               </Heading>
               <Body style={{ textAlign: "center", maxWidth: 320 }}>
                 Sign in with the email address and password you use on our website.
@@ -87,7 +87,7 @@ export default function SignIn() {
 
         <Reveal delay={150} style={styles.form}>
           <View style={{ gap: 8 }}>
-            <Text style={styles.label}>Email Address</Text>
+            <Text style={styles.label}>Email address</Text>
             <TextInput
               value={email}
               onChangeText={setEmail}
@@ -142,14 +142,14 @@ export default function SignIn() {
             </Text>
           )}
 
-          <Button label="Sign In" onPress={submit} loading={busy} />
+          <Button label="Sign in" onPress={submit} loading={busy} />
 
           <Pressable
             accessibilityRole="link"
             onPress={() => router.push("/forgot-password")}
             style={styles.link}
           >
-            <Text style={styles.linkText}>Forgotten Your Password?</Text>
+            <Text style={styles.linkText}>Forgotten your password?</Text>
           </Pressable>
         </Reveal>
 
