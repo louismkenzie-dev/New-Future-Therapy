@@ -550,7 +550,7 @@ const styles = StyleSheet.create({
   },
   pairLine: { height: 1, backgroundColor: "rgba(196,217,198,0.7)" },
   answerLabel: { fontFamily: fonts.bodyMedium, fontSize: 16, lineHeight: 23, color: colors.charcoal },
-  answerScale: { fontFamily: fonts.headingMedium, fontSize: 22, color: colors.sageDark },
+  answerScale: { fontFamily: fonts.bodyMedium, fontSize: 18, lineHeight: 24, fontVariant: ["lining-nums"], color: colors.sageDark },
   reveal: {
     fontFamily: fonts.headingItalic,
     fontSize: 22,

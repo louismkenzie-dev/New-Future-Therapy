@@ -242,7 +242,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  number: { fontFamily: fonts.heading, fontSize: 44, lineHeight: 50, color: colors.sageDark },
+  number: { fontFamily: fonts.bodyMedium, fontSize: 36, lineHeight: 44, fontVariant: ["lining-nums", "tabular-nums"], color: colors.sageDark },
   tools: { flexDirection: "row", gap: 10 },
   tool: {
     flex: 1,
