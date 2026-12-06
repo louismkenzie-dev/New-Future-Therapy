@@ -2,11 +2,11 @@
    programme, or a single module. The Introduction comes with every
    purchase.
 
-   PRICES ARE NOT SET YET. Esther and Laura are pricing each module by its
-   size and depth, and confirming the full-programme price (the meeting
-   notes record £495 for a single purchase and £295 as the lowest
-   considered). Until a price below is filled in, that option shows
-   "price to be confirmed" and cannot be bought.
+   Prices confirmed by Laura (Slack, 5 Dec 2026): the whole programme is a
+   one-off £395; the six modules bought separately come to £495. "Bringing
+   It All Together" is not sold on its own (null). An option with a null
+   price shows "price to be confirmed" and cannot be bought. Buying also
+   stays closed until NEXT_PUBLIC_SIGNUPS_OPEN is true (see launch.ts).
 
    Prices are all-in: the customer pays exactly the figure shown, and no
    fee is added at checkout. Fees are taken from the sale (see below). */
@@ -23,15 +23,17 @@ export interface ProgrammePrices {
 
 export const PROGRAMME_PRICES: Record<string, ProgrammePrices> = {
   "growing-together": {
-    fullProgrammePence: null,
+    fullProgrammePence: 39500,
     // The Introduction ("introduction") is never sold on its own.
+    // Together these six come to £495.
     modulePence: {
-      "your-relationship-journey": null,
-      "nervous-system": null,
-      attachment: null, // discussed as a possible higher-value standalone
-      communication: null,
-      "sex-and-intimacy": null,
-      "boundaries-privacy-and-secrecy": null,
+      "your-relationship-journey": 5200,
+      "nervous-system": 4200,
+      attachment: 10400,
+      communication: 16000,
+      "sex-and-intimacy": 9500,
+      "boundaries-privacy-and-secrecy": 4200,
+      // Not in Laura's list, so not sold on its own.
       "bringing-it-all-together": null,
     },
   },

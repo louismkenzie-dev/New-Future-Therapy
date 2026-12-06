@@ -10,7 +10,7 @@
 
    Safe to import on the client: no secrets, no server code. */
 
-import { fullProgrammePrice, modulePrice } from "./programme";
+import { PROGRAMME_PRICES, fullProgrammePrice, modulePrice } from "./programme";
 
 export interface PathReason {
   id: string;
@@ -180,6 +180,12 @@ export function recommendPath(answers: PathAnswers, order: string[]): PathRecomm
 export const EXAMPLE_FULL_PROGRAMME_PENCE = 49500;
 export const EXAMPLE_MODULE_PENCE = 9500;
 
+/** Tailored paths cannot be bought until Esther and Laura confirm the
+   savings below (Louis, 6 Dec 2026). While false, a path shows its example
+   price and "price to be confirmed", and checkout refuses it. Single
+   modules and the full programme are unaffected. */
+export const BUNDLE_SAVINGS_CONFIRMED = false;
+
 /** Saving for buying modules together, by how many are in the path. */
 export const BUNDLE_DISCOUNT_PERCENT: Record<number, number> = { 2: 10, 3: 15, 4: 20 };
 
@@ -198,6 +204,7 @@ export function discountedTotal(pricesPence: number[]): number {
 /** The real price of buying these modules together, or null while any of
    them has no confirmed price. This is the only figure checkout uses. */
 export function bundlePrice(courseId: string, moduleIds: string[]): number | null {
+  if (!BUNDLE_SAVINGS_CONFIRMED) return null;
   const unique = [...new Set(moduleIds)];
   if (unique.length < 2 || unique.length > MAX_BUNDLE_MODULES) return null;
   const prices = unique.map((id) => modulePrice(courseId, id));
@@ -209,11 +216,24 @@ export interface ShownPrice {
   pence: number;
   /** True when this is a placeholder, not a confirmed price. */
   example: boolean;
+  /** True when the module is only sold as part of the full programme. */
+  notSold?: boolean;
 }
 
 export function shownModulePrice(courseId: string, moduleId: string): ShownPrice {
   const real = modulePrice(courseId, moduleId);
-  return real === null ? { pence: EXAMPLE_MODULE_PENCE, example: true } : { pence: real, example: false };
+  if (real !== null) return { pence: real, example: false };
+  /* Once real module prices are set, a module without one is simply not
+     sold on its own (Bringing It All Together): it adds nothing to "one by
+     one" totals and is shown as part of the full programme. */
+  const anyReal = Object.values(PROGRAMME_PRICES[courseId]?.modulePence ?? {}).some((p) => p !== null);
+  return anyReal ? { pence: 0, example: false, notSold: true } : { pence: EXAMPLE_MODULE_PENCE, example: true };
+}
+
+/** "On its own: £52", or the full-programme note for a module not sold alone. */
+export function onItsOwnLabel(price: ShownPrice, exampleWord = "example price"): string {
+  if (price.notSold) return "Included with the full programme";
+  return `On its own: £${(price.pence / 100).toLocaleString("en-GB", { maximumFractionDigits: 2 })}${price.example ? ` (${exampleWord})` : ""}`;
 }
 
 export function shownFullPrice(courseId: string): ShownPrice {
