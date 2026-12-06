@@ -41,6 +41,7 @@ import {
 import { useSession } from "@/lib/session";
 import { screenMessage } from "@/lib/reflections/safety";
 import { tap } from "@/lib/haptics";
+import { useTourTarget } from "@/lib/tour";
 import { colors, fonts, gutter, motion, radius, touch } from "@/theme";
 import { getAvailability, type ModelAvailability } from "../../../modules/reflections-model";
 
@@ -82,6 +83,7 @@ const MAX_CHARS = 1500;
 
 export default function ReflectScreen() {
   const insets = useSafeAreaInsets();
+  const headerRef = useTourTarget("reflect.header");
   const [availability, setAvailability] = useState<ModelAvailability>(() => getAvailability());
   const [context, setContext] = useState<ReflectContext | null>(null);
   const [turns, setTurns] = useState<ShownTurn[]>([]);
@@ -241,7 +243,7 @@ export default function ReflectScreen() {
         onContentSizeChange={() => turns.length && scroll.current?.scrollToEnd({ animated: true })}
       >
         {/* Header */}
-        <View style={styles.header}>
+        <View ref={headerRef} collapsable={false} style={styles.header}>
           <Eyebrow>Be curious</Eyebrow>
           <Heading size={38}>Reflect in your own words</Heading>
           <View style={styles.privacy}>
