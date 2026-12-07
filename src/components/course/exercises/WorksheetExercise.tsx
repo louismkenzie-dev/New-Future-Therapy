@@ -123,7 +123,7 @@ function PillGroup({
       {groups.map((group, g) => (
         <div key={`${group.heading ?? ""}-${g}`} className="break-inside-avoid">
           {group.heading && (
-            <p className="font-body text-sm font-medium text-charcoal mb-2.5">{group.heading}</p>
+            <p className="font-body text-sm font-semibold text-sage-dark mb-2.5">{group.heading}</p>
           )}
           <div className="flex flex-wrap gap-2">
             {group.options.map((option) => (
