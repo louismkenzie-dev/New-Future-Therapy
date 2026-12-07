@@ -104,11 +104,40 @@ export function toSentenceCase(text: string): string {
 export function sentenceCaseTitles<T>(body: T): T {
   if (process.env.APP_ORIGINAL_TITLE_CASE === "1") return body;
   const walk = (value: unknown): unknown => {
-    if (Array.isArray(value)) return value.map(walk);
+    if (Array.isArray(value)) {
+      const out = value.map(walk);
+      // A video's opening "In this video" scene lists the chapter labels
+      // that follow it: give it the converted labels too.
+      value.forEach((scene, i) => {
+        if (!scene || typeof scene !== "object" || (scene as { template?: unknown }).template !== "intro") return;
+        const items = (out[i] as { items?: { title: string }[] }).items;
+        items?.forEach((item, n) => {
+          const before = value[i + 1 + n] as { label?: unknown } | undefined;
+          const after = out[i + 1 + n] as { label?: unknown } | undefined;
+          if (before && after && (scene as { items: { title: string }[] }).items[n]?.title === before.label && typeof after.label === "string") {
+            item.title = after.label;
+          }
+        });
+      });
+      return out;
+    }
     if (value && typeof value === "object") {
       const out: Record<string, unknown> = {};
+      // A lesson video's graphics: each scene's chapter label too.
+      const scene = "template" in (value as Record<string, unknown>);
       for (const [key, inner] of Object.entries(value as Record<string, unknown>)) {
-        out[key] = KEYS.has(key) && typeof inner === "string" ? toSentenceCase(inner) : walk(inner);
+        const convert = KEYS.has(key) || (scene && key === "label");
+        out[key] = convert && typeof inner === "string" ? toSentenceCase(inner) : walk(inner);
+      }
+      // A shortened label ("Questions From the…") is too short to read as
+      // Title Case on its own: take the same words from the converted title.
+      if (scene && typeof out.label === "string" && typeof out.title === "string") {
+        const short = /^(.*?)(…)?( \(\d+\))?$/.exec(out.label as string);
+        const words = short?.[1] ?? "";
+        const title = out.title as string;
+        if (words && title.toLowerCase().startsWith(words.toLowerCase())) {
+          out.label = title.slice(0, words.length) + (short?.[2] ?? "") + (short?.[3] ?? "");
+        }
       }
       return out;
     }

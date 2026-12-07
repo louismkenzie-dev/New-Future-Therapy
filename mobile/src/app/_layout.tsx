@@ -49,7 +49,15 @@ function Screens() {
   const signedIn = Boolean(session);
 
   return (
-    <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.cream } }}>
+    <Stack
+      screenOptions={{
+        headerShown: false,
+        contentStyle: { backgroundColor: colors.cream },
+        // The app stays upright; only a video in full screen turns to
+        // landscape (app.json allows every orientation so that it can).
+        orientation: "portrait_up",
+      }}
+    >
       <Stack.Protected guard={signedIn} redirectTo="/welcome">
         <Stack.Screen name="(tabs)" />
         <Stack.Screen name="lesson/[id]" options={{ animation: "slide_from_bottom", gestureEnabled: false }} />
