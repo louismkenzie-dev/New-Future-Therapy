@@ -285,9 +285,9 @@ You may also find it helpful to keep a journal as you go — here in Your Learni
           },
           together: {
             title: "Questions Together",
+            // Laura's wording, 7 Dec 2026 (live copy is the saved lesson).
             intro:
-              "Once you have both completed and shared your four individual questions, come back together. This is where the really interesting part of the activity begins.",
-            steps: COMING_BACK_TOGETHER_STEPS,
+              "Take some time to answer these questions on your own first. Then come together and share your answers, remember to refresh your screen so you can see your partners answers.  Take turns listening and spend some time talking about what stood out to each of you.",
             questions: [
               {
                 id: "similarities",

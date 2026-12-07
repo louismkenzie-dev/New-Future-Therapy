@@ -4,6 +4,7 @@ import { useActionState, useState } from "react";
 import { Sparkles } from "lucide-react";
 import { saveQuizResponse, type ExerciseFormState } from "@/app/actions/exercises";
 import BlockHeading from "./BlockHeading";
+import RichText from "./RichText";
 
 /* One tap, one gentle response. Nothing is scored; the choice is saved so
    it is there when the member returns. */
@@ -99,9 +100,9 @@ export default function TapChoice({
       </form>
 
       {closing && (
-        <p className="font-body text-base text-charcoal leading-relaxed whitespace-pre-line mt-10 pt-6 border-t border-sage-light/60">
-          {closing}
-        </p>
+        <div className="mt-10 pt-6 border-t border-sage-light/60">
+          <RichText body={closing} className="font-body text-base text-charcoal leading-relaxed" />
+        </div>
       )}
     </div>
   );

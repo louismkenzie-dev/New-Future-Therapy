@@ -5,6 +5,7 @@ import { getCourse, flattenLessons, type FlatLesson } from "./index";
 import type { Course, CourseModule, Lesson, LessonBlock } from "./types";
 import { normaliseBlocks, readFinish } from "./validate";
 import { lessonMinutes } from "./timing";
+import { splitExerciseId } from "./sharedAnswers";
 
 /* The live course: built-in content (in code) merged with what the
    therapists have added or changed in the course editor (in the database).
@@ -163,7 +164,9 @@ export async function getLessonLive(
 }
 
 /* Exercise lookup against the live course (validates saves). */
-export async function findExerciseLive(courseId: string, lessonId: string, exerciseId: string) {
+export async function findExerciseLive(courseId: string, lessonId: string, rawExerciseId: string) {
+  // "X::together" rows belong to paired reflection X.
+  const { baseId: exerciseId, together } = splitExerciseId(rawExerciseId);
   const entry = await getLessonLive(courseId, lessonId, { includeDrafts: true });
   if (!entry) return undefined;
   for (const block of entry.lesson.blocks) {
@@ -177,6 +180,7 @@ export async function findExerciseLive(courseId: string, lessonId: string, exerc
         block.kind === "tapChoice") &&
       block.exerciseId === exerciseId
     ) {
+      if (together && block.kind !== "pairedReflection") return undefined;
       return block;
     }
   }

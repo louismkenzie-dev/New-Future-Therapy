@@ -32,9 +32,11 @@ export interface ResponseData {
   choices?: Record<string, string[]>;
 }
 
-/* A member without a linked partner saves a paired reflection's "together"
-   answers privately, in their own row under this suffixed exercise id. */
-export const TOGETHER_SUFFIX = "::together";
+/* Each member saves a paired reflection's "Questions Together" answers in
+   their own row under this suffixed exercise id (shareable like any other
+   answer). Before 7 Dec 2026 a linked couple shared one joint record in
+   couple_responses instead; those records are kept and read, never written. */
+export { TOGETHER_SUFFIX } from "@/lib/content/courses/sharedAnswers";
 
 export interface ResponseRecord {
   id: string;

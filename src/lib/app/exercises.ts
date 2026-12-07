@@ -1,5 +1,6 @@
 import "server-only";
 import { MAX, clean } from "@/lib/limits";
+import { isChoiceHeading } from "@/lib/content/courses/sharedAnswers";
 import type { LessonBlock } from "@/lib/content/courses/types";
 import { getCoupleState } from "@/lib/dal/couples";
 import {
@@ -9,7 +10,6 @@ import {
   getOwnResponsesForLesson,
   getPartnerExerciseStatus,
   getPartnerSharedResponse,
-  saveCoupleResponse,
   saveResponse,
   type ExerciseKind,
   type ResponseData,
@@ -64,26 +64,34 @@ async function pairedState(
   lessonId: string,
   exerciseId: string,
   own: ResponseRecord | undefined,
-  soloTogether: ResponseRecord | undefined
+  ownTogether: ResponseRecord | undefined
 ): Promise<NonNullable<AppExerciseState["paired"]>> {
+  const togetherId = `${exerciseId}${TOGETHER_SUFFIX}`;
+  const togetherOwn = ownTogether
+    ? {
+        texts: ownTogether.data.texts ?? {},
+        joint: false,
+        updatedByName: null,
+        updatedAt: ownTogether.updatedAt,
+      }
+    : null;
+  const ownRef = ownTogether ? { id: ownTogether.id, isShared: ownTogether.isShared } : null;
   if (!partner) {
     return {
       partner: null,
-      together: soloTogether
-        ? {
-            texts: soloTogether.data.texts ?? {},
-            joint: false,
-            updatedByName: null,
-            updatedAt: soloTogether.updatedAt,
-          }
-        : null,
+      together: togetherOwn,
+      togetherSharing: { own: ownRef, exerciseId: togetherId, partner: null },
     };
   }
-  const [status, theirs, joint] = await Promise.all([
+  const [status, theirs, togetherStatus, theirTogether, joint] = await Promise.all([
     getPartnerExerciseStatus(courseId, lessonId, exerciseId),
     // Neither sees the other's answers first: theirs only once mine are shared.
     own?.isShared ? getPartnerSharedResponse(viewer.id, courseId, lessonId, exerciseId) : Promise.resolve(null),
-    getCoupleResponse(courseId, lessonId, exerciseId),
+    getPartnerExerciseStatus(courseId, lessonId, togetherId),
+    ownTogether?.isShared ? getPartnerSharedResponse(viewer.id, courseId, lessonId, togetherId) : Promise.resolve(null),
+    // The couple's old joint record (before 7 Dec 2026) fills in the form
+    // until the member saves their own answers.
+    ownTogether ? Promise.resolve(null) : getCoupleResponse(courseId, lessonId, exerciseId),
   ]);
   return {
     partner: {
@@ -91,15 +99,26 @@ async function pairedState(
       shared: status.shared,
       answers: theirs ? { texts: theirs.data.texts ?? {}, scales: theirs.data.scales ?? {} } : null,
     },
-    together: joint
-      ? {
-          texts: joint.data.texts ?? {},
-          joint: true,
-          updatedByName:
-            joint.updatedBy === viewer.id ? viewer.name : joint.updatedBy === partner.id ? partner.name : null,
-          updatedAt: joint.updatedAt,
-        }
-      : null,
+    together:
+      togetherOwn ??
+      (joint
+        ? {
+            texts: joint.data.texts ?? {},
+            joint: true,
+            updatedByName:
+              joint.updatedBy === viewer.id ? viewer.name : joint.updatedBy === partner.id ? partner.name : null,
+            updatedAt: joint.updatedAt,
+          }
+        : null),
+    togetherSharing: {
+      own: ownRef,
+      exerciseId: togetherId,
+      partner: {
+        saved: togetherStatus.saved,
+        shared: togetherStatus.shared,
+        texts: theirTogether ? (theirTogether.data.texts ?? {}) : null,
+      },
+    },
   };
 }
 
@@ -244,7 +263,7 @@ export async function saveExercise(
           const value = given[0] ?? "";
           if (field.options?.includes(value)) data.choices![field.id] = [value];
         } else if (field.type === "choices") {
-          const chosen = given.filter((v) => field.options?.includes(v));
+          const chosen = given.filter((v) => field.options?.includes(v) && !isChoiceHeading(v));
           if (chosen.length) data.choices![field.id] = chosen;
         }
       }
@@ -266,11 +285,8 @@ export async function saveExercise(
         if (Object.keys(data.texts!).length === 0) {
           return { ok: false, message: "Write a little in at least one question before saving." };
         }
-        const partner = await activePartner(viewer.id);
-        if (partner) {
-          await saveCoupleResponse(partner.coupleId, viewer.id, courseId, lessonId, block.exerciseId, data);
-          return { ok: true, message: "Saved for both of you. Either of you can return and add to this." };
-        }
+        // Each partner keeps their own answers (never one shared record that
+        // the last to save would overwrite).
         await save("paired_reflection", data, `${block.exerciseId}${TOGETHER_SUFFIX}`);
         return { ok: true, message: SAVED };
       }

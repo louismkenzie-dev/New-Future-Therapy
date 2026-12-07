@@ -18,6 +18,8 @@ import {
 } from "@/app/actions/exercises";
 import { FormError, FormSuccess } from "@/components/auth/FormParts";
 import ReflectionsPanel from "@/components/reflections/ReflectionsPanel";
+import SideBySide, { type SideBySideRow } from "@/components/course/exercises/SideBySide";
+import RefreshNote, { usePartnerRefresh } from "@/components/course/exercises/PartnerRefresh";
 import type { PairedQuestion } from "@/lib/content/courses";
 
 /* The programme's paired reflection.
@@ -26,7 +28,11 @@ import type { PairedQuestion } from "@/lib/content/courses";
    2. Share — one deliberate, reversible act per partner.
    3. Side by side — once BOTH have shared, the answers appear together,
       question by question. Neither sees the other's answers first.
-   4. Coming Back Together — the couple's joint answers, saved once for both.
+   4. Questions Together — answered the same way: each partner writes their
+      own answers, chooses to share, and sees both side by side. (Until 7 Dec
+      2026 these were one joint record per couple, so whoever saved last
+      replaced the other's answers. An old joint record now only fills in
+      the form, so nothing written before is lost.)
 
    Members without a linked partner complete both halves privately. */
 
@@ -67,11 +73,20 @@ interface PairedReflectionProps {
   } | null;
   togetherSaved?: {
     texts: Record<string, string>;
-    /** true when it is the couple's joint record. */
-    joint: boolean;
-    updatedByName: string | null;
-    updatedAt: string;
+    /** The member's own saved row. Absent when the texts come only from an
+        old joint record and have not been saved as their own yet. */
+    responseId?: string;
+    isShared: boolean;
+    /** true when the texts were filled in from the couple's old joint record. */
+    fromJoint: boolean;
   };
+  /** The partner's "Questions Together" status, when a partner is linked. */
+  partnerTogether?: {
+    saved: boolean;
+    shared: boolean;
+    /** Their answers — only present once both have shared. */
+    texts?: Record<string, string>;
+  } | null;
   interactive: boolean;
 }
 
@@ -80,14 +95,6 @@ const questionLabelClass =
 const hintClass = "font-body text-base text-muted leading-relaxed mt-1.5 mb-3";
 const textareaClass =
   "w-full font-body text-base text-charcoal bg-white border border-grey-light rounded-lg px-4 py-3 focus:outline-none focus:border-sage min-h-[104px] resize-y placeholder:text-muted/70 disabled:bg-cream/60";
-
-function formatDate(iso: string) {
-  return new Date(iso).toLocaleDateString("en-GB", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  });
-}
 
 /* 1–10 slider with the therapists' end labels and a live value. */
 function ScaleInput({
@@ -133,23 +140,6 @@ function ScaleInput({
   );
 }
 
-function ScaleReadout({ value }: { value: number }) {
-  return (
-    <div className="flex items-center gap-3 mb-2">
-      <div className="flex-1 h-1.5 rounded-full bg-sage-pale overflow-hidden">
-        <div
-          className="h-full bg-sage rounded-full"
-          style={{ width: `${value * 10}%` }}
-        />
-      </div>
-      <span className="font-heading text-xl font-light text-sage-dark w-12 text-right">
-        {value}
-        <span className="font-body text-xs text-grey-mid"> /10</span>
-      </span>
-    </div>
-  );
-}
-
 function StatusPill({
   who,
   saved,
@@ -179,6 +169,119 @@ function StatusPill({
   );
 }
 
+/* Share controls and the side-by-side reveal, for either half. */
+function SharePanel({
+  heading,
+  courseId,
+  lessonId,
+  viewerFirst,
+  partnerFirst,
+  mine,
+  hasSaved,
+  partner,
+  rows,
+  revealNote,
+  saveFirstText,
+}: {
+  heading: string;
+  courseId: string;
+  lessonId: string;
+  viewerFirst: string;
+  partnerFirst: string;
+  mine?: { responseId: string; isShared: boolean };
+  hasSaved: boolean;
+  partner: { saved: boolean; shared: boolean };
+  /** Present once both have shared. */
+  rows: SideBySideRow[] | null;
+  revealNote?: string;
+  saveFirstText: string;
+}) {
+  const waiting = Boolean(mine?.isShared) && !rows;
+  usePartnerRefresh(waiting);
+
+  return (
+    <div className="bg-sage-pale rounded-2xl border border-sage-light/50 p-5 sm:p-8 md:p-10 print:hidden">
+      <div className="flex items-center gap-3 mb-2">
+        <Users size={16} className="text-sage-dark" />
+        <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em]">
+          {heading}
+        </p>
+      </div>
+
+      <div className="flex flex-wrap gap-2 mt-4 mb-6">
+        <StatusPill who={viewerFirst} saved={hasSaved} shared={Boolean(mine?.isShared)} />
+        <StatusPill who={partnerFirst} saved={partner.saved} shared={partner.shared} />
+      </div>
+
+      {!mine ? (
+        <p className="font-body text-base text-muted leading-relaxed">{saveFirstText}</p>
+      ) : mine.isShared ? (
+        <div className="flex flex-wrap items-center gap-4">
+          <span className="inline-flex items-center gap-2 font-body text-sm text-sage-dark">
+            <HeartHandshake size={16} />
+            You have shared your answers with {partnerFirst}
+          </span>
+          <form action={toggleResponseShare}>
+            <input type="hidden" name="responseId" value={mine.responseId} />
+            <input type="hidden" name="share" value="false" />
+            <input type="hidden" name="courseId" value={courseId} />
+            <input type="hidden" name="lessonId" value={lessonId} />
+            <button
+              type="submit"
+              className="font-body text-xs text-muted underline underline-offset-2 hover:text-charcoal transition-colors duration-200 min-h-[44px]"
+            >
+              Stop sharing
+            </button>
+          </form>
+        </div>
+      ) : (
+        <div>
+          <p className="font-body text-base text-muted leading-relaxed mb-4">
+            When you are ready, share your answers with {partnerFirst}. You
+            will see each other&rsquo;s answers side by side only once you
+            have both chosen to share — so neither of you reads the other
+            first. You can stop sharing at any time.
+          </p>
+          <form action={toggleResponseShare}>
+            <input type="hidden" name="responseId" value={mine.responseId} />
+            <input type="hidden" name="share" value="true" />
+            <input type="hidden" name="courseId" value={courseId} />
+            <input type="hidden" name="lessonId" value={lessonId} />
+            <button
+              type="submit"
+              className="inline-flex items-center gap-2 min-h-[44px] font-body text-sm bg-sage-dark text-cream px-6 py-3 rounded-full hover:bg-charcoal transition-colors duration-200"
+            >
+              <HeartHandshake size={15} />
+              Share My Answers With {partnerFirst}
+            </button>
+          </form>
+        </div>
+      )}
+
+      {mine?.isShared && !partner.shared && (
+        <p className="font-body text-base text-muted leading-relaxed mt-6">
+          {partner.saved
+            ? `${partnerFirst} has saved their answers but has not shared them yet. Their answers will appear here, beside yours, when they choose to.`
+            : `${partnerFirst} has not saved their answers yet. When they have saved and shared, both sets will appear here side by side.`}
+        </p>
+      )}
+
+      {!rows && <RefreshNote partnerFirst={partnerFirst} />}
+
+      {rows && (
+        <div className="mt-8">
+          <SideBySide rows={rows} viewerFirst={viewerFirst} partnerFirst={partnerFirst} />
+          {revealNote && (
+            <p className="font-heading text-lg md:text-xl font-light italic text-sage-dark leading-snug text-center max-w-xl mx-auto mt-8">
+              {revealNote}
+            </p>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
 export default function PairedReflection({
   courseId,
   lessonId,
@@ -196,6 +299,7 @@ export default function PairedReflection({
   saved,
   partner,
   togetherSaved,
+  partnerTogether,
   interactive,
 }: PairedReflectionProps) {
   const [indState, indAction, indPending] = useActionState(
@@ -222,7 +326,7 @@ export default function PairedReflection({
 
   /* ---- Individual half -------------------------------------------------- */
   const individualCard = (
-    <div className="bg-white rounded-2xl border border-grey-light shadow-sm p-5 sm:p-5 sm:p-8 md:p-10">
+    <div className="bg-white rounded-2xl border border-grey-light shadow-sm p-5 sm:p-8 md:p-10">
       <div className="flex items-center gap-3 mb-2">
         <Lock size={16} className="text-sage-dark" />
         <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em]">
@@ -233,7 +337,7 @@ export default function PairedReflection({
         Private until you choose to share.
       </p>
       {individualIntro && (
-        <p className="font-body text-base text-muted leading-relaxed mb-8">
+        <p className="font-body text-base text-muted leading-relaxed mb-8 whitespace-pre-line">
           {individualIntro}
         </p>
       )}
@@ -314,168 +418,105 @@ export default function PairedReflection({
   );
 
   /* ---- Share + side by side ------------------------------------------- */
-  const sharePanel = interactive && (
-    <div className="bg-sage-pale rounded-2xl border border-sage-light/50 p-5 sm:p-5 sm:p-8 md:p-10 print:hidden">
-      <div className="flex items-center gap-3 mb-2">
-        <Users size={16} className="text-sage-dark" />
-        <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em]">
-          Sharing Your Answers
-        </p>
-      </div>
+  const individualRows: SideBySideRow[] | null =
+    bothShared && saved && partner?.answers
+      ? individual.questions.map((q) => {
+          const partnerQuestionId = compare?.[q.id] ?? q.id;
+          const partnerQuestion =
+            individual.questions.find((pq) => pq.id === partnerQuestionId) ?? q;
+          return {
+            key: q.id,
+            label: q.label,
+            mine: { scale: saved.scales[q.id], text: saved.texts[q.id] },
+            theirLabel: partnerQuestion.label,
+            theirs: {
+              scale: partner.answers!.scales[partnerQuestionId],
+              text: partner.answers!.texts[partnerQuestionId],
+            },
+          };
+        })
+      : null;
 
-      {!partner ? (
+  const sharePanel =
+    interactive &&
+    (!partner ? (
+      <div className="bg-sage-pale rounded-2xl border border-sage-light/50 p-5 sm:p-8 md:p-10 print:hidden">
+        <div className="flex items-center gap-3 mb-2">
+          <Users size={16} className="text-sage-dark" />
+          <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em]">
+            Sharing Your Answers
+          </p>
+        </div>
         <p className="font-body text-base text-muted leading-relaxed">
           This activity is designed for two. When you link accounts with a
           partner, you will each be able to share your answers and see them
           side by side here. Until then, everything you write stays private to
           you.
         </p>
-      ) : (
-        <>
-          <div className="flex flex-wrap gap-2 mt-4 mb-6">
-            <StatusPill
-              who={viewerFirst}
-              saved={hasSaved}
-              shared={Boolean(saved?.isShared)}
-            />
-            <StatusPill who={partnerFirst!} saved={partner.saved} shared={partner.shared} />
-          </div>
+      </div>
+    ) : (
+      <SharePanel
+        heading="Sharing Your Answers"
+        courseId={courseId}
+        lessonId={lessonId}
+        viewerFirst={viewerFirst}
+        partnerFirst={partnerFirst!}
+        mine={saved ? { responseId: saved.responseId, isShared: saved.isShared } : undefined}
+        hasSaved={hasSaved}
+        partner={{ saved: partner.saved, shared: partner.shared }}
+        rows={individualRows}
+        revealNote={revealNote}
+        saveFirstText={`Save your own answers first. Sharing is always your choice — you do not automatically have to share an individual reflection with ${partnerFirst}.`}
+      />
+    ));
 
-          {!saved ? (
-            <p className="font-body text-base text-muted leading-relaxed">
-              Save your own answers first. Sharing is always your choice — you
-              do not automatically have to share an individual reflection with{" "}
-              {partnerFirst}.
-            </p>
-          ) : saved.isShared ? (
-            <div className="flex flex-wrap items-center gap-4">
-              <span className="inline-flex items-center gap-2 font-body text-sm text-sage-dark">
-                <HeartHandshake size={16} />
-                You have shared your answers with {partnerFirst}
-              </span>
-              <form action={toggleResponseShare}>
-                <input type="hidden" name="responseId" value={saved.responseId} />
-                <input type="hidden" name="share" value="false" />
-                <input type="hidden" name="courseId" value={courseId} />
-                <input type="hidden" name="lessonId" value={lessonId} />
-                <button
-                  type="submit"
-                  className="font-body text-xs text-muted underline underline-offset-2 hover:text-charcoal transition-colors duration-200 min-h-[44px]"
-                >
-                  Stop sharing
-                </button>
-              </form>
-            </div>
-          ) : (
-            <div>
-              <p className="font-body text-base text-muted leading-relaxed mb-4">
-                When you are ready, share your answers with {partnerFirst}. You
-                will see each other&rsquo;s answers side by side only once you
-                have both chosen to share — so neither of you reads the other
-                first. You can stop sharing at any time.
-              </p>
-              <form action={toggleResponseShare}>
-                <input type="hidden" name="responseId" value={saved.responseId} />
-                <input type="hidden" name="share" value="true" />
-                <input type="hidden" name="courseId" value={courseId} />
-                <input type="hidden" name="lessonId" value={lessonId} />
-                <button
-                  type="submit"
-                  className="inline-flex items-center gap-2 min-h-[44px] font-body text-sm bg-sage-dark text-cream px-6 py-3 rounded-full hover:bg-charcoal transition-colors duration-200"
-                >
-                  <HeartHandshake size={15} />
-                  Share My Answers With {partnerFirst}
-                </button>
-              </form>
-            </div>
-          )}
-
-          {saved?.isShared && !partner.shared && (
-            <p className="font-body text-base text-muted leading-relaxed mt-6">
-              {partner.saved
-                ? `${partnerFirst} has saved their answers but has not shared them yet. Their answers will appear here, beside yours, when they choose to.`
-                : `${partnerFirst} has not saved their answers yet. When they have saved and shared, both sets will appear here side by side.`}
-            </p>
-          )}
-
-          {bothShared && (
-            <div className="mt-8">
-              <p className="font-heading text-2xl font-light text-charcoal mb-6">
-                Side by Side
-              </p>
-              <div className="space-y-6">
-                {individual.questions.map((q) => {
-                  const partnerQuestionId = compare?.[q.id] ?? q.id;
-                  const partnerQuestion =
-                    individual.questions.find((pq) => pq.id === partnerQuestionId) ?? q;
-                  const mine = saved!;
-                  const theirs = partner.answers!;
-                  return (
-                    <div
-                      key={q.id}
-                      className="bg-white rounded-2xl border border-sage-light/60 p-5 sm:p-6 grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6"
-                    >
-                      <div>
-                        <p className="font-body text-xs text-sage-dark uppercase tracking-widest mb-1">
-                          {viewerFirst}
-                        </p>
-                        <p className="font-body text-base font-medium text-charcoal mb-3">
-                          {q.label}
-                        </p>
-                        {mine.scales[q.id] !== undefined && (
-                          <ScaleReadout value={mine.scales[q.id]} />
-                        )}
-                        <p className="font-body text-base text-charcoal leading-relaxed whitespace-pre-line">
-                          {mine.texts[q.id] || (
-                            <span className="text-grey-mid italic">No written answer</span>
-                          )}
-                        </p>
-                      </div>
-                      <div className="border-t border-sage-light/60 pt-5 md:border-t-0 md:pt-0 md:border-l md:pl-6">
-                        <p className="font-body text-xs text-sage-dark uppercase tracking-widest mb-1">
-                          {partnerFirst}
-                        </p>
-                        <p className="font-body text-base font-medium text-charcoal mb-3">
-                          {partnerQuestion.label}
-                        </p>
-                        {theirs.scales[partnerQuestionId] !== undefined && (
-                          <ScaleReadout value={theirs.scales[partnerQuestionId]} />
-                        )}
-                        <p className="font-body text-base text-charcoal leading-relaxed whitespace-pre-line">
-                          {theirs.texts[partnerQuestionId] || (
-                            <span className="text-grey-mid italic">No written answer</span>
-                          )}
-                        </p>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-              {revealNote && (
-                <p className="font-heading text-lg md:text-xl font-light italic text-sage-dark leading-snug text-center max-w-xl mx-auto mt-8">
-                  {revealNote}
-                </p>
-              )}
-            </div>
-          )}
-        </>
-      )}
-    </div>
+  const togetherMine =
+    togetherSaved?.responseId !== undefined
+      ? { responseId: togetherSaved.responseId, isShared: togetherSaved.isShared }
+      : undefined;
+  const togetherRows: SideBySideRow[] | null =
+    togetherMine?.isShared && partnerTogether?.shared && partnerTogether.texts
+      ? together.questions.map((q) => ({
+          key: q.id,
+          label: q.label,
+          mine: { text: togetherSaved?.texts[q.id] },
+          theirs: { text: partnerTogether.texts![q.id] },
+        }))
+      : null;
+  const togetherSharePanel = interactive && partner && together.questions.length > 0 && (
+    <SharePanel
+      heading={`Sharing Your ${together.title}`}
+      courseId={courseId}
+      lessonId={lessonId}
+      viewerFirst={viewerFirst}
+      partnerFirst={partnerFirst!}
+      mine={togetherMine}
+      hasSaved={Boolean(togetherMine) || togState.status === "success"}
+      partner={{ saved: Boolean(partnerTogether?.saved), shared: Boolean(partnerTogether?.shared) }}
+      rows={togetherRows}
+      saveFirstText={`Save your own answers first. When you have both shared, your answers will appear here side by side.`}
+    />
   );
 
-  /* ---- Coming Back Together (joint) ------------------------------------ */
+  /* ---- Questions Together ---------------------------------------------- */
   const togetherCard = (
-    <div className="bg-white rounded-2xl border border-grey-light shadow-sm p-5 sm:p-5 sm:p-8 md:p-10">
+    <div className="bg-white rounded-2xl border border-grey-light shadow-sm p-5 sm:p-8 md:p-10">
       <div className="flex items-center gap-3 mb-2">
         <HeartHandshake size={16} className="text-sage-dark" />
         <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em]">
           {together.title}
-          {partner ? " · Written together" : ""}
         </p>
       </div>
       {together.intro && (
-        <p className="font-body text-base text-muted leading-relaxed mb-6">
+        <p className="font-body text-base text-muted leading-relaxed mb-6 whitespace-pre-line">
           {together.intro}
+        </p>
+      )}
+      {interactive && togetherSaved?.fromJoint && (
+        <p className="font-body text-sm text-muted leading-relaxed bg-sage-pale rounded-xl px-4 py-3 mb-6">
+          You and {partnerFirst ?? "your partner"} saved answers here together
+          before. They are filled in below so nothing is lost. Save them to
+          keep them as your own, and change anything you like first.
         </p>
       )}
       {together.steps && together.steps.length > 0 && (
@@ -531,30 +572,14 @@ export default function PairedReflection({
               >
                 {togPending
                   ? "Saving…"
-                  : partner
-                    ? togetherSaved
-                      ? "Update Our Answers"
-                      : "Save Our Answers"
+                  : togetherMine
+                    ? "Update My Answers"
                     : "Save My Answers"}
               </button>
-              {togetherSaved?.joint ? (
-                <span className="inline-flex items-center gap-1.5 font-body text-xs text-muted">
-                  <Users size={13} />
-                  Saved once for both of you
-                  {togetherSaved.updatedByName &&
-                    ` · last saved by ${togetherSaved.updatedByName.split(" ")[0]} on ${formatDate(togetherSaved.updatedAt)}`}
-                </span>
-              ) : partner ? (
-                <span className="inline-flex items-center gap-1.5 font-body text-xs text-muted">
-                  <Users size={13} />
-                  Saved once, for both of you — either of you can edit it
-                </span>
-              ) : (
-                <span className="inline-flex items-center gap-1.5 font-body text-xs text-muted">
-                  <Lock size={13} />
-                  Private to you
-                </span>
-              )}
+              <span className="inline-flex items-center gap-1.5 font-body text-xs text-muted">
+                <Lock size={13} />
+                {partner ? "Private to you unless you choose to share" : "Private to you"}
+              </span>
             </div>
           </form>
         ))}
@@ -604,6 +629,7 @@ export default function PairedReflection({
       {order === "togetherFirst" ? (
         <>
           {togetherCard}
+          {togetherSharePanel}
           {individualCard}
           {sharePanel}
           {reflections}
@@ -614,6 +640,7 @@ export default function PairedReflection({
           {sharePanel}
           {reflections}
           {togetherCard}
+          {togetherSharePanel}
         </>
       )}
 

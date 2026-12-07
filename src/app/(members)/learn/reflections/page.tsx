@@ -49,7 +49,7 @@ export default async function ReflectionsPage({
   return (
     <>
       <PageHeader
-        eyebrow="Your Reflective Companion"
+        eyebrow="Your Journal"
         title="Be Curious"
         lede="A space to think out loud about your programme — your exercises, your progress, and whatever the course is stirring for you. Not counselling or therapy, and never a substitute for human support — just a gentle companion for the work you are already doing."
       />

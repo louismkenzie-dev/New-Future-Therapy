@@ -2,6 +2,7 @@ import "server-only";
 import { supabaseAdmin } from "@/lib/supabase";
 import { moduleLabel } from "@/lib/content/courses";
 import { findExerciseLive, getLessonLive } from "@/lib/content/courses/live";
+import { sharedExerciseTitle } from "@/lib/content/courses/sharedAnswers";
 
 /* Partner nudges: push notifications to the iOS app, through Expo's push
    service. Called after the response has gone (next/server's after()), so
@@ -127,7 +128,7 @@ export function nudgeShared(senderId: string, courseId: string, lessonId: string
     // Sharing, unsharing and sharing again only nudges once an hour.
     const ref = `${courseId}/${lessonId}/${exerciseId}`;
     const block = await findExerciseLive(courseId, lessonId, exerciseId);
-    const exerciseTitle = block && "title" in block && block.title ? block.title : "A reflection";
+    const exerciseTitle = block ? sharedExerciseTitle(block, exerciseId) : "A reflection";
     if (await sentBefore(senderId, "share", ref, 60)) return;
     const name = await firstName(senderId);
     await send(partner.id, "share", {

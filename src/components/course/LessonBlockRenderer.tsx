@@ -29,6 +29,8 @@ import {
   getOwnResponsesForLesson,
   type ResponseRecord,
 } from "@/lib/dal/responses";
+import type { SideBySideRow } from "@/components/course/exercises/SideBySide";
+import type { PartnerAnswersView } from "@/components/course/exercises/PartnerAnswers";
 import LookBackButtons, {
   type LookBackEntry,
   type LookBackItem,
@@ -110,6 +112,23 @@ export async function Block({
   lessonTitle?: string;
 }) {
   const partnerName = partner?.name ?? null;
+
+  /* A shareable exercise's partner side, once the viewer has shared: the
+     partner's status, and both sets of answers side by side once the
+     partner has shared too (RLS only returns their row then). */
+  async function partnerSide(
+    exerciseId: string,
+    saved: ResponseRecord | undefined,
+    toRows: (theirs: ResponseRecord) => SideBySideRow[]
+  ): Promise<PartnerAnswersView | null> {
+    if (!viewer || !partner || !saved?.isShared) return null;
+    const [status, theirs] = await Promise.all([
+      getPartnerExerciseStatus(courseId, lessonId, exerciseId),
+      getPartnerSharedResponse(viewer.id, courseId, lessonId, exerciseId),
+    ]);
+    return { saved: status.saved, shared: status.shared, rows: theirs ? toRows(theirs) : null };
+  }
+
   switch (block.kind) {
     case "video":
     case "audio": {
@@ -208,6 +227,17 @@ export async function Block({
     case "journal":
     case "sharedJournal": {
       const saved = responses.get(block.exerciseId);
+      const partnerAnswers =
+        block.kind === "sharedJournal"
+          ? await partnerSide(block.exerciseId, saved, (theirs) =>
+              block.prompts.map((prompt, i) => ({
+                key: String(i),
+                label: prompt,
+                mine: { text: saved!.data.answers?.[i] },
+                theirs: { text: theirs.data.answers?.[i] },
+              }))
+            )
+          : null;
       const lookBack = block.lookBack?.length
         ? await lookBackItems(block.lookBack, courseId, viewer)
         : [];
@@ -233,6 +263,8 @@ export async function Block({
               : undefined
           }
           partnerName={block.kind === "sharedJournal" ? partnerName : null}
+          partnerAnswers={partnerAnswers}
+          viewerName={viewer?.name ?? "You"}
           interactive={interactive}
           reactions={saved ? (reactionsByResponse.get(saved.id) ?? []) : []}
         />
@@ -262,8 +294,30 @@ export async function Block({
 
     case "worksheet": {
       const saved = responses.get(block.exerciseId);
+      const partnerAnswers = await partnerSide(
+        block.exerciseId,
+        saved,
+        (theirs) => {
+          const fields = [
+            ...block.fields.map((f) => ({ id: f.id, label: f.label })),
+            ...(block.coupleSection?.fields ?? []),
+          ];
+          const answer = (data: ResponseRecord["data"], id: string) =>
+            data.texts?.[id] ?? data.choices?.[id]?.join(", ");
+          return fields
+            .filter((f) => answer(saved!.data, f.id) || answer(theirs.data, f.id))
+            .map((f) => ({
+              key: f.id,
+              label: f.label,
+              mine: { text: answer(saved!.data, f.id) },
+              theirs: { text: answer(theirs.data, f.id) },
+            }));
+        }
+      );
       return (
         <WorksheetExercise
+          partnerAnswers={partnerAnswers}
+          viewerName={viewer?.name ?? "You"}
           courseId={courseId}
           lessonId={lessonId}
           exerciseId={block.exerciseId}
@@ -372,18 +426,34 @@ export async function Block({
 
     case "pairedReflection": {
       const saved = responses.get(block.exerciseId);
-      const soloTogether = responses.get(`${block.exerciseId}${TOGETHER_SUFFIX}`);
+      const togetherId = `${block.exerciseId}${TOGETHER_SUFFIX}`;
+      const ownTogether = responses.get(togetherId);
 
       let partnerView: React.ComponentProps<typeof PairedReflection>["partner"] = null;
-      let togetherSaved: React.ComponentProps<typeof PairedReflection>["togetherSaved"];
+      let partnerTogether: React.ComponentProps<typeof PairedReflection>["partnerTogether"] = null;
+      let togetherSaved: React.ComponentProps<typeof PairedReflection>["togetherSaved"] =
+        ownTogether
+          ? {
+              texts: ownTogether.data.texts ?? {},
+              responseId: ownTogether.id,
+              isShared: ownTogether.isShared,
+              fromJoint: false,
+            }
+          : undefined;
 
       if (viewer && partner) {
-        const [status, theirs, joint] = await Promise.all([
+        const [status, theirs, togetherStatus, theirTogether, joint] = await Promise.all([
           getPartnerExerciseStatus(courseId, lessonId, block.exerciseId),
           saved?.isShared
             ? getPartnerSharedResponse(viewer.id, courseId, lessonId, block.exerciseId)
             : Promise.resolve(null),
-          getCoupleResponse(courseId, lessonId, block.exerciseId),
+          getPartnerExerciseStatus(courseId, lessonId, togetherId),
+          ownTogether?.isShared
+            ? getPartnerSharedResponse(viewer.id, courseId, lessonId, togetherId)
+            : Promise.resolve(null),
+          // An old joint record (before 7 Dec 2026) fills in the form until
+          // the member saves their own answers.
+          ownTogether ? Promise.resolve(null) : getCoupleResponse(courseId, lessonId, block.exerciseId),
         ]);
         partnerView = {
           name: partner.name,
@@ -393,26 +463,14 @@ export async function Block({
             ? { texts: theirs.data.texts ?? {}, scales: theirs.data.scales ?? {} }
             : undefined,
         };
-        if (joint) {
-          togetherSaved = {
-            texts: joint.data.texts ?? {},
-            joint: true,
-            updatedByName:
-              joint.updatedBy === viewer.id
-                ? viewer.name
-                : joint.updatedBy === partner.id
-                  ? partner.name
-                  : null,
-            updatedAt: joint.updatedAt,
-          };
-        }
-      } else if (soloTogether) {
-        togetherSaved = {
-          texts: soloTogether.data.texts ?? {},
-          joint: false,
-          updatedByName: null,
-          updatedAt: soloTogether.updatedAt,
+        partnerTogether = {
+          saved: togetherStatus.saved,
+          shared: togetherStatus.shared,
+          texts: theirTogether ? (theirTogether.data.texts ?? {}) : undefined,
         };
+        if (!togetherSaved && joint && Object.keys(joint.data.texts ?? {}).length) {
+          togetherSaved = { texts: joint.data.texts ?? {}, isShared: false, fromJoint: true };
+        }
       }
 
       return (
@@ -442,6 +500,7 @@ export async function Block({
           }
           partner={partnerView}
           togetherSaved={togetherSaved}
+          partnerTogether={partnerTogether}
           interactive={interactive}
         />
       );

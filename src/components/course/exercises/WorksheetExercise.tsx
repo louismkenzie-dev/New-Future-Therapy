@@ -9,6 +9,9 @@ import {
 } from "@/app/actions/exercises";
 import { FormError, FormSuccess } from "@/components/auth/FormParts";
 import ReflectionsPanel from "@/components/reflections/ReflectionsPanel";
+import RichText from "@/components/course/blocks/RichText";
+import { isChoiceHeading } from "@/lib/content/courses/sharedAnswers";
+import PartnerAnswers, { type PartnerAnswersView } from "@/components/course/exercises/PartnerAnswers";
 
 /* Mixed-field reflection worksheet. Individual answers are private to the
    member until they choose "Share With <partner>" — one deliberate act for
@@ -49,12 +52,47 @@ interface WorksheetExerciseProps {
   };
   partnerName: string | null;
   interactive: boolean;
+  /** The partner's side, once this member has shared (side by side). */
+  partnerAnswers?: PartnerAnswersView | null;
+  viewerName?: string;
 }
 
 const fieldLabelClass =
   "block font-body text-sm font-medium text-charcoal mb-3 leading-relaxed";
 const textareaClass =
   "w-full font-body text-sm text-charcoal bg-white border border-grey-light rounded-lg px-4 py-3 focus:outline-none focus:border-sage min-h-[88px] placeholder:text-muted/70";
+
+/* A choice written as *Like this* (between single stars) is a small bold
+   heading over the tick boxes that follow it, not a tick box itself, as
+   Esther writes them (e.g. *Movement and physical activity*). */
+
+function Pill({
+  name,
+  option,
+  multi,
+  checked,
+  disabled,
+}: {
+  name: string;
+  option: string;
+  multi: boolean;
+  checked: boolean;
+  disabled: boolean;
+}) {
+  return (
+    <label className="inline-flex items-center gap-2 font-body text-sm text-charcoal bg-white border border-grey-light rounded-full px-4 py-2 min-h-[44px] cursor-pointer has-checked:bg-sage-pale has-checked:border-sage has-checked:text-sage-dark transition-colors duration-200">
+      <input
+        type={multi ? "checkbox" : "radio"}
+        name={name}
+        value={option}
+        defaultChecked={checked}
+        disabled={disabled}
+        className="accent-[#3A5A40]"
+      />
+      {option}
+    </label>
+  );
+}
 
 function PillGroup({
   name,
@@ -69,23 +107,37 @@ function PillGroup({
   defaultChosen: string[];
   disabled: boolean;
 }) {
+  // Split into groups at each heading; options before any heading form a
+  // group without one.
+  const groups: { heading?: string; options: string[] }[] = [];
+  for (const option of options) {
+    if (isChoiceHeading(option)) {
+      groups.push({ heading: option.trim().slice(1, -1).trim(), options: [] });
+    } else {
+      if (groups.length === 0) groups.push({ options: [] });
+      groups[groups.length - 1].options.push(option);
+    }
+  }
   return (
-    <div className="flex flex-wrap gap-2">
-      {options.map((option) => (
-        <label
-          key={option}
-          className="inline-flex items-center gap-2 font-body text-sm text-charcoal bg-white border border-grey-light rounded-full px-4 py-2 min-h-[44px] cursor-pointer has-checked:bg-sage-pale has-checked:border-sage has-checked:text-sage-dark transition-colors duration-200"
-        >
-          <input
-            type={multi ? "checkbox" : "radio"}
-            name={name}
-            value={option}
-            defaultChecked={defaultChosen.includes(option)}
-            disabled={disabled}
-            className="accent-[#3A5A40]"
-          />
-          {option}
-        </label>
+    <div className="space-y-5">
+      {groups.map((group, g) => (
+        <div key={`${group.heading ?? ""}-${g}`} className="break-inside-avoid">
+          {group.heading && (
+            <p className="font-body text-sm font-semibold text-sage-dark mb-2.5">{group.heading}</p>
+          )}
+          <div className="flex flex-wrap gap-2">
+            {group.options.map((option) => (
+              <Pill
+                key={option}
+                name={name}
+                option={option}
+                multi={multi}
+                checked={defaultChosen.includes(option)}
+                disabled={disabled}
+              />
+            ))}
+          </div>
+        </div>
       ))}
     </div>
   );
@@ -103,6 +155,8 @@ export default function WorksheetExercise({
   saved,
   partnerName,
   interactive,
+  partnerAnswers,
+  viewerName = "You",
 }: WorksheetExerciseProps) {
   const [state, formAction, isPending] = useActionState(
     saveWorksheetResponse,
@@ -138,7 +192,7 @@ export default function WorksheetExercise({
           {title}
         </h3>
         {intro && (
-          <p className="font-body text-sm text-muted leading-relaxed mb-8">
+          <p className="font-body text-sm text-muted leading-relaxed mb-8 whitespace-pre-line">
             {intro}
           </p>
         )}
@@ -302,20 +356,32 @@ export default function WorksheetExercise({
           </div>
         )}
 
-        {closing && (
-          <div className="mt-10 pt-8 border-t border-sage-light/50 text-center">
-            <p className="font-heading text-xl font-medium text-sage-dark mb-3">
-              {closing.heading}
-            </p>
-            <p className="font-body text-sm text-muted leading-relaxed max-w-xl mx-auto mb-5">
-              {closing.body}
-            </p>
-            <p className="font-heading text-xl md:text-2xl font-light italic text-charcoal leading-snug max-w-lg mx-auto mb-5">
-              &ldquo;{closing.question}&rdquo;
-            </p>
-            <p className="font-heading text-base italic text-sage-dark leading-relaxed max-w-md mx-auto">
-              {closing.pull}
-            </p>
+        {interactive && saved?.isShared && partnerName && partnerAnswers && (
+          <PartnerAnswers viewerName={viewerName} partnerName={partnerName} view={partnerAnswers} />
+        )}
+
+        {closing && (closing.heading || closing.body || closing.question || closing.pull) && (
+          <div className="mt-10 pt-8 border-t border-sage-light/50 text-center break-inside-avoid">
+            {closing.heading?.trim() && (
+              <p className="font-heading text-xl font-medium text-sage-dark mb-3">
+                {closing.heading}
+              </p>
+            )}
+            {closing.body?.trim() && (
+              <div className="max-w-xl mx-auto mb-5">
+                <RichText body={closing.body.trim()} className="font-body text-sm text-muted leading-relaxed" />
+              </div>
+            )}
+            {closing.question?.trim() && (
+              <p className="font-heading text-xl md:text-2xl font-light italic text-charcoal leading-snug max-w-lg mx-auto mb-5">
+                &ldquo;{closing.question.trim()}&rdquo;
+              </p>
+            )}
+            {closing.pull?.trim() && (
+              <div className="max-w-md mx-auto">
+                <RichText body={closing.pull.trim()} className="font-heading text-base italic text-sage-dark leading-relaxed" />
+              </div>
+            )}
           </div>
         )}
       </div>

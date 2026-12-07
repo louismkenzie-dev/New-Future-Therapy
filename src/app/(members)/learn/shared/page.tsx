@@ -13,7 +13,7 @@ import { getReactionsForResponses } from "@/lib/dal/reactions";
 import { getBookmarkedResponseIds } from "@/lib/dal/learningPath";
 import { moduleLabel } from "@/lib/content/courses";
 import { findExerciseLive, getLessonLive } from "@/lib/content/courses/live";
-import { flattenSharedAnswers } from "@/lib/content/courses/sharedAnswers";
+import { flattenSharedAnswers, sharedExerciseTitle } from "@/lib/content/courses/sharedAnswers";
 
 export const dynamic = "force-dynamic";
 
@@ -89,7 +89,7 @@ export default async function SharedWithYouPage() {
     );
     if (!lessonEntry || !block) continue;
 
-    const flat = flattenSharedAnswers(block, response.data);
+    const flat = flattenSharedAnswers(block, response.data, response.exerciseId);
     if (!flat) continue;
     const { prompts, answers } = flat;
 
@@ -102,7 +102,7 @@ export default async function SharedWithYouPage() {
       lessonId: response.lessonId,
       moduleTitle: `${moduleLabel(lessonEntry.module)} · ${lessonEntry.module.title}`,
       lessonTitle: lessonEntry.lesson.title,
-      exerciseTitle: block.title,
+      exerciseTitle: sharedExerciseTitle(block, response.exerciseId),
       prompts,
       answers,
       sharedAt: response.sharedAt,

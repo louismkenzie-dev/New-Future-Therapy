@@ -15,6 +15,7 @@ import {
   FormSuccess,
 } from "@/components/auth/FormParts";
 import { REACTION_META } from "@/components/course/reactionMeta";
+import PartnerAnswers, { type PartnerAnswersView } from "@/components/course/exercises/PartnerAnswers";
 
 const initialState: ExerciseFormState = { status: "idle" };
 
@@ -44,6 +45,9 @@ interface JournalExerciseProps {
   reactions?: ReceivedReaction[];
   /** Buttons back to the member's earlier answers, under the introduction. */
   lookBack?: ReactNode;
+  /** The partner's side, once this member has shared (side by side). */
+  partnerAnswers?: PartnerAnswersView | null;
+  viewerName?: string;
 }
 
 export default function JournalExercise({
@@ -59,6 +63,8 @@ export default function JournalExercise({
   interactive,
   reactions = [],
   lookBack,
+  partnerAnswers,
+  viewerName = "You",
 }: JournalExerciseProps) {
   const [state, formAction, isPending] = useActionState(
     saveJournalResponse,
@@ -66,7 +72,7 @@ export default function JournalExercise({
   );
 
   return (
-    <div className="bg-white rounded-2xl border border-grey-light shadow-sm p-5 sm:p-5 sm:p-8 md:p-10">
+    <div className="bg-white rounded-2xl border border-grey-light shadow-sm p-5 sm:p-8 md:p-10">
       <div className="flex items-center gap-3 mb-2">
         <PenLine size={18} className="text-sage-dark" />
         <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em]">
@@ -77,7 +83,7 @@ export default function JournalExercise({
         {title}
       </h3>
       {intro && (
-        <p className="font-body text-sm text-muted leading-relaxed mb-6">
+        <p className="font-body text-sm text-muted leading-relaxed mb-6 whitespace-pre-line">
           {intro}
         </p>
       )}
@@ -191,6 +197,9 @@ export default function JournalExercise({
                   time, and your words will no longer be visible to your
                   partner.
                 </p>
+              )}
+              {partnerName && saved.isShared && partnerAnswers && (
+                <PartnerAnswers viewerName={viewerName} partnerName={partnerName} view={partnerAnswers} />
               )}
             </div>
           )}

@@ -263,8 +263,12 @@ export function Worksheet({ block, ctx }: { block: Of<"worksheet">; ctx: Exercis
             {block.closing.heading}
           </Heading>
           <RichText body={block.closing.body} style={{ color: colors.sagePale }} />
-          <Text style={styles.closingQuestion}>{block.closing.question}</Text>
-          <Text style={styles.closingPull}>{block.closing.pull}</Text>
+          {block.closing.question?.trim() ? (
+            <Text style={styles.closingQuestion}>{block.closing.question.trim()}</Text>
+          ) : null}
+          {block.closing.pull?.trim() ? (
+            <RichText body={block.closing.pull.trim()} style={styles.closingPull} />
+          ) : null}
         </View>
       )}
     </View>
@@ -300,6 +304,17 @@ function Answer({ who, label, scale, text }: { who: string; label: string; scale
   );
 }
 
+/* Partner answers arrive when the app loads the lesson again. Laura asked
+   for people to be told (7 Dec 2026). */
+function RefreshLine({ them }: { them: string }) {
+  return (
+    <Small>
+      {them}'s answers appear here once you have both shared. If they do not, close this lesson
+      and open it again to refresh it.
+    </Small>
+  );
+}
+
 export function Paired({
   block,
   ctx,
@@ -320,6 +335,11 @@ export function Paired({
   const ours = useDraft(`${ctx.exerciseId}::together`, together ? { texts: together.texts } : undefined);
   const { busy, notice, save, share } = useExercise(ctx);
   const [savedPart, setSavedPart] = useState<"individual" | "together" | null>(null);
+  const [sharedPart, setSharedPart] = useState<"individual" | "together">("individual");
+  const togetherSharing = paired?.togetherSharing;
+  const togetherOwn = togetherSharing?.own ?? null;
+  const togetherPartner = togetherSharing?.partner ?? null;
+  const togetherBothShared = Boolean(togetherOwn?.isShared && togetherPartner?.shared && togetherPartner.texts);
 
   const bothShared = Boolean(own?.isShared && partner?.shared && partner.answers);
 
@@ -395,8 +415,11 @@ export function Paired({
                 label="Stop sharing"
                 variant="quiet"
                 arrow={false}
-                loading={busy === "share"}
-                onPress={() => void share(false)}
+                loading={busy === "share" && sharedPart === "individual"}
+                onPress={() => {
+                  setSharedPart("individual");
+                  void share(false);
+                }}
               />
             </>
           ) : (
@@ -410,12 +433,16 @@ export function Paired({
                 label={`Share my answers with ${them}`}
                 icon={HeartHandshake}
                 arrow={false}
-                loading={busy === "share"}
-                onPress={() => void share(true)}
+                loading={busy === "share" && sharedPart === "individual"}
+                onPress={() => {
+                  setSharedPart("individual");
+                  void share(true);
+                }}
               />
             </>
           )}
-          {savedPart === null && <Notice notice={notice} />}
+          {savedPart === null && sharedPart === "individual" && <Notice notice={notice} />}
+          {!bothShared && <RefreshLine them={them} />}
           {own?.isShared && !partner.shared && (
             <Body>
               {partner.saved
@@ -482,8 +509,14 @@ export function Paired({
         </Question>
       ))}
       {savedPart === "together" && <Notice notice={notice} />}
+      {together?.joint && (
+        <Small>
+          You and {them ?? "your partner"} saved answers here together before. They are filled in
+          above so nothing is lost. Save them to keep them as your own.
+        </Small>
+      )}
       <Button
-        label={together ? "Update our answers" : partner ? "Save for both of us" : "Save my answers"}
+        label={together && !together.joint ? "Update my answers" : "Save my answers"}
         arrow={false}
         loading={busy === "save" && savedPart === "together"}
         onPress={() => {
@@ -491,20 +524,93 @@ export function Paired({
           void save({ texts: ours.draft.texts ?? {} }, "together", ours.clear);
         }}
       />
-      <Small>
-        {together
-          ? together.joint
-            ? `Saved for both of you${together.updatedByName ? `, last by ${firstName(together.updatedByName)}` : ""} on ${formatDate(together.updatedAt)}.`
-            : `Saved privately on ${formatDate(together.updatedAt)}.`
+      <PrivateLine>
+        {together && !together.joint
+          ? `Saved on ${formatDate(together.updatedAt)}. Private to you${partner ? " unless you choose to share" : ""}.`
           : partner
-            ? "One record for both of you. Either of you can return and add to it."
+            ? "Private to you unless you choose to share"
             : "Saved privately to your account."}
-      </Small>
+      </PrivateLine>
     </Card>
   );
 
+  const togetherShareCard =
+    partner && them && togetherSharing && block.together.questions.length > 0 ? (
+      <Card key="together-sharing" tinted style={{ gap: 14 }}>
+        <View style={styles.inline}>
+          <Users size={18} color={colors.sageDark} strokeWidth={2} />
+          <Eyebrow>Sharing your {block.together.title}</Eyebrow>
+        </View>
+        <View style={styles.pills}>
+          <StatusPill who={me} saved={Boolean(togetherOwn)} shared={Boolean(togetherOwn?.isShared)} />
+          <StatusPill
+            who={them}
+            saved={Boolean(togetherPartner?.saved)}
+            shared={Boolean(togetherPartner?.shared)}
+          />
+        </View>
+        {!togetherOwn ? (
+          <Body>
+            Save your own answers first. When you have both shared, your answers will appear here side
+            by side.
+          </Body>
+        ) : togetherOwn.isShared ? (
+          <>
+            <View style={styles.inline}>
+              <HeartHandshake size={18} color={colors.sageDark} strokeWidth={2} />
+              <Text style={styles.sharedText}>You have shared your answers with {them}</Text>
+            </View>
+            <Button
+              label="Stop sharing"
+              variant="quiet"
+              arrow={false}
+              loading={busy === "share" && sharedPart === "together"}
+              onPress={() => {
+                setSharedPart("together");
+                void share(false, togetherSharing.exerciseId);
+              }}
+            />
+          </>
+        ) : (
+          <Button
+            label={`Share my answers with ${them}`}
+            icon={HeartHandshake}
+            arrow={false}
+            loading={busy === "share" && sharedPart === "together"}
+            onPress={() => {
+              setSharedPart("together");
+              void share(true, togetherSharing.exerciseId);
+            }}
+          />
+        )}
+        {savedPart === null && sharedPart === "together" && <Notice notice={notice} />}
+        {togetherOwn?.isShared && !togetherPartner?.shared && (
+          <Body>
+            {togetherPartner?.saved
+              ? `${them} has saved their answers but has not shared them yet. Their answers will appear here, beside yours, when they choose to.`
+              : `${them} has not saved their answers yet. When they have saved and shared, both sets will appear here side by side.`}
+          </Body>
+        )}
+        {!togetherBothShared && <RefreshLine them={them} />}
+        {togetherBothShared && (
+          <View style={{ gap: 14, marginTop: 6 }}>
+            <Heading size={26}>Side by side</Heading>
+            {block.together.questions.map((q) => (
+              <View key={q.id} style={styles.pair}>
+                <Answer who={me} label={q.label} text={ours.draft.texts?.[q.id] ?? together?.texts[q.id]} />
+                <View style={styles.pairLine} />
+                <Answer who={them} label={q.label} text={togetherPartner?.texts?.[q.id]} />
+              </View>
+            ))}
+          </View>
+        )}
+      </Card>
+    ) : null;
+
   const order =
-    block.order === "togetherFirst" ? [togetherCard, individual, sharing] : [individual, sharing, togetherCard];
+    block.order === "togetherFirst"
+      ? [togetherCard, togetherShareCard, individual, sharing]
+      : [individual, sharing, togetherCard, togetherShareCard];
 
   return (
     <View style={styles.stack}>

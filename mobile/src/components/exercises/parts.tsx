@@ -87,13 +87,15 @@ export function useExercise(ctx: ExerciseContext) {
       after
     );
 
-  const share = (on: boolean) =>
+  /** exerciseId: another saved row of this exercise, e.g. a paired
+      reflection's "Questions Together" answers ("<id>::together"). */
+  const share = (on: boolean, exerciseId: string = ctx.exerciseId) =>
     run("share", () =>
       sendExercise({
         action: "share",
         courseId: ctx.courseId,
         lessonId: ctx.lessonId,
-        exerciseId: ctx.exerciseId,
+        exerciseId,
         share: on,
       })
     );
@@ -229,6 +231,16 @@ export function Options({
   return (
     <View accessibilityRole={multiple ? undefined : "radiogroup"} accessibilityLabel={label} style={{ gap: 10 }}>
       {options.map((option) => {
+        // A choice written *Like this* is a small bold heading over the
+        // tick boxes after it, not a tick box (the website does the same).
+        const t = option.value.trim();
+        if (t.length > 2 && t.startsWith("*") && t.endsWith("*") && !t.startsWith("**")) {
+          return (
+            <Text key={option.value} style={styles.optionHeading} accessibilityRole="header">
+              {t.slice(1, -1).trim()}
+            </Text>
+          );
+        }
         const on = chosen.includes(option.value);
         return (
           <Pressable
@@ -306,6 +318,7 @@ export function SharePanel({
 }
 
 const styles = StyleSheet.create({
+  optionHeading: { fontFamily: fonts.bodyMedium, fontSize: 15, lineHeight: 22, color: colors.charcoal, marginTop: 8 },
   notice: { flexDirection: "row", gap: 8, alignItems: "flex-start" },
   noticeText: { flex: 1, fontFamily: fonts.body, fontSize: 16, lineHeight: 24, color: colors.sageDark },
   privateLine: { flexDirection: "row", alignItems: "center", gap: 6 },
