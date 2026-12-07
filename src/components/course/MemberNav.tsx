@@ -7,13 +7,13 @@ import {
   BookOpen,
   Route,
   HeartHandshake,
-  MessageCircleHeart,
+  NotebookPen,
   UserRound,
 } from "lucide-react";
 
 const links = [
   { href: "/learn", label: "My Course", icon: BookOpen, exactish: true },
-  { href: "/learn/reflections", label: "Be Curious", icon: MessageCircleHeart },
+  { href: "/learn/journey", label: "Our Journey", icon: NotebookPen },
   { href: "/learn/path", label: "Learning Path", icon: Route },
   { href: "/learn/shared", label: "Shared With Me", icon: HeartHandshake },
   { href: "/account", label: "Account", icon: UserRound },
@@ -43,6 +43,7 @@ export default function MemberNav() {
         (pathname.startsWith("/learn/") &&
           !pathname.startsWith("/learn/path") &&
           !pathname.startsWith("/learn/shared") &&
+          !pathname.startsWith("/learn/journey") &&
           !pathname.startsWith("/learn/reflections"))
       : pathname === href || pathname.startsWith(`${href}/`);
 

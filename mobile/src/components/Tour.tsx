@@ -25,8 +25,9 @@ import {
   House,
   Layers,
   LayoutGrid,
+  Lightbulb,
   LockKeyhole,
-  MessageCircleHeart,
+  NotebookPen,
   PenLine,
   Play,
   RotateCcw,
@@ -52,16 +53,16 @@ import { cardShadow, colors, fonts, gutter, motion, radius } from "@/theme";
    says what it is for. Tap the spotlight or "Next" to move on; skip at any
    time. Nothing bounces: the spotlight eases like a slow exhale. */
 
-type Tab = "index" | "programme" | "reflect" | "together" | "account";
-const PATHS: Record<Tab, "/" | "/programme" | "/reflect" | "/together" | "/account"> = {
+type Tab = "index" | "programme" | "journey" | "together" | "account";
+const PATHS: Record<Tab, "/" | "/programme" | "/journey" | "/together" | "/account"> = {
   index: "/",
   programme: "/programme",
-  reflect: "/reflect",
+  journey: "/journey",
   together: "/together",
   account: "/account",
 };
 
-const CHAPTERS = ["Home", "Programme", "Be curious", "Together", "Account"] as const;
+const CHAPTERS = ["Home", "Programme", "Our journey", "Together", "Account"] as const;
 type Chapter = (typeof CHAPTERS)[number];
 
 interface TourStep {
@@ -133,20 +134,28 @@ const STEPS: TourStep[] = [
     scene: LessonScene,
   },
   {
-    chapter: "Be curious",
-    tab: "reflect",
-    target: "tab.reflect",
-    icon: MessageCircleHeart,
-    title: "Be curious",
-    body: "A private space to reflect in your own words, with gentle questions to help you notice what you feel and what you need.",
+    chapter: "Programme",
+    tab: "programme",
+    target: "programme.next",
+    icon: Lightbulb,
+    title: "Take a closer look",
+    body: "Inside every lesson, tap Take a closer look whenever you would like an idea explained more simply or in more depth. It suggests questions to help you go further.",
   },
   {
-    chapter: "Be curious",
-    tab: "reflect",
-    target: "reflect.header",
+    chapter: "Our journey",
+    tab: "journey",
+    target: "tab.journey",
+    icon: NotebookPen,
+    title: "Our journey",
+    body: "Your private journal. Write about how you are feeling about each other, yourself and the course, with prompts to help you begin.",
+  },
+  {
+    chapter: "Our journey",
+    tab: "journey",
+    target: "journey.header",
     icon: LockKeyhole,
-    title: "Private to this iPhone",
-    body: "The companion runs on Apple Intelligence on your phone, so what you write is not sent to us or anyone else. It never gives advice or takes sides.",
+    title: "Reflect on what you wrote",
+    body: "Tap Reflect on any entry, and NewFuture Reflections asks gentle questions to help you say more. It runs on Apple Intelligence on your iPhone, so the conversation is not sent to us or anyone else.",
   },
   {
     chapter: "Together",
@@ -672,7 +681,7 @@ function CentreCard({
 
 /* The five chapters, previewed as a row of stops on the welcome card. */
 function ChapterPreview() {
-  const icons: LucideIcon[] = [House, Route, MessageCircleHeart, HeartHandshake, UserRound];
+  const icons: LucideIcon[] = [House, Route, NotebookPen, HeartHandshake, UserRound];
   return (
     <View style={styles.preview} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
       <View style={styles.previewLine} />

@@ -54,7 +54,7 @@ export interface VisualScene {
   items?: VisualItem[];
   /** ladder: which rung is lit (0 = top). */
   highlight?: number;
-  /** yourTurn: the one-tap opener offered in Reflections. */
+  /** yourTurn: the Our Journey prompt offered to write to. */
   reflectPrompt?: string;
 }
 
@@ -204,8 +204,8 @@ const MODULE2_PART2: VisualScene[] = [
     label: "Your turn",
     eyebrow: "Your turn",
     title: "Where are you on your ladder right now?",
-    body: "Take a moment before you continue. You can explore it with Reflections if you would like to.",
-    reflectPrompt: "I would like to think about where I am on my ladder right now.",
+    body: "Take a moment before you continue. You can write about it in Our Journey if you would like to.",
+    reflectPrompt: "Where am I on my ladder right now?",
   },
 ];
 
@@ -406,8 +406,8 @@ function generateScenes(
       label: "Your turn",
       eyebrow: "Your turn",
       title: exerciseTitle,
-      body: "When the video ends, this is waiting for you in the next steps. You can also explore what came up with Reflections.",
-      reflectPrompt: "I would like to reflect on what came up for me in this video.",
+      body: "When the video ends, this is waiting for you in the next steps. You can also write about what came up in Our Journey.",
+      reflectPrompt: "What came up for me in this video?",
     });
   }
 

@@ -13,6 +13,11 @@ import type {
   AppExerciseResult,
   AppHome,
   AppLesson,
+  AppJourney,
+  AppJourneyRequest,
+  AppJourneyResult,
+  AppCloserLookRequest,
+  AppCloserLookResult,
 } from "../../../src/lib/app/types";
 import { SITE_URL } from "./config";
 import { supabase } from "./supabase";
@@ -45,6 +50,11 @@ export type {
   AppSettings,
   AppSharedItem,
   AppTogether,
+  AppJourney,
+  AppJourneyEntry,
+  AppJourneyTopic,
+  AppLessonJournal,
+  AppCloserLookResult,
 } from "../../../src/lib/app/types";
 
 export class ApiError extends Error {
@@ -120,6 +130,14 @@ export const sendTogether = (input: AppTogetherRequest) =>
   request<AppTogetherResult>("/api/app/together", { method: "POST", body: JSON.stringify(input) });
 
 export const getCompanion = () => request<AppCompanion>("/api/app/companion");
+
+export const getJourney = () => request<AppJourney>("/api/app/journey");
+
+export const sendJourney = (input: AppJourneyRequest) =>
+  request<AppJourneyResult>("/api/app/journey", { method: "POST", body: JSON.stringify(input) });
+
+export const askCloserLook = (input: AppCloserLookRequest) =>
+  request<AppCloserLookResult>("/api/app/closer-look", { method: "POST", body: JSON.stringify(input) });
 
 export const sendDevice = (input: AppDeviceRequest) =>
   request<{ ok: true }>("/api/app/devices", { method: "POST", body: JSON.stringify(input) });

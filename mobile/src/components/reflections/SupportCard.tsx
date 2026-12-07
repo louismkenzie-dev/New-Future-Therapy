@@ -47,16 +47,16 @@ export function SupportCard({
 }: {
   onClose: () => void;
   urgent?: boolean;
-  /** Where it is opened: Reflections, or the calm-down tool. */
-  from?: "reflections" | "calm";
+  /** Where it is opened: Reflections, Take a closer look, or the calm-down tool. */
+  from?: "reflections" | "closer-look" | "calm";
 }) {
   return (
     <Card style={styles.card}>
       <Heading size={28}>{urgent ? "Support from a person" : "Support is available"}</Heading>
       <Body>
         {urgent
-          ? "Thank you for telling me. Reflections cannot help in an emergency and cannot assess risk. Support from a person is the right next step, and you deserve that support now."
-          : from === "calm"
+          ? `Thank you for telling me. ${from === "closer-look" ? "Take a closer look" : "Reflections"} cannot help in an emergency and cannot assess risk. Support from a person is the right next step, and you deserve that support now.`
+          : from === "calm" || from === "closer-look"
             ? "This app is a companion to the course, not emergency support. If you need to talk to someone, these services are free and confidential."
             : "Reflections is a companion to the course, not emergency support. If you need to talk to someone, these services are free and confidential."}
       </Body>
