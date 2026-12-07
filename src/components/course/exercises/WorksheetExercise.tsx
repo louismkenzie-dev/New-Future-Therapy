@@ -8,15 +8,15 @@ import {
   type ExerciseFormState,
 } from "@/app/actions/exercises";
 import { FormError, FormSuccess } from "@/components/auth/FormParts";
-import ReflectionsPanel from "@/components/reflections/ReflectionsPanel";
+import JourneyNudge from "@/components/journey/JourneyNudge";
 import RichText from "@/components/course/blocks/RichText";
 import { isChoiceHeading } from "@/lib/content/courses/sharedAnswers";
 import PartnerAnswers, { type PartnerAnswersView } from "@/components/course/exercises/PartnerAnswers";
 
 /* Mixed-field reflection worksheet. Individual answers are private to the
    member until they choose "Share With <partner>" — one deliberate act for
-   the whole worksheet, always reversible. Once saved, NewFuture Reflections
-   offers to reflect on the answers. */
+   the whole worksheet, always reversible. Once saved, it invites them to keep
+   writing in Our Journey. */
 
 const initialState: ExerciseFormState = { status: "idle" };
 
@@ -386,16 +386,10 @@ export default function WorksheetExercise({
         )}
       </div>
 
-      {/* The reflective companion appears once something has been saved */}
+      {/* Once something is saved, an invitation to keep writing in Our Journey */}
       {interactive && hasSaved && (
         <div className="print:hidden">
-          <ReflectionsPanel
-            courseId={courseId}
-            lessonId={lessonId}
-            exerciseId={exerciseId}
-            invitation="Reflect with me on what I have written"
-            placeholder="Or write to Reflections about this worksheet…"
-          />
+          <JourneyNudge prompt={`What came up for me while working on “${title}”?`} />
         </div>
       )}
     </div>

@@ -17,7 +17,7 @@ import {
   type ExerciseFormState,
 } from "@/app/actions/exercises";
 import { FormError, FormSuccess } from "@/components/auth/FormParts";
-import ReflectionsPanel from "@/components/reflections/ReflectionsPanel";
+import JourneyNudge from "@/components/journey/JourneyNudge";
 import SideBySide, { type SideBySideRow } from "@/components/course/exercises/SideBySide";
 import RefreshNote, { usePartnerRefresh } from "@/components/course/exercises/PartnerRefresh";
 import type { PairedQuestion } from "@/lib/content/courses";
@@ -588,13 +588,7 @@ export default function PairedReflection({
 
   const reflections = interactive && hasSaved && (
     <div className="print:hidden">
-      <ReflectionsPanel
-        courseId={courseId}
-        lessonId={lessonId}
-        exerciseId={exerciseId}
-        invitation="Reflect with me on what I have written"
-        placeholder="Or write to Reflections about this activity…"
-      />
+      <JourneyNudge prompt={`What came up for me while working on “${title}”?`} />
     </div>
   );
 

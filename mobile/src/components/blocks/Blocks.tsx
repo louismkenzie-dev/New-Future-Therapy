@@ -205,7 +205,7 @@ export function Block({
   viewerName: string;
   onExerciseChange: (exerciseId: string, state: AppExerciseState) => void;
   /** Opens Reflections about this lesson. */
-  onReflect?: () => void;
+  onReflect?: (prompt?: string) => void;
   /** A video started playing; its top edge from the top of the window. */
   onPlay?: (windowY: number) => void;
 }): ReactNode {

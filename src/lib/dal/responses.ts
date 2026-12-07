@@ -202,6 +202,23 @@ export async function getOwnResponsesForLesson(
   return map;
 }
 
+/* The member's own lesson journal answers (journal and shared journal),
+   newest first, for Our Journey. */
+export async function getOwnJournalResponses(
+  userId: string,
+  courseId: string
+): Promise<ResponseRecord[]> {
+  const supabase = await createServerSupabase();
+  const { data } = await supabase
+    .from("exercise_responses")
+    .select(SELECT_COLUMNS)
+    .eq("user_id", userId)
+    .eq("course_id", courseId)
+    .in("exercise_kind", ["journal", "shared_journal"])
+    .order("updated_at", { ascending: false });
+  return ((data ?? []) as ResponseRow[]).map(mapRow);
+}
+
 /* One of the member's own responses, by exercise (e.g. the Module 1 baseline
    shown alongside its Module 10 retake). */
 export async function getOwnResponse(

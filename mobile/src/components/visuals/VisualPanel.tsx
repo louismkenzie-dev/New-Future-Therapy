@@ -37,7 +37,7 @@ export default function VisualPanel({
   time: number;
   onSeek: (seconds: number) => void;
   onHide: () => void;
-  onReflect?: () => void;
+  onReflect?: (prompt?: string) => void;
 }) {
   const { scenes, times } = visuals;
   const active = activeScene(times, time);

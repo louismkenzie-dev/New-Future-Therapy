@@ -1,5 +1,5 @@
 import * as Model from "../../../modules/reflections-model";
-import { companionInstructions, SAFETY_INSTRUCTIONS, type ReflectContext } from "./instructions";
+import { SAFETY_INSTRUCTIONS } from "./instructions";
 import { checkReply, GUARDRAIL_REPLY, moreSerious, parseClassifier, screenMessage, type Tier } from "./safety";
 
 /* One Reflections conversation on Apple's on-device model. Nothing here
@@ -48,9 +48,17 @@ export class Companion {
   private sessionId: string | null = null;
   private readonly instructions: string;
   private lastPerson: string | null = null;
+  /** Kept so a fresh session (context full) still knows the entry. */
+  private anchor: string | null = null;
 
-  constructor(context: ReflectContext | null, about?: string | null) {
-    this.instructions = companionInstructions(context, about);
+  /** The entry the conversation is about, repeated if the session is renewed. */
+  setAnchor(text: string) {
+    this.anchor = text;
+  }
+
+  /** `instructions` from instructions.ts (entryInstructions). */
+  constructor(instructions: string) {
+    this.instructions = instructions;
   }
 
   /** Opens the model session early so the first reply comes sooner. */
@@ -104,9 +112,11 @@ export class Companion {
       // outgrows that, carry on in a fresh session with a brief reminder.
       await this.end();
       const fresh = await this.session();
-      const prompt = this.lastPerson
-        ? `Earlier in this conversation the person wrote: "${this.lastPerson}"\n\nNow they write: "${message}"`
-        : message;
+      const earlier = [
+        this.anchor ? `The conversation is about this entry of theirs: "${this.anchor.slice(0, 600)}"` : "",
+        this.lastPerson ? `Earlier in this conversation the person wrote: "${this.lastPerson}"` : "",
+      ].filter(Boolean);
+      const prompt = earlier.length ? `${earlier.join("\n")}\n\nNow they write: "${message}"` : message;
       return Model.respond(fresh, prompt, REPLY_TEMPERATURE, REPLY_TOKENS);
     }
   }
@@ -122,7 +132,7 @@ export class Companion {
    the sentences into one paragraph. */
 function tidy(text: string): string {
   return text
-    .replace(/^\s*(reflect|you)\s*:\s*/i, "")
+    .replace(/^\s*(reflect(ions)?|you)\s*:\s*/i, "")
     .replace(/\s*\n+\s*/g, " ")
     .trim();
 }

@@ -1,7 +1,7 @@
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { Tabs } from "expo-router/js-tabs";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { HeartHandshake, House, MessageCircleHeart, Route, UserRound, type LucideIcon } from "lucide-react-native";
+import { HeartHandshake, House, NotebookPen, Route, UserRound, type LucideIcon } from "lucide-react-native";
 import Onboarding from "@/components/Onboarding";
 import Tour, { useTourAutoStart } from "@/components/Tour";
 import { tap } from "@/lib/haptics";
@@ -14,7 +14,7 @@ const TABS: Record<string, { label: string; icon: LucideIcon }> = {
   index: { label: "Home", icon: House },
   programme: { label: "Programme", icon: Route },
   together: { label: "Together", icon: HeartHandshake },
-  reflect: { label: "Be curious", icon: MessageCircleHeart },
+  journey: { label: "Our journey", icon: NotebookPen },
   account: { label: "Account", icon: UserRound },
 };
 
@@ -94,7 +94,7 @@ function TabScreens() {
       <Tabs.Screen name="index" />
       <Tabs.Screen name="programme" />
       <Tabs.Screen name="together" />
-      <Tabs.Screen name="reflect" />
+      <Tabs.Screen name="journey" />
       <Tabs.Screen name="account" />
     </Tabs>
   );

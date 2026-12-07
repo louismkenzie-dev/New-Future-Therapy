@@ -14,7 +14,7 @@ import Animated, {
   withTiming,
 } from "react-native-reanimated";
 import Svg, { Circle, Line, Path } from "react-native-svg";
-import { MessageCircleHeart } from "lucide-react-native";
+import { NotebookPen } from "lucide-react-native";
 import { courseIcon } from "@/components/icons";
 import { Button, Eyebrow } from "@/components/ui";
 import { tap } from "@/lib/haptics";
@@ -467,7 +467,7 @@ function Breath({ scene }: { scene: Scene }) {
   );
 }
 
-function YourTurn({ scene, onReflect }: { scene: Scene; onReflect?: () => void }) {
+function YourTurn({ scene, onReflect }: { scene: Scene; onReflect?: (prompt?: string) => void }) {
   return (
     <View>
       <View style={{ height: 96, marginBottom: 12 }}>
@@ -478,14 +478,14 @@ function YourTurn({ scene, onReflect }: { scene: Scene; onReflect?: () => void }
       {scene.body ? <Lede>{scene.body}</Lede> : null}
       {onReflect && scene.reflectPrompt ? (
         <Rise delay={600} style={{ marginTop: 18, alignSelf: "flex-start" }}>
-          <Button label="Reflect on this" variant="primary" icon={MessageCircleHeart} onPress={onReflect} />
+          <Button label="Write in Our journey" variant="primary" icon={NotebookPen} onPress={() => onReflect(scene.reflectPrompt)} />
         </Rise>
       ) : null}
     </View>
   );
 }
 
-export default function VisualScene({ scene, onReflect }: { scene: Scene; onReflect?: () => void }) {
+export default function VisualScene({ scene, onReflect }: { scene: Scene; onReflect?: (prompt?: string) => void }) {
   switch (scene.template) {
     case "intro":
       return <Journey scene={scene} brief />;

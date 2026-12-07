@@ -15,9 +15,8 @@ import { getLessonLive } from "@/lib/content/courses/live";
 import { getUser, type SessionUser } from "@/lib/auth/session";
 import { canOpenModule, getEntitlement, requireEntitlement } from "@/lib/dal/entitlement";
 import LockedModule from "@/components/programme/LockedModule";
-import ReflectionsDock from "@/components/reflections/ReflectionsDock";
-import { findLessonSession, getMessages } from "@/lib/reflections/dal";
-import type { PanelMessage } from "@/components/reflections/ReflectionsPanel";
+import CloserLookDock from "@/components/closerLook/CloserLookDock";
+import { starterQuestions } from "@/lib/closerLook";
 import { getProgressMap, type LessonProgressEntry } from "@/lib/dal/progress";
 import {
   getOwnResponse,
@@ -79,21 +78,12 @@ export default async function LessonPage({
   let reactionsByResponse = new Map<string, ReceivedReaction[]>();
   let baselineCompare: Record<string, number> | undefined;
 
-  // Reflections docked beside the lesson: one conversation per lesson.
-  let reflectSessionId: string | undefined;
-  let reflectMessages: PanelMessage[] = [];
-
   if (user) {
-    const [responsesMap, progressMap, activePartner, lessonSession] = await Promise.all([
+    const [responsesMap, progressMap, activePartner] = await Promise.all([
       getOwnResponsesForLesson(user.id, courseId, lessonId),
       getProgressMap(courseId),
       getActivePartner(user.id),
-      entitled ? findLessonSession(user.id, lessonId) : Promise.resolve(null),
     ]);
-    if (lessonSession) {
-      reflectSessionId = lessonSession.id;
-      reflectMessages = await getMessages(lessonSession.id);
-    }
     responses = responsesMap;
     progress = progressMap.get(lessonId);
     partner = activePartner;
@@ -202,12 +192,11 @@ export default async function LessonPage({
       </section>
 
       {user && entitled && (
-        <ReflectionsDock
+        <CloserLookDock
           courseId={courseId}
           lessonId={lessonId}
           lessonTitle={lesson.title}
-          sessionId={reflectSessionId}
-          initialMessages={reflectMessages}
+          starters={starterQuestions(lesson.title)}
         />
       )}
     </>

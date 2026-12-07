@@ -563,16 +563,13 @@ function YourTurn({ scene, canReflect }: { scene: Scene; canReflect: boolean }) 
       {scene.body && <Body>{scene.body}</Body>}
       {canReflect && scene.reflectPrompt && (
         <motion.div {...rise(0.6)} className="mt-6">
-          <button
-            type="button"
-            onClick={() =>
-              window.dispatchEvent(new CustomEvent("nf:reflect", { detail: { prompt: scene.reflectPrompt } }))
-            }
+          <a
+            href={`/learn/journey?prompt=${encodeURIComponent(scene.reflectPrompt)}`}
             className="inline-flex items-center gap-2 min-h-[48px] font-body text-sm bg-sage-dark text-cream px-6 py-3 rounded-full hover:bg-charcoal transition-colors duration-200"
           >
-            Reflect on This
+            Write in Our Journey
             <ArrowRight size={16} />
-          </button>
+          </a>
         </motion.div>
       )}
     </div>

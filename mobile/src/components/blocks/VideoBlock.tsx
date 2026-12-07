@@ -50,7 +50,7 @@ export default function VideoBlock({
   /** The animated graphics for this video, when the lesson has them. */
   visuals?: AppVisuals | null;
   /** Opens Reflections about this lesson (the graphics' "Your turn"). */
-  onReflect?: () => void;
+  onReflect?: (prompt?: string) => void;
   /** Playback started: the player's top edge, from the top of the window,
      so the screen can bring the video and its graphics into view. */
   onPlay?: (windowY: number) => void;
@@ -104,7 +104,7 @@ function Player({
   startAt?: number | null;
   track?: { courseId: string; lessonId: string };
   visuals?: AppVisuals | null;
-  onReflect?: () => void;
+  onReflect?: (prompt?: string) => void;
   onPlay?: (windowY: number) => void;
 }) {
   const [started, setStarted] = useState(false);

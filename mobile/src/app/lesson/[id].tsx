@@ -3,7 +3,7 @@ import { Pressable, ScrollView, StyleSheet, View } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Animated, { Easing, FadeIn, FadeInDown, ReduceMotion } from "react-native-reanimated";
-import { ArrowLeft, MessageCircleHeart, X } from "lucide-react-native";
+import { ArrowLeft, Lightbulb, NotebookPen, X } from "lucide-react-native";
 import { Block, stepLabel } from "@/components/blocks/Blocks";
 import Decor from "@/components/Decor";
 import { Leaf } from "@/components/Logo";
@@ -13,7 +13,7 @@ import { Body, Button, Card, Eyebrow, Heading, Small } from "@/components/ui";
 import { ApiError, friendlyError, getLesson, saveProgress, type AppLesson } from "@/lib/api";
 import { done, tap } from "@/lib/haptics";
 import { isDownloaded, queueCompletion, removeDownload, savedLesson, withSavedMedia } from "@/lib/offline";
-import { lessonPrompts, reflectOn } from "@/lib/reflections/handoff";
+import { writeAbout } from "@/lib/reflections/handoff";
 import { useSession } from "@/lib/session";
 import { colors, gutter, motion, radius, touch } from "@/theme";
 
@@ -122,15 +122,19 @@ export default function LessonScreen() {
     }
   }
 
-  function reflect() {
+  /* Write about this lesson in Our journey (where Reflections can then
+     help them say more). Optional: a scene's own prompt. */
+  function writeInJourney(prompt?: string) {
     if (!data) return;
-    reflectOn({
-      lessonId: data.lesson.id,
-      lessonTitle: data.lesson.title,
-      lessonSummary: data.lesson.summary,
-      prompts: lessonPrompts(data.lesson.blocks),
-    });
-    router.navigate("/reflect");
+    writeAbout(prompt ?? `What has stayed with me from "${data.lesson.title}"?`);
+    router.navigate("/journey");
+  }
+
+  /* Take a closer look: the lesson's ideas explained in more depth. */
+  function closerLook() {
+    if (!data) return;
+    tap();
+    router.push({ pathname: "/closer-look", params: { lessonId: data.lesson.id, courseId: data.courseId } });
   }
 
   const enter = FadeInDown.duration(motion.duration)
@@ -160,6 +164,17 @@ export default function LessonScreen() {
             <View key={i} style={[styles.segment, i <= step && { backgroundColor: colors.sageDark }]} />
           ))}
         </View>
+        {!offline && (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Take a closer look"
+            accessibilityHint="Ask about the ideas in this lesson"
+            onPress={closerLook}
+            style={[styles.round, styles.closer]}
+          >
+            <Lightbulb size={20} color={colors.sageDark} strokeWidth={2} />
+          </Pressable>
+        )}
       </View>
 
       <ScrollView
@@ -207,7 +222,7 @@ export default function LessonScreen() {
               exercises={data.exercises}
               partnerName={data.partnerName}
               viewerName={home?.member.displayName ?? ""}
-              onReflect={reflect}
+              onReflect={(prompt) => writeInJourney(prompt)}
               onPlay={(windowY) => {
                 // Slide the playing video up under the top bar, so its
                 // graphics sit in view beneath it.
@@ -232,12 +247,15 @@ export default function LessonScreen() {
               <Body style={{ color: colors.sagePale, textAlign: "center" }}>{data.finish.message}</Body>
             </View>
             <Button
-              label="Reflect on this lesson"
+              label="Write in Our journey"
               variant="secondary"
-              icon={MessageCircleHeart}
+              icon={NotebookPen}
               style={{ marginTop: 16 }}
-              onPress={reflect}
+              onPress={() => writeInJourney()}
             />
+            {!offline && (
+              <Button label="Take a closer look" variant="quiet" icon={Lightbulb} onPress={closerLook} />
+            )}
           </Animated.View>
         )}
       </ScrollView>
@@ -279,6 +297,7 @@ function finishLabel(data: AppLesson, wasCompleted: boolean): string {
 }
 
 const styles = StyleSheet.create({
+  closer: { backgroundColor: colors.sagePale },
   fill: { flex: 1, backgroundColor: colors.cream },
   centre: { alignItems: "center", justifyContent: "center", padding: gutter },
   top: { flexDirection: "row", alignItems: "center", gap: 12, paddingHorizontal: 12, paddingBottom: 8 },

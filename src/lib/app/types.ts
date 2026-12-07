@@ -394,3 +394,70 @@ export interface AppOfflineLesson {
     bytes: number | null;
   }[];
 }
+
+/* ------------------------------ Our Journey ------------------------------ */
+
+export type AppJourneyTopic = "each_other" | "yourself" | "the_course" | "free";
+
+export interface AppJourneyEntry {
+  id: string;
+  topic: AppJourneyTopic;
+  topicLabel: string;
+  prompt: string | null;
+  text: string;
+  createdAt: string;
+}
+
+export interface AppLessonJournal {
+  id: string;
+  lessonId: string;
+  lessonTitle: string;
+  moduleLabel: string;
+  title: string;
+  answers: { prompt: string; text: string }[];
+  updatedAt: string;
+}
+
+/** GET /api/app/journey: the member's own journal. */
+export interface AppJourney {
+  /** False until the database table exists (the app says it is being set up). */
+  ready: boolean;
+  topics: { id: Exclude<AppJourneyTopic, "free">; label: string; detail: string; prompts: string[] }[];
+  entries: AppJourneyEntry[];
+  lessonJournals: AppLessonJournal[];
+  maxChars: number;
+}
+
+/** Sent to POST /api/app/journey. */
+export type AppJourneyRequest =
+  | { action: "create"; topic: AppJourneyTopic; prompt: string | null; text: string }
+  | { action: "update"; id: string; text: string }
+  /** Adds the member's own words to the end of an entry. */
+  | { action: "append"; id: string; text: string }
+  | { action: "delete"; id: string };
+
+export interface AppJourneyResult {
+  entry?: AppJourneyEntry;
+  message: string;
+}
+
+/* --------------------------- Take a Closer Look --------------------------- */
+
+/** Sent to POST /api/app/closer-look. An empty question returns starters. */
+export interface AppCloserLookRequest {
+  courseId: string;
+  lessonId: string;
+  question: string;
+  history?: { role: "user" | "assistant"; content: string }[];
+}
+
+export type AppCloserLookResult =
+  | { kind: "answer"; answer: string; followUps: string[] }
+  | { kind: "starters"; followUps: string[] }
+  | { kind: "crisis" }
+  | { kind: "safety_unavailable" }
+  | { kind: "unavailable" }
+  | { kind: "rate_limited" }
+  | { kind: "no_access" }
+  | { kind: "not_found" }
+  | { kind: "error" };

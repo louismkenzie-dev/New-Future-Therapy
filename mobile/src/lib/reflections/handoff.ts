@@ -1,33 +1,42 @@
-import type { ReflectContext } from "./instructions";
+import type { EntryContext } from "./instructions";
 
-/* Lets a lesson hand its context to the Reflect tab without putting
-   anything in the URL. Kept in memory only. */
+/* Hand-offs between screens, kept in memory only (never in the URL, so an
+   entry's words are not written into navigation state or logs).
 
-let pending: ReflectContext | null = null;
+   - A lesson can suggest a prompt for a new Our journey entry.
+   - Our journey hands an entry to the Reflections screen. */
 
-export function reflectOn(context: ReflectContext) {
-  pending = context;
+let pendingPrompt: string | null = null;
+
+/** Opens Our journey with this prompt ready to write to. */
+export function writeAbout(prompt: string) {
+  pendingPrompt = prompt;
 }
 
-export function takePendingContext(): ReflectContext | null {
-  const context = pending;
-  pending = null;
-  return context;
+export function takePendingPrompt(): string | null {
+  const prompt = pendingPrompt;
+  pendingPrompt = null;
+  return prompt;
 }
 
-/** The reflection prompts written into a lesson's journals and worksheets. */
-export function lessonPrompts(blocks: readonly { kind: string }[]): string[] {
-  const prompts: string[] = [];
-  for (const block of blocks) {
-    const b = block as {
-      kind: string;
-      prompts?: string[];
-      fields?: { label: string; type: string }[];
-      individual?: { questions: { label: string }[] };
-    };
-    if ((b.kind === "journal" || b.kind === "sharedJournal") && b.prompts) prompts.push(...b.prompts);
-    else if (b.kind === "worksheet" && b.fields) prompts.push(...b.fields.filter((f) => f.type === "text").map((f) => f.label));
-    else if (b.kind === "pairedReflection" && b.individual) prompts.push(...b.individual.questions.map((q) => q.label));
-  }
-  return [...new Set(prompts.map((p) => p.trim()).filter(Boolean))].slice(0, 6);
+/** An entry to reflect on. `entryId` is set for Our journey entries, which
+   the person may add to; lesson journal answers are changed in the lesson. */
+export interface ReflectTarget extends EntryContext {
+  entryId: string | null;
+  lessonId?: string;
+}
+
+let target: ReflectTarget | null = null;
+
+export function reflectOnEntry(next: ReflectTarget) {
+  target = next;
+}
+
+/** Read without clearing, so the screen survives a re-render. */
+export function currentTarget(): ReflectTarget | null {
+  return target;
+}
+
+export function clearTarget() {
+  target = null;
 }
