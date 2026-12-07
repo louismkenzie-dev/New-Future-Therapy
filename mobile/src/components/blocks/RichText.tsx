@@ -2,14 +2,19 @@ import { StyleSheet, Text, View, type StyleProp, type TextStyle } from "react-na
 import { colors, fonts } from "@/theme";
 
 /* Paragraphs separated by blank lines; a paragraph whose lines all begin
-   "- " is a list; words between double stars show in bold. The same
-   conventions as the website's lesson text. */
+   "- " is a list; words between double stars show in bold, and words
+   between single stars in italics. The same conventions as the website's
+   lesson text. */
 
 function withBold(text: string) {
-  return text.split(/(\*\*[^*\n]+\*\*)/g).map((part, i) =>
+  return text.split(/(\*\*[^*\n]+\*\*|\*[^*\n]+\*)/g).map((part, i) =>
     part.length > 4 && part.startsWith("**") && part.endsWith("**") ? (
       <Text key={i} style={styles.bold}>
         {part.slice(2, -2)}
+      </Text>
+    ) : part.length > 2 && part.startsWith("*") && part.endsWith("*") ? (
+      <Text key={i} style={{ fontStyle: "italic" }}>
+        {part.slice(1, -1)}
       </Text>
     ) : (
       part

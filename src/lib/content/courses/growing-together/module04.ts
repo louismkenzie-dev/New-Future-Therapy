@@ -19,7 +19,7 @@ export const module04: CourseModule = {
   id: "communication",
   number: 4,
   title: "Communication",
-  lede: "Communication influences almost every part of your relationship. It is so much more than talking and listening — it is about creating conversations where both of you can feel heard, respected and understood.",
+  lede: "Communication influences almost every aspect of your relationship. It is about so much more than talking and listening — it is about creating conversations in which both of you can feel heard, respected and understood.\n\nIn this module, you will explore your communication patterns, recognise what can get in the way of understanding each other and discover how small, everyday investments can help strengthen your connection.",
   essence: "Not “Who is the better communicator?” but “How can we understand each other better?”",
   lessons: [
     /* ---------------------------------------------------------------- 1 */

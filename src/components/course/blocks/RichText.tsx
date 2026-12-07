@@ -2,14 +2,19 @@ import type { ReactNode } from "react";
 
 /* Shared paragraph / "- " list renderer for the prose-style bodies inside
    engagement blocks. Smaller type than the lesson prose. Words between
-   double stars (**Remember:**) show in bold. */
+   double stars (**Remember:**) show in bold; words between single stars
+   (*like this*) show in italics. */
 
-function withBold(text: string): ReactNode[] {
-  return text.split(/(\*\*[^*\n]+\*\*)/g).map((part, i) =>
+export function withBold(text: string): ReactNode[] {
+  return text.split(/(\*\*[^*\n]+\*\*|\*[^*\n]+\*)/g).map((part, i) =>
     part.length > 4 && part.startsWith("**") && part.endsWith("**") ? (
       <strong key={i} className="font-medium text-charcoal">
         {part.slice(2, -2)}
       </strong>
+    ) : part.length > 2 && part.startsWith("*") && part.endsWith("*") ? (
+      <em key={i} className="italic">
+        {part.slice(1, -1)}
+      </em>
     ) : (
       part
     ),
@@ -39,7 +44,7 @@ export default function RichText({
           );
         }
         return (
-          <p key={i} className={`${className} mb-4 last:mb-0`}>
+          <p key={i} className={`${className} mb-4 last:mb-0 whitespace-pre-line`}>
             {withBold(para)}
           </p>
         );

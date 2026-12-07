@@ -2,7 +2,7 @@ import "server-only";
 import { supabaseAdmin } from "@/lib/supabase";
 import { courses, moduleLabel } from "@/lib/content/courses";
 import { findExerciseLive, getLessonLive, loadCourse } from "@/lib/content/courses/live";
-import { flattenSharedAnswers } from "@/lib/content/courses/sharedAnswers";
+import { flattenSharedAnswers, sharedExerciseTitle } from "@/lib/content/courses/sharedAnswers";
 import { getCoupleState } from "@/lib/dal/couples";
 import { getEntitlement } from "@/lib/dal/entitlement";
 import { getSharedFromPartner } from "@/lib/dal/responses";
@@ -288,7 +288,7 @@ async function loadShared(member: AppMember): Promise<AppSharedItem[]> {
         findExerciseLive(response.courseId, response.lessonId, response.exerciseId),
       ]);
       if (!entry || !block) continue;
-      const flat = flattenSharedAnswers(block, response.data);
+      const flat = flattenSharedAnswers(block, response.data, response.exerciseId);
       if (!flat) continue;
       const own = (reactions.get(response.id) ?? []).find((r) => r.reactorId === member.id);
       items.push({
@@ -296,7 +296,7 @@ async function loadShared(member: AppMember): Promise<AppSharedItem[]> {
         lessonId: response.lessonId,
         lessonTitle: entry.lesson.title,
         moduleTitle: `${moduleLabel(entry.module)} · ${entry.module.title}`,
-        exerciseTitle: block.title,
+        exerciseTitle: sharedExerciseTitle(block, response.exerciseId),
         items: flat.prompts
           .map((prompt, i) => ({ prompt, answer: (flat.answers[i] ?? "").trim() }))
           .filter((pair) => pair.answer),

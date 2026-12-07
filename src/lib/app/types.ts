@@ -143,11 +143,28 @@ export interface AppExerciseState {
     } | null;
     together: {
       texts: Record<string, string>;
-      /** true when it is the couple's joint record. */
+      /** true when the texts come from the couple's old joint record (before
+          7 Dec 2026) and have not been saved as the member's own yet. */
       joint: boolean;
       updatedByName: string | null;
       updatedAt: string;
     } | null;
+    /** Sharing the "Questions Together" answers: each partner saves their
+        own, shares them, and sees both side by side (from 7 Dec 2026).
+        Absent from older servers. */
+    togetherSharing?: {
+      /** The member's own saved together answers. */
+      own: { id: string; isShared: boolean } | null;
+      /** The exercise id to share them under. */
+      exerciseId: string;
+      /** null when the member has no linked partner. */
+      partner: {
+        saved: boolean;
+        shared: boolean;
+        /** Their together answers: only once both have shared. */
+        texts: Record<string, string> | null;
+      } | null;
+    };
   };
 }
 

@@ -7,11 +7,10 @@ import { MAX, clean } from "@/lib/limits";
 import { createServerSupabase } from "@/lib/supabase/server";
 import { requireUser } from "@/lib/auth/session";
 import { findExerciseLive } from "@/lib/content/courses/live";
-import { getCoupleState } from "@/lib/dal/couples";
+import { isChoiceHeading } from "@/lib/content/courses/sharedAnswers";
 import {
   TOGETHER_SUFFIX,
   getOwnResponse,
-  saveCoupleResponse,
   saveResponse,
   type ResponseData,
 } from "@/lib/dal/responses";
@@ -145,7 +144,7 @@ export async function saveCheckinResponse(
       const chosen = formData
         .getAll(`choices-${field.id}`)
         .map((v) => v.toString())
-        .filter((v) => field.options?.includes(v));
+        .filter((v) => field.options?.includes(v) && !isChoiceHeading(v));
       if (chosen.length) data.choices![field.id] = chosen;
     }
   }
@@ -188,7 +187,7 @@ export async function saveWorksheetResponse(
       const chosen = formData
         .getAll(`choices-${field.id}`)
         .map((v) => v.toString())
-        .filter((v) => field.options?.includes(v));
+        .filter((v) => field.options?.includes(v) && !isChoiceHeading(v));
       if (chosen.length) data.choices![field.id] = chosen;
     }
   }
@@ -267,9 +266,12 @@ export async function savePairedIndividual(
   return SAVED;
 }
 
-/* Paired reflection, "Coming Back Together" half. With an active partner the
-   answers are one joint record owned by the couple (either may edit it);
-   without one they are saved privately to the member's own account. */
+/* Paired reflection, "Questions Together" half. Each partner saves their own
+   answers in their own row (exercise id + TOGETHER_SUFFIX), private until
+   they choose to share, then shown side by side like "Questions For You".
+   (Until 7 Dec 2026 a linked couple shared one joint record, so whoever
+   saved last replaced the other's answers. Those old joint records are
+   still read, to fill in the form, but never written.) */
 export async function savePairedTogether(
   _prev: ExerciseFormState,
   formData: FormData
@@ -293,27 +295,11 @@ export async function savePairedTogether(
   }
 
   try {
-    const couple = await getCoupleState(user.id);
-    if (couple && couple.status === "active") {
-      await saveCoupleResponse(
-        couple.coupleId,
-        user.id,
-        courseId,
-        lessonId,
-        exerciseId,
-        data
-      );
-      revalidatePath(`/learn/${courseId}/${lessonId}`);
-      return {
-        status: "success",
-        message: "Saved for both of you. Either of you can return and add to this.",
-      };
-    }
     await saveResponse(
       user.id,
       courseId,
       lessonId,
-      `${exerciseId}${TOGETHER_SUFFIX}`,
+      `${block.exerciseId}${TOGETHER_SUFFIX}`,
       "paired_reflection",
       data
     );
