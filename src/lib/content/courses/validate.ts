@@ -230,14 +230,28 @@ function normaliseBlock(raw: Obj, index: number): LessonBlock | null {
         }))
         .filter((c) => c.label && c.items.length);
       if (cols.length < 2) return null;
-      return { kind, heading: optStr(raw.heading), intro: optStr(raw.intro), columns: [cols[0], cols[1]], note: optStr(raw.note) };
+      return {
+        kind,
+        heading: optStr(raw.heading),
+        intro: optStr(raw.intro),
+        columns: [cols[0], cols[1]],
+        note: optStr(raw.note),
+        ...(raw.speechMarks === "off" ? { speechMarks: "off" as const } : {}),
+      };
     }
     case "flipCards": {
       const items = objList(raw.items)
         .map((i) => ({ frontLabel: optStr(i.frontLabel), front: str(i.front), backLabel: optStr(i.backLabel), back: str(i.back) }))
         .filter((i) => i.front && i.back);
       if (!items.length) return null;
-      return { kind, heading: optStr(raw.heading), intro: optStr(raw.intro), items, note: optStr(raw.note) };
+      return {
+        kind,
+        heading: optStr(raw.heading),
+        intro: optStr(raw.intro),
+        items,
+        note: optStr(raw.note),
+        ...(raw.speechMarks === "off" ? { speechMarks: "off" as const } : {}),
+      };
     }
     case "tapChoice": {
       const questions = objList(raw.questions)

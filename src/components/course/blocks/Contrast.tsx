@@ -1,5 +1,6 @@
 import BlockNote from "./BlockNote";
 import BlockHeading from "./BlockHeading";
+import { withSpeechMarks } from "./speechMarks";
 import { courseIcon } from "./courseIcons";
 import type { ContrastColumn as Column } from "@/lib/content/courses/types";
 
@@ -8,11 +9,13 @@ export default function Contrast({
   intro,
   columns,
   note,
+  speechMarks = true,
 }: {
   heading?: string;
   intro?: string;
   columns: [Column, Column];
   note?: string;
+  speechMarks?: boolean;
 }) {
   return (
     <div>
@@ -51,11 +54,11 @@ export default function Contrast({
                 {column.items.map((item) => (
                   <li
                     key={item}
-                    className={`font-heading text-xl md:text-2xl font-light leading-snug text-balance ${
+                    className={`font-heading text-xl md:text-2xl font-light leading-snug text-balance whitespace-pre-line ${
                       sage ? "text-charcoal" : "text-muted italic"
                     }`}
                   >
-                    &ldquo;{item}&rdquo;
+                    {withSpeechMarks(item, speechMarks)}
                   </li>
                 ))}
               </ul>

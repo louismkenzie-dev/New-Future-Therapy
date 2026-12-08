@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { RefreshCw } from "lucide-react";
 import BlockHeading from "./BlockHeading";
+import { withSpeechMarks } from "./speechMarks";
 
 /* Tap to turn a card over — the same moment, seen from the other side.
    A gentle cross-fade rather than a 3D spin (no spin in the motion language). */
@@ -10,10 +11,12 @@ export default function FlipCards({
   heading,
   intro,
   items,
+  speechMarks = true,
 }: {
   heading?: string;
   intro?: string;
   items: { frontLabel?: string; front: string; backLabel?: string; back: string }[];
+  speechMarks?: boolean;
 }) {
   const [flipped, setFlipped] = useState<Set<number>>(new Set());
 
@@ -51,11 +54,11 @@ export default function FlipCards({
                 {isBack ? (item.backLabel ?? "Your partner") : (item.frontLabel ?? "You")}
               </span>
               <span
-                className={`font-heading text-2xl font-light leading-snug text-balance flex-1 ${
+                className={`font-heading text-2xl font-light leading-snug text-balance whitespace-pre-line flex-1 ${
                   isBack ? "text-cream" : "text-charcoal"
                 }`}
               >
-                &ldquo;{isBack ? item.back : item.front}&rdquo;
+                {withSpeechMarks(isBack ? item.back : item.front, speechMarks)}
               </span>
               <span
                 className={`inline-flex items-center gap-1.5 font-body text-xs mt-5 ${
