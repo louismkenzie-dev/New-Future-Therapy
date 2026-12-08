@@ -314,6 +314,16 @@ export const SECTION_SPECS: Record<string, SectionSpec> = {
         ],
         newItem: () => ({ label: "", items: [] }),
       },
+      {
+        type: "select",
+        key: "speechMarks",
+        label: "Speech marks",
+        hint: "Choose “No” when the points are instructions or descriptions rather than things someone says. Speech marks you type yourself always show.",
+        options: [
+          { value: "", label: "Yes, put speech marks around each point" },
+          { value: "off", label: "No, show the words as written" },
+        ],
+      },
       noteBelow("columns"),
     ],
     template: () => ({
@@ -343,6 +353,16 @@ export const SECTION_SPECS: Record<string, SectionSpec> = {
           { type: "area", key: "back", label: "Back text", required: true, rows: 2 },
         ],
         newItem: () => ({ front: "", back: "" }),
+      },
+      {
+        type: "select",
+        key: "speechMarks",
+        label: "Speech marks",
+        hint: "Choose “No” when the cards are instructions or descriptions rather than things someone says. Speech marks you type yourself always show.",
+        options: [
+          { value: "", label: "Yes, put speech marks around each card" },
+          { value: "off", label: "No, show the words as written" },
+        ],
       },
       noteBelow("cards"),
     ],

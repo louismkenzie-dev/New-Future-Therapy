@@ -371,13 +371,19 @@ export async function Block({
           intro={block.intro}
           columns={block.columns}
           note={block.note}
+          speechMarks={block.speechMarks !== "off"}
         />
       );
 
     case "flipCards":
       return (
         <>
-          <FlipCards heading={block.heading} intro={block.intro} items={block.items} />
+          <FlipCards
+            heading={block.heading}
+            intro={block.intro}
+            items={block.items}
+            speechMarks={block.speechMarks !== "off"}
+          />
           <BlockNote note={block.note} />
         </>
       );

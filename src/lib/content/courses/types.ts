@@ -202,6 +202,8 @@ export type LessonBlock =
         ContrastColumn,
       ];
       note?: string;
+      /** "off" shows each point as written, without speech marks added around it. */
+      speechMarks?: "off";
     }
   | {
       /** Cards that turn over on tap — one memory, two experiences. */
@@ -211,6 +213,8 @@ export type LessonBlock =
       items: { frontLabel?: string; front: string; backLabel?: string; back: string }[];
       /** A statement shown beneath the cards (not a card of its own). */
       note?: string;
+      /** "off" shows each card as written, without speech marks added around it. */
+      speechMarks?: "off";
     }
   | {
       /** One-tap choice with a gentle written response. No right answers;
