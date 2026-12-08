@@ -8,4 +8,5 @@ jobs:
     steps:
       - uses: eas/checkout
       - name: App Store Connect (apply)
+        working_directory: ./mobile
         run: node scripts/testflight-testers.mjs apply

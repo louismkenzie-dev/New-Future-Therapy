@@ -4,7 +4,7 @@
 //   node scripts/testflight-testers.mjs check   read-only report, changes nothing
 //   node scripts/testflight-testers.mjs apply   makes the changes below
 //
-// Runs on Expo Workflows (.eas/workflows/testflight-*.yml). Secrets come from
+// Runs on Expo Workflows (.eas/workflows/testflight-*.yml at the repo root). Secrets come from
 // Expo environment variables (production environment), never from this file:
 //   ASC_KEY_ID, ASC_ISSUER_ID   App Store Connect API key (App Manager role)
 //   ASC_PRIVATE_KEY             the .p8 file (file-type variable) or its text
