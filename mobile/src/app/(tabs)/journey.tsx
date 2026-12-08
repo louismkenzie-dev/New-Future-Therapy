@@ -139,12 +139,15 @@ export default function JourneyScreen() {
         <View ref={headerRef} collapsable={false} style={styles.header}>
           <Eyebrow>Your private journal</Eyebrow>
           <Heading size={40}>Our journey</Heading>
-          <Body>Write about how you are feeling about each other, yourself and the course.</Body>
+          <Body>
+            A place to write about how you are feeling about each other, yourself and the course. Your entries are private
+            to you only. Your partner and the NewFuture Therapy team cannot read them.
+          </Body>
           <View style={styles.privacy}>
             <LockKeyhole size={16} color={colors.sageDark} strokeWidth={2} />
             <Small style={{ flex: 1, color: colors.sageDark }}>
-              Your entries are private to you. Tap Reflect on any entry for gentle questions from NewFuture Reflections,
-              which runs on your iPhone: that conversation is not sent to us or anyone else.
+              Tap Reflect on any entry for gentle questions from NewFuture Reflections, which runs on your iPhone: that
+              conversation is not sent to us or anyone else.
             </Small>
           </View>
         </View>
