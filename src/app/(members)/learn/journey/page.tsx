@@ -45,7 +45,7 @@ export default async function JourneyPage({
       <PageHeader
         eyebrow="Your Private Journal"
         title="Our Journey"
-        lede="A place to write about how you are feeling about each other, yourself and the course. Your entries are private to you: your partner and the NewFuture team cannot read them."
+        lede="A place to write about how you are feeling about each other, yourself and the course. Your entries are private to you only. Your partner and the NewFuture Therapy team cannot read them."
       />
 
       <section className="py-16 px-6 bg-cream">
