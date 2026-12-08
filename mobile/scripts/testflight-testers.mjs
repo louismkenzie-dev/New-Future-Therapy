@@ -134,8 +134,9 @@ async function main() {
   const locAttrs = {};
   if (!loc?.attributes.description) locAttrs.description = CONFIG.betaDescription;
   if (!loc?.attributes.feedbackEmail) {
-    if (!CONFIG.feedbackEmail) throw new Error('Set BETA_FEEDBACK_EMAIL: test info has no feedback email');
-    locAttrs.feedbackEmail = CONFIG.feedbackEmail;
+    if (CONFIG.feedbackEmail) locAttrs.feedbackEmail = CONFIG.feedbackEmail;
+    else if (APPLY) throw new Error('Set BETA_FEEDBACK_EMAIL: test info has no feedback email');
+    else log('MISSING: BETA_FEEDBACK_EMAIL (test info has no feedback email)');
   }
   if (Object.keys(locAttrs).length) {
     todo(`fill test information: ${Object.keys(locAttrs).join(', ')}`);
