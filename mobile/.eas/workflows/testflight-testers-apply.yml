@@ -1,0 +1,11 @@
+name: TestFlight testers (apply)
+
+jobs:
+  testers:
+    name: TestFlight testers (apply)
+    environment: production
+    runs_on: linux-medium
+    steps:
+      - uses: eas/checkout
+      - name: App Store Connect (apply)
+        run: node scripts/testflight-testers.mjs apply
