@@ -5,6 +5,7 @@ import PageHeader from "@/components/PageHeader";
 import Reveal from "@/components/motion/Reveal";
 import JourneyComposer from "@/components/journey/JourneyComposer";
 import JourneyEntryCard from "@/components/journey/JourneyEntryCard";
+import JourneyAppInvite from "@/components/journey/JourneyAppInvite";
 import { requireEntitlement } from "@/lib/dal/entitlement";
 import { listEntries, listLessonJournals } from "@/lib/journey/dal";
 import { listSessions } from "@/lib/reflections/dal";
@@ -50,6 +51,10 @@ export default async function JourneyPage({
 
       <section className="py-16 px-6 bg-cream">
         <div className="max-w-3xl mx-auto space-y-14">
+          <Reveal>
+            <JourneyAppInvite />
+          </Reveal>
+
           <Reveal>
             {journey.ok ? (
               <JourneyComposer startPrompt={startPrompt} />

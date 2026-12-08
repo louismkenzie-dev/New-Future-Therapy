@@ -5,6 +5,7 @@ import { Pencil, Smartphone, Trash2 } from "lucide-react";
 import { editJourneyEntry, removeJourneyEntry, type JourneyFormState } from "@/app/actions/journey";
 import { FormError } from "@/components/auth/FormParts";
 import { JOURNEY_MAX_CHARS } from "@/lib/content/journey";
+import { AppButton } from "@/components/journey/JourneyAppInvite";
 
 /* One Our Journey entry: read, edit or delete it. Reflections on an entry
    runs privately on Apple's on-device model, so it lives in the app; the
@@ -76,13 +77,13 @@ export default function JourneyEntryCard({ entry }: { entry: JourneyEntryView })
       )}
 
       {/* Reflections lives in the app */}
-      <div className="mt-5 flex items-start gap-3 bg-sage-pale border border-sage-light/50 rounded-xl px-4 py-3">
-        <Smartphone size={18} className="text-sage-dark shrink-0 mt-0.5" />
-        <p className="font-body text-sm text-sage-dark leading-relaxed">
-          <span className="font-medium">Reflect on this entry in the New Future Therapy app.</span> NewFuture
-          Reflections asks gentle questions to help you say more about what you wrote. It runs privately on
-          your iPhone, so it is only available in the app.
+      <div className="mt-5 flex flex-wrap items-center gap-3 bg-sage-pale border border-sage-light/50 rounded-xl px-4 py-3">
+        <Smartphone size={18} className="text-sage-dark shrink-0" />
+        <p className="flex-1 min-w-[12rem] font-body text-sm text-sage-dark leading-relaxed">
+          <span className="font-medium">Reflect on this entry in the app.</span> Open Our Journey in the New Future
+          Therapy app and tap Reflect.
         </p>
+        <AppButton small />
       </div>
 
       {!editing && (
