@@ -25,7 +25,7 @@ const CONFIG = {
   betaDescription:
     'New Future Therapy is the companion app for the Growing Together couples programme: ' +
     'lessons, reflections, shared questions and calming exercises for partners working through the programme together.',
-  feedbackEmail: process.env.BETA_FEEDBACK_EMAIL || '',
+  feedbackEmail: process.env.BETA_FEEDBACK_EMAIL || 'hello@nullshift.co.uk',
   whatToTest:
     'Please sign in, work through a lesson, try Be curious and Together, and tell us anything that feels confusing, slow or broken.',
   review: {
