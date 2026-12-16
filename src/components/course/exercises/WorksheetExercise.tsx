@@ -264,7 +264,7 @@ export default function WorksheetExercise({
               <p className="font-heading text-xl font-medium text-sage-dark mb-2">
                 {coupleSection.title}
               </p>
-              <p className="font-body text-sm text-muted leading-relaxed mb-3">
+              <p className="font-body text-sm text-muted leading-relaxed mb-3 whitespace-pre-line">
                 {coupleSection.intro}
               </p>
               <ul className="space-y-1.5 mb-6">
