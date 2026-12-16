@@ -124,7 +124,8 @@ export type LessonBlock =
         title: string;
         intro: string;
         groundRules: string[];
-        fields: { id: string; label: string }[];
+        /** hint: optional help shown in a "Hint" box under the question. */
+        fields: { id: string; label: string; hint?: string }[];
       };
       /** Shown beside the share toggle when a partner is linked. */
       partnerNote: string;

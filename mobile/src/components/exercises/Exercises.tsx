@@ -6,6 +6,7 @@ import RichText from "@/components/blocks/RichText";
 import { Body, Button, Card, Dash, Eyebrow, Heading, Small } from "@/components/ui";
 import { colors, fonts, radius, space } from "@/theme";
 import {
+  HintBox,
   Notice,
   Options,
   PrivateLine,
@@ -236,6 +237,7 @@ export function Worksheet({ block, ctx }: { block: Of<"worksheet">; ctx: Exercis
           )}
           {block.coupleSection.fields.map((field) => (
             <Question key={field.id} label={field.label}>
+              {field.hint ? <HintBox hint={field.hint} /> : null}
               <WriteBox label={field.label} value={draft.texts?.[field.id] ?? ""} onChangeText={(t) => setText(field.id, t)} />
             </Question>
           ))}
