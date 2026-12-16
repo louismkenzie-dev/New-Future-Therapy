@@ -15,6 +15,7 @@ import {
   FormSuccess,
 } from "@/components/auth/FormParts";
 import { REACTION_META } from "@/components/course/reactionMeta";
+import HintBox from "@/components/course/exercises/HintBox";
 import StatementBox from "@/components/course/exercises/StatementBox";
 import PartnerAnswers, { type PartnerAnswersView } from "@/components/course/exercises/PartnerAnswers";
 
@@ -134,9 +135,7 @@ export default function JournalExercise({
                 <label htmlFor={`${exerciseId}-${i}`} className={labelClass}>
                   {prompt}
                 </label>
-                {hints[i]?.trim() && (
-                  <p className="font-body text-sm text-muted leading-relaxed -mt-0.5 mb-3 whitespace-pre-line">{hints[i].trim()}</p>
-                )}
+                {hints[i]?.trim() && <HintBox hint={hints[i].trim()} />}
                 <textarea
                   id={`${exerciseId}-${i}`}
                   name={`answer-${i}`}

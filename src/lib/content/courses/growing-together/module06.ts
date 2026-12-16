@@ -1,4 +1,5 @@
 import type { CourseModule } from "../types";
+import { OVERVIEWS } from "./overviews";
 
 /* Module 6 — Boundaries, Privacy and Secrecy. Three parts, each opening
    with Laura and Esther's video, then the teaching broken into small
@@ -27,6 +28,7 @@ export const module06: CourseModule = {
   title: "Boundaries, Privacy and Secrecy",
   lede: "Boundaries, privacy and secrecy are closely connected, but they are not the same thing. Understanding the difference can help build trust, respect and connection within your relationship.",
   essence: "Connection does not require us to give up our individuality, and trust does not require us to give up our privacy.",
+  overview: OVERVIEWS["boundaries-privacy-and-secrecy"],
   lessons: [
     /* ---------------------------------------------------------------- 1 */
     {

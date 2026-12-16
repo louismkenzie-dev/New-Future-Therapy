@@ -1,5 +1,6 @@
 "use client";
 
+import HintBox from "@/components/course/exercises/HintBox";
 import { useActionState } from "react";
 import { HeartHandshake, Lock, Printer } from "lucide-react";
 import {
@@ -56,6 +57,7 @@ interface WorksheetExerciseProps {
   partnerAnswers?: PartnerAnswersView | null;
   viewerName?: string;
 }
+
 
 const fieldLabelClass =
   "block font-body text-sm font-medium text-charcoal mb-3 leading-relaxed";
@@ -248,7 +250,7 @@ export default function WorksheetExercise({
               <p className="font-heading text-xl font-medium text-sage-dark mb-2">
                 {coupleSection.title}
               </p>
-              <p className="font-body text-sm text-muted leading-relaxed mb-3">
+              <p className="font-body text-sm text-muted leading-relaxed mb-3 whitespace-pre-line">
                 {coupleSection.intro}
               </p>
               <ul className="space-y-1.5 mb-6">
@@ -273,12 +275,8 @@ export default function WorksheetExercise({
                       htmlFor={`field-${field.id}`}
                     >
                       {field.label}
-                      {field.hint && (
-                        <span className="block font-normal text-muted text-xs mt-1 whitespace-pre-line">
-                          {field.hint}
-                        </span>
-                      )}
                     </label>
+                    {field.hint && <HintBox hint={field.hint} />}
                     <textarea
                       id={`field-${field.id}`}
                       name={`text-${field.id}`}

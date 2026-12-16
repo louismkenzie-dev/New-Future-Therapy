@@ -630,9 +630,15 @@ export const SECTION_SPECS: Record<string, SectionSpec> = {
             itemLabel: "Question",
             fields: [
               { type: "area", key: "label", label: "Question", required: true, rows: 2 },
-              { type: "area", key: "hint", label: "Hint", hint: "Optional. Shown in its own box beneath the question.", rows: 2 },
+              {
+                type: "area",
+                key: "hint",
+                label: "Hint",
+                hint: "Optional. Shown in a small Hint box under the question. Leave empty to leave it out.",
+                rows: 2,
+              },
             ],
-            newItem: () => ({ id: newId("together"), label: "", hint: "" }),
+            newItem: () => ({ id: newId("together"), label: "" }),
           },
         ],
         optional: {

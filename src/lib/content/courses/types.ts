@@ -138,6 +138,7 @@ export type LessonBlock =
         title: string;
         intro: string;
         groundRules: string[];
+        /** hint: optional help shown in a "Hint" box under the question. */
         fields: { id: string; label: string; hint?: string }[];
       };
       /** Shown beside the share toggle when a partner is linked. */
@@ -318,6 +319,8 @@ export interface ModuleOverview {
   audienceIntro?: string;
   whoWouldBenefit: string[];
   whatYouWillLearn: string[];
+  /** Heading for howItCanHelp when it is not "How This Module Can Help". */
+  helpHeading?: string;
   howItCanHelp: string[];
   whatsIncluded: string[];
   /** The closing line after the lists. */

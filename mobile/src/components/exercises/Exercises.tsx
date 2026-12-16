@@ -6,6 +6,7 @@ import RichText from "@/components/blocks/RichText";
 import { Body, Button, Card, Dash, Eyebrow, Heading, Small } from "@/components/ui";
 import { colors, fonts, radius, space } from "@/theme";
 import {
+  HintBox,
   Notice,
   Options,
   PrivateLine,
@@ -52,7 +53,8 @@ export function Journal({ block, ctx }: { block: Of<"journal"> | Of<"sharedJourn
       <Head title={block.title} intro={block.intro} />
       {block.questionsTitle?.trim() ? <Eyebrow>{block.questionsTitle.trim()}</Eyebrow> : null}
       {block.prompts.map((prompt, i) => (
-        <Question key={i} label={prompt} hint={block.hints?.[i]?.trim() || undefined}>
+        <Question key={i} label={prompt}>
+          {block.hints?.[i]?.trim() ? <HintBox hint={block.hints[i].trim()} /> : null}
           <WriteBox
             label={prompt}
             value={answers[i]}
@@ -238,7 +240,8 @@ export function Worksheet({ block, ctx }: { block: Of<"worksheet">; ctx: Exercis
             </View>
           )}
           {block.coupleSection.fields.map((field) => (
-            <Question key={field.id} label={field.label} hint={field.hint}>
+            <Question key={field.id} label={field.label}>
+              {field.hint ? <HintBox hint={field.hint} /> : null}
               <WriteBox label={field.label} value={draft.texts?.[field.id] ?? ""} onChangeText={(t) => setText(field.id, t)} />
             </Question>
           ))}

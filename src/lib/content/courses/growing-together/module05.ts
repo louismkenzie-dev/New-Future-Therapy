@@ -1,4 +1,5 @@
 import type { CourseModule } from "../types";
+import { OVERVIEWS } from "./overviews";
 
 /* Module 5 — Sex and Intimacy. Seven parts, each opening with Laura and
    Esther's video, then the teaching broken into small screens, then the
@@ -26,6 +27,7 @@ export const module05: CourseModule = {
   title: "Sex and Intimacy",
   lede: "Your beliefs, your body, your history and the circumstances of your everyday life all influence how you experience desire, pleasure and intimacy. This module is about understanding how desire works, communicating more openly and making choices together that feel right for both of you.",
   essence: "Sexual intimacy is something we share by choice, not something we owe each other.",
+  overview: OVERVIEWS["sex-and-intimacy"],
   lessons: [
     /* ---------------------------------------------------------------- 1 */
     {

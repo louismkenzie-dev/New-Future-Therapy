@@ -19,6 +19,8 @@ export default function ModuleDetails({
   meta,
   price,
   overview,
+  note,
+  buttonLabel = "See What This Module Offers",
 }: {
   label: string;
   title: string;
@@ -26,6 +28,9 @@ export default function ModuleDetails({
   meta: string;
   price: string;
   overview: Overview;
+  /** Replaces the line under the price, e.g. for the Introduction. */
+  note?: string;
+  buttonLabel?: string;
 }) {
   const [open, setOpen] = useState(false);
 
@@ -37,7 +42,7 @@ export default function ModuleDetails({
         aria-haspopup="dialog"
         className="mt-5 w-full inline-flex items-center justify-between gap-3 min-h-[44px] px-5 py-3 rounded-full border border-sage-light/50 bg-sage-pale font-body text-sm text-sage-dark text-left hover:border-sage-light hover:bg-white transition-colors duration-200"
       >
-        See What This Module Offers
+        {buttonLabel}
         <ArrowRight size={16} aria-hidden />
       </button>
 
@@ -46,7 +51,7 @@ export default function ModuleDetails({
         onClose={() => setOpen(false)}
         eyebrow={label}
         title={title}
-        footer={<ModuleDetailsFooter price={price} onNavigate={() => setOpen(false)} />}
+        footer={<ModuleDetailsFooter price={price} note={note} onNavigate={() => setOpen(false)} />}
       >
         <p className="font-body text-base text-muted leading-relaxed">{tagline}</p>
         <p className="inline-flex items-center gap-1.5 font-body text-sm text-muted mt-4">
@@ -62,12 +67,20 @@ export default function ModuleDetails({
 }
 
 /** The foot of a module's panel: its price, and the ways to begin. */
-export function ModuleDetailsFooter({ price, onNavigate }: { price: string; onNavigate: () => void }) {
+export function ModuleDetailsFooter({
+  price,
+  note = "Less as part of a tailored path or the full programme.",
+  onNavigate,
+}: {
+  price: string;
+  note?: string;
+  onNavigate: () => void;
+}) {
   return (
     <div className="flex flex-col md:flex-row md:items-center gap-3 md:gap-5">
       <p className="flex-1 font-body text-sm text-charcoal leading-snug">
         {price}
-        <span className="block text-muted">Less as part of a tailored path or the full programme.</span>
+        <span className="block text-muted">{note}</span>
       </p>
       <div className="flex gap-3">
         <Link

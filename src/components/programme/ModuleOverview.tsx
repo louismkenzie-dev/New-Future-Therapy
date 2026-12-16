@@ -23,7 +23,9 @@ export default function ModuleOverview({ overview }: { overview: Overview }) {
           if (!points.length) return null;
           return (
             <section key={key}>
-              <h4 className="font-heading text-xl font-medium text-charcoal mb-3">{heading}</h4>
+              <h4 className="font-heading text-xl font-medium text-charcoal mb-3">
+                {key === "howItCanHelp" && overview.helpHeading ? overview.helpHeading : heading}
+              </h4>
               {key === "whoWouldBenefit" && overview.audienceIntro && (
                 <p className="font-body text-base text-muted leading-relaxed mb-3">{overview.audienceIntro}</p>
               )}
