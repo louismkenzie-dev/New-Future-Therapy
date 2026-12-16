@@ -20,6 +20,8 @@ export interface PathModule {
   meta: string;
   price: string;
   overview?: Overview;
+  /** Replaces the line under the price in the sheet. */
+  note?: string;
 }
 
 export default function ModulePath({ modules }: { modules: PathModule[] }) {
@@ -59,7 +61,7 @@ export default function ModulePath({ modules }: { modules: PathModule[] }) {
         onClose={() => setOpenId(null)}
         eyebrow={open?.label}
         title={open?.title ?? ""}
-        footer={<ModuleDetailsFooter price={open?.price ?? ""} onNavigate={() => setOpenId(null)} />}
+        footer={<ModuleDetailsFooter price={open?.price ?? ""} note={open?.note} onNavigate={() => setOpenId(null)} />}
       >
         {open && (
           <div>

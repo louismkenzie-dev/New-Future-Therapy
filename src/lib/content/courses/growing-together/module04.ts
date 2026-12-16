@@ -1,4 +1,5 @@
 import type { CourseModule } from "../types";
+import { OVERVIEWS } from "./overviews";
 
 /* Module 4 — Communication. Seven parts, each opening with Laura and
    Esther's video, then the teaching broken into small screens, then the
@@ -21,6 +22,7 @@ export const module04: CourseModule = {
   title: "Communication",
   lede: "Communication influences almost every aspect of your relationship. It is about so much more than talking and listening — it is about creating conversations in which both of you can feel heard, respected and understood.\n\nIn this module, you will explore your communication patterns, recognise what can get in the way of understanding each other and discover how small, everyday investments can help strengthen your connection.",
   essence: "Not “Who is the better communicator?” but “How can we understand each other better?”",
+  overview: OVERVIEWS["communication"],
   lessons: [
     /* ---------------------------------------------------------------- 1 */
     {

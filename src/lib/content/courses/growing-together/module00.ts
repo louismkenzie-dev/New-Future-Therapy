@@ -1,4 +1,5 @@
 import type { CourseModule } from "../types";
+import { OVERVIEWS } from "./overviews";
 
 /* The Introduction that precedes Module One — Laura and Esther's welcome to
    the Couples Relationship Programme and the Ground Rules worksheet the
@@ -12,6 +13,7 @@ export const module00: CourseModule = {
   title: "Before You Begin",
   lede: "A welcome from Laura and Esther, what this programme is — and is not — and the ground rules you agree together before Module One.",
   essence: "Begin with curiosity, respect and a willingness to understand each other a little differently.",
+  overview: OVERVIEWS["introduction"],
   lessons: [
     {
       id: "welcome-to-the-programme",

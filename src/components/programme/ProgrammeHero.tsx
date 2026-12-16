@@ -75,9 +75,9 @@ export default function ProgrammeHero({
           className="order-4 md:order-2 nf-rise font-body text-base md:text-lg text-muted leading-relaxed max-w-2xl mx-auto text-center mt-7"
           style={riseStyle(0.6, 16, 0.8)}
         >
-          An online programme from Laura and Esther, couples therapists registered with BACP. Video lessons,
-          private reflections and guided conversations, shaped around what brings you here, and taken at
-          your own pace.
+          An online programme from Laura and Esther, couples therapists registered with BACP, for
+          individuals and couples who want to understand themselves, each other and the patterns between
+          them. Video lessons, private reflections and guided conversations, taken at your own pace.
         </p>
 
         <div className="order-3 max-w-4xl mx-auto w-full text-center">
