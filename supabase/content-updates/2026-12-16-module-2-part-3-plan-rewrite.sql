@@ -1,5 +1,5 @@
 -- Module 2, 16 December 2026 (Louis's request): Part 3, the Regulation and Reconnection Plan worksheet rewritten to the new text, with the joint questions in a proper Questions Together section, and the lesson title put back.
--- Needs the hint box support from PR 45 to be live first, or the three Questions Together hints will not show.
+-- Applied 16 Dec 2026, 10:48 UTC. The three Questions Together hints show once PR 45 is live.
 -- Runs only if the lesson still looks as it did when this was written, so
 -- it cannot overwrite an edit made since. Every lesson change keeps a
 -- restore point, which the matching .rollback.sql file uses.
