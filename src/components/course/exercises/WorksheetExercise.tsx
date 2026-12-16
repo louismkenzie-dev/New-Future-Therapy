@@ -40,7 +40,7 @@ interface WorksheetExerciseProps {
     title: string;
     intro: string;
     groundRules: string[];
-    fields: { id: string; label: string }[];
+    fields: { id: string; label: string; hint?: string }[];
   };
   partnerNote: string;
   closing?: { heading: string; body: string; question: string; pull: string };
@@ -273,6 +273,11 @@ export default function WorksheetExercise({
                       htmlFor={`field-${field.id}`}
                     >
                       {field.label}
+                      {field.hint && (
+                        <span className="block font-normal text-muted text-xs mt-1 whitespace-pre-line">
+                          {field.hint}
+                        </span>
+                      )}
                     </label>
                     <textarea
                       id={`field-${field.id}`}

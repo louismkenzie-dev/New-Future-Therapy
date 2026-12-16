@@ -71,13 +71,23 @@ function normaliseBlock(raw: Obj, index: number): LessonBlock | null {
     }
     case "journal":
     case "sharedJournal": {
-      const prompts = strList(raw.prompts);
+      /* Hints are matched to questions by position, so empty questions are
+         dropped together with their hints. */
+      const rawHints = Array.isArray(raw.hints) ? raw.hints : [];
+      const pairs = (Array.isArray(raw.prompts) ? raw.prompts : [])
+        .map((p, i) => ({ prompt: typeof p === "string" ? p : "", hint: typeof rawHints[i] === "string" ? (rawHints[i] as string) : "" }))
+        .filter((x) => x.prompt.trim() !== "");
+      const prompts = pairs.map((x) => x.prompt);
       if (!prompts.length) return null;
+      const hints = pairs.some((x) => x.hint.trim()) ? pairs.map((x) => x.hint.trim()) : undefined;
       const base = {
         exerciseId: exerciseId(),
         title: str(raw.title, "Reflection"),
         intro: optStr(raw.intro),
         prompts,
+        questionsTitle: optStr(raw.questionsTitle),
+        hints,
+        statement: optStr(raw.statement),
         lookBack: lookBackList(raw.lookBack),
       };
       return kind === "journal"
@@ -118,6 +128,7 @@ function normaliseBlock(raw: Obj, index: number): LessonBlock | null {
         intro: optStr(raw.intro),
         fields,
         cadence: (["once", "weekly", "monthly"].includes(cadence) ? cadence : undefined) as "once" | "weekly" | "monthly" | undefined,
+        statement: optStr(raw.statement),
       };
     }
     case "worksheet": {
@@ -146,7 +157,7 @@ function normaliseBlock(raw: Obj, index: number): LessonBlock | null {
               intro: str(cs.intro),
               groundRules: strList(cs.groundRules),
               fields: objList(cs.fields)
-                .map((f, i) => ({ id: idFor(f.id, `together${i + 1}`), label: str(f.label) }))
+                .map((f, i) => ({ id: idFor(f.id, `together${i + 1}`), label: str(f.label), hint: optStr(f.hint) }))
                 .filter((f) => f.label),
             }
           : undefined,
@@ -195,6 +206,7 @@ function normaliseBlock(raw: Obj, index: number): LessonBlock | null {
         compare: compare && Object.keys(compare).length ? compare : undefined,
         revealNote: optStr(raw.revealNote),
         closing,
+        statement: optStr(raw.statement),
       };
     }
     case "iconCards": {
@@ -283,8 +295,8 @@ function normaliseBlock(raw: Obj, index: number): LessonBlock | null {
     case "callout": {
       const title = str(raw.title);
       const body = str(raw.body);
-      if (!title || !body) return null;
-      return { kind, icon: optStr(raw.icon), title, body, tone: str(raw.tone) === "dark" ? "dark" : undefined };
+      if (!body.trim()) return null;
+      return { kind, icon: optStr(raw.icon), title: title.trim(), body, tone: str(raw.tone) === "dark" ? "dark" : undefined };
     }
     case "photo": {
       const src = str(raw.src);

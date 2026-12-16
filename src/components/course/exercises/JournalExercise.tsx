@@ -15,6 +15,7 @@ import {
   FormSuccess,
 } from "@/components/auth/FormParts";
 import { REACTION_META } from "@/components/course/reactionMeta";
+import StatementBox from "@/components/course/exercises/StatementBox";
 import PartnerAnswers, { type PartnerAnswersView } from "@/components/course/exercises/PartnerAnswers";
 
 const initialState: ExerciseFormState = { status: "idle" };
@@ -33,6 +34,12 @@ interface JournalExerciseProps {
   title: string;
   intro?: string;
   prompts: string[];
+  /** A heading for the box the questions sit in. */
+  questionsTitle?: string;
+  /** A hint under each question, matched by position. */
+  hints?: string[];
+  /** The final statement box at the bottom. */
+  statement?: string;
   saved?: {
     responseId: string;
     answers: string[];
@@ -58,6 +65,9 @@ export default function JournalExercise({
   title,
   intro,
   prompts,
+  hints = [],
+  questionsTitle,
+  statement,
   saved,
   partnerName,
   interactive,
@@ -91,16 +101,20 @@ export default function JournalExercise({
 
       {!interactive ? (
         <div>
-          <ul className="space-y-4 mb-8">
-            {prompts.map((prompt) => (
+          <QuestionsBox title={questionsTitle} className="mb-8">
+          <ul className="space-y-4">
+            {prompts.map((prompt, i) => (
               <li
                 key={prompt}
-                className="font-body text-sm text-muted leading-relaxed border-l-2 border-sage-light pl-4"
+                className="font-body text-sm text-muted leading-relaxed border-l-2 border-sage-light pl-4 whitespace-pre-line"
               >
-                {prompt}
+                <span className="text-charcoal">{prompt}</span>
+                {hints[i]?.trim() && <span className="block mt-1">{hints[i].trim()}</span>}
               </li>
             ))}
           </ul>
+          </QuestionsBox>
+          {statement?.trim() && <div className="-mt-2 mb-8"><StatementBox text={statement} /></div>}
           <Link
             href={`/signup?next=${encodeURIComponent(`/learn/${courseId}/${lessonId}`)}`}
             className="inline-flex items-center gap-2 font-body text-sm bg-sage-dark text-cream px-6 py-3 rounded-full hover:bg-charcoal transition-colors duration-200"
@@ -114,11 +128,15 @@ export default function JournalExercise({
             <input type="hidden" name="courseId" value={courseId} />
             <input type="hidden" name="lessonId" value={lessonId} />
             <input type="hidden" name="exerciseId" value={exerciseId} />
+            <QuestionsBox title={questionsTitle} className="space-y-6">
             {prompts.map((prompt, i) => (
               <div key={prompt}>
                 <label htmlFor={`${exerciseId}-${i}`} className={labelClass}>
                   {prompt}
                 </label>
+                {hints[i]?.trim() && (
+                  <p className="font-body text-sm text-muted leading-relaxed -mt-0.5 mb-3 whitespace-pre-line">{hints[i].trim()}</p>
+                )}
                 <textarea
                   id={`${exerciseId}-${i}`}
                   name={`answer-${i}`}
@@ -128,6 +146,9 @@ export default function JournalExercise({
                 />
               </div>
             ))}
+            </QuestionsBox>
+
+            <StatementBox text={statement} />
 
             {state.status === "error" && <FormError message={state.message} />}
             {state.status === "success" && (
@@ -230,6 +251,21 @@ export default function JournalExercise({
           )}
         </>
       )}
+    </div>
+  );
+}
+
+/* The questions, in their own titled box when the therapists give them a
+   heading such as "Questions For You"; otherwise just the questions. */
+function QuestionsBox({ title, className = "", children }: { title?: string; className?: string; children: ReactNode }) {
+  if (!title?.trim()) return <div className={className}>{children}</div>;
+  return (
+    <div className={`rounded-xl border border-sage-light/60 bg-sage-pale/40 p-5 sm:p-7 ${className.includes("mb-8") ? "mb-8" : ""}`}>
+      <p className="flex items-center gap-3 font-body text-xs text-sage-dark uppercase tracking-[0.25em] mb-5">
+        <span className="w-8 h-0.5 bg-sage inline-block" aria-hidden="true" />
+        {title.trim()}
+      </p>
+      <div className={className.replace(/\bmb-8\b/, "")}>{children}</div>
     </div>
   );
 }

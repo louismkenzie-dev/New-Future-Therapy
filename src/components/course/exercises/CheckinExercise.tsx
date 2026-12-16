@@ -3,6 +3,7 @@
 import { useActionState } from "react";
 import Link from "next/link";
 import { CalendarHeart } from "lucide-react";
+import StatementBox from "@/components/course/exercises/StatementBox";
 import {
   saveCheckinResponse,
   type ExerciseFormState,
@@ -29,6 +30,8 @@ interface CheckinExerciseProps {
   exerciseId: string;
   title: string;
   intro?: string;
+  /** The final statement box at the bottom. */
+  statement?: string;
   fields: CheckinField[];
   cadence?: "once" | "weekly" | "monthly";
   saved?: {
@@ -50,6 +53,7 @@ export default function CheckinExercise({
   exerciseId,
   title,
   intro,
+  statement,
   fields,
   cadence,
   saved,
@@ -75,18 +79,43 @@ export default function CheckinExercise({
         {title}
       </h3>
       {intro && (
-        <p className="font-body text-sm text-muted leading-relaxed mb-8">
+        <p className="font-body text-sm text-muted leading-relaxed mb-8 whitespace-pre-line">
           {intro}
         </p>
       )}
 
       {!interactive ? (
+        <>
+        {/* What the check-in asks, so visitors and the editor preview can
+            see the questions and the scale before an account exists. */}
+        <ul className="space-y-5 mb-8">
+          {fields.map((field) => (
+            <li key={field.id} className="border-l-2 border-sage-light pl-4">
+              <p className="font-body text-sm text-charcoal leading-relaxed">{field.label}</p>
+              {field.type === "scale" && (
+                <div className="flex items-center gap-4 mt-2" aria-hidden="true">
+                  <span className="font-body text-xs text-muted">Not at all</span>
+                  <input type="range" min={1} max={10} defaultValue={5} disabled className="flex-1 accent-(--color-sage-dark)" />
+                  <span className="font-body text-xs text-muted">Completely</span>
+                </div>
+              )}
+              {field.type === "text" && <p className="font-body text-xs text-muted mt-1">A written answer</p>}
+              {field.type === "choices" && field.options && (
+                <p className="font-body text-xs text-muted mt-1">Choose any: {field.options.join(", ")}</p>
+              )}
+            </li>
+          ))}
+        </ul>
+        <StatementBox text={statement} />
+        <div className={statement?.trim() ? "mt-8" : ""}>
         <Link
           href={`/signup?next=${encodeURIComponent(`/learn/${courseId}/${lessonId}`)}`}
           className="inline-flex items-center gap-2 font-body text-sm bg-sage-dark text-cream px-6 py-3 rounded-full hover:bg-charcoal transition-colors duration-200"
         >
           Create an Account to Begin This Check-In
         </Link>
+        </div>
+        </>
       ) : (
         <form action={formAction} className="space-y-8">
           <input type="hidden" name="courseId" value={courseId} />
@@ -173,6 +202,8 @@ export default function CheckinExercise({
               )}
             </div>
           ))}
+
+          <StatementBox text={statement} />
 
           {state.status === "error" && <FormError message={state.message} />}
           {state.status === "success" && <FormSuccess message={state.message} />}

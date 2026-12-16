@@ -253,6 +253,9 @@ export async function Block({
           title={block.title}
           intro={block.intro}
           prompts={block.prompts}
+          hints={block.hints}
+          questionsTitle={block.questionsTitle}
+          statement={block.statement}
           saved={
             saved
               ? {
@@ -493,6 +496,7 @@ export async function Block({
           compare={block.compare}
           revealNote={block.revealNote}
           closing={block.closing}
+          statement={block.statement}
           viewerName={viewer?.name ?? "You"}
           saved={
             saved
@@ -521,6 +525,7 @@ export async function Block({
           exerciseId={block.exerciseId}
           title={block.title}
           intro={block.intro}
+          statement={block.statement}
           fields={block.fields}
           cadence={block.cadence}
           saved={

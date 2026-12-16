@@ -1,9 +1,9 @@
 /* The Couples Participation Agreement, as written by Laura and Esther
-   (August 2026). Bump AGREEMENT_VERSION when the wording changes materially
+   (August 2026; "Use of Programme Materials" added December 2026). Bump AGREEMENT_VERSION when the wording changes materially
    and every member will be asked to accept it again. */
 
-export const AGREEMENT_VERSION = "2026-08";
-export const AGREEMENT_UPDATED = "August 2026";
+export const AGREEMENT_VERSION = "2026-12";
+export const AGREEMENT_UPDATED = "December 2026";
 
 export interface AgreementSection {
   heading: string;
@@ -162,6 +162,14 @@ export const AGREEMENT_SECTIONS: AgreementSection[] = [
     ],
     afterBullets: [
       "NewFuture Therapy cannot be responsible for decisions made by participants regarding their relationship.",
+    ],
+  },
+  {
+    heading: "Use of Programme Materials",
+    paragraphs: [
+      "You may access and use the programme materials for your own personal learning. You may download and print any materials we make available for download, such as worksheets, for your own use. If you take the programme with a partner through linked accounts, you may use the materials together as part of the programme.",
+      "Except as permitted by law, you must have our prior written permission to share programme materials outside your participation in the programme, upload or publish them elsewhere, sell or redistribute them, or use them to deliver your own courses, workshops or professional services. This applies to materials such as videos, lesson text, worksheets and reflection prompts.",
+      "Copyright in the programme materials belongs to the relevant rights holders. You retain any rights you have in your own journal entries, reflections and answers.",
     ],
   },
   {

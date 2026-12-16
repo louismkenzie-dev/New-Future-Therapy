@@ -69,9 +69,13 @@ function Fields({
     <div className="space-y-5">
       {fields
         .filter((f) => !f.showIf || f.showIf(value))
-        .map((f) => (
-          <Field key={f.key} spec={f} value={value[f.key]} onChange={(v) => set(f.key, v)} root={root} photos={photos} />
-        ))}
+        .map((f) =>
+          f.type === "questionsWithHints" ? (
+            <QuestionsWithHints key={f.key} spec={f} value={value} onChange={onChange} />
+          ) : (
+            <Field key={f.key} spec={f} value={value[f.key]} onChange={(v) => set(f.key, v)} root={root} photos={photos} />
+          )
+        )}
     </div>
   );
 }
@@ -228,6 +232,8 @@ function Field({
       );
     }
 
+    case "questionsWithHints":
+      return null; // drawn by Fields, which can edit two keys at once
     case "photo": {
       const current = typeof value === "string" ? value : "";
       const choices = photos.some((p) => p.src === current) || !current ? photos : [{ src: current, label: current }, ...photos];
@@ -438,5 +444,68 @@ function ExercisePicker({
       </select>
       <Hint text={spec.hint} />
     </div>
+  );
+}
+
+/* Journal questions with an optional hint box under each. The questions and
+   hints are stored as two lists side by side, so moving or removing a
+   question takes its hint with it. */
+function QuestionsWithHints({
+  spec,
+  value,
+  onChange,
+}: {
+  spec: Extract<FieldSpec, { type: "questionsWithHints" }>;
+  value: Obj;
+  onChange: (next: Obj) => void;
+}) {
+  const prompts = Array.isArray(value[spec.key]) ? (value[spec.key] as unknown[]).map((v) => (typeof v === "string" ? v : "")) : [];
+  const hints = Array.isArray(value.hints) ? (value.hints as unknown[]).map((v) => (typeof v === "string" ? v : "")) : [];
+  const items = prompts.map((q, i) => ({ q, h: hints[i] ?? "" }));
+  const setItems = (next: { q: string; h: string }[]) => {
+    const out: Obj = { ...value, [spec.key]: next.map((x) => x.q) };
+    if (next.some((x) => x.h.trim())) out.hints = next.map((x) => x.h);
+    else delete out.hints;
+    onChange(out);
+  };
+  return (
+    <fieldset>
+      <legend className={labelClass}>
+        {spec.label}
+        <span className="text-sage-dark"> *</span>
+      </legend>
+      <Hint text={spec.hint} />
+      <ol className="space-y-4 mt-2">
+        {items.map((item, i) => (
+          <li key={i} className="rounded-xl border border-grey-light bg-cream/50 p-4 sm:p-5">
+            <div className="flex items-center justify-between gap-2 mb-4">
+              <p className="font-body text-sm font-medium text-charcoal">Question {i + 1}</p>
+              <MoveButtons
+                index={i}
+                count={items.length}
+                noun="question"
+                onMove={(dir) => setItems(swap(items, i, dir))}
+                onRemove={() => setItems(items.filter((_, j) => j !== i))}
+              />
+            </div>
+            <div className="space-y-4">
+              <div>
+                <p className={labelClass}>Question</p>
+                <GrowingArea value={item.q} rows={2} onChange={(v) => setItems(items.map((x, j) => (j === i ? { ...x, q: v } : x)))} />
+              </div>
+              <div>
+                <p className={labelClass}>Hint</p>
+                <GrowingArea value={item.h} rows={2} onChange={(v) => setItems(items.map((x, j) => (j === i ? { ...x, h: v } : x)))} />
+                <Hint text="Optional. Shown in its own box beneath the question." />
+              </div>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <button type="button" onClick={() => setItems([...items, { q: "", h: "" }])} className={`${addButton} mt-4`}>
+        <Plus size={16} />
+        Add a Question
+      </button>
+    </fieldset>
   );
 }

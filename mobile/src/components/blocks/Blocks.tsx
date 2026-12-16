@@ -382,9 +382,11 @@ export function Block({
       return (
         <View style={[styles.callout, dark && { backgroundColor: colors.sageDark, borderColor: colors.sageDark }]}>
           <IconBadge name={block.icon ?? "lightbulb"} onDark={dark} />
-          <Heading size={28} style={dark && { color: colors.cream }}>
-            {block.title}
-          </Heading>
+          {block.title.trim() ? (
+            <Heading size={28} style={dark && { color: colors.cream }}>
+              {block.title}
+            </Heading>
+          ) : null}
           <RichText body={block.body} style={dark ? { color: colors.sagePale } : undefined} />
         </View>
       );
