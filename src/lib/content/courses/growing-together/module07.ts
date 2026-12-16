@@ -1,4 +1,5 @@
 import type { CourseModule } from "../types";
+import { OVERVIEWS } from "./overviews";
 
 /* Module 7 — Bringing It All Together, the final module of the programme.
    One part: Laura and Esther's closing video, then the summary broken into
@@ -17,6 +18,7 @@ export const module07: CourseModule = {
   title: "Bringing It All Together",
   lede: "Throughout this programme, we have explored lots of different aspects of your relationship, hopefully helping you develop a deeper understanding of yourselves, each other and the patterns that shape how you connect.",
   essence: "Building a healthy, fulfilling relationship is something you continue to create together.",
+  overview: OVERVIEWS["bringing-it-all-together"],
   lessons: [
     {
       id: "final-part-1",

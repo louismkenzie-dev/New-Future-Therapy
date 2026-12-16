@@ -2,7 +2,23 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Image from "next/image";
-import { ArrowRight, Check, Clock, Compass, PlayCircle, Route, Sprout } from "lucide-react";
+import {
+  ArrowRight,
+  BookOpen,
+  Check,
+  Clock,
+  Compass,
+  Eye,
+  Footprints,
+  HeartHandshake,
+  MessagesSquare,
+  NotebookPen,
+  Route,
+  Sparkles,
+  Sprout,
+  User,
+  type LucideIcon,
+} from "lucide-react";
 import Accordion from "@/components/Accordion";
 import FloatingLeaves from "@/components/FloatingLeaves";
 import Reveal, { StaggerGroup, StaggerItem } from "@/components/motion/Reveal";
@@ -21,7 +37,15 @@ import ModuleDetails from "@/components/programme/ModuleDetails";
 import { courses, countLessons, moduleLabel } from "@/lib/content/courses";
 import { loadCourse } from "@/lib/content/courses/live";
 import { formatMinutes, totalTime } from "@/lib/content/courses/timing";
-import { PROGRAMME_ANSWERS, PROGRAMME_FAQS } from "@/lib/content/programmePage";
+import {
+  CHECK_IN_NOTE,
+  DESIGNED_FOR,
+  PROGRAMME_FAQS,
+  PROGRAMME_TOOLS,
+  PROGRAMME_TOOLS_INTRO,
+  TAKEAWAYS,
+  WHY_LAURA_AND_ESTHER,
+} from "@/lib/content/programmePage";
 import { STANDALONE_CAVEAT, fullProgrammePrice } from "@/lib/billing/programme";
 import {
   BUNDLE_DISCOUNT_PERCENT,
@@ -37,7 +61,7 @@ import { getPlaybackTokens, getVideoStill } from "@/lib/mux";
 export const metadata: Metadata = {
   title: "The Couples Relationship Programme",
   description:
-    "An online programme for couples from NewFuture Therapy: video lessons, guided reflections and practices from Laura and Esther, BACP-registered couples therapists. Take the full programme, or a path of modules tailored to what brings you here.",
+    "An online programme from NewFuture Therapy for individuals and couples: understand yourself, your partner and the patterns between you, with video lessons, guided reflections and practical tools from Laura and Esther, BACP-registered couples therapists. Take the full programme, or a path of modules tailored to what brings you here.",
   alternates: { canonical: "/couples-relationship-programme" },
 };
 
@@ -80,6 +104,19 @@ const HOW_IT_WORKS = [
     body: "Two linked logins, each fully private. Watch, reflect and talk, at a pace that suits you both.",
   },
 ];
+
+const INTRO_INCLUDED = "Included with every purchase";
+const INTRO_NOTE = "Whether you choose one module, a tailored path or the full programme.";
+
+const TOOL_ICONS: Record<string, LucideIcon> = {
+  "questions-for-you": User,
+  "questions-together": MessagesSquare,
+  "moment-to-notice": Eye,
+  journal: NotebookPen,
+  "check-in": HeartHandshake,
+  "ai-reflections": Sparkles,
+  "learning-path": Footprints,
+};
 
 export default async function CouplesProgrammePage() {
   const course = await loadCourse(COURSE_ID);
@@ -189,6 +226,87 @@ export default async function CouplesProgrammePage() {
         </div>
       </section>
 
+      {/* Who the programme is designed for (Benefits and Key Learning) */}
+      <section className="py-16 md:py-24 px-6 bg-sage-pale">
+        <div className="max-w-6xl mx-auto">
+          <Reveal className="text-center max-w-3xl mx-auto mb-12 md:mb-14">
+            <p className="font-body text-sm text-sage-dark uppercase tracking-[0.25em] mb-3">Is This for You?</p>
+            <h2 className="font-heading text-4xl md:text-5xl font-light text-charcoal mb-6">
+              Who Is the Programme Designed For?
+            </h2>
+            <p className="font-body text-base md:text-lg text-muted leading-relaxed">{DESIGNED_FOR.lede}</p>
+          </Reveal>
+          <StaggerGroup className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+            {DESIGNED_FOR.cards.map((c) => (
+              <StaggerItem key={c.title}>
+                <div className="bg-white rounded-2xl border border-grey-light shadow-sm p-8 h-full transition-all duration-500 hover:-translate-y-2 hover:shadow-xl hover:border-sage-light">
+                  <span className="block w-8 h-0.5 bg-sage mb-5" aria-hidden />
+                  <h3 className="font-body text-xl font-medium text-charcoal mb-3">{c.title}</h3>
+                  <p className="font-body text-base text-muted leading-relaxed">{c.body}</p>
+                </div>
+              </StaggerItem>
+            ))}
+          </StaggerGroup>
+          <Reveal className="mt-8 md:mt-10">
+            <p className="max-w-3xl mx-auto font-body text-sm text-muted leading-relaxed text-center bg-white/60 border border-sage-light/50 rounded-xl px-6 py-5">
+              {DESIGNED_FOR.safety}
+            </p>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Additional tools (Benefits and Key Learning) */}
+      <section className="py-16 md:py-24 px-6 bg-cream">
+        <div className="max-w-6xl mx-auto">
+          <Reveal className="text-center max-w-3xl mx-auto mb-12 md:mb-16">
+            <p className="font-body text-sm text-sage-dark uppercase tracking-[0.25em] mb-3">Alongside Every Module</p>
+            <h2 className="font-heading text-4xl md:text-5xl font-light text-charcoal mb-6">
+              Tools to Support Your Relationship Journey
+            </h2>
+            <p className="font-body text-base text-muted leading-relaxed">{PROGRAMME_TOOLS_INTRO}</p>
+          </Reveal>
+          <StaggerGroup className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+            {PROGRAMME_TOOLS.map((tool) => {
+              const Icon = TOOL_ICONS[tool.id] ?? BookOpen;
+              return (
+                <StaggerItem key={tool.id} className={tool.list ? "sm:col-span-2 lg:col-span-3 order-last" : ""}>
+                  <div
+                    className={`rounded-2xl border shadow-sm p-7 md:p-8 h-full transition-all duration-500 hover:-translate-y-2 hover:shadow-xl hover:border-sage-light ${
+                      tool.list ? "bg-sage-pale border-sage-light/50 md:p-10" : "bg-white border-grey-light"
+                    }`}
+                  >
+                    <span className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-sage-pale border border-sage-light/50 text-sage-dark mb-5 [.bg-sage-pale_&]:bg-white">
+                      <Icon size={22} strokeWidth={1.75} aria-hidden />
+                    </span>
+                    <h3 className="font-body text-xl font-medium text-charcoal mb-3">{tool.title}</h3>
+                    <div className="space-y-3">
+                      {tool.body.map((para) => (
+                        <p key={para} className="font-body text-base text-muted leading-relaxed">
+                          {para}
+                        </p>
+                      ))}
+                    </div>
+                    {tool.list && (
+                      <>
+                        <ol className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-5">
+                          {tool.list.map((q, i) => (
+                            <li key={q} className="flex items-center gap-4 rounded-xl bg-white border border-grey-light px-5 py-4 md:py-5">
+                              <span className="font-heading text-3xl font-light text-sage-dark tabular-nums leading-none">{i + 1}</span>
+                              <span className="font-heading text-xl md:text-2xl font-light text-charcoal leading-snug">{q}</span>
+                            </li>
+                          ))}
+                        </ol>
+                        <p className="font-heading text-xl font-light italic text-charcoal leading-snug mt-5">{CHECK_IN_NOTE}</p>
+                      </>
+                    )}
+                  </div>
+                </StaggerItem>
+              );
+            })}
+          </StaggerGroup>
+        </div>
+      </section>
+
       {/* Inside the programme: moving demos */}
       <section className="py-16 md:py-24 px-6 bg-sage-pale">
         <div className="max-w-6xl mx-auto">
@@ -242,7 +360,7 @@ export default async function CouplesProgrammePage() {
               Growth begins with understanding, and we will be with you for each step of it.
             </p>
             <ul className="space-y-4">
-              {(PROGRAMME_ANSWERS.find((a) => a.heading === "Why Laura and Esther")?.points ?? []).map((p) => (
+              {WHY_LAURA_AND_ESTHER.map((p) => (
                 <li key={p} className="flex gap-3 font-body text-base text-muted leading-relaxed">
                   <Check size={18} className="text-sage-dark shrink-0 mt-1" aria-hidden />
                   <span>{p}</span>
@@ -277,30 +395,6 @@ export default async function CouplesProgrammePage() {
         </section>
       )}
 
-      {/* Esther's answers: who it is for, what you practise, why choose it */}
-      <section className="py-16 md:py-24 px-6 bg-sage-pale">
-        <div className="max-w-6xl mx-auto">
-          <StaggerGroup className="flex overflow-x-auto snap-x snap-mandatory gap-4 -mx-6 px-6 pb-4 [scrollbar-width:none] md:mx-0 md:px-0 md:pb-0 md:overflow-visible md:grid md:grid-cols-3 md:gap-8">
-            {PROGRAMME_ANSWERS.filter((a) => a.heading !== "Why Laura and Esther").map((a) => (
-              <StaggerItem key={a.heading} className="snap-center shrink-0 w-[84%] md:w-auto">
-                <div className="bg-white rounded-2xl border border-grey-light shadow-sm p-8 h-full">
-                  <span className="block w-8 h-0.5 bg-sage mb-5" aria-hidden />
-                  <h2 className="font-heading text-3xl font-light text-charcoal mb-5">{a.heading}</h2>
-                  <ul className="space-y-3">
-                    {a.points.map((p) => (
-                      <li key={p} className="flex gap-3 font-body text-base text-muted leading-relaxed">
-                        <Check size={18} className="text-sage-dark shrink-0 mt-1" aria-hidden />
-                        <span>{p}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </StaggerItem>
-            ))}
-          </StaggerGroup>
-        </div>
-      </section>
-
       {/* The modules */}
       <section id="modules" className="py-16 md:py-24 px-6 bg-cream scroll-mt-24">
         <div className="max-w-6xl mx-auto">
@@ -310,16 +404,30 @@ export default async function CouplesProgrammePage() {
               {modules.length} Modules, One Path
             </h2>
             <p className="font-body text-base text-muted max-w-2xl mx-auto">
-              {intro
-                ? `Everything begins with the Introduction (about ${formatMinutes(totalTime(intro.lessons).totalMinutes)}), which comes with every purchase. `
-                : ""}
+              Each module has its own guided learning sections, videos, Questions For You and Questions
+              Together. Open any of them to see who would benefit, what you will learn and what is included.
               Times include the videos, the reading and the reflections.
             </p>
           </Reveal>
           {/* Phones: one path to follow, each stop opening a sheet. */}
           <div className="md:hidden">
             <ModulePath
-              modules={modules.map((m) => {
+              modules={[
+                ...(intro
+                  ? [
+                      {
+                        id: intro.id,
+                        label: "Introduction",
+                        title: intro.title,
+                        tagline: intro.overview?.tagline ?? intro.lede,
+                        meta: `${intro.lessons.length} ${intro.lessons.length === 1 ? "lesson" : "lessons"} · about ${formatMinutes(totalTime(intro.lessons).totalMinutes)}`,
+                        price: INTRO_INCLUDED,
+                        note: INTRO_NOTE,
+                        overview: intro.overview,
+                      },
+                    ]
+                  : []),
+                ...modules.map((m) => {
                 const price = shownModulePrice(course.id, m.id);
                 return {
                   id: m.id,
@@ -330,9 +438,43 @@ export default async function CouplesProgrammePage() {
                   price: onItsOwnLabel(price),
                   overview: m.overview,
                 };
-              })}
+              }),
+              ]}
             />
           </div>
+          {intro && (
+            <Reveal className="hidden md:block mb-8">
+              <article className="bg-sage-pale rounded-2xl border border-sage-light/50 shadow-sm p-8 lg:p-10 grid grid-cols-[auto_1fr] lg:grid-cols-[auto_1fr_18rem] gap-x-8 gap-y-4 items-center">
+                <ModuleEmblem moduleId={intro.id} />
+                <div>
+                  <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em] mb-1.5">
+                    Introduction · {INTRO_INCLUDED}
+                  </p>
+                  <h3 className="font-body text-xl font-medium text-charcoal mb-3">{intro.title}</h3>
+                  <p className="font-body text-base text-muted leading-relaxed">{intro.overview?.tagline ?? intro.lede}</p>
+                </div>
+                <div className="col-span-2 lg:col-span-1">
+                  <p className="inline-flex items-center gap-1.5 font-body text-sm text-muted">
+                    <Clock size={15} aria-hidden />
+                    {intro.lessons.length} {intro.lessons.length === 1 ? "lesson" : "lessons"} · about{" "}
+                    {formatMinutes(totalTime(intro.lessons).totalMinutes)}
+                  </p>
+                  {intro.overview && (
+                    <ModuleDetails
+                      label="Introduction"
+                      title={intro.title}
+                      tagline={intro.overview.tagline}
+                      meta={`${intro.lessons.length} ${intro.lessons.length === 1 ? "lesson" : "lessons"} · about ${formatMinutes(totalTime(intro.lessons).totalMinutes)}`}
+                      price={INTRO_INCLUDED}
+                      note={INTRO_NOTE}
+                      buttonLabel="See What the Introduction Offers"
+                      overview={intro.overview}
+                    />
+                  )}
+                </div>
+              </article>
+            </Reveal>
+          )}
           <StaggerGroup className="hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {modules.map((m) => {
               const t = totalTime(m.lessons);
@@ -372,8 +514,39 @@ export default async function CouplesProgrammePage() {
         </div>
       </section>
 
+      {/* What we hope you will take away (Benefits and Key Learning) */}
+      <section className="py-16 md:py-24 px-6 bg-sage-pale relative overflow-hidden">
+        <span className="pointer-events-none absolute -right-40 -top-20 w-[28rem] h-[28rem] rounded-full bg-sage-light/40 blur-3xl" aria-hidden />
+        <div className="max-w-6xl mx-auto relative grid grid-cols-1 lg:grid-cols-[1fr_1.15fr] gap-10 lg:gap-16 items-center">
+          <Reveal>
+            <p className="font-body text-sm text-sage-dark uppercase tracking-[0.25em] mb-3">Our Hope for You</p>
+            <h2 className="font-heading text-4xl md:text-5xl font-light text-charcoal mb-6">
+              What We Hope You Will Take Away
+            </h2>
+            <p className="font-heading text-2xl md:text-3xl font-light italic text-charcoal leading-snug mb-6">
+              {TAKEAWAYS.intro}
+            </p>
+            <p className="font-body text-base text-muted leading-relaxed">{TAKEAWAYS.closing}</p>
+            <p className="font-body text-sm text-sage-dark mt-6">{TAKEAWAYS.signature}</p>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <div className="bg-white rounded-2xl border border-grey-light shadow-sm p-8 md:p-10">
+              <p className="font-body text-base text-charcoal mb-5">{TAKEAWAYS.lead}</p>
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3.5">
+                {TAKEAWAYS.points.map((p) => (
+                  <li key={p} className="flex gap-3 font-body text-base text-muted leading-relaxed">
+                    <Check size={18} className="text-sage-dark shrink-0 mt-1" aria-hidden />
+                    <span>{p}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
       {/* How it works, and ways to begin */}
-      <section id="options" className="py-16 md:py-24 px-6 bg-sage-pale scroll-mt-24">
+      <section id="options" className="py-16 md:py-24 px-6 bg-cream scroll-mt-24">
         <div className="max-w-6xl mx-auto">
           <Reveal className="text-center mb-14">
             <p className="font-body text-sm text-sage-dark uppercase tracking-[0.25em] mb-3">Ways to Begin</p>
@@ -428,7 +601,8 @@ export default async function CouplesProgrammePage() {
                   {[
                     `The Introduction and all ${modules.length} modules`,
                     "Two linked accounts, each fully private",
-                    "Every reflection, worksheet and practice",
+                    "Every Questions For You, Questions Together and printable worksheet",
+                    "Your Personal Journal and Relationship Check-In",
                     "Keep your access and come back at any time",
                   ].map((f) => (
                     <li key={f} className="flex gap-3 font-body text-sm text-muted leading-relaxed">
@@ -460,9 +634,10 @@ export default async function CouplesProgrammePage() {
               with you in mind.
             </p>
             <p className="font-body text-base text-sage-light leading-relaxed mt-8 max-w-2xl mx-auto">
-              We affirm people of all sexual orientations and gender identities, and we treat monogamous,
-              non-monogamous and polyamorous relationships with equal care throughout. The programme serves
-              adults of all ages, from early adulthood to later life.
+              The programme is for adults of all ages, from 18 to later life, whether single, partnered,
+              monogamous, non-monogamous, polyamorous, LGBTQIA+ or questioning. We affirm people of all sexual
+              orientations and gender identities, and every kind of relationship is treated with equal care
+              throughout.
             </p>
           </Reveal>
         </div>

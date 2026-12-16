@@ -299,6 +299,8 @@ export interface ModuleOverview {
   audienceIntro?: string;
   whoWouldBenefit: string[];
   whatYouWillLearn: string[];
+  /** Heading for howItCanHelp when it is not "How This Module Can Help". */
+  helpHeading?: string;
   howItCanHelp: string[];
   whatsIncluded: string[];
   /** The closing line after the lists. */

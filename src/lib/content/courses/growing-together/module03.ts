@@ -1,4 +1,5 @@
 import type { CourseModule } from "../types";
+import { OVERVIEWS } from "./overviews";
 
 /* Module 3 — Attachment. Eight parts, each opening with Laura and Esther's
    video, then their written introduction and the teaching from the video
@@ -22,6 +23,7 @@ export const module03: CourseModule = {
   lede: "Attachment can help you understand how you respond to closeness, uncertainty and disconnection — and why you and your partner may react differently when things feel difficult.",
   essence:
     "Not “I am anxious and you are avoidant” but “We are beginning to recognise what happens between us.”",
+  overview: OVERVIEWS["attachment"],
   lessons: [
     /* ---------------------------------------------------------------- 1 */
     {
