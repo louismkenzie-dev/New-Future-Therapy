@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import Animated, { FadeIn, ReduceMotion } from "react-native-reanimated";
-import { Check, CheckCircle2, HeartHandshake, Lock } from "lucide-react-native";
+import { Check, CheckCircle2, HeartHandshake, Lightbulb, Lock } from "lucide-react-native";
 import { friendlyError, sendExercise, type AppExerciseState, type AppResponseData } from "@/lib/api";
 import { done, tap } from "@/lib/haptics";
 import { Body, Button, Small } from "@/components/ui";
@@ -134,6 +134,21 @@ export function Question({ label, hint, children }: { label: string; hint?: stri
         {hint && <Body>{hint}</Body>}
       </View>
       {children}
+    </View>
+  );
+}
+
+/** A gentle prompt under a Questions Together question: a small panel
+   headed "Hint", so it reads as help rather than part of the question.
+   White, because it sits on the tinted Together card. */
+export function HintBox({ hint }: { hint: string }) {
+  return (
+    <View style={styles.hint}>
+      <Lightbulb size={16} color={colors.sageDark} strokeWidth={2} style={{ marginTop: 3 }} />
+      <View style={{ flex: 1, gap: 4 }}>
+        <Text style={styles.hintLabel}>Hint</Text>
+        <Body>{hint}</Body>
+      </View>
     </View>
   );
 }
@@ -323,6 +338,23 @@ const styles = StyleSheet.create({
   noticeText: { flex: 1, fontFamily: fonts.body, fontSize: 16, lineHeight: 24, color: colors.sageDark },
   privateLine: { flexDirection: "row", alignItems: "center", gap: 6 },
   label: { fontFamily: fonts.bodyMedium, fontSize: 17, lineHeight: 25, color: colors.charcoal },
+  hint: {
+    flexDirection: "row",
+    gap: 10,
+    backgroundColor: colors.white,
+    borderWidth: 1,
+    borderColor: colors.sageLight,
+    borderRadius: radius.panel,
+    paddingHorizontal: 14,
+    paddingVertical: 12,
+  },
+  hintLabel: {
+    fontFamily: fonts.bodyMedium,
+    fontSize: 12,
+    letterSpacing: 1.6,
+    textTransform: "uppercase",
+    color: colors.sageDark,
+  },
   box: {
     minHeight: 120,
     backgroundColor: colors.white,

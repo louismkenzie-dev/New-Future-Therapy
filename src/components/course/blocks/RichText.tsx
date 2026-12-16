@@ -37,7 +37,9 @@ export default function RichText({
               {lines.map((line) => (
                 <li key={line} className={`flex gap-3 ${className}`}>
                   <span className="mt-3 shrink-0 w-5 h-0.5 bg-sage" aria-hidden="true" />
-                  {withBold(line.slice(2))}
+                  {/* One span, so bold words stay in the line instead of
+                      becoming a column of their own in the flex row. */}
+                  <span>{withBold(line.slice(2))}</span>
                 </li>
               ))}
             </ul>

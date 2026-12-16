@@ -146,7 +146,7 @@ function normaliseBlock(raw: Obj, index: number): LessonBlock | null {
               intro: str(cs.intro),
               groundRules: strList(cs.groundRules),
               fields: objList(cs.fields)
-                .map((f, i) => ({ id: idFor(f.id, `together${i + 1}`), label: str(f.label) }))
+                .map((f, i) => ({ id: idFor(f.id, `together${i + 1}`), label: str(f.label), hint: optStr(f.hint) }))
                 .filter((f) => f.label),
             }
           : undefined,

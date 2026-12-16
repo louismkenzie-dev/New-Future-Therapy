@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
-import { HeartHandshake, Lock, Printer } from "lucide-react";
+import { HeartHandshake, Lightbulb, Lock, Printer } from "lucide-react";
 import {
   saveWorksheetResponse,
   toggleResponseShare,
@@ -40,7 +40,7 @@ interface WorksheetExerciseProps {
     title: string;
     intro: string;
     groundRules: string[];
-    fields: { id: string; label: string }[];
+    fields: { id: string; label: string; hint?: string }[];
   };
   partnerNote: string;
   closing?: { heading: string; body: string; question: string; pull: string };
@@ -55,6 +55,22 @@ interface WorksheetExerciseProps {
   /** The partner's side, once this member has shared (side by side). */
   partnerAnswers?: PartnerAnswersView | null;
   viewerName?: string;
+}
+
+/** A gentle prompt under a Questions Together question: a tinted panel
+   headed "Hint", so it reads as help rather than part of the question. */
+function HintBox({ hint }: { hint: string }) {
+  return (
+    <div className="flex gap-3 rounded-xl bg-sage-pale border border-sage-light/50 px-4 py-3 mb-3">
+      <Lightbulb size={16} className="text-sage-dark shrink-0 mt-0.5" aria-hidden="true" />
+      <div>
+        <p className="font-body text-xs font-medium uppercase tracking-[0.15em] text-sage-dark mb-1">
+          Hint
+        </p>
+        <p className="font-body text-sm text-muted leading-relaxed whitespace-pre-line">{hint}</p>
+      </div>
+    </div>
+  );
 }
 
 const fieldLabelClass =
@@ -274,6 +290,7 @@ export default function WorksheetExercise({
                     >
                       {field.label}
                     </label>
+                    {field.hint && <HintBox hint={field.hint} />}
                     <textarea
                       id={`field-${field.id}`}
                       name={`text-${field.id}`}
