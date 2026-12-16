@@ -32,6 +32,14 @@ type BaseField =
     }
   | { type: "photo"; key: string; label: string }
   | {
+      /** Journal questions, each with an optional hint box beneath it.
+          Edits two lists at once: `key` (the questions) and `hints`. */
+      type: "questionsWithHints";
+      key: string;
+      label: string;
+      hint?: string;
+    }
+  | {
       /** A list of short pieces of text. */
       type: "lines";
       key: string;
@@ -169,9 +177,9 @@ export const SECTION_SPECS: Record<string, SectionSpec> = {
   },
   callout: {
     label: "Callout",
-    description: "A short highlighted band.",
+    description: "A short highlighted band, or a statement box with no heading.",
     fields: [
-      title(),
+      { type: "text", key: "title", label: "Heading", hint: "Optional. Leave empty for a statement box: just the text, in a green box." },
       { type: "area", key: "body", label: "Text", required: true, hint: PARA_HINT },
       { type: "icon", key: "icon", label: "Icon" },
       {
@@ -488,9 +496,11 @@ export const SECTION_SPECS: Record<string, SectionSpec> = {
         type: "group",
         key: "closing",
         label: "Closing line",
+        hint: "Shown as a quote in speech marks. To credit someone, put their name on its own last line starting with a dash, e.g. — Laura & Esther, NewFuture Therapy",
         fields: [{ type: "area", key: "text", label: "Closing line", required: true, rows: 2 }],
         optional: { addLabel: "Add a Closing Line", newValue: () => ({ text: "" }) },
       },
+      { type: "area", key: "statement", label: "Final statement", hint: `Optional. Shown in its own box at the bottom. ${LINE_HINT}`, rows: 3 },
     ],
     template: () => ({
       kind: "pairedReflection",
@@ -506,7 +516,9 @@ export const SECTION_SPECS: Record<string, SectionSpec> = {
     fields: [
       title(),
       intro(),
-      { type: "lines", key: "prompts", label: "Writing prompts", itemLabel: "Prompt", required: true },
+      { type: "text", key: "questionsTitle", label: "Heading for the questions box", hint: "Optional, e.g. Questions For You. The questions then sit in their own box under this heading." },
+      { type: "questionsWithHints", key: "prompts", label: "Questions" },
+      { type: "area", key: "statement", label: "Final statement", hint: `Optional. Shown in its own box at the bottom. ${LINE_HINT}`, rows: 3 },
       lookBack(),
     ],
     template: () => ({ kind: "journal", exerciseId: newId("journal"), title: "", prompts: [""] }),
@@ -517,7 +529,9 @@ export const SECTION_SPECS: Record<string, SectionSpec> = {
     fields: [
       title(),
       intro(),
-      { type: "lines", key: "prompts", label: "Writing prompts", itemLabel: "Prompt", required: true },
+      { type: "text", key: "questionsTitle", label: "Heading for the questions box", hint: "Optional, e.g. Questions For You. The questions then sit in their own box under this heading." },
+      { type: "questionsWithHints", key: "prompts", label: "Questions" },
+      { type: "area", key: "statement", label: "Final statement", hint: `Optional. Shown in its own box at the bottom. ${LINE_HINT}`, rows: 3 },
       { type: "text", key: "partnerNote", label: "Note shown to the partner", placeholder: "Shared with you, in their own words." },
       lookBack(),
     ],
@@ -565,6 +579,7 @@ export const SECTION_SPECS: Record<string, SectionSpec> = {
         ],
         newItem: () => ({ id: newId("field"), label: "", type: "text" }),
       },
+      { type: "area", key: "statement", label: "Final statement", hint: `Optional. Shown in its own box at the bottom. ${LINE_HINT}`, rows: 3 },
     ],
     template: () => ({
       kind: "checkin",

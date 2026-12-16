@@ -21,6 +21,24 @@ import JourneyNudge from "@/components/journey/JourneyNudge";
 import SideBySide, { type SideBySideRow } from "@/components/course/exercises/SideBySide";
 import RefreshNote, { usePartnerRefresh } from "@/components/course/exercises/PartnerRefresh";
 import type { PairedQuestion } from "@/lib/content/courses";
+import StatementBox from "@/components/course/exercises/StatementBox";
+import { splitQuote } from "@/components/course/blocks/speechMarks";
+
+/* The closing quote: the words in speech marks, the credit beneath. */
+function ClosingQuote({ text }: { text: string }) {
+  const { words, credit } = splitQuote(text);
+  if (!words) return null;
+  return (
+    <figure className="text-center max-w-2xl mx-auto pt-4">
+      <blockquote className="font-heading text-xl md:text-2xl font-light italic text-sage-dark leading-snug whitespace-pre-line">
+        &ldquo;{words}&rdquo;
+      </blockquote>
+      {credit && (
+        <figcaption className="font-body text-sm text-muted mt-3">&mdash; {credit}</figcaption>
+      )}
+    </figure>
+  );
+}
 
 /* The programme's paired reflection.
 
@@ -61,6 +79,7 @@ interface PairedReflectionProps {
   compare?: Record<string, string>;
   revealNote?: string;
   closing?: { text: string };
+  statement?: string;
   viewerName: string;
   saved?: Answers & { responseId: string; isShared: boolean };
   /** Present when the member has an active linked partner. */
@@ -295,6 +314,7 @@ export default function PairedReflection({
   compare,
   revealNote,
   closing,
+  statement,
   viewerName,
   saved,
   partner,
@@ -499,6 +519,8 @@ export default function PairedReflection({
   );
 
   /* ---- Questions Together ---------------------------------------------- */
+  /* A reflection can be "Questions For You" alone: no together card then. */
+  const hasTogether = together.questions.length > 0 || Boolean(together.intro?.trim()) || Boolean(together.steps?.length);
   const togetherCard = (
     <div className="bg-white rounded-2xl border border-grey-light shadow-sm p-5 sm:p-8 md:p-10">
       <div className="flex items-center gap-3 mb-2">
@@ -622,7 +644,7 @@ export default function PairedReflection({
 
       {order === "togetherFirst" ? (
         <>
-          {togetherCard}
+          {hasTogether && togetherCard}
           {togetherSharePanel}
           {individualCard}
           {sharePanel}
@@ -633,16 +655,13 @@ export default function PairedReflection({
           {individualCard}
           {sharePanel}
           {reflections}
-          {togetherCard}
+          {hasTogether && togetherCard}
           {togetherSharePanel}
         </>
       )}
 
-      {closing && (
-        <p className="font-heading text-xl md:text-2xl font-light italic text-sage-dark leading-snug text-center max-w-2xl mx-auto pt-4">
-          &ldquo;{closing.text}&rdquo;
-        </p>
-      )}
+      {closing && <ClosingQuote text={closing.text} />}
+      <StatementBox text={statement} />
     </div>
   );
 }

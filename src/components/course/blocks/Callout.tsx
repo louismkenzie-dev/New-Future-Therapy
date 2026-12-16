@@ -28,18 +28,21 @@ export default function Callout({
         <Icon size={22} strokeWidth={1.75} />
       </span>
       <div>
-        <h3
-          className={`font-heading text-2xl font-light leading-snug text-balance mb-3 ${
-            dark ? "text-cream" : "text-charcoal"
-          }`}
-        >
-          {title}
-        </h3>
+        {title.trim() && (
+          <h3
+            className={`font-heading text-2xl font-light leading-snug text-balance mb-3 ${
+              dark ? "text-cream" : "text-charcoal"
+            }`}
+          >
+            {title}
+          </h3>
+        )}
+        {/* With no heading it is a statement box: the words carry it. */}
         <RichText
           body={body}
           className={`font-body text-base leading-relaxed ${
-            dark ? "text-cream/85" : "text-muted"
-          }`}
+            dark ? "text-cream/85" : title.trim() ? "text-muted" : "text-charcoal"
+          } ${title.trim() ? "" : "sm:pt-2.5"}`}
         />
       </div>
     </div>

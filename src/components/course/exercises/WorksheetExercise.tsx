@@ -1,7 +1,8 @@
 "use client";
 
+import HintBox from "@/components/course/exercises/HintBox";
 import { useActionState } from "react";
-import { HeartHandshake, Lightbulb, Lock, Printer } from "lucide-react";
+import { HeartHandshake, Lock, Printer } from "lucide-react";
 import {
   saveWorksheetResponse,
   toggleResponseShare,
@@ -57,21 +58,6 @@ interface WorksheetExerciseProps {
   viewerName?: string;
 }
 
-/** A gentle prompt under a Questions Together question: a tinted panel
-   headed "Hint", so it reads as help rather than part of the question. */
-function HintBox({ hint }: { hint: string }) {
-  return (
-    <div className="flex gap-3 rounded-xl bg-sage-pale border border-sage-light/50 px-4 py-3 mb-3">
-      <Lightbulb size={16} className="text-sage-dark shrink-0 mt-0.5" aria-hidden="true" />
-      <div>
-        <p className="font-body text-xs font-medium uppercase tracking-[0.15em] text-sage-dark mb-1">
-          Hint
-        </p>
-        <p className="font-body text-sm text-muted leading-relaxed whitespace-pre-line">{hint}</p>
-      </div>
-    </div>
-  );
-}
 
 const fieldLabelClass =
   "block font-body text-sm font-medium text-charcoal mb-3 leading-relaxed";

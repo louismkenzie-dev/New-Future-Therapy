@@ -51,8 +51,10 @@ export function Journal({ block, ctx }: { block: Of<"journal"> | Of<"sharedJourn
   return (
     <View style={styles.stack}>
       <Head title={block.title} intro={block.intro} />
+      {block.questionsTitle?.trim() ? <Eyebrow>{block.questionsTitle.trim()}</Eyebrow> : null}
       {block.prompts.map((prompt, i) => (
         <Question key={i} label={prompt}>
+          {block.hints?.[i]?.trim() ? <HintBox hint={block.hints[i].trim()} /> : null}
           <WriteBox
             label={prompt}
             value={answers[i]}
@@ -62,6 +64,7 @@ export function Journal({ block, ctx }: { block: Of<"journal"> | Of<"sharedJourn
           />
         </Question>
       ))}
+      <StatementBox text={block.statement} />
       <Notice notice={notice} />
       <Button
         label={own ? "Update my reflection" : "Save my reflection"}
@@ -166,6 +169,7 @@ export function Checkin({ block, ctx }: { block: Of<"checkin">; ctx: ExerciseCon
           )}
         </Question>
       ))}
+      <StatementBox text={block.statement} />
       <Notice notice={notice} />
       <Button
         label={own ? "Update my check-in" : "Save my check-in"}
@@ -479,7 +483,10 @@ export function Paired({
     </Card>
   );
 
-  const togetherCard = (
+  /* A reflection can be "Questions For You" alone: no together card then. */
+  const hasTogether =
+    block.together.questions.length > 0 || Boolean(block.together.intro?.trim()) || Boolean(block.together.steps?.length);
+  const togetherCard = !hasTogether ? null : (
     <Card key="together" style={{ gap: 20 }}>
       <View style={{ gap: 8 }}>
         <View style={styles.inline}>
@@ -621,12 +628,50 @@ export function Paired({
         <Head title={block.title} intro={block.intro} />
       </View>
       {order}
-      {block.closing && <Text style={styles.reveal}>{block.closing.text}</Text>}
+      {block.closing && <ClosingQuote text={block.closing.text} />}
+      <StatementBox text={block.statement} />
+    </View>
+  );
+}
+
+/* The closing quote: the words in speech marks, the credit beneath. Speech
+   marks typed by hand are tidied so they never show doubled. */
+function ClosingQuote({ text }: { text: string }) {
+  const lines = text.trim().split("\n");
+  let credit: string | undefined;
+  const last = lines[lines.length - 1]?.trim() ?? "";
+  if (lines.length > 1 && /^[—–-]\s*\S/.test(last)) {
+    credit = last.replace(/^[—–-]\s*/, "").replace(/["“”]+$/, "").trim();
+    lines.pop();
+  }
+  const words = lines.join("\n").trim().replace(/^["“”]+/, "").replace(/["“”]+$/, "").trim();
+  if (!words) return null;
+  return (
+    <View style={{ gap: 8 }}>
+      <Text style={styles.reveal}>{`“${words}”`}</Text>
+      {credit ? <Small style={{ textAlign: "center" }}>{`— ${credit}`}</Small> : null}
+    </View>
+  );
+}
+
+/* A final statement in its own box at the end of a reflection. */
+function StatementBox({ text }: { text?: string }) {
+  if (!text?.trim()) return null;
+  return (
+    <View style={styles.statement}>
+      <RichText body={text.trim()} style={{ color: colors.charcoal }} />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
+  statement: {
+    backgroundColor: colors.sagePale,
+    borderRadius: radius.panel,
+    borderWidth: 1,
+    borderColor: "rgba(196,217,198,0.5)",
+    padding: space.xl,
+  },
   stack: { gap: 24 },
   inline: { flexDirection: "row", alignItems: "center", gap: 8 },
   rule: { flexDirection: "row", gap: 12, alignItems: "flex-start" },

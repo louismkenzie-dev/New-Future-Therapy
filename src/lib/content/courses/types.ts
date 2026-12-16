@@ -58,6 +58,12 @@ export type LessonBlock =
       title: string;
       intro?: string;
       prompts: string[];
+      /** A heading for the box the questions sit in, e.g. "Questions For You". */
+      questionsTitle?: string;
+      /** A hint under each question, matched by position ("" for none). */
+      hints?: string[];
+      /** A final statement in its own box at the bottom of the card. */
+      statement?: string;
       /** Buttons that open the member's own earlier answers, read-only,
           so a reflection can ask them to look back without leaving. */
       lookBack?: LookBackLink[];
@@ -69,6 +75,12 @@ export type LessonBlock =
       title: string;
       intro?: string;
       prompts: string[];
+      /** A heading for the box the questions sit in, e.g. "Questions For You". */
+      questionsTitle?: string;
+      /** A hint under each question, matched by position ("" for none). */
+      hints?: string[];
+      /** A final statement in its own box at the bottom of the card. */
+      statement?: string;
       /** Buttons that open the member's own earlier answers, read-only,
           so a reflection can ask them to look back without leaving. */
       lookBack?: LookBackLink[];
@@ -101,6 +113,8 @@ export type LessonBlock =
         options?: string[];
       }[];
       cadence?: "once" | "weekly" | "monthly";
+      /** A final statement in its own box at the bottom. */
+      statement?: string;
     }
   | {
       /** Mixed-field reflection worksheet a member may share with their
@@ -169,7 +183,11 @@ export type LessonBlock =
       compare?: Record<string, string>;
       /** Shown beneath the side-by-side reveal. */
       revealNote?: string;
+      /** A quote at the very end. A last line starting "—" is shown as the
+          attribution, outside the speech marks. */
       closing?: { text: string };
+      /** A final statement in its own box at the very end. */
+      statement?: string;
     }
   /* ---- Engagement blocks: the therapists' words, broken into things to
      look at, open and tap rather than long columns of text. Icons are
@@ -245,6 +263,7 @@ export type LessonBlock =
       /** Short emphasised band. */
       kind: "callout";
       icon?: string;
+      /** May be empty: a statement box with no heading. */
       title: string;
       body: string;
       tone?: "sage" | "dark";
