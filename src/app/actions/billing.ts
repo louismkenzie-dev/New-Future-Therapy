@@ -5,7 +5,8 @@ import { cookies } from "next/headers";
 import { SIGNUPS_OPEN } from "@/lib/launch";
 import { stripe } from "@/lib/stripe";
 import { supabaseAdmin } from "@/lib/supabase";
-import { requireUser } from "@/lib/auth/session";
+import { getUser, requireUser } from "@/lib/auth/session";
+import { isCheckoutTester } from "@/lib/billing/checkoutTest";
 import { canOpenModule, getEntitlement } from "@/lib/dal/entitlement";
 import { isPlanKey, stripePriceIdFor } from "@/lib/billing/plans";
 import { siteUrl } from "@/lib/siteUrl";
@@ -129,7 +130,9 @@ export async function buyProgramme(formData: FormData): Promise<void> {
     from === "learn" ? `/learn/${encodeURIComponent(courseId)}` : from === "start" ? START_PATH : PROGRAMME_PATH;
   const returnAnchor = from === "start" ? "" : "#options";
 
-  if (!SIGNUPS_OPEN) redirect(returnPath);
+  // Closed to the public until launch; named testers can still buy (see checkoutTest.ts).
+  const tester = isCheckoutTester((await getUser())?.email);
+  if (!SIGNUPS_OPEN && !tester) redirect(returnPath);
   // Digital content starts straight away, so the buyer agrees to that first.
   if (formData.get("startNow") !== "on") redirect(`${returnPath}?consent=needed${returnAnchor}`);
 
@@ -165,11 +168,15 @@ export async function buyProgramme(formData: FormData): Promise<void> {
   const nextPath = firstModule ? `/learn/${course.id}#${firstModule.id}` : `/learn/${course.id}`;
   const user = await requireUser(`${returnPath}${returnAnchor}`);
   const entitlement = await getEntitlement(user.id, user.profile.complimentaryAccess);
-  if (entitlement.modules === "all" && entitlement.active) redirect(`/learn?already-covered=1`);
-  if (module && canOpenModule(entitlement, module)) redirect(nextPath);
-  // Someone who already has part of a path buys the rest one module at a
-  // time from their programme, so nothing is paid for twice.
-  if (bundle.some((m) => canOpenModule(entitlement, m))) redirect(`/learn/${course.id}?already-have=1`);
+  // A tester's account may already have free access; let the test payment
+  // through anyway so the whole flow can be checked.
+  if (!tester) {
+    if (entitlement.modules === "all" && entitlement.active) redirect(`/learn?already-covered=1`);
+    if (module && canOpenModule(entitlement, module)) redirect(nextPath);
+    // Someone who already has part of a path buys the rest one module at a
+    // time from their programme, so nothing is paid for twice.
+    if (bundle.some((m) => canOpenModule(entitlement, m))) redirect(`/learn/${course.id}?already-have=1`);
+  }
 
   const customerId = await customerIdFor(
     user.id,

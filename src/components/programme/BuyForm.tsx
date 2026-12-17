@@ -15,6 +15,7 @@ export default function BuyForm({
   label,
   from = "page",
   variant = "primary",
+  forceOpen = false,
 }: {
   courseId: string;
   scope: "programme" | "module";
@@ -23,6 +24,8 @@ export default function BuyForm({
   label: string;
   from?: "page" | "learn";
   variant?: "primary" | "secondary";
+  /** Show the real form while checkout is closed (named testers only). */
+  forceOpen?: boolean;
 }) {
   if (pricePence === null) {
     return (
@@ -31,7 +34,7 @@ export default function BuyForm({
       </p>
     );
   }
-  if (!SIGNUPS_OPEN) {
+  if (!SIGNUPS_OPEN && !forceOpen) {
     return (
       <p className="font-body text-sm text-sage-dark bg-sage-pale border border-sage-light/50 px-6 py-3 rounded-full text-center">
         Opening soon · {formatPence(pricePence)}
