@@ -16,6 +16,7 @@ import { logout, toggleContacted } from "@/app/actions/admin";
 import AdminTabs from "@/components/admin/AdminTabs";
 import { referralLabel } from "@/lib/referralSources";
 import DeleteEnquiryButton from "@/components/admin/DeleteEnquiryButton";
+import WhatsNewBox from "@/components/admin/updates/WhatsNewBox";
 
 export const dynamic = "force-dynamic";
 
@@ -176,6 +177,8 @@ export default async function AdminDashboardPage() {
         </div>
 
         <AdminTabs />
+
+        <WhatsNewBox />
 
         {/* Stats */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-12">
