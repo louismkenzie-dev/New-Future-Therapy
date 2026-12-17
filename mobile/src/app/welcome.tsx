@@ -50,7 +50,7 @@ const steps: Step[] = [
   {
     eyebrow: "Welcome",
     title: "Sign in to begin",
-    body: "Use the email address and password from your NewFuture Therapy account. Your place in the programme is kept for you.",
+    body: "Sign in with your NewFuture Therapy account, the same one you use on our website. Your place in the programme is kept for you.",
     art: SignInArt,
   },
 ];
