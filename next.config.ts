@@ -9,20 +9,21 @@ const isDev = process.env.NODE_ENV !== "production";
      Mux       — course video (stream/image/*.mux.com) and its analytics (litix.io)
      Supabase  — sign-in status in the browser
      Vercel    — Blob uploads in the admin, the Vercel preview toolbar
-     Stripe    — checkout redirects
+     Stripe    — checkout redirects, and the payment fields on /checkout
+                 (js.stripe.com, its frames, api.stripe.com, 3D Secure)
      Google    — fonts on the admin brand page only
    Anything blocked is reported to /api/csp-report and appears in the
    Vercel logs. */
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://vercel.live`,
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://vercel.live https://js.stripe.com https://*.js.stripe.com`,
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-  "img-src 'self' data: blob: https://image.mux.com https://*.litix.io https://*.blob.vercel-storage.com https://vercel.live https://vercel.com",
+  "img-src 'self' data: blob: https://image.mux.com https://*.litix.io https://*.blob.vercel-storage.com https://vercel.live https://vercel.com https://*.stripe.com",
   "font-src 'self' data: https://fonts.gstatic.com https://vercel.live",
   "media-src 'self' blob: https://*.mux.com",
-  "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://*.mux.com https://*.litix.io https://vercel.com https://*.blob.vercel-storage.com https://storage.googleapis.com https://vercel.live wss://ws-us3.pusher.com",
+  "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://*.mux.com https://*.litix.io https://vercel.com https://*.blob.vercel-storage.com https://storage.googleapis.com https://vercel.live wss://ws-us3.pusher.com https://api.stripe.com https://*.stripe.com https://*.stripe.network",
   "worker-src 'self' blob:",
-  "frame-src 'self' https://vercel.live",
+  "frame-src 'self' https://vercel.live https://js.stripe.com https://*.js.stripe.com https://hooks.stripe.com https://*.stripe.com https://*.stripe.network",
   "frame-ancestors 'self'",
   "object-src 'none'",
   "base-uri 'self'",
@@ -41,7 +42,7 @@ const securityHeaders = [
   { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
   {
     key: "Permissions-Policy",
-    value: "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=(), fullscreen=(self)",
+    value: 'camera=(), microphone=(), geolocation=(), payment=(self "https://js.stripe.com"), usb=(), browsing-topics=(), fullscreen=(self)',
   },
 ];
 
