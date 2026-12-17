@@ -126,13 +126,25 @@ export function PrivateLine({ children = "Private to you" }: { children?: string
   );
 }
 
-export function Question({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) {
+export function Question({
+  label,
+  hint,
+  hintBox,
+  children,
+}: {
+  label: string;
+  hint?: string;
+  /** Show the hint in its own "Hint" box rather than as plain text. */
+  hintBox?: boolean;
+  children: ReactNode;
+}) {
   return (
     <View style={{ gap: 10 }}>
       <View style={{ gap: 4 }}>
         <Text style={styles.label}>{label}</Text>
-        {hint && <Body>{hint}</Body>}
+        {hint && !hintBox && <Body>{hint}</Body>}
       </View>
+      {hint && hintBox ? <HintBox hint={hint} /> : null}
       {children}
     </View>
   );

@@ -10,7 +10,8 @@ import { normaliseBlocks } from "@/lib/content/courses/validate";
 import { inputClass, labelClass, primaryButton, secondaryButton } from "./formStyles";
 import { ExerciseChoicesContext, GrowingArea, SectionForm } from "./SectionFields";
 import type { ExerciseChoice } from "./sectionSchemas";
-import { PRACTICE_PHOTOS, SECTION_SPECS, newSection, sectionLabel } from "./sectionSchemas";
+import { ADD_CHOICES, PRACTICE_PHOTOS, sectionLabel } from "./sectionSchemas";
+import BoxGuide from "./BoxGuide";
 import VideoUploader from "./VideoUploader";
 import SubtitlesButton from "./SubtitlesButton";
 
@@ -24,7 +25,6 @@ type Obj = Record<string, unknown>;
 
 const initialState: EditorFormState = { status: "idle" };
 
-const ADDABLE = Object.entries(SECTION_SPECS).filter(([, s]) => s.template);
 
 function firstText(v: unknown): string {
   if (typeof v === "string") return v;
@@ -179,8 +179,9 @@ export default function BlocksEditor({
     setRemoved(null);
   };
   const add = () => {
-    const block = newSection(addKind);
-    if (!block) return;
+    const choice = ADD_CHOICES.find((c) => c.value === addKind);
+    if (!choice) return;
+    const block = choice.make() as unknown as LessonBlock;
     /* A new section goes after the one being edited, or at the end. */
     const at = open === null ? blocks.length : open + 1;
     setBlocks((prev) => [...prev.slice(0, at), block, ...prev.slice(at)]);
@@ -247,6 +248,8 @@ export default function BlocksEditor({
             Save Changes.
           </p>
 
+          <BoxGuide />
+
           <ol className="space-y-3">
             {blocks.map((block, i) => {
               const b = block as unknown as Obj;
@@ -268,7 +271,7 @@ export default function BlocksEditor({
                       className="flex-1 min-w-0 text-left min-h-[44px]"
                     >
                       <span className="block font-body text-xs text-sage-dark uppercase tracking-widest">
-                        {sectionLabel(block.kind)}
+                        {block.kind === "callout" && !String(b.title ?? "").trim() ? "Statement box" : sectionLabel(block.kind)}
                       </span>
                       <span className="block font-body text-sm text-charcoal truncate">
                         {summary(block) || <span className="text-muted">Not filled in yet</span>}
@@ -368,9 +371,9 @@ export default function BlocksEditor({
             <label htmlFor="add-section" className={labelClass}>Add a Section</label>
             <div className="flex flex-col sm:flex-row gap-3">
               <select id="add-section" value={addKind} onChange={(e) => setAddKind(e.target.value)} className={`${inputClass} text-base`}>
-                {ADDABLE.map(([kind, spec]) => (
-                  <option key={kind} value={kind}>
-                    {spec.label}: {spec.description}
+                {ADD_CHOICES.map((c) => (
+                  <option key={c.value} value={c.value}>
+                    {c.label}: {c.description}
                   </option>
                 ))}
               </select>

@@ -1,6 +1,7 @@
 "use client";
 
 import HintBox from "@/components/course/exercises/HintBox";
+import StatementBox from "@/components/course/exercises/StatementBox";
 import { useActionState } from "react";
 import { HeartHandshake, Lock, Printer } from "lucide-react";
 import {
@@ -27,6 +28,7 @@ interface WorksheetField {
   type: "text" | "scale" | "choices";
   options?: string[];
   hint?: string;
+  hintBox?: boolean;
   section?: string;
 }
 
@@ -45,6 +47,7 @@ interface WorksheetExerciseProps {
   };
   partnerNote: string;
   closing?: { heading: string; body: string; question: string; pull: string };
+  statement?: string;
   saved?: {
     responseId: string;
     texts: Record<string, string>;
@@ -154,6 +157,7 @@ export default function WorksheetExercise({
   fields,
   coupleSection,
   closing,
+  statement,
   saved,
   partnerName,
   interactive,
@@ -218,12 +222,13 @@ export default function WorksheetExercise({
                 )}
                 <label className={fieldLabelClass} htmlFor={`field-${field.id}`}>
                   {field.label}
-                  {field.hint && (
+                  {field.hint && !field.hintBox && (
                     <span className="block font-normal text-muted text-xs mt-1">
                       {field.hint}
                     </span>
                   )}
                 </label>
+                {field.hint && field.hintBox && <HintBox hint={field.hint} />}
                 {field.type === "text" ? (
                   <textarea
                     id={`field-${field.id}`}
@@ -387,6 +392,8 @@ export default function WorksheetExercise({
             )}
           </div>
         )}
+
+        <StatementBox text={statement} />
       </div>
 
       {/* Once something is saved, an invitation to keep writing in Our Journey */}

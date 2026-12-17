@@ -205,7 +205,7 @@ export function Worksheet({ block, ctx }: { block: Of<"worksheet">; ctx: Exercis
               <Heading size={24}>{field.section}</Heading>
             </View>
           )}
-          <Question label={field.label} hint={field.hint}>
+          <Question label={field.label} hint={field.hint} hintBox={field.hintBox}>
             {field.type === "text" ? (
               <WriteBox label={field.label} value={draft.texts?.[field.id] ?? ""} onChangeText={(t) => setText(field.id, t)} />
             ) : (
@@ -277,6 +277,7 @@ export function Worksheet({ block, ctx }: { block: Of<"worksheet">; ctx: Exercis
           ) : null}
         </View>
       )}
+      <StatementBox text={block.statement} />
     </View>
   );
 }
@@ -357,7 +358,7 @@ export function Paired({
         {block.individual.intro && <RichText body={block.individual.intro} />}
       </View>
       {block.individual.questions.map((q) => (
-        <Question key={q.id} label={q.label} hint={q.hint}>
+        <Question key={q.id} label={q.label} hint={q.hint} hintBox={q.hintBox}>
           {q.scale && (
             <Scale
               label={q.label}
@@ -509,7 +510,7 @@ export function Paired({
         </View>
       )}
       {block.together.questions.map((q) => (
-        <Question key={q.id} label={q.label} hint={q.hint}>
+        <Question key={q.id} label={q.label} hint={q.hint} hintBox={q.hintBox}>
           <WriteBox
             label={q.label}
             value={ours.draft.texts?.[q.id] ?? ""}

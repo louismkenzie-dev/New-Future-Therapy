@@ -1,10 +1,11 @@
 "use client";
 
-import { createContext, useContext, useId } from "react";
-import { ArrowDown, ArrowUp, Plus, Trash2 } from "lucide-react";
+import { createContext, useContext, useId, useState, useTransition } from "react";
+import { ArrowDown, ArrowUp, Plus, Trash2, Users, X } from "lucide-react";
+import { countSavedAnswers } from "@/app/actions/courseEditor";
 import { COURSE_ICONS, courseIcon } from "@/components/course/blocks/courseIcons";
 import { inputClass, labelClass } from "./formStyles";
-import { SECTION_SPECS, type ExerciseChoice, type FieldSpec, type Photo } from "./sectionSchemas";
+import { SECTION_SPECS, journalToPaired, type ExerciseChoice, type FieldSpec, type Photo } from "./sectionSchemas";
 
 /* Renders a lesson section as plain labelled boxes, from the descriptions in
    sectionSchemas.ts. Every change produces a new copy of the section, with
@@ -63,6 +64,11 @@ function Fields({
     const next = { ...value };
     if (v === undefined) delete next[key];
     else next[key] = v;
+    /* A hint added to a question that never had one goes in its own Hint
+       box; existing plain hints keep their look until it is changed. */
+    if (key === "hint" && v && !value.hint && !("hintBox" in value) && fields.some((f) => f.key === "hintBox")) {
+      next.hintBox = true;
+    }
     onChange(next);
   };
   return (
@@ -72,6 +78,8 @@ function Fields({
         .map((f) =>
           f.type === "questionsWithHints" ? (
             <QuestionsWithHints key={f.key} spec={f} value={value} onChange={onChange} />
+          ) : f.type === "addTogether" ? (
+            <AddTogether key={f.key} value={value} onChange={onChange} />
           ) : (
             <Field key={f.key} spec={f} value={value[f.key]} onChange={(v) => set(f.key, v)} root={root} photos={photos} />
           )
@@ -100,12 +108,14 @@ export function GrowingArea({
   onChange,
   rows = 3,
   placeholder,
+  autoFocus,
 }: {
   id?: string;
   value: string;
   onChange: (v: string) => void;
   rows?: number;
   placeholder?: string;
+  autoFocus?: boolean;
 }) {
   /* Roughly how many lines the text fills at this width, plus one spare. */
   const lines = value.split("\n").reduce((n, line) => n + Math.max(1, Math.ceil(line.length / 70)), 0) + 1;
@@ -114,6 +124,7 @@ export function GrowingArea({
       id={id}
       value={value}
       placeholder={placeholder}
+      autoFocus={autoFocus}
       onChange={(e) => onChange(e.target.value)}
       rows={Math.min(30, Math.max(rows, lines))}
       className={`${inputClass} text-base leading-relaxed resize-y`}
@@ -135,11 +146,85 @@ function Field({
   photos: Photo[];
 }) {
   const id = useId();
+  const [added, setAdded] = useState(false);
   /* An empty optional box is left out altogether, so the site falls back to
      its default rather than showing an empty line. */
   const text = (v: string) => onChange(v === "" && !("required" in spec && spec.required) ? undefined : v);
 
+  /* An optional box with nothing in it shows as an "Add a …" button. */
+  if ((spec.type === "text" || spec.type === "area") && spec.addLabel) {
+    const empty = typeof value !== "string" || value === "";
+    if (empty && !added) {
+      return (
+        <div>
+          <button
+            type="button"
+            onClick={() => {
+              setAdded(true);
+              if (spec.startWith) onChange(spec.startWith);
+            }}
+            className={addButton}
+          >
+            <Plus size={16} />
+            {spec.addLabel}
+          </button>
+        </div>
+      );
+    }
+    const removeBox = () => {
+      setAdded(false);
+      onChange(undefined);
+    };
+    return (
+      <div className="rounded-xl border border-sage-light/60 bg-sage-pale/40 p-4">
+        <div className="flex items-start justify-between gap-2">
+          <Label htmlFor={id} text={spec.label} />
+          <button
+            type="button"
+            onClick={removeBox}
+            className="inline-flex items-center gap-1.5 min-h-[44px] -mt-3 font-body text-sm text-muted hover:text-red-600 px-2 shrink-0"
+          >
+            <X size={15} />
+            Remove Box
+          </button>
+        </div>
+        {spec.type === "text" ? (
+          <input
+            id={id}
+            value={typeof value === "string" ? value : ""}
+            onChange={(e) => text(e.target.value)}
+            className={`${inputClass} text-base`}
+            autoFocus={added}
+          />
+        ) : (
+          <GrowingArea id={id} value={typeof value === "string" ? value : ""} onChange={text} rows={spec.rows} autoFocus={added} />
+        )}
+        <Hint text={spec.hint} />
+      </div>
+    );
+  }
+
   switch (spec.type) {
+    case "check":
+      return (
+        <div>
+          <label htmlFor={id} className="flex items-start gap-3 min-h-[44px] cursor-pointer">
+            <input
+              id={id}
+              type="checkbox"
+              checked={value === true}
+              onChange={(e) => onChange(e.target.checked ? true : undefined)}
+              className="mt-1 w-5 h-5 accent-sage-dark shrink-0"
+            />
+            <span className="font-body text-sm text-charcoal">{spec.label}</span>
+          </label>
+          <Hint text={spec.hint} />
+        </div>
+      );
+
+    case "addTogether":
+      return null; // drawn by Fields, which can replace the whole section
+
     case "text":
       return (
         <div>
@@ -493,11 +578,20 @@ function QuestionsWithHints({
                 <p className={labelClass}>Question</p>
                 <GrowingArea value={item.q} rows={2} onChange={(v) => setItems(items.map((x, j) => (j === i ? { ...x, q: v } : x)))} />
               </div>
-              <div>
-                <p className={labelClass}>Hint</p>
-                <GrowingArea value={item.h} rows={2} onChange={(v) => setItems(items.map((x, j) => (j === i ? { ...x, h: v } : x)))} />
-                <Hint text="Optional. Shown in its own box beneath the question." />
-              </div>
+              <Field
+                spec={{
+                  type: "area",
+                  key: "hint",
+                  label: "Hint",
+                  hint: "Shown in a small green box headed “Hint” under the question. Empty it to take the box away.",
+                  rows: 2,
+                  addLabel: "Add a Hint Box",
+                }}
+                value={item.h}
+                onChange={(v) => setItems(items.map((x, j) => (j === i ? { ...x, h: typeof v === "string" ? v : "" } : x)))}
+                root={value}
+                photos={[]}
+              />
             </div>
           </li>
         ))}
@@ -507,5 +601,72 @@ function QuestionsWithHints({
         Add a Question
       </button>
     </fieldset>
+  );
+}
+
+/* "Add Questions Together" on a journal. A journal cannot hold questions
+   answered together, so this turns it into a paired reflection (Questions
+   For You, then Questions Together) with the same questions and hints. It
+   first checks nobody has saved answers, because journal answers are kept
+   by position and would not line up with the new questions. */
+function AddTogether({ value, onChange }: { value: Obj; onChange: (next: Obj) => void }) {
+  const [step, setStep] = useState<"idle" | "confirm" | "blocked" | "error">("idle");
+  const [count, setCount] = useState(0);
+  const [pending, start] = useTransition();
+  const exerciseId = typeof value.exerciseId === "string" ? value.exerciseId : "";
+  const hasLookBack = Array.isArray(value.lookBack) && value.lookBack.length > 0;
+
+  const check = () =>
+    start(async () => {
+      const n = await countSavedAnswers(exerciseId);
+      setCount(n);
+      setStep(n === 0 ? "confirm" : n > 0 ? "blocked" : "error");
+    });
+
+  return (
+    <div className="rounded-xl border border-dashed border-sage-light bg-white p-4 sm:p-5 space-y-3">
+      <p className={labelClass}>Questions Together</p>
+      <p className="font-body text-sm text-muted leading-relaxed">
+        Want partners to answer some questions together after the Questions For You? This adds a Questions Together box
+        underneath, with Hint boxes, just like the other paired reflections.
+      </p>
+      {step === "idle" && (
+        <button type="button" onClick={check} disabled={pending} className={addButton}>
+          <Users size={16} />
+          {pending ? "Checking…" : "Add Questions Together"}
+        </button>
+      )}
+      {step === "confirm" && (
+        <div className="rounded-xl bg-sage-pale/60 border border-sage-light/50 px-4 py-3 space-y-3">
+          <p className="font-body text-sm text-charcoal leading-relaxed">
+            Nobody has saved answers here yet, so it is safe to add. Your questions, hints and final statement stay as
+            they are, under Questions For You.
+            {hasLookBack && " The buttons back to earlier answers will be taken off, because this kind of reflection does not have them."}{" "}
+            Nothing changes for members until you press Save Changes.
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <button type="button" onClick={() => onChange(journalToPaired(value))} className={addButton}>
+              <Plus size={16} />
+              Yes, Add Questions Together
+            </button>
+            <button type="button" onClick={() => setStep("idle")} className="min-h-[44px] font-body text-sm text-muted px-3">
+              Cancel
+            </button>
+          </div>
+        </div>
+      )}
+      {step === "blocked" && (
+        <p className="font-body text-sm text-charcoal leading-relaxed rounded-xl bg-sage-pale/60 border border-sage-light/50 px-4 py-3">
+          {count === 1 ? "One member has" : `${count} members have`} already saved answers here, and changing it now would
+          lose them. Instead, add a new “Paired reflection” section underneath this one (Add a Section, at the bottom) and put
+          the Questions Together there.
+        </p>
+      )}
+      {step === "error" && (
+        <p className="font-body text-sm text-charcoal leading-relaxed">
+          We could not check for saved answers just now. Please try again in a moment.
+        </p>
+      )}
+    </div>
   );
 }
