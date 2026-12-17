@@ -238,3 +238,49 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
 });
+
+/** A tick box with its sentence beside it, for consent. */
+export function Tick({ checked, onToggle, children }: { checked: boolean; onToggle: () => void; children: string }) {
+  return (
+    <Pressable
+      accessibilityRole="checkbox"
+      accessibilityState={{ checked }}
+      onPress={() => {
+        tap();
+        onToggle();
+      }}
+      style={({ pressed }) => [tickStyles.row, pressed && { backgroundColor: colors.sageLight }]}
+    >
+      <View style={[tickStyles.box, checked && tickStyles.boxOn]}>
+        {checked && <Check size={16} color={colors.cream} strokeWidth={3} />}
+      </View>
+      <Body style={{ flex: 1, color: colors.charcoal }}>{children}</Body>
+    </Pressable>
+  );
+}
+
+const tickStyles = StyleSheet.create({
+  row: {
+    flexDirection: "row",
+    alignItems: "flex-start",
+    gap: 14,
+    minHeight: touch,
+    padding: 14,
+    borderRadius: radius.panel,
+    backgroundColor: colors.sagePale,
+    borderWidth: 1,
+    borderColor: "rgba(196, 217, 198, 0.5)",
+  },
+  box: {
+    width: 26,
+    height: 26,
+    borderRadius: radius.input,
+    borderWidth: 1.5,
+    borderColor: colors.sage,
+    backgroundColor: colors.white,
+    alignItems: "center",
+    justifyContent: "center",
+    marginTop: 1,
+  },
+  boxOn: { backgroundColor: colors.sageDark, borderColor: colors.sageDark },
+});

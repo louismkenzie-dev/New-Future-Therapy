@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "motion/react";
 import { Cookie } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { isAppViewRoute } from "@/lib/memberRoutes";
 import { buttonVariants } from "@/components/ui/button";
 import {
   getStoredConsent,
@@ -32,6 +34,11 @@ export default function CookieBanner() {
     setStoredConsent(value);
     setVisible(false);
   };
+
+  /* The in-app browser pages from the iOS app load no tracking, so they
+     need no banner. */
+  const pathname = usePathname();
+  if (isAppViewRoute(pathname)) return null;
 
   return (
     <AnimatePresence>

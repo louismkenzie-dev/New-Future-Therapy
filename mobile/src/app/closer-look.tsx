@@ -12,10 +12,11 @@ import {
 import { router, useLocalSearchParams } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Animated, { Easing, FadeInDown, ReduceMotion } from "react-native-reanimated";
-import { ArrowRight, Lightbulb, X } from "lucide-react-native";
+import { ArrowRight, Lightbulb, Sparkles, X } from "lucide-react-native";
 import Breathing from "@/components/Breathing";
 import { SupportCard } from "@/components/reflections/SupportCard";
-import { Body, Card, Eyebrow, Heading, Small } from "@/components/ui";
+import { Body, Button, Card, Eyebrow, Heading, Small } from "@/components/ui";
+import { readPref, removePref, writePref } from "@/lib/prefs";
 import { askCloserLook, friendlyError } from "@/lib/api";
 import { tap } from "@/lib/haptics";
 import { colors, fonts, gutter, motion, radius, touch } from "@/theme";
@@ -33,6 +34,11 @@ interface Turn {
 
 const MAX_CHARS = 2000;
 
+/* Permission to send questions to a third-party AI (App Store guideline
+   5.1.2(i)): asked once, before anything is sent, kept on this phone only,
+   and taken back with "Stop using AI here". */
+const AI_CONSENT_KEY = "nft.closer-look-ai.v1";
+
 export default function CloserLookScreen() {
   const { lessonId, courseId } = useLocalSearchParams<{ lessonId: string; courseId: string }>();
   const insets = useSafeAreaInsets();
@@ -46,13 +52,34 @@ export default function CloserLookScreen() {
   // support contacts in case they are needed.
   const [support, setSupport] = useState(false);
   const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
+  // null while reading the saved choice from the phone.
+  const [allowed, setAllowed] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    readPref(AI_CONSENT_KEY, { allowed: false }).then((p) => setAllowed(p.allowed === true));
+  }, []);
 
   // Starter questions for this lesson (fixed wording, instant).
   useEffect(() => {
+    if (!allowed) return;
     askCloserLook({ courseId, lessonId, question: "" })
       .then((r) => r.kind === "starters" && setSuggestions(r.followUps))
       .catch(() => undefined);
-  }, [courseId, lessonId]);
+  }, [courseId, lessonId, allowed]);
+
+  function allow() {
+    tap();
+    setAllowed(true);
+    void writePref(AI_CONSENT_KEY, { allowed: true, at: new Date().toISOString() });
+  }
+
+  function withdraw() {
+    tap();
+    void removePref(AI_CONSENT_KEY);
+    setAllowed(false);
+    setTurns([]);
+    setSuggestions([]);
+  }
 
   async function ask(text: string) {
     const question = text.trim().slice(0, MAX_CHARS);
@@ -103,6 +130,9 @@ export default function CloserLookScreen() {
     .withInitialValues({ opacity: 0, transform: [{ translateY: 12 }] })
     .reduceMotion(ReduceMotion.System);
 
+  if (allowed === null) return <View style={styles.fill} />;
+  if (!allowed) return <AiConsent onAllow={allow} />;
+
   return (
     <KeyboardAvoidingView style={styles.fill} behavior={Platform.OS === "ios" ? "padding" : undefined}>
       <ScrollView
@@ -124,6 +154,9 @@ export default function CloserLookScreen() {
               and nothing you ask is saved. To reflect on your own feelings, write in Our journey.
             </Small>
           </View>
+          <Pressable accessibilityRole="button" onPress={withdraw} hitSlop={8} style={styles.withdraw}>
+            <Small style={{ color: colors.sageDark, textDecorationLine: "underline" }}>Stop using AI here</Small>
+          </Pressable>
         </View>
 
         {turns.map((t, i) => (
@@ -216,7 +249,60 @@ export default function CloserLookScreen() {
   );
 }
 
+/** Asked before Take a closer look sends anything: who receives the
+   question, what is sent, what is not, and a clear yes or no. */
+function AiConsent({ onAllow }: { onAllow: () => void }) {
+  const insets = useSafeAreaInsets();
+  return (
+    <ScrollView
+      style={styles.fill}
+      contentContainerStyle={{ paddingTop: insets.top + 8, paddingBottom: insets.bottom + 32, paddingHorizontal: gutter, gap: 16 }}
+    >
+      <Pressable accessibilityRole="button" accessibilityLabel="Close" onPress={() => router.back()} style={styles.round}>
+        <X size={22} color={colors.charcoal} strokeWidth={2} />
+      </Pressable>
+      <View style={{ gap: 10 }}>
+        <Eyebrow>Before you ask</Eyebrow>
+        <Heading size={36}>Take a closer look uses AI</Heading>
+        <Body>
+          To answer, this feature sends what you ask to Claude, an AI service run by Anthropic, a company outside
+          NewFuture Therapy. Please read what that means, and choose whether to go ahead.
+        </Body>
+      </View>
+      <Card style={{ gap: 12 }}>
+        <View style={styles.note}>
+          <Sparkles size={18} color={colors.sageDark} strokeWidth={2} />
+          <Eyebrow>What is sent to Anthropic</Eyebrow>
+        </View>
+        <Body>
+          Your question, the earlier questions and answers on this screen, and the words of this lesson. Each question is
+          first checked by an automatic safety screen, which also runs on Anthropic&apos;s service.
+        </Body>
+        <Eyebrow style={{ marginTop: 6 }}>What is not sent</Eyebrow>
+        <Body>
+          Your name, email address, partner, answers to exercises, Our journey entries or anything else from your
+          account.
+        </Body>
+        <Eyebrow style={{ marginTop: 6 }}>What happens to it</Eyebrow>
+        <Body>
+          We do not save your questions or the answers. Anthropic processes them to write the reply and, under its
+          business terms, does not use them to train its AI. Our privacy policy explains more.
+        </Body>
+      </Card>
+      <Card tinted style={{ gap: 8 }}>
+        <Body>
+          You can change your mind at any time with Stop using AI here. The rest of the programme works the same whether or
+          not you use this.
+        </Body>
+      </Card>
+      <Button label="Allow and continue" onPress={onAllow} />
+      <Button label="Not now" variant="secondary" arrow={false} onPress={() => router.back()} />
+    </ScrollView>
+  );
+}
+
 const styles = StyleSheet.create({
+  withdraw: { alignSelf: "flex-start", minHeight: 32, justifyContent: "center" },
   fill: { flex: 1, backgroundColor: colors.cream },
   note: { flexDirection: "row", gap: 8, alignItems: "flex-start" },
   round: { width: touch, height: touch, borderRadius: touch / 2, alignItems: "center", justifyContent: "center" },

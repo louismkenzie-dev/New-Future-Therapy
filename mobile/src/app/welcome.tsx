@@ -1,14 +1,16 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { router } from "expo-router";
 import Animated, { FadeIn, ReduceMotion } from "react-native-reanimated";
 import Breathing from "@/components/Breathing";
 import Logo from "@/components/Logo";
 import { PaceArt, StepPager, StepsArt, TogetherArt, WelcomeArt, type Step } from "@/components/Onboarding";
 import { Button } from "@/components/ui";
+import { getSignupsOpen } from "@/lib/api";
 import { intro } from "@/lib/intro";
 
 /* What people meet before they sign in: the programme, a page at a time,
-   ending at Sign In. Nothing here sells anything or links to buying. */
+   ending at Sign In (and Create an account while sign-ups are open).
+   Nothing here sells anything or links to buying. */
 
 function SignInArt() {
   return (
@@ -48,7 +50,7 @@ const steps: Step[] = [
   {
     eyebrow: "Welcome",
     title: "Sign in to begin",
-    body: "Use the email address and password from your NewFuture Therapy account. Your place in the programme is kept for you.",
+    body: "Sign in with your NewFuture Therapy account, the same one you use on our website. Your place in the programme is kept for you.",
     art: SignInArt,
   },
 ];
@@ -79,8 +81,17 @@ export default function Welcome() {
 }
 
 function SignIn() {
+  const [signupsOpen, setSignupsOpen] = useState(false);
   useEffect(() => {
     intro.seen = true;
+    void getSignupsOpen().then(setSignupsOpen);
   }, []);
-  return <Button label="Sign in" onPress={() => router.push("/sign-in")} />;
+  return (
+    <>
+      <Button label="Sign in" onPress={() => router.push("/sign-in")} />
+      {signupsOpen && (
+        <Button label="Create an account" variant="quiet" arrow={false} onPress={() => router.push("/create-account")} />
+      )}
+    </>
+  );
 }

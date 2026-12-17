@@ -226,7 +226,7 @@ const STEPS: TourStep[] = [
     tab: "account",
     icon: LayoutGrid,
     title: "Your next step at a glance",
-    body: "Add our widget to your home screen: touch and hold an empty space, tap Edit, then Add widget, and choose New Future Therapy.",
+    body: "Add our widget to your home screen: touch and hold an empty space, tap Edit, then Add widget, and choose NewFuture.",
     scene: WidgetScene,
   },
   {

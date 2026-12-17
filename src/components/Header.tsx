@@ -25,6 +25,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { cn, EXHALE } from "@/lib/utils";
+import { isAppViewRoute } from "@/lib/memberRoutes";
 
 /* The three "who we are" pages sit together under one "About" menu, so the
    bar has room for every link on one line at every laptop width (they used
@@ -114,6 +115,9 @@ export default function Header() {
   const memberHref = signedIn ? "/learn" : "/login";
   const memberLabel = signedIn ? "My Programme" : "Sign In";
   const memberActive = isActive(pathname, memberHref);
+
+  // Pages opened from the iOS app carry no site menu (nothing leads to buying).
+  if (isAppViewRoute(pathname)) return null;
 
   return (
     <header

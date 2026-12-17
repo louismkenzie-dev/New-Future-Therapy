@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "New Future Therapy",
+    "name": "NewFuture Wellbeing",
     "slug": "new-future-therapy",
     "version": "1.0.0",
     "orientation": "default",
@@ -12,6 +12,7 @@
       "supportsTablet": false,
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false,
+        "CFBundleDisplayName": "NewFuture",
         "UIBackgroundModes": [
           "audio"
         ]
