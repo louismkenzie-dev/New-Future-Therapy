@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "motion/react";
 import { Cookie } from "lucide-react";
+import { buttonVariants } from "@/components/ui/button";
 import {
   getStoredConsent,
   setStoredConsent,
@@ -73,14 +74,14 @@ export default function CookieBanner() {
               <button
                 type="button"
                 onClick={() => choose("all")}
-                className="inline-flex items-center justify-center min-h-[44px] font-body text-sm bg-sage-dark text-cream px-6 py-3 rounded-full hover:bg-charcoal transition-colors duration-200"
+                className={buttonVariants({ className: "flex-1 sm:flex-none" })}
               >
                 Accept All
               </button>
               <button
                 type="button"
                 onClick={() => choose("essential")}
-                className="inline-flex items-center justify-center min-h-[44px] font-body text-sm border border-sage text-sage-dark px-6 py-3 rounded-full hover:bg-sage-pale transition-colors duration-200"
+                className={buttonVariants({ variant: "outline", className: "flex-1 sm:flex-none" })}
               >
                 Essential Only
               </button>

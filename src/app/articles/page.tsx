@@ -5,6 +5,8 @@ import Reveal, { StaggerGroup, StaggerItem } from "@/components/motion/Reveal";
 import FloatingLeaves from "@/components/FloatingLeaves";
 import { ArrowRight, Clock } from "lucide-react";
 import { sortedArticles } from "@/lib/content/articles";
+import { Spotlight } from "@/components/ui/spotlight";
+import { Button } from "@/components/ui/button";
 
 const description =
   "Thoughtful articles on relationships, anxiety, starting therapy and growing through life's changes — from Esther and Laura at NewFuture Therapy. Wakefield & Online.";
@@ -47,8 +49,9 @@ export default function ArticlesPage() {
               <StaggerItem key={post.slug}>
                 <Link
                   href={`/articles/${post.slug}`}
-                  className="group flex flex-col h-full bg-white rounded-2xl p-8 border border-grey-light shadow-sm transition-all duration-500 hover:-translate-y-2 hover:shadow-xl hover:border-sage-light"
+                  className="group relative isolate overflow-hidden flex flex-col h-full bg-white rounded-2xl p-8 border border-grey-light shadow-sm transition-[transform,box-shadow,border-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-2 hover:shadow-xl hover:border-sage-light"
                 >
+                  <Spotlight size={420} />
                   <div className="flex items-center gap-3 mb-4">
                     <span className="font-body text-xs text-sage-dark uppercase tracking-[0.18em]">
                       {post.category}
@@ -96,13 +99,12 @@ export default function ArticlesPage() {
             how we work and whether we might be a good fit for you. There is no
             pressure and no commitment.
           </p>
-          <Link
-            href="/contact"
-            className="inline-flex items-center gap-2 font-body text-sm bg-sage-dark text-cream px-8 py-4 min-h-11 rounded-full hover:bg-charcoal transition-colors duration-300"
-          >
+          <Button asChild size="lg">
+            <Link href="/contact">
             Get in Touch
             <ArrowRight size={16} />
-          </Link>
+            </Link>
+          </Button>
         </Reveal>
       </section>
     </>

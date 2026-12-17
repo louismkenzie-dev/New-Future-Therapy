@@ -12,6 +12,8 @@ import { therapistStories } from "@/lib/content/therapists";
 import { helpAreas } from "@/lib/content/helpAreas";
 import { areaIcons } from "@/lib/areaIcons";
 import { ArrowRight, Quote } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Spotlight } from "@/components/ui/spotlight";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://newfuturetherapy.co.uk";
 
@@ -209,9 +211,10 @@ export default function HomePage() {
                 <StaggerItem key={area.id}>
                   <Link
                     href={`/how-we-can-help/${area.id}`}
-                    className="group flex flex-col bg-white rounded-xl p-6 border border-grey-light h-full transition-all duration-500 hover:border-sage-light hover:shadow-lg hover:-translate-y-1.5"
+                    className="group relative isolate overflow-hidden flex flex-col bg-white rounded-2xl p-6 md:p-7 border border-grey-light shadow-sm h-full transition-[transform,box-shadow,border-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-sage-light hover:shadow-xl hover:-translate-y-2"
                   >
-                    <span className="w-14 h-14 rounded-full bg-sage-pale border border-sage-light flex items-center justify-center mb-5 transition-all duration-500 group-hover:bg-sage group-hover:scale-110">
+                    <Spotlight />
+                    <span className="relative w-14 h-14 rounded-full bg-sage-pale border border-sage-light flex items-center justify-center mb-5 transition-colors duration-500 group-hover:bg-sage-dark group-hover:border-sage-dark">
                       {Icon && (
                         <Icon
                           size={26}
@@ -237,13 +240,12 @@ export default function HomePage() {
           </StaggerGroup>
 
           <Reveal className="text-center">
-            <Link
-              href="/how-we-can-help"
-              className="inline-flex items-center gap-2 font-body text-sm bg-sage-dark text-cream px-8 py-4 min-h-11 rounded-full hover:bg-charcoal transition-colors duration-300"
-            >
+            <Button asChild size="lg">
+              <Link href="/how-we-can-help">
               See all areas we support
               <ArrowRight size={16} />
-            </Link>
+              </Link>
+            </Button>
           </Reveal>
         </div>
       </section>
@@ -263,9 +265,10 @@ export default function HomePage() {
           <StaggerGroup className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {testimonials.map((t, i) => (
               <StaggerItem key={i}>
-                <div className="bg-sage-pale rounded-2xl p-8 border border-sage-light/50 h-full transition-all duration-500 hover:shadow-lg hover:-translate-y-1.5">
-                  <Quote size={24} className="text-sage mb-4 opacity-60" />
-                  <blockquote className="font-heading text-xl font-light italic text-charcoal leading-relaxed mb-6">
+                <div className="group relative isolate overflow-hidden bg-sage-pale rounded-2xl p-8 border border-sage-light/50 shadow-sm h-full transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:shadow-xl hover:-translate-y-2">
+                  <Spotlight />
+                  <Quote size={24} className="relative text-sage-dark mb-4 opacity-50" />
+                  <blockquote className="relative font-heading text-xl font-light italic text-charcoal leading-relaxed mb-6">
                     &ldquo;{t.quote}&rdquo;
                   </blockquote>
                   <p className="font-body text-xs text-muted uppercase tracking-widest">
@@ -336,13 +339,12 @@ export default function HomePage() {
               more about how we work and whether we might be a good fit for you.
               There is no pressure and no commitment.
             </p>
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 font-body text-sm bg-cream text-sage-dark px-10 py-4 rounded-full hover:bg-sage-pale transition-colors duration-200"
-            >
+            <Button asChild size="lg" variant="onDark">
+              <Link href="/contact">
               Get in Touch
               <ArrowRight size={16} />
-            </Link>
+              </Link>
+            </Button>
           </Reveal>
         </div>
       </section>

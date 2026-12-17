@@ -5,6 +5,7 @@ import Reveal from "@/components/motion/Reveal";
 import AreaGrid from "@/components/areas/AreaGrid";
 import FloatingLeaves from "@/components/FloatingLeaves";
 import { ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 const description =
   "Explore the wide range of concerns we support at NewFuture Therapy, including relationships, anxiety, trauma, self-esteem, depression, and more.";
@@ -49,13 +50,12 @@ export default function HowWeCanHelpPage() {
             conversation to help you decide whether therapy with us might be
             right for you.
           </p>
-          <Link
-            href="/contact"
-            className="inline-flex items-center gap-2 font-body text-sm bg-sage-dark text-cream px-8 py-4 min-h-11 rounded-full hover:bg-charcoal transition-colors duration-300"
-          >
+          <Button asChild size="lg">
+            <Link href="/contact">
             Get in Touch
             <ArrowRight size={16} />
-          </Link>
+            </Link>
+          </Button>
         </Reveal>
       </section>
     </>

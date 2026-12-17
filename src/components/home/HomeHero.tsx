@@ -8,6 +8,8 @@ import { riseStyle } from "@/lib/rise";
 import { motion, useScroll, useTransform } from "motion/react";
 import { ArrowRight, ShieldCheck, Clock } from "lucide-react";
 import FloatingLeaves from "@/components/FloatingLeaves";
+import { Button } from "@/components/ui/button";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 
 
 const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -83,19 +85,17 @@ export default function HomeHero() {
         </p>
 
         <div className="nf-rise flex flex-col sm:flex-row gap-4 justify-center" style={riseStyle(1.0)}>
-          <Link
-            href="/contact"
-            className="inline-flex items-center justify-center gap-2 min-h-[48px] font-body text-sm bg-sage-dark text-cream px-8 py-4 rounded-full hover:bg-charcoal transition-colors duration-200"
-          >
+          <Button asChild size="lg">
+            <Link href="/contact">
             Book a Free Consultation
             <ArrowRight size={16} />
-          </Link>
-          <Link
-            href="/about"
-            className="inline-flex items-center justify-center gap-2 min-h-[48px] font-body text-sm border border-sage text-sage-dark px-8 py-4 rounded-full hover:bg-sage-pale transition-colors duration-200"
-          >
+            </Link>
+          </Button>
+          <Button asChild size="lg" variant="outline">
+            <Link href="/about">
             Meet Esther &amp; Laura
-          </Link>
+            </Link>
+          </Button>
         </div>
       </motion.div>
 
@@ -131,14 +131,22 @@ export default function HomeHero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 1.5, ease: EASE_OUT }}
         >
-          <motion.span
-            className="inline-flex items-center gap-2 font-body text-xs sm:text-sm bg-white/95 backdrop-blur-sm text-sage-dark px-4 py-2.5 rounded-full border border-sage-light shadow-sm"
-            animate={{ y: [0, -6, 0] }}
-            transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-          >
-            <ShieldCheck size={15} strokeWidth={1.75} />
-            Accredited members of BACP
-          </motion.span>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <motion.button
+                type="button"
+                className="inline-flex items-center gap-2 font-body text-xs sm:text-sm bg-white/95 backdrop-blur-sm text-sage-dark px-4 py-2.5 rounded-full border border-sage-light shadow-sm cursor-help transition-colors duration-300 hover:border-sage"
+                animate={{ y: [0, -6, 0] }}
+                transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+              >
+                <ShieldCheck size={15} strokeWidth={1.75} aria-hidden="true" />
+                Accredited members of BACP
+              </motion.button>
+            </TooltipTrigger>
+            <TooltipContent side="bottom" align="start">
+              The British Association for Counselling and Psychotherapy. We follow its Ethical Framework in all our work.
+            </TooltipContent>
+          </Tooltip>
         </motion.div>
 
         <motion.div
@@ -147,14 +155,26 @@ export default function HomeHero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 1.7, ease: EASE_OUT }}
         >
-          <motion.span
-            className="inline-flex items-center gap-2 font-body text-xs sm:text-sm bg-white/95 backdrop-blur-sm text-sage-dark px-4 py-2.5 rounded-full border border-sage-light shadow-sm"
-            animate={{ y: [0, 6, 0] }}
-            transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-          >
-            <Clock size={15} strokeWidth={1.75} />
-            Free 15-minute consultation
-          </motion.span>
+          <Tooltip>
+            <TooltipTrigger asChild>
+              <motion.span
+                className="inline-flex"
+                animate={{ y: [0, 6, 0] }}
+                transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+              >
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center gap-2 font-body text-xs sm:text-sm bg-white/95 backdrop-blur-sm text-sage-dark px-4 py-2.5 rounded-full border border-sage-light shadow-sm transition-colors duration-300 hover:border-sage hover:bg-sage-pale"
+                >
+                  <Clock size={15} strokeWidth={1.75} aria-hidden="true" />
+                  Free 15-minute consultation
+                </Link>
+              </motion.span>
+            </TooltipTrigger>
+            <TooltipContent side="top" align="end">
+              A short, no-pressure call to see whether we are a good fit for you.
+            </TooltipContent>
+          </Tooltip>
         </motion.div>
       </motion.div>
 

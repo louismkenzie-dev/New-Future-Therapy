@@ -5,9 +5,14 @@ import { motion } from "motion/react";
 import { submitContactForm, type ContactFormState } from "@/app/actions/contact";
 import PageHeader from "@/components/PageHeader";
 import Reveal from "@/components/motion/Reveal";
-import { CheckCircle, AlertCircle, ArrowRight, ChevronDown } from "lucide-react";
+import { CheckCircle, AlertCircle, ArrowRight } from "lucide-react";
 import { REFERRAL_SOURCES } from "@/lib/referralSources";
 import { Checkbox } from "@/components/ui/checkbox";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
+import { Button } from "@/components/ui/button";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 const initialState: ContactFormState = { status: "idle" };
 
@@ -108,28 +113,26 @@ export default function ContactPage() {
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <div>
-                    <label htmlFor="name" className="block font-body text-xs text-muted uppercase tracking-widest mb-2">
+                    <Label htmlFor="name">
                       Name <span className="text-sage">*</span>
-                    </label>
-                    <input
+                    </Label>
+                    <Input
                       id="name"
                       name="name"
                       type="text"
                       required
-                      className="w-full font-body text-sm text-charcoal bg-white border border-grey-light rounded-lg px-4 py-3 focus:outline-none focus:border-sage transition-colors duration-200"
                       placeholder="Your full name"
                     />
                   </div>
                   <div>
-                    <label htmlFor="email" className="block font-body text-xs text-muted uppercase tracking-widest mb-2">
+                    <Label htmlFor="email">
                       Email <span className="text-sage">*</span>
-                    </label>
-                    <input
+                    </Label>
+                    <Input
                       id="email"
                       name="email"
                       type="email"
                       required
-                      className="w-full font-body text-sm text-charcoal bg-white border border-grey-light rounded-lg px-4 py-3 focus:outline-none focus:border-sage transition-colors duration-200"
                       placeholder="your@email.com"
                     />
                   </div>
@@ -137,66 +140,56 @@ export default function ContactPage() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <div>
-                    <label htmlFor="phone" className="block font-body text-xs text-muted uppercase tracking-widest mb-2">
+                    <Label htmlFor="phone">
                       Phone <span className="text-grey-mid">(optional)</span>
-                    </label>
-                    <input
+                    </Label>
+                    <Input
                       id="phone"
                       name="phone"
                       type="tel"
-                      className="w-full font-body text-sm text-charcoal bg-white border border-grey-light rounded-lg px-4 py-3 focus:outline-none focus:border-sage transition-colors duration-200"
                       placeholder="+44 7700 000000"
                     />
                   </div>
                   <div>
-                    <label htmlFor="pronouns" className="block font-body text-xs text-muted uppercase tracking-widest mb-2">
+                    <Label htmlFor="pronouns">
                       Pronouns <span className="text-grey-mid">(optional)</span>
-                    </label>
-                    <input
+                    </Label>
+                    <Input
                       id="pronouns"
                       name="pronouns"
                       type="text"
-                      className="w-full font-body text-sm text-charcoal bg-white border border-grey-light rounded-lg px-4 py-3 focus:outline-none focus:border-sage transition-colors duration-200"
                       placeholder="e.g. she/her, he/him, they/them"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label htmlFor="referral" className="block font-body text-xs text-muted uppercase tracking-widest mb-2">
+                  <Label htmlFor="referral">
                     How did you hear about us?
-                  </label>
-                  <div className="relative">
-                    <select
-                      id="referral"
-                      name="referral"
-                      className="peer w-full appearance-none font-body text-sm text-charcoal bg-white border border-grey-light rounded-lg pl-4 pr-11 py-3 cursor-pointer hover:border-sage-light focus:outline-none focus:border-sage transition-colors duration-300"
-                    >
-                      <option value="">Please select…</option>
+                  </Label>
+                  <Select name="referral">
+                    <SelectTrigger id="referral">
+                      <SelectValue placeholder="Please select…" />
+                    </SelectTrigger>
+                    <SelectContent>
                       {REFERRAL_SOURCES.map((source) => (
-                        <option key={source.value} value={source.value}>
+                        <SelectItem key={source.value} value={source.value}>
                           {source.label}
-                        </option>
+                        </SelectItem>
                       ))}
-                    </select>
-                    <ChevronDown
-                      size={18}
-                      aria-hidden="true"
-                      className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-muted peer-focus:text-sage-dark transition-colors duration-300"
-                    />
-                  </div>
+                    </SelectContent>
+                  </Select>
                 </div>
 
                 <div>
-                  <label htmlFor="message" className="block font-body text-xs text-muted uppercase tracking-widest mb-2">
+                  <Label htmlFor="message">
                     Message <span className="text-sage">*</span>
-                  </label>
-                  <textarea
+                  </Label>
+                  <Textarea
                     id="message"
                     name="message"
                     required
                     rows={5}
-                    className="w-full font-body text-sm text-charcoal bg-white border border-grey-light rounded-lg px-4 py-3 focus:outline-none focus:border-sage transition-colors duration-200 resize-none"
                     placeholder="Tell us a little about what brings you to therapy, or any questions you have…"
                   />
                 </div>
@@ -231,14 +224,16 @@ export default function ContactPage() {
                   </div>
                 )}
 
-                <button
-                  type="submit"
-                  disabled={isPending}
-                  className="inline-flex items-center gap-2 font-body text-sm bg-sage-dark text-cream px-8 py-4 rounded-full hover:bg-charcoal transition-colors duration-200 disabled:opacity-60 disabled:cursor-not-allowed"
-                >
-                  {isPending ? "Sending…" : "Send Message"}
-                  {!isPending && <ArrowRight size={16} />}
-                </button>
+                <Button type="submit" size="lg" disabled={isPending} className="min-w-44">
+                  {isPending ? (
+                    "Sending…"
+                  ) : (
+                    <>
+                      Send Message
+                      <ArrowRight size={16} aria-hidden="true" />
+                    </>
+                  )}
+                </Button>
 
                 <p className="font-body text-xs text-muted">
                   Your details are encrypted, stored securely and handled in

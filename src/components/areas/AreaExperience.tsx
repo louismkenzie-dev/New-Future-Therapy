@@ -9,6 +9,7 @@ import { areaIcons } from "@/lib/areaIcons";
 import ScrollIlluminate from "@/components/motion/ScrollIlluminate";
 import Reveal, { StaggerGroup, StaggerItem } from "@/components/motion/Reveal";
 import FloatingLeaves from "@/components/FloatingLeaves";
+import { Button } from "@/components/ui/button";
 
 const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -247,13 +248,12 @@ export default function AreaExperience({
             A free 15-minute consultation is a gentle first step. There is no
             pressure and no commitment — just a conversation.
           </p>
-          <Link
-            href="/contact"
-            className="inline-flex items-center gap-2 font-body text-sm bg-cream text-sage-dark px-10 py-4 rounded-full hover:bg-sage-pale transition-colors duration-200"
-          >
+          <Button asChild size="lg" variant="onDark">
+            <Link href="/contact">
             Book a Free Consultation
             <ArrowRight size={16} />
-          </Link>
+            </Link>
+          </Button>
         </Reveal>
       </section>
 

@@ -6,6 +6,7 @@ import FloatingLeaves from "@/components/FloatingLeaves";
 import { ArrowRight, MessageCircle, Phone, Mail } from "lucide-react";
 import { helpAreas } from "@/lib/content/helpAreas";
 import { areaIcons } from "@/lib/areaIcons";
+import { Button } from "@/components/ui/button";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://newfuturetherapy.co.uk";
 
@@ -374,13 +375,12 @@ export default function CounsellingWakefieldPage() {
               and whether we might be a good fit for you — in Wakefield or
               online. There is no pressure and no commitment.
             </p>
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 font-body text-sm bg-cream text-sage-dark px-10 py-4 rounded-full hover:bg-sage-pale transition-colors duration-200"
-            >
+            <Button asChild size="lg" variant="onDark">
+              <Link href="/contact">
               Get in Touch
               <ArrowRight size={16} />
-            </Link>
+              </Link>
+            </Button>
           </Reveal>
         </div>
       </section>

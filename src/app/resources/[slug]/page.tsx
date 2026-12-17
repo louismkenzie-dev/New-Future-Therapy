@@ -10,6 +10,7 @@ import {
   RESOURCE_TYPE_LABELS,
 } from "@/lib/dal/resources";
 import { parseArticleBody } from "@/lib/resources/articleBody";
+import { Button } from "@/components/ui/button";
 
 export const dynamic = "force-dynamic";
 
@@ -194,13 +195,12 @@ export default async function ResourcePage({
             through, we offer a free 15-minute initial consultation — a relaxed
             conversation with no pressure and no commitment.
           </p>
-          <Link
-            href="/contact"
-            className="inline-flex items-center gap-2 font-body text-sm bg-sage-dark text-cream px-8 py-4 min-h-11 rounded-full hover:bg-charcoal transition-colors duration-300"
-          >
+          <Button asChild size="lg">
+            <Link href="/contact">
             Book a Free Consultation
             <ArrowRight size={16} />
-          </Link>
+            </Link>
+          </Button>
         </Reveal>
       </section>
     </>

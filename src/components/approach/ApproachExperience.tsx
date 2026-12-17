@@ -18,6 +18,7 @@ import StackingCards from "@/components/motion/StackingCards";
 import IlluminateList from "@/components/motion/IlluminateList";
 import ScrollIlluminate from "@/components/motion/ScrollIlluminate";
 import Reveal, { StaggerGroup, StaggerItem } from "@/components/motion/Reveal";
+import { Button } from "@/components/ui/button";
 
 const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -291,13 +292,12 @@ export default function ApproachExperience() {
         eyebrow="Our Promise"
       >
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <Link
-            href="/how-we-can-help"
-            className="inline-flex items-center justify-center gap-2 min-h-[48px] font-body text-sm bg-cream text-sage-dark px-8 py-4 rounded-full hover:bg-sage-pale transition-colors duration-200"
-          >
+          <Button asChild size="lg" variant="onDark">
+            <Link href="/how-we-can-help">
             How We Can Help
             <ArrowRight size={16} />
-          </Link>
+            </Link>
+          </Button>
           <Link
             href="/contact"
             className="inline-flex items-center justify-center gap-2 min-h-[48px] font-body text-sm border border-sage-light text-sage-light px-8 py-4 rounded-full hover:bg-sage-light hover:text-charcoal transition-all duration-200"

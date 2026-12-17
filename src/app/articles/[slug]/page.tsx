@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import Reveal from "@/components/motion/Reveal";
 import { ArrowRight, ArrowLeft, Clock } from "lucide-react";
 import { articles, getArticle } from "@/lib/content/articles";
+import { Button } from "@/components/ui/button";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://newfuturetherapy.co.uk";
 
@@ -243,13 +244,12 @@ export default async function ArticlePage({
               consultation. It is a relaxed conversation to see whether we might
               be a good fit — available face to face in Wakefield or online.
             </p>
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 font-body text-sm bg-sage-dark text-cream px-8 py-4 min-h-11 rounded-full hover:bg-charcoal transition-colors duration-300"
-            >
+            <Button asChild size="lg">
+              <Link href="/contact">
               Book a Free Consultation
               <ArrowRight size={16} />
-            </Link>
+              </Link>
+            </Button>
           </Reveal>
         </div>
       </section>

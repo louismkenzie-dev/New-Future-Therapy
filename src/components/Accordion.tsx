@@ -1,12 +1,20 @@
 "use client";
 
-import { useState } from "react";
-import { motion, AnimatePresence } from "motion/react";
-import { ChevronDown } from "lucide-react";
+import { motion } from "motion/react";
+import {
+  Accordion as AccordionRoot,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import { EXHALE } from "@/lib/utils";
 
-const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
+/* Question-and-answer list (programme page FAQs). Built on the shadcn/ui
+   Accordion with Animate UI motion; same props as before, so callers are
+   unchanged. One panel open at a time; each row rises in as it scrolls into
+   view. */
 
-interface AccordionItem {
+interface AccordionItemData {
   id: string;
   title: string;
   summary: string;
@@ -14,86 +22,41 @@ interface AccordionItem {
 }
 
 interface AccordionProps {
-  items: AccordionItem[];
+  items: AccordionItemData[];
 }
 
 export default function Accordion({ items }: AccordionProps) {
-  const [openId, setOpenId] = useState<string | null>(null);
-
   return (
-    <div className="divide-y divide-grey-light">
-      {items.map((item, index) => {
-        const isOpen = openId === item.id;
-        return (
-          <motion.div
-            key={item.id}
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "0px 0px -60px 0px" }}
-            transition={{ duration: 0.8, delay: index * 0.06, ease: EASE_OUT }}
-          >
-            <button
-              className="w-full text-left py-6 flex items-start gap-4 group"
-              onClick={() => setOpenId(isOpen ? null : item.id)}
-              aria-expanded={isOpen}
-              aria-controls={`accordion-${item.id}`}
-            >
-              <motion.span
-                className="text-sage mt-1 shrink-0"
-                animate={{ rotate: isOpen ? 180 : 0 }}
-                transition={{ duration: 0.35, ease: EASE_OUT }}
-              >
-                <ChevronDown size={20} />
-              </motion.span>
-              <div className="flex-1 min-w-0">
-                <h3 className="font-heading text-xl md:text-2xl font-medium text-charcoal group-hover:text-sage-dark transition-colors duration-200">
+    <AccordionRoot type="single" collapsible>
+      {items.map((item, index) => (
+        <motion.div
+          key={item.id}
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "0px 0px -60px 0px" }}
+          transition={{ duration: 0.8, delay: index * 0.06, ease: EXHALE }}
+        >
+          <AccordionItem value={item.id}>
+            <AccordionTrigger>
+              <span className="flex-1 min-w-0">
+                <span className="block font-heading text-xl md:text-2xl font-medium text-charcoal group-hover:text-sage-dark transition-colors duration-300">
                   {item.title}
-                </h3>
-                <AnimatePresence initial={false}>
-                  {!isOpen && (
-                    <motion.p
-                      className="font-body text-sm text-muted mt-1 leading-relaxed"
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      exit={{ opacity: 0 }}
-                      transition={{ duration: 0.25 }}
-                    >
-                      {item.summary}
-                    </motion.p>
-                  )}
-                </AnimatePresence>
-              </div>
-            </button>
-
-            <AnimatePresence initial={false}>
-              {isOpen && (
-                <motion.div
-                  id={`accordion-${item.id}`}
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: "auto", opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.5, ease: EASE_OUT }}
-                  className="overflow-hidden"
-                >
-                  <div className="pl-9 pb-8">
-                    {item.body.split("\n\n").map((para, i) => (
-                      <motion.p
-                        key={i}
-                        className="font-body text-base text-muted leading-relaxed mb-4 last:mb-0"
-                        initial={{ opacity: 0, y: 12 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.5, delay: 0.15 + i * 0.08, ease: EASE_OUT }}
-                      >
-                        {para}
-                      </motion.p>
-                    ))}
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </motion.div>
-        );
-      })}
-    </div>
+                </span>
+                <span className="block font-body text-sm text-muted mt-1 leading-relaxed group-data-[state=open]:hidden">
+                  {item.summary}
+                </span>
+              </span>
+            </AccordionTrigger>
+            <AccordionContent>
+              {item.body.split("\n\n").map((para, i) => (
+                <p key={i} className="font-body text-base text-muted leading-relaxed mb-4 last:mb-0 max-w-3xl">
+                  {para}
+                </p>
+              ))}
+            </AccordionContent>
+          </AccordionItem>
+        </motion.div>
+      ))}
+    </AccordionRoot>
   );
 }
