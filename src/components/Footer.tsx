@@ -67,16 +67,16 @@ export default function Footer() {
         </div>
 
         <div className="mt-12 pt-8 border-t border-cream/10 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="font-body text-xs text-cream/40">
+          <p className="font-body text-xs text-cream/65">
             © {new Date().getFullYear()} NewFuture Therapy. All rights reserved.
           </p>
           <div className="flex items-center gap-6">
-            <p className="font-body text-xs text-cream/40">
+            <p className="font-body text-xs text-cream/65">
               Accredited members of BACP &bull; Wakefield &amp; Online
             </p>
             <Link
               href="/admin"
-              className="font-body text-xs text-cream/20 hover:text-cream/50 transition-colors duration-200"
+              className="font-body text-xs text-cream/55 hover:text-sage-light inline-flex items-center pointer-coarse:min-h-11 transition-colors duration-200"
             >
               Team Login
             </Link>
@@ -87,28 +87,28 @@ export default function Footer() {
         <div className="mt-6 flex flex-wrap justify-center items-center gap-x-6 gap-y-2">
           <Link
             href="/privacy-policy"
-            className="font-body text-xs text-cream/40 hover:text-sage-light transition-colors duration-200"
+            className="font-body text-xs text-cream/65 hover:text-sage-light transition-colors duration-200"
           >
             Privacy &amp; Data Protection
           </Link>
           <Link
             href="/terms"
-            className="font-body text-xs text-cream/40 hover:text-sage-light transition-colors duration-200"
+            className="font-body text-xs text-cream/65 hover:text-sage-light transition-colors duration-200"
           >
             Terms &amp; Conditions
           </Link>
           <Link
             href="/cookie-policy"
-            className="font-body text-xs text-cream/40 hover:text-sage-light transition-colors duration-200"
+            className="font-body text-xs text-cream/65 hover:text-sage-light transition-colors duration-200"
           >
             Cookie Policy
           </Link>
-          <CookieSettingsLink className="font-body text-xs text-cream/40 hover:text-sage-light transition-colors duration-200" />
+          <CookieSettingsLink className="font-body text-xs text-cream/65 hover:text-sage-light transition-colors duration-200" />
           <a
             href="https://nullshift.co.uk"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 pointer-coarse:min-h-11 font-body text-xs text-cream/40 underline-offset-2 hover:text-sage-light hover:underline focus-visible:underline transition-colors duration-200"
+            className="inline-flex items-center gap-1 pointer-coarse:min-h-11 font-body text-xs text-cream/65 underline-offset-2 hover:text-sage-light hover:underline focus-visible:underline transition-colors duration-200"
           >
             Website by
             <svg width="11" height="14" viewBox="0 0 44 56" fill="currentColor" aria-hidden="true">

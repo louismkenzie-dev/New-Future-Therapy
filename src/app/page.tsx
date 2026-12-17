@@ -226,7 +226,7 @@ export default function HomePage() {
                     <p className="font-body text-xs text-muted leading-relaxed mb-4">
                       {area.keywords.slice(0, 3).join(" · ")}
                     </p>
-                    <span className="mt-auto inline-flex items-center gap-1.5 font-body text-xs text-sage-dark uppercase tracking-[0.2em] opacity-0 translate-y-1 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0">
+                    <span className="mt-auto inline-flex items-center gap-1.5 font-body text-xs text-sage-dark uppercase tracking-[0.2em] opacity-0 translate-y-1 pointer-coarse:opacity-100 pointer-coarse:translate-y-0 transition-all duration-500 group-hover:opacity-100 group-hover:translate-y-0">
                       Explore
                       <ArrowRight size={12} />
                     </span>
@@ -239,7 +239,7 @@ export default function HomePage() {
           <Reveal className="text-center">
             <Link
               href="/how-we-can-help"
-              className="inline-flex items-center gap-2 font-body text-sm bg-sage text-cream px-8 py-4 rounded-full hover:bg-sage-dark transition-colors duration-200"
+              className="inline-flex items-center gap-2 font-body text-sm bg-sage-dark text-cream px-8 py-4 min-h-11 rounded-full hover:bg-charcoal transition-colors duration-300"
             >
               See all areas we support
               <ArrowRight size={16} />
@@ -317,8 +317,8 @@ export default function HomePage() {
       </section>
 
       {/* Contact CTA */}
-      <section className="py-24 px-6 bg-sage relative overflow-hidden">
-        <Parallax speed={-0.2} className="absolute inset-0 pointer-events-none">
+      <section className="py-24 px-6 bg-sage-dark relative overflow-hidden">
+        <Parallax speed={-0.2} className="absolute inset-x-0 -inset-y-32 pointer-events-none">
           <div className="w-full h-full opacity-10" aria-hidden="true">
             <svg viewBox="0 0 800 300" fill="none" className="w-full h-full" preserveAspectRatio="xMidYMid slice">
               <ellipse cx="700" cy="150" rx="400" ry="300" fill="#F5F3EF" />

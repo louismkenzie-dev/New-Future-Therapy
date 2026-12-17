@@ -5,8 +5,9 @@ import { motion } from "motion/react";
 import { submitContactForm, type ContactFormState } from "@/app/actions/contact";
 import PageHeader from "@/components/PageHeader";
 import Reveal from "@/components/motion/Reveal";
-import { CheckCircle, AlertCircle, ArrowRight } from "lucide-react";
+import { CheckCircle, AlertCircle, ArrowRight, ChevronDown } from "lucide-react";
 import { REFERRAL_SOURCES } from "@/lib/referralSources";
+import { Checkbox } from "@/components/ui/checkbox";
 
 const initialState: ContactFormState = { status: "idle" };
 
@@ -165,18 +166,25 @@ export default function ContactPage() {
                   <label htmlFor="referral" className="block font-body text-xs text-muted uppercase tracking-widest mb-2">
                     How did you hear about us?
                   </label>
-                  <select
-                    id="referral"
-                    name="referral"
-                    className="w-full font-body text-sm text-charcoal bg-white border border-grey-light rounded-lg px-4 py-3 focus:outline-none focus:border-sage transition-colors duration-200"
-                  >
-                    <option value="">Please select…</option>
-                    {REFERRAL_SOURCES.map((source) => (
-                      <option key={source.value} value={source.value}>
-                        {source.label}
-                      </option>
-                    ))}
-                  </select>
+                  <div className="relative">
+                    <select
+                      id="referral"
+                      name="referral"
+                      className="peer w-full appearance-none font-body text-sm text-charcoal bg-white border border-grey-light rounded-lg pl-4 pr-11 py-3 cursor-pointer hover:border-sage-light focus:outline-none focus:border-sage transition-colors duration-300"
+                    >
+                      <option value="">Please select…</option>
+                      {REFERRAL_SOURCES.map((source) => (
+                        <option key={source.value} value={source.value}>
+                          {source.label}
+                        </option>
+                      ))}
+                    </select>
+                    <ChevronDown
+                      size={18}
+                      aria-hidden="true"
+                      className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-muted peer-focus:text-sage-dark transition-colors duration-300"
+                    />
+                  </div>
                 </div>
 
                 <div>
@@ -196,13 +204,7 @@ export default function ContactPage() {
                 {/* UK GDPR consent — the privacy policy promises an explicit
                     tick-box before any personal data is processed. */}
                 <div className="flex items-start gap-3 p-4 bg-sage-pale/60 rounded-lg border border-sage-light/50">
-                  <input
-                    id="consent"
-                    name="consent"
-                    type="checkbox"
-                    required
-                    className="mt-0.5 w-5 h-5 shrink-0 rounded border-grey-light text-sage-dark accent-[#3A5A40] focus:ring-sage cursor-pointer"
-                  />
+                  <Checkbox id="consent" name="consent" required className="mt-0.5" />
                   <label
                     htmlFor="consent"
                     className="font-body text-sm text-muted leading-relaxed cursor-pointer"

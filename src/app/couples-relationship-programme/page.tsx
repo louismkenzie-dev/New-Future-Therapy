@@ -673,7 +673,7 @@ export default async function CouplesProgrammePage() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
                 href={START_PATH}
-                className="inline-flex items-center justify-center gap-2 min-h-[44px] font-body text-sm bg-sage text-cream px-8 py-4 rounded-full hover:bg-sage-light hover:text-charcoal transition-colors duration-200"
+                className="inline-flex items-center justify-center gap-2 min-h-[44px] font-body text-sm bg-sage-light text-charcoal px-8 py-4 rounded-full hover:bg-cream transition-colors duration-300"
               >
                 Find Your Starting Point
                 <ArrowRight size={16} aria-hidden />

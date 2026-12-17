@@ -196,7 +196,7 @@ export default async function ResourcePage({
           </p>
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 font-body text-sm bg-sage text-cream px-8 py-4 rounded-full hover:bg-sage-dark transition-colors duration-200"
+            className="inline-flex items-center gap-2 font-body text-sm bg-sage-dark text-cream px-8 py-4 min-h-11 rounded-full hover:bg-charcoal transition-colors duration-300"
           >
             Book a Free Consultation
             <ArrowRight size={16} />
