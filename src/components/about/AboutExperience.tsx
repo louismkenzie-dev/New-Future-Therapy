@@ -21,6 +21,7 @@ import ScrollIlluminate from "@/components/motion/ScrollIlluminate";
 import Reveal, { StaggerGroup, StaggerItem } from "@/components/motion/Reveal";
 import StoryVideo from "@/components/therapists/StoryVideo";
 import { therapistStories } from "@/lib/content/therapists";
+import { Button } from "@/components/ui/button";
 
 
 const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -677,13 +678,12 @@ export default function AboutExperience() {
             compassionate and non-judgemental space to begin. Accredited
             members of BACP &mdash; Wakefield &amp; Online.
           </p>
-          <Link
-            href="/contact"
-            className="inline-flex items-center gap-2 min-h-[48px] font-body text-sm bg-cream text-sage-dark px-10 py-4 rounded-full hover:bg-sage-pale transition-colors duration-200"
-          >
+          <Button asChild size="lg" variant="onDark">
+            <Link href="/contact">
             Book a Free Consultation
             <ArrowRight size={16} />
-          </Link>
+            </Link>
+          </Button>
         </Reveal>
       </section>
     </>

@@ -13,6 +13,7 @@ import {
   listPublishedResources,
   RESOURCE_TYPE_LABELS,
 } from "@/lib/dal/resources";
+import { Button } from "@/components/ui/button";
 
 export const dynamic = "force-dynamic";
 
@@ -94,13 +95,12 @@ export default async function ResourcesPage() {
             for being heard. We offer a free 15-minute initial consultation —
             no pressure, no commitment, face to face in Wakefield or online.
           </p>
-          <Link
-            href="/contact"
-            className="inline-flex items-center gap-2 font-body text-sm bg-sage text-cream px-8 py-4 rounded-full hover:bg-sage-dark transition-colors duration-200"
-          >
+          <Button asChild size="lg">
+            <Link href="/contact">
             Book a Free Consultation
             <ArrowRight size={16} />
-          </Link>
+            </Link>
+          </Button>
         </Reveal>
       </section>
     </>

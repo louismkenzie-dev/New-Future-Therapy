@@ -57,6 +57,7 @@ import {
 import { formatPence } from "@/lib/billing/plans";
 import { lessonThumbnailSrc } from "@/lib/content/courses/thumbnails";
 import { getPlaybackTokens, getVideoStill } from "@/lib/mux";
+import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = {
   title: "The Couples Relationship Programme",
@@ -671,13 +672,12 @@ export default async function CouplesProgrammePage() {
               offer a free 15-minute initial consultation.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link
-                href={START_PATH}
-                className="inline-flex items-center justify-center gap-2 min-h-[44px] font-body text-sm bg-sage text-cream px-8 py-4 rounded-full hover:bg-sage-light hover:text-charcoal transition-colors duration-200"
-              >
+              <Button asChild size="lg" variant="onCharcoal">
+                <Link href={START_PATH}>
                 Find Your Starting Point
                 <ArrowRight size={16} aria-hidden />
-              </Link>
+                </Link>
+              </Button>
               <Link
                 href="/contact"
                 className="inline-flex items-center justify-center gap-2 min-h-[44px] font-body text-sm border border-sage-light text-sage-light px-8 py-4 rounded-full hover:bg-sage-dark transition-colors duration-200"

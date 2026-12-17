@@ -12,6 +12,8 @@ import { therapistStories } from "@/lib/content/therapists";
 import { helpAreas } from "@/lib/content/helpAreas";
 import { areaIcons } from "@/lib/areaIcons";
 import { ArrowRight, Quote } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Spotlight } from "@/components/ui/spotlight";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://newfuturetherapy.co.uk";
 
@@ -209,9 +211,10 @@ export default function HomePage() {
                 <StaggerItem key={area.id}>
                   <Link
                     href={`/how-we-can-help/${area.id}`}
-                    className="group flex flex-col bg-white rounded-xl p-6 border border-grey-light h-full transition-all duration-500 hover:border-sage-light hover:shadow-lg hover:-translate-y-1.5"
+                    className="group relative isolate overflow-hidden flex flex-col bg-white rounded-2xl p-6 md:p-7 border border-grey-light shadow-sm h-full transition-[transform,box-shadow,border-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-sage-light hover:shadow-xl hover:-translate-y-2"
                   >
-                    <span className="w-14 h-14 rounded-full bg-sage-pale border border-sage-light flex items-center justify-center mb-5 transition-all duration-500 group-hover:bg-sage group-hover:scale-110">
+                    <Spotlight />
+                    <span className="relative w-14 h-14 rounded-full bg-sage-pale border border-sage-light flex items-center justify-center mb-5 transition-colors duration-500 group-hover:bg-sage-dark group-hover:border-sage-dark">
                       {Icon && (
                         <Icon
                           size={26}
@@ -226,7 +229,7 @@ export default function HomePage() {
                     <p className="font-body text-xs text-muted leading-relaxed mb-4">
                       {area.keywords.slice(0, 3).join(" · ")}
                     </p>
-                    <span className="mt-auto inline-flex items-center gap-1.5 font-body text-xs text-sage-dark uppercase tracking-[0.2em] opacity-0 translate-y-1 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0">
+                    <span className="mt-auto inline-flex items-center gap-1.5 font-body text-xs text-sage-dark uppercase tracking-[0.2em] opacity-0 translate-y-1 pointer-coarse:opacity-100 pointer-coarse:translate-y-0 transition-all duration-500 group-hover:opacity-100 group-hover:translate-y-0">
                       Explore
                       <ArrowRight size={12} />
                     </span>
@@ -237,13 +240,12 @@ export default function HomePage() {
           </StaggerGroup>
 
           <Reveal className="text-center">
-            <Link
-              href="/how-we-can-help"
-              className="inline-flex items-center gap-2 font-body text-sm bg-sage text-cream px-8 py-4 rounded-full hover:bg-sage-dark transition-colors duration-200"
-            >
+            <Button asChild size="lg">
+              <Link href="/how-we-can-help">
               See all areas we support
               <ArrowRight size={16} />
-            </Link>
+              </Link>
+            </Button>
           </Reveal>
         </div>
       </section>
@@ -263,9 +265,10 @@ export default function HomePage() {
           <StaggerGroup className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {testimonials.map((t, i) => (
               <StaggerItem key={i}>
-                <div className="bg-sage-pale rounded-2xl p-8 border border-sage-light/50 h-full transition-all duration-500 hover:shadow-lg hover:-translate-y-1.5">
-                  <Quote size={24} className="text-sage mb-4 opacity-60" />
-                  <blockquote className="font-heading text-xl font-light italic text-charcoal leading-relaxed mb-6">
+                <div className="group relative isolate overflow-hidden bg-sage-pale rounded-2xl p-8 border border-sage-light/50 shadow-sm h-full transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:shadow-xl hover:-translate-y-2">
+                  <Spotlight />
+                  <Quote size={24} className="relative text-sage-dark mb-4 opacity-50" />
+                  <blockquote className="relative font-heading text-xl font-light italic text-charcoal leading-relaxed mb-6">
                     &ldquo;{t.quote}&rdquo;
                   </blockquote>
                   <p className="font-body text-xs text-muted uppercase tracking-widest">
@@ -317,8 +320,8 @@ export default function HomePage() {
       </section>
 
       {/* Contact CTA */}
-      <section className="py-24 px-6 bg-sage relative overflow-hidden">
-        <Parallax speed={-0.2} className="absolute inset-0 pointer-events-none">
+      <section className="py-24 px-6 bg-sage-dark relative overflow-hidden">
+        <Parallax speed={-0.2} className="absolute inset-x-0 -inset-y-32 pointer-events-none">
           <div className="w-full h-full opacity-10" aria-hidden="true">
             <svg viewBox="0 0 800 300" fill="none" className="w-full h-full" preserveAspectRatio="xMidYMid slice">
               <ellipse cx="700" cy="150" rx="400" ry="300" fill="#F5F3EF" />
@@ -336,13 +339,12 @@ export default function HomePage() {
               more about how we work and whether we might be a good fit for you.
               There is no pressure and no commitment.
             </p>
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 font-body text-sm bg-cream text-sage-dark px-10 py-4 rounded-full hover:bg-sage-pale transition-colors duration-200"
-            >
+            <Button asChild size="lg" variant="onDark">
+              <Link href="/contact">
               Get in Touch
               <ArrowRight size={16} />
-            </Link>
+              </Link>
+            </Button>
           </Reveal>
         </div>
       </section>

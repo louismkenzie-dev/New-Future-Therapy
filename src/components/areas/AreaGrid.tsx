@@ -18,7 +18,7 @@ export default function AreaGrid() {
           <StaggerItem key={area.id}>
             <Link
               href={`/how-we-can-help/${area.id}`}
-              className="group relative flex flex-col items-center text-center bg-white rounded-2xl border border-grey-light p-8 pb-10 h-full overflow-hidden transition-all duration-500 hover:border-sage-light hover:shadow-xl hover:-translate-y-2"
+              className="group relative flex flex-col items-center text-center bg-white rounded-2xl border border-grey-light p-8 pb-10 h-full overflow-hidden shadow-sm transition-[transform,box-shadow,border-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-sage-light hover:shadow-xl hover:-translate-y-2"
             >
               {/* Sage wash rises on hover */}
               <span
@@ -28,7 +28,7 @@ export default function AreaGrid() {
 
               <span className="relative z-10 flex flex-col items-center">
                 <motion.span
-                  className="w-20 h-20 rounded-full bg-sage-pale border border-sage-light flex items-center justify-center mb-6 transition-all duration-500 group-hover:bg-sage group-hover:scale-110"
+                  className="w-20 h-20 rounded-full bg-sage-pale border border-sage-light flex items-center justify-center mb-6 transition-colors duration-500 group-hover:bg-sage-dark group-hover:border-sage-dark"
                   animate={{ y: [0, -5, 0] }}
                   transition={{
                     duration: 4 + (i % 3),
@@ -54,7 +54,7 @@ export default function AreaGrid() {
                   {area.keywords.slice(0, 3).join(" · ")}
                 </span>
 
-                <span className="inline-flex items-center gap-1.5 font-body text-xs text-sage-dark uppercase tracking-[0.2em] opacity-0 translate-y-1 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0">
+                <span className="inline-flex items-center gap-1.5 font-body text-xs text-sage-dark uppercase tracking-[0.2em] opacity-0 translate-y-1 pointer-coarse:opacity-100 pointer-coarse:translate-y-0 transition-all duration-500 group-hover:opacity-100 group-hover:translate-y-0">
                   Explore
                   <ArrowRight size={12} />
                 </span>
