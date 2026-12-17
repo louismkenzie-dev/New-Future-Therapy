@@ -13,6 +13,28 @@
 
   --font-heading: var(--font-cormorant), Georgia, serif;
   --font-body: var(--font-dm-sans), system-ui, sans-serif;
+
+  /* shadcn/ui tokens, mapped onto the NewFuture palette so components added
+     with the shadcn CLI come out on-brand. NOTE: "muted" is already the
+     body-text grey (#5C5651) on this site, so shadcn's bg-muted would be
+     dark: use bg-sage-pale instead when adding a component that has it. */
+  --color-background: #F5F3EF;
+  --color-foreground: #2D2926;
+  --color-card: #FFFFFF;
+  --color-card-foreground: #2D2926;
+  --color-popover: #FFFFFF;
+  --color-popover-foreground: #2D2926;
+  --color-primary: #3A5A40;
+  --color-primary-foreground: #F5F3EF;
+  --color-secondary: #EBF2EC;
+  --color-secondary-foreground: #3A5A40;
+  --color-muted-foreground: #5C5651;
+  --color-accent: #EBF2EC;
+  --color-accent-foreground: #3A5A40;
+  --color-destructive: #B3261E;
+  --color-border: #E4E0DB;
+  --color-input: #E4E0DB;
+  --color-ring: #6B8C6F;
 }
 
 body {
@@ -24,13 +46,18 @@ body {
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
-  /* Headings break into even lines rather than leaving one word behind. */
-  text-wrap: balance;
+  /* Headings break into even lines rather than leaving one word behind.
+     text-wrap-style (not the text-wrap shorthand) so that whitespace-nowrap
+     on a parent still keeps a heading on one line. */
+  text-wrap-style: balance;
 }
 
-/* Body copy, labels and buttons avoid a lone word on the last line. */
+/* Body copy, labels and buttons avoid a lone word on the last line.
+   This must be text-wrap-style: the text-wrap shorthand also resets
+   text-wrap-mode to "wrap", which overrode whitespace-nowrap and broke the
+   header links onto two lines ("About / Us", "Book a / Consultation"). */
 p, li, label, legend, blockquote, figcaption, button, a {
-  text-wrap: pretty;
+  text-wrap-style: pretty;
 }
 
 /* ——— Luxury details ——— */
