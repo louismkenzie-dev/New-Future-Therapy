@@ -139,11 +139,59 @@ export const sendJourney = (input: AppJourneyRequest) =>
 export const askCloserLook = (input: AppCloserLookRequest) =>
   request<AppCloserLookResult>("/api/app/closer-look", { method: "POST", body: JSON.stringify(input) });
 
+/** Contact us from the app: lands in the same inbox as the website form. */
+export const sendContact = (input: { name: string; pronouns: string; message: string; consent: boolean }) =>
+  request<{ message: string }>("/api/app/contact", { method: "POST", body: JSON.stringify(input) });
+
+/** Deletes the signed-in account for good, after the password is checked. */
+export const deleteAccount = (password: string) =>
+  request<{ message: string }>("/api/app/account/delete", { method: "POST", body: JSON.stringify({ password }) });
+
 export const sendDevice = (input: AppDeviceRequest) =>
   request<{ ok: true }>("/api/app/devices", { method: "POST", body: JSON.stringify(input) });
 
 export const getOfflineLesson = (lessonId: string) =>
   request<AppOfflineLesson>(`/api/app/lessons/${encodeURIComponent(lessonId)}/offline`);
+
+/** Whether new accounts can be made in the app (the website's launch
+   switch). Works signed out; false if the website cannot be reached. */
+export async function getSignupsOpen(): Promise<boolean> {
+  try {
+    const response = await fetch(`${SITE_URL}/api/app/signup`, { headers: { Accept: "application/json" } });
+    if (!response.ok) return false;
+    const body = (await response.json()) as { open?: boolean };
+    return body.open === true;
+  } catch {
+    return false;
+  }
+}
+
+export type SignUpResult =
+  | { status: "signed-in"; session: { accessToken: string; refreshToken: string } }
+  | { status: "confirm-email"; message: string };
+
+/** Creates an account. Works signed out. */
+export async function signUp(input: {
+  name: string;
+  pronouns: string;
+  email: string;
+  password: string;
+  adult: boolean;
+}): Promise<SignUpResult> {
+  let response: Response;
+  try {
+    response = await fetch(`${SITE_URL}/api/app/signup`, {
+      method: "POST",
+      headers: { Accept: "application/json", "Content-Type": "application/json" },
+      body: JSON.stringify(input),
+    });
+  } catch {
+    throw new ApiError(0, "offline");
+  }
+  const body = (await response.json().catch(() => null)) as (SignUpResult & { error?: string; message?: string }) | null;
+  if (!response.ok || !body) throw new ApiError(response.status, body?.error ?? "failed", body?.message);
+  return body;
+}
 
 /** Asks for a password reset email. Works signed out. */
 export async function requestPasswordReset(email: string): Promise<string> {

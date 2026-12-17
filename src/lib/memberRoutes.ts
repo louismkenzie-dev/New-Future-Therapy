@@ -12,6 +12,7 @@ export const MEMBER_PREFIXES = [
   "/welcome",
   "/auth",
   "/admin",
+  "/app-view",
 ];
 
 /* The app shell proper — where the footer goes and the viewport is pinned. */
@@ -27,4 +28,13 @@ export function isMemberRoute(path: string): boolean {
 
 export function isAppRoute(path: string): boolean {
   return matches(path, APP_PREFIXES);
+}
+
+/* Pages the iOS app opens in its in-app browser (Privacy policy, Terms,
+   Cookie policy). They show without the site menu, footer or cookie
+   banner, so nothing there leads to buying (App Store guideline 3.1.1). */
+export const APP_VIEW_PREFIX = "/app-view";
+
+export function isAppViewRoute(path: string): boolean {
+  return path === APP_VIEW_PREFIX || path.startsWith(`${APP_VIEW_PREFIX}/`);
 }

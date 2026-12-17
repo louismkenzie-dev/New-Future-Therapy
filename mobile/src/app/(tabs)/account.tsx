@@ -3,7 +3,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { router } from "expo-router";
 import * as WebBrowser from "expo-web-browser";
 import Constants from "expo-constants";
-import { Bell, ChevronRight, Compass, Download, FileText, HeartHandshake, LifeBuoy, LogOut, ShieldCheck, UserRound, Users, type LucideIcon } from "lucide-react-native";
+import { Bell, ChevronRight, Compass, Download, FileText, HeartHandshake, LifeBuoy, LogOut, ShieldCheck, Trash2, UserRound, Users, type LucideIcon } from "lucide-react-native";
 import Decor from "@/components/Decor";
 import { Body, Button, Card, Eyebrow, Heading, Small } from "@/components/ui";
 import { SITE_URL } from "@/lib/config";
@@ -77,9 +77,9 @@ export default function Account() {
             <Row icon={Compass} label="Take the app tour" onPress={() => tour.start()} tourId="account.tour" />
           ) : null}
           <Row icon={HeartHandshake} label="Participation agreement" onPress={() => router.push("/agreement")} />
-          <Row icon={LifeBuoy} label="Contact us" onPress={() => open("/contact")} />
-          <Row icon={ShieldCheck} label="Privacy policy" onPress={() => open("/privacy-policy")} />
-          <Row icon={FileText} label="Terms" onPress={() => open("/terms")} last />
+          <Row icon={LifeBuoy} label="Contact us" onPress={() => router.push("/contact")} />
+          <Row icon={ShieldCheck} label="Privacy policy" onPress={() => open("/app-view/privacy-policy")} />
+          <Row icon={FileText} label="Terms" onPress={() => open("/app-view/terms")} last />
         </Card>
 
         <Card tinted style={{ gap: 8 }}>
@@ -92,8 +92,12 @@ export default function Account() {
 
         <Button label="Sign out" variant="secondary" icon={LogOut} arrow={false} onPress={() => void signOut()} />
 
+        <Card style={{ padding: 0, overflow: "hidden" }}>
+          <Row icon={Trash2} label="Delete my account" onPress={() => router.push("/delete-account")} last />
+        </Card>
+
         <Small style={{ textAlign: "center" }}>
-          New Future Therapy · Wakefield & Online{"\n"}Version {Constants.expoConfig?.version ?? "1.0.0"}
+          NewFuture Wellbeing, from NewFuture Therapy{"\n"}Wakefield & Online · Version {Constants.expoConfig?.version ?? "1.0.0"}
         </Small>
       </View>
     </ScrollView>

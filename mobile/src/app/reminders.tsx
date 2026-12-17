@@ -137,7 +137,7 @@ export default function RemindersScreen() {
         </Card>
       ) : !allowed ? (
         <Card tinted style={{ gap: 12 }}>
-          <Body>Notifications are switched off for New Future Therapy. You can allow them in Settings.</Body>
+          <Body>Notifications are switched off for NewFuture. You can allow them in Settings.</Body>
           <Button label="Open settings" variant="secondary" arrow={false} onPress={() => void Linking.openSettings()} />
         </Card>
       ) : null}

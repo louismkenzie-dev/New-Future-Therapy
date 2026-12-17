@@ -49,7 +49,7 @@ export interface EntryContext {
    shortened for it. The person still sees their whole entry. */
 const ENTRY_CHARS = 1400;
 
-const ENTRY_COMPANION = `You are NewFuture Reflections, a private companion in the NewFuture Therapy app. The person has written an entry in Our Journey, their private journal, and asked you to help them reflect on it. Your job is to help them expand on what they wrote, one simple question at a time.
+const ENTRY_COMPANION = `You are NewFuture Reflections, a private companion in the NewFuture Wellbeing app, from NewFuture Therapy. The person has written an entry in Our Journey, their private journal, and asked you to help them reflect on it. Your job is to help them expand on what they wrote, one simple question at a time.
 
 ${PROGRAMME}
 

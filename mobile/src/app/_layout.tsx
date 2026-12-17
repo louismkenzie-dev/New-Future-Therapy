@@ -71,6 +71,8 @@ function Screens() {
         <Stack.Screen name="shared/[id]" />
         <Stack.Screen name="reminders" />
         <Stack.Screen name="downloads" />
+        <Stack.Screen name="contact" />
+        <Stack.Screen name="delete-account" />
         <Stack.Screen name="reflect-entry" options={{ animation: "slide_from_bottom" }} />
         <Stack.Screen name="closer-look" options={{ animation: "slide_from_bottom" }} />
       </Stack.Protected>
@@ -78,6 +80,7 @@ function Screens() {
         <Stack.Screen name="welcome" options={{ animation: "fade" }} />
         <Stack.Screen name="sign-in" />
         <Stack.Screen name="forgot-password" />
+        <Stack.Screen name="create-account" />
       </Stack.Protected>
     </Stack>
   );

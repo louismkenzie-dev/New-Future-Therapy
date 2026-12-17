@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   KeyboardAvoidingView,
   Platform,
@@ -15,11 +15,13 @@ import { ChevronLeft, Eye, EyeOff } from "lucide-react-native";
 import Decor from "@/components/Decor";
 import Logo from "@/components/Logo";
 import { Body, Button, Eyebrow, Heading, Reveal, Small } from "@/components/ui";
+import { getSignupsOpen } from "@/lib/api";
 import { supabase } from "@/lib/supabase";
 import { colors, fonts, gutter, radius, touch } from "@/theme";
 
-/* Sign in with the same account as the website. The app has no sign-up
-   and no way to buy: joining the programme happens on the website. */
+/* Sign in with the same account as the website. New accounts can be made
+   in the app while the website's sign-up switch is on (Create an account).
+   Nothing is sold in the app. */
 
 export default function SignIn() {
   const insets = useSafeAreaInsets();
@@ -29,6 +31,11 @@ export default function SignIn() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const passwordRef = useRef<React.ComponentRef<typeof TextInput>>(null);
+  const [signupsOpen, setSignupsOpen] = useState(false);
+
+  useEffect(() => {
+    void getSignupsOpen().then(setSignupsOpen);
+  }, []);
 
   async function submit() {
     if (busy) return;
@@ -151,6 +158,16 @@ export default function SignIn() {
           >
             <Text style={styles.linkText}>Forgotten your password?</Text>
           </Pressable>
+
+          {signupsOpen && (
+            <Pressable
+              accessibilityRole="link"
+              onPress={() => router.push("/create-account")}
+              style={styles.link}
+            >
+              <Text style={styles.linkText}>New here? Create an account</Text>
+            </Pressable>
+          )}
         </Reveal>
 
         <View style={{ flex: 1 }} />
