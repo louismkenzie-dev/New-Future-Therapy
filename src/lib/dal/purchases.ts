@@ -124,3 +124,19 @@ export async function markPurchaseRefunded(charge: Stripe.Charge): Promise<void>
     .is("refunded_at", null);
   if (error) throw new Error(error.message);
 }
+
+/** Safety net for a missed or slow webhook: when the buyer lands back on
+   the site after paying, check the Checkout Session with Stripe and record
+   the purchase if it is paid. Safe to run alongside the webhook (both are
+   idempotent). Only the member who started the session can trigger it. */
+export async function confirmPurchaseOnReturn(sessionId: string, userId: string): Promise<void> {
+  if (!sessionId.startsWith("cs_")) return;
+  try {
+    const session = await stripe().checkout.sessions.retrieve(sessionId);
+    if (session.client_reference_id !== userId) return;
+    if (session.mode !== "payment" || session.payment_status !== "paid") return;
+    await recordPurchaseFromCheckout(session);
+  } catch (error) {
+    console.error(`Could not confirm checkout session ${sessionId} on return:`, error);
+  }
+}

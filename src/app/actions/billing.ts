@@ -214,7 +214,7 @@ export async function buyProgramme(formData: FormData): Promise<void> {
       ? `${course.title}: Module ${module.number}, ${module.title} (with the Introduction)`
       : `${course.title}: the full Couples Relationship Programme`;
 
-  const successPath = `/learn/${course.id}?purchased=1${firstModule ? `#${firstModule.id}` : ""}`;
+  const successPath = `/learn/${course.id}?purchased=1&session_id={CHECKOUT_SESSION_ID}${firstModule ? `#${firstModule.id}` : ""}`;
   const backPath = `${returnPath}${returnAnchor}`;
   // Branded checkout on our own page (Stripe's payment fields inside it)
   // once the publishable key is set; Stripe's hosted page otherwise.

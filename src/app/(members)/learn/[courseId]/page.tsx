@@ -7,6 +7,8 @@ import { canOpenModule, requireEntitlement } from "@/lib/dal/entitlement";
 import { getProgressMap } from "@/lib/dal/progress";
 import ModuleCard from "@/components/course/ModuleCard";
 import { loadCourse } from "@/lib/content/courses/live";
+import { getUser } from "@/lib/auth/session";
+import { confirmPurchaseOnReturn } from "@/lib/dal/purchases";
 
 export const dynamic = "force-dynamic";
 
@@ -20,12 +22,19 @@ export default async function CourseOverviewPage({
   searchParams,
 }: {
   params: Promise<{ courseId: string }>;
-  searchParams: Promise<{ purchased?: string }>;
+  searchParams: Promise<{ purchased?: string; session_id?: string }>;
 }) {
   const { courseId } = await params;
-  const { purchased } = await searchParams;
+  const { purchased, session_id: sessionId } = await searchParams;
   const course = await loadCourse(courseId);
   if (!course) notFound();
+
+  // Back from checkout: record the purchase now if the webhook has not yet,
+  // so the new modules open straight away.
+  if (purchased && sessionId) {
+    const user = await getUser();
+    if (user) await confirmPurchaseOnReturn(sessionId, user.id);
+  }
 
   const { entitlement } = await requireEntitlement(`/learn/${courseId}`);
   const progress = await getProgressMap(course.id);
