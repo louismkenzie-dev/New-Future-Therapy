@@ -7,6 +7,7 @@ import { stripe } from "@/lib/stripe";
 import { supabaseAdmin } from "@/lib/supabase";
 import { getUser, requireUser } from "@/lib/auth/session";
 import { isCheckoutTester } from "@/lib/billing/checkoutTest";
+import { brandedCheckoutEnabled } from "@/lib/billing/checkoutUi";
 import { canOpenModule, getEntitlement } from "@/lib/dal/entitlement";
 import { isPlanKey, stripePriceIdFor } from "@/lib/billing/plans";
 import { siteUrl } from "@/lib/siteUrl";
@@ -213,30 +214,45 @@ export async function buyProgramme(formData: FormData): Promise<void> {
       ? `${course.title}: Module ${module.number}, ${module.title} (with the Introduction)`
       : `${course.title}: the full Couples Relationship Programme`;
 
-  const session = await stripe().checkout.sessions.create({
-    mode: "payment",
-    customer: customerId,
-    client_reference_id: user.id,
-    line_items: [
-      {
-        quantity: 1,
-        price_data: { currency: "gbp", unit_amount: amountPence, product_data: { name } },
-      },
-    ],
-    metadata,
-    payment_intent_data: {
-      metadata,
-      // 3% + 40p in total, Stripe's fee included (see programme.ts).
-      application_fee_amount: totalFeePence(amountPence),
-      transfer_data: { destination },
-      // The customer's statement and receipt name the practice.
-      on_behalf_of: destination,
-    },
-    ...(referral ? { discounts: [{ promotion_code: referral.promotionCodeId }] } : {}),
-    success_url: `${siteUrl()}/learn/${course.id}?purchased=1${firstModule ? `#${firstModule.id}` : ""}`,
-    cancel_url: `${siteUrl()}${returnPath}${returnAnchor}`,
-  });
+  const successPath = `/learn/${course.id}?purchased=1${firstModule ? `#${firstModule.id}` : ""}`;
+  const backPath = `${returnPath}${returnAnchor}`;
+  // Branded checkout on our own page (Stripe's payment fields inside it)
+  // once the publishable key is set; Stripe's hosted page otherwise.
+  const onSite = brandedCheckoutEnabled();
 
+  let session: Awaited<ReturnType<ReturnType<typeof stripe>["checkout"]["sessions"]["create"]>>;
+  try {
+    session = await stripe().checkout.sessions.create({
+      mode: "payment",
+      customer: customerId,
+      client_reference_id: user.id,
+      line_items: [
+        {
+          quantity: 1,
+          price_data: { currency: "gbp", unit_amount: amountPence, product_data: { name } },
+        },
+      ],
+      metadata,
+      payment_intent_data: {
+        metadata,
+        // 3% + 40p in total, Stripe's fee included (see programme.ts).
+        application_fee_amount: totalFeePence(amountPence),
+        transfer_data: { destination },
+        // The customer's statement and receipt name the practice.
+        on_behalf_of: destination,
+      },
+      ...(referral ? { discounts: [{ promotion_code: referral.promotionCodeId }] } : {}),
+      ...(onSite
+        ? { ui_mode: "elements" as const, return_url: `${siteUrl()}${successPath}` }
+        : { success_url: `${siteUrl()}${successPath}`, cancel_url: `${siteUrl()}${backPath}` }),
+    });
+  } catch (error) {
+    // Never show a raw server error: log it and show a calm message instead.
+    console.error("Could not start checkout:", error);
+    redirect(`/checkout?unavailable=1&back=${encodeURIComponent(backPath)}`);
+  }
+
+  if (onSite) redirect(`/checkout/${encodeURIComponent(session.id)}?back=${encodeURIComponent(backPath)}`);
   if (!session.url) throw new Error("Stripe did not return a checkout URL");
   redirect(session.url);
 }
