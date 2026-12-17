@@ -223,6 +223,44 @@ export function teamSignInEmail(o: { site: string; name: string; when: string; d
   };
 }
 
+/* ---- 7. Feature Drop (a new update posted in the team area) -------- */
+
+export function featureDropEmail(o: {
+  site: string;
+  name: string;
+  postedBy: string;
+  title: string;
+  summary: string;
+  liveOn: string;
+  url: string;
+}): RenderedEmail {
+  const name = escapeHtml(first(o.name));
+  const by = escapeHtml(first(o.postedBy));
+  return {
+    subject: `New in the team area: ${o.title}`,
+    html: emailLayout({
+      site: o.site,
+      preheader: o.summary.slice(0, 140),
+      eyebrow: "Feature Drop",
+      heading: escapeHtml(o.title),
+      bodyHtml:
+        p(`Hello ${name},`) +
+        p(escapeHtml(o.summary)) +
+        panel(`Live since ${strong(escapeHtml(o.liveOn))}, posted by ${by}.`, "What is new") +
+        p("The full write-up, with screenshots, is in the Feature Drop section of the team area, so you can come back to it whenever you need."),
+      button: { label: "Read the Update", url: o.url },
+      reason: "We email the team each time a new update is posted to Feature Drop.",
+    }),
+    text: textEmail([
+      `Hello ${first(o.name)},`,
+      `New in the team area: ${o.title}`,
+      o.summary,
+      `Live since ${o.liveOn}, posted by ${first(o.postedBy)}.`,
+      `Read the full update: ${o.url}`,
+    ]),
+  };
+}
+
 /* Example data for previews (the team area's email gallery and the
    generated Supabase templates). */
 export function sampleEmails(site: string): { id: string; name: string; when: string; email: RenderedEmail }[] {
@@ -263,6 +301,20 @@ export function sampleEmails(site: string): { id: string; name: string; when: st
       name: "Team sign-in notice",
       when: "Sent to a team member each time their account signs in to the team area.",
       email: teamSignInEmail({ site, name: "Esther", when: "1 December 2026 at 17:40", device: "Safari on iPhone" }),
+    },
+    {
+      id: "feature-drop",
+      name: "Feature Drop",
+      when: "Sent to the rest of the team when someone posts a new update in Feature Drop.",
+      email: featureDropEmail({
+        site,
+        name: "Esther",
+        postedBy: "Louis",
+        title: "Hint Boxes in the Course Editor",
+        summary: "You can now add hint boxes and statement boxes to any lesson yourself, straight from the course editor.",
+        liveOn: "17 December 2026",
+        url: `${site}/admin/updates/EXAMPLE`,
+      }),
     },
   ];
 }
