@@ -33,12 +33,29 @@ export default async function CheckoutTestPage() {
         <p className="font-body text-xs uppercase tracking-[0.2em] text-sage-dark mb-4">Team Only</p>
         <h1 className="font-heading font-light text-5xl md:text-6xl text-charcoal mb-6">Checkout Test</h1>
         <p className="font-body text-lg text-muted max-w-2xl mx-auto leading-relaxed">
-          This is a real payment on the live Stripe account. Pick the cheapest module, pay with your own card, check
-          that the module unlocks, then refund it in Stripe with &ldquo;reverse transfer&rdquo; ticked.
+          This is a real payment on the live Stripe account. Use the &pound;1 test below, pay with your own card,
+          check that the module unlocks, then refund it in Stripe with &ldquo;reverse transfer&rdquo; ticked.
         </p>
       </section>
       <section className="py-24 px-6">
         <div className="max-w-3xl mx-auto space-y-6">
+          {modules[0] && (
+            <div className="bg-sage-pale border border-sage-light/50 rounded-2xl p-8">
+              <h2 className="font-heading text-xl font-medium text-charcoal mb-2">&pound;1 Test Payment</h2>
+              <p className="font-body text-base text-muted mb-4">
+                Charges &pound;1 and unlocks Module {modules[0].number}: {modules[0].title}.
+              </p>
+              <BuyForm
+                courseId={course.id}
+                scope="module"
+                moduleId={modules[0].id}
+                pricePence={100}
+                label="Pay the Test Pound"
+                forceOpen
+                testOnePound
+              />
+            </div>
+          )}
           {modules.map((m) => (
             <div key={m.id} className="bg-white border border-grey-light rounded-2xl shadow-sm p-8">
               <h2 className="font-heading text-xl font-medium text-charcoal mb-4">
