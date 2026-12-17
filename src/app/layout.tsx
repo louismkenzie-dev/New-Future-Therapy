@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Cormorant_Garamond, DM_Sans } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
+import AnimateProvider from "@/components/AnimateProvider";
 import SiteFooter from "@/components/SiteFooter";
 import SmoothScroll from "@/components/SmoothScroll";
 import IntroScreen from "@/components/IntroScreen";
@@ -93,12 +94,14 @@ export default function RootLayout({
     <html lang="en-GB" className={`${cormorant.variable} ${dmSans.variable} h-full`}>
       <body className="min-h-full flex flex-col">
         <SmoothScroll>
+          <AnimateProvider>
           <IntroScreen />
           <ScrollProgress />
           <Header />
           <main className="flex-1">{children}</main>
           <SiteFooter />
           <CookieBanner />
+          </AnimateProvider>
         </SmoothScroll>
       </body>
     </html>
