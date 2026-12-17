@@ -149,8 +149,12 @@ export async function buyProgramme(formData: FormData): Promise<void> {
     redirect(returnPath);
   }
 
-  const amountPence =
-    scope === "bundle"
+  // Named testers can make a £1 test payment instead of the real price
+  // (see /checkout-test). Ignored for everyone else.
+  const onePoundTest = tester && scope === "module" && formData.get("testOnePound") === "1";
+  const amountPence = onePoundTest
+    ? 100
+    : scope === "bundle"
       ? bundlePrice(
           course.id,
           bundle.map((m) => m.id)
@@ -199,8 +203,11 @@ export async function buyProgramme(formData: FormData): Promise<void> {
     ...(module ? { module_id: module.id } : {}),
     ...(bundle.length ? { module_ids: bundle.map((m) => m.id).join(",") } : {}),
     ...(referral ? { referral_code: referralCode } : {}),
+    ...(onePoundTest ? { test_payment: "true" } : {}),
   };
-  const name = bundle.length
+  const name = onePoundTest
+    ? `TEST £1 payment: Module ${module?.number}, ${module?.title}`
+    : bundle.length
     ? `${course.title}: your tailored path, Modules ${bundle.map((m) => m.number).join(", ")} (with the Introduction)`
     : module
       ? `${course.title}: Module ${module.number}, ${module.title} (with the Introduction)`

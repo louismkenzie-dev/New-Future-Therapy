@@ -16,6 +16,7 @@ export default function BuyForm({
   from = "page",
   variant = "primary",
   forceOpen = false,
+  testOnePound = false,
 }: {
   courseId: string;
   scope: "programme" | "module";
@@ -26,6 +27,8 @@ export default function BuyForm({
   variant?: "primary" | "secondary";
   /** Show the real form while checkout is closed (named testers only). */
   forceOpen?: boolean;
+  /** Ask for a £1 test payment instead (honoured for named testers only). */
+  testOnePound?: boolean;
 }) {
   if (pricePence === null) {
     return (
@@ -48,6 +51,7 @@ export default function BuyForm({
       <input type="hidden" name="scope" value={scope} />
       {moduleId && <input type="hidden" name="moduleId" value={moduleId} />}
       <input type="hidden" name="from" value={from} />
+      {testOnePound && <input type="hidden" name="testOnePound" value="1" />}
       <label htmlFor={id} className="flex items-start gap-3 font-body text-sm text-muted leading-relaxed cursor-pointer">
         <input id={id} name="startNow" type="checkbox" required className="mt-1 h-5 w-5 shrink-0 accent-sage-dark" />
         <span>
