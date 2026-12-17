@@ -57,6 +57,10 @@ const nextConfig: NextConfig = {
     // Optimised photos are reused for a week before being re-generated.
     minimumCacheTTL: 604800,
   },
+  // The Nullshift build proposal is served to the team from the admin only.
+  outputFileTracingIncludes: {
+    "/admin/new-builds/proposal": ["src/content/new-builds/**/*"],
+  },
   experimental: {
     serverActions: {
       /* Course-editor uploads (Word documents and PDFs) travel through a

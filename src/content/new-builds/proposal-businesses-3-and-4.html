@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NewFuture build proposal: Businesses 3 and 4</title>
+<meta name="claude:search" content="A build proposal for a counselling and wellbeing practice, covering a counsellor referral service and a wider multi-specialist wellbeing platform. It sets out what would be built, how many weeks each part takes, the price of each option and a discounted price for both together, with previews of the new screens. Warm cream and sage green pages with a serif headline type, like a studio proposal or quote.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--cream:#F5F3EF;--pale:#EBF2EC;--sl:#C4D9C6;--sage:#6B8C6F;--sd:#3A5A40;--line:#E4E0DB;--gm:#8C8680;--ch:#2D2926;--mu:#5C5651;--serif:"Cormorant Garamond",Georgia,serif;--sans:"DM Sans",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--cream);color:var(--mu);font:16px/1.65 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--serif);color:var(--ch);font-weight:300;margin:0;line-height:1.08}
+h1{font-size:clamp(42px,6.4vw,72px)}
+h2{font-size:clamp(34px,4.6vw,48px)}
+h3{font-size:clamp(26px,3vw,32px);font-weight:400}
+h4{font-family:var(--sans);font-size:17px;font-weight:500;line-height:1.35}
+p{margin:0 0 1em}
+.wrap{max-width:1152px;margin:0 auto;padding:0 24px}
+.prose{max-width:760px}
+.band{padding:96px 0}
+.pale{background:var(--pale)}
+.dark{background:var(--sd);color:#E8EFE9}
+.dark h2,.dark h3,.dark h4{color:#fff}
+.char{background:var(--ch);color:#D9D4CE}
+.eb{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--sd);font-weight:600;margin-bottom:14px;display:block}
+.dark .eb,.char .eb{color:var(--sl)}
+.lede{font-size:19px;line-height:1.75;max-width:720px}
+.center{text-align:center}.center .lede{margin-inline:auto}
+.grid{display:grid;gap:24px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 1px 2px rgba(45,41,38,.05);padding:28px}
+.card.tint{background:var(--pale);border-color:rgba(196,217,198,.5)}
+.dash{width:32px;height:2px;background:var(--sage);margin-bottom:18px}
+.pill{display:inline-flex;align-items:center;gap:8px;border-radius:999px;font-size:14px;font-weight:500;padding:12px 22px;min-height:44px;text-decoration:none}
+.pill.primary{background:var(--sd);color:#fff}
+.pill.ghost{border:1px solid var(--line);color:var(--ch);background:#fff}
+.tag{display:inline-block;border-radius:999px;font-size:12.5px;padding:4px 12px;background:var(--pale);color:var(--sd);border:1px solid rgba(196,217,198,.7);margin:0 6px 6px 0}
+svg.ic{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.logo{display:inline-flex;align-items:center;gap:10px;white-space:nowrap;--lf:var(--sd);--lv:var(--cream)}
+.logo svg{height:38px;width:auto;display:block}
+.logo b{display:block;font:600 24px/1 var(--serif);letter-spacing:.02em;color:var(--sd)}
+.logo i{display:block;font:400 12px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--mu);font-style:normal;margin-top:2px}
+.logo.on-dark{--lf:var(--sl);--lv:var(--ch)}.logo.on-dark b{color:var(--cream)}.logo.on-dark i{color:var(--sl)}
+.logo.sm svg{height:26px}.logo.sm b{font-size:17px}.logo.sm i{font-size:9px}
+
+/* header + nav */
+.top{position:sticky;top:0;z-index:10;background:rgba(245,243,239,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
+.nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;max-width:100%}
+.nav a{flex:none;font-size:14px;color:var(--mu);text-decoration:none;padding:10px 14px;border-radius:999px;min-height:44px;display:flex;align-items:center}
+.nav a:hover{background:var(--pale);color:var(--sd)}
+@media(max-width:860px){.top .wrap{height:auto;padding-block:10px;flex-direction:column;align-items:stretch;gap:4px}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:var(--pale);padding:88px 0 96px}
+.blob{position:absolute;border-radius:50%;background:var(--sl);filter:blur(60px);opacity:.45;pointer-events:none}
+.hero .wrap{position:relative}
+.hero-leaf{position:absolute;right:-40px;top:20px;width:360px;opacity:.12;--lf:var(--sd);--lv:var(--pale)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 28px;font-size:14px;margin-top:28px;color:var(--mu)}
+.meta strong{color:var(--ch);font-weight:500}
+.options{display:grid;gap:20px;margin-top:56px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.opt{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(45,41,38,.05)}
+.opt.best{background:var(--sd);border-color:var(--sd);color:#E8EFE9;box-shadow:0 20px 40px -20px rgba(58,90,64,.6)}
+.opt .k{font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--sd)}
+.opt.best .k{color:var(--sl)}
+.opt h3{margin:10px 0 6px;min-height:2.2em}
+.opt.best h3{color:#fff}
+.price{font:300 54px/1 var(--serif);color:var(--ch);margin:18px 0 4px}
+.opt.best .price{color:#fff}
+.price s{font-size:24px;color:var(--gm);margin-left:10px}
+.opt.best .price s{color:var(--sl)}
+.weeks{display:flex;align-items:center;gap:8px;font-weight:500;color:var(--ch);margin-bottom:16px}
+.opt.best .weeks{color:#fff}
+.opt ul{list-style:none;padding:0;margin:auto 0 0;font-size:14.5px}
+.opt li{display:flex;gap:10px;padding:7px 0;border-top:1px solid var(--line)}
+.opt.best li{border-color:rgba(196,217,198,.25)}
+.opt li svg{margin-top:3px;color:var(--sage)}
+.opt.best li svg{color:var(--sl)}
+.save{display:inline-block;margin-top:2px;background:var(--sl);color:var(--sd);border-radius:999px;font-size:13px;font-weight:600;padding:4px 12px}
+
+/* reuse */
+.reuse{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));margin-top:40px}
+.reuse .card{padding:24px}
+.reuse h4{margin-bottom:6px}
+.reuse p{font-size:15px;margin:0}
+.arrowline{display:flex;align-items:center;gap:10px;color:var(--sd);font-weight:500;font-size:14px;margin-top:14px}
+
+/* breakdown */
+.bd{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:15px}
+.bd th{text-align:left;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--sd);font-weight:600;padding:14px 20px;background:var(--pale);border-bottom:1px solid var(--line)}
+.bd td{padding:16px 20px;border-bottom:1px solid var(--line);vertical-align:top}
+.bd tr:last-child td{border-bottom:0}
+.bd td:first-child{color:var(--ch);font-weight:500;width:28%}
+.bd td:last-child{white-space:nowrap;text-align:right;color:var(--ch);font-weight:500;width:110px}
+.pay td{width:auto!important;text-align:left!important;white-space:normal!important}.pay td small{display:block;color:var(--gm);font-size:12.5px;font-weight:400}
+@media(max-width:640px){.pay td[data-l]::before{content:attr(data-l);display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--sd);margin-top:8px}}
+.bd tfoot td{background:var(--pale);font-weight:600;color:var(--ch)}
+@media(max-width:640px){.bd thead{display:none}.bd tr{display:grid;padding:14px 18px;border-bottom:1px solid var(--line)}.bd td{border:0;padding:2px 0;width:auto!important;text-align:left!important;white-space:normal!important}.bd td:last-child{color:var(--sd)}}
+
+/* timeline */
+.tl{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px 24px 18px;margin-top:24px}
+.tl-head,.tl-row{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:16px;align-items:center}
+.tl-row{padding:9px 0;border-top:1px solid var(--line)}
+.tl-row span{font-size:14px;color:var(--ch);line-height:1.35}
+.track{position:relative;height:26px;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(var(--u) - 1px),var(--line) calc(var(--u) - 1px),var(--line) var(--u));border-radius:6px}
+.bar{position:absolute;top:3px;bottom:3px;border-radius:999px;background:var(--sage);display:flex;align-items:center;padding:0 10px;color:#fff;font-size:12px;font-weight:500;white-space:nowrap;overflow:hidden}
+.bar.b3{background:var(--sage)}.bar.b4{background:var(--sd)}.bar.sh{background:#8FAE93}
+.ticks{position:relative;height:20px;font-size:11.5px;color:var(--gm)}
+.ticks b{position:absolute;font-weight:500;transform:translateX(-50%)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:13.5px;margin-top:14px}
+.legend i{display:inline-block;width:22px;height:10px;border-radius:99px;margin-right:8px;vertical-align:middle}
+@media(max-width:640px){.tl-head,.tl-row{grid-template-columns:1fr;gap:6px}.tl-head>div:first-child{display:none}}
+
+/* previews */
+.pv{display:grid;gap:28px;margin-top:40px}
+.pv-2{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
+@media(max-width:900px){.pv-2{grid-template-columns:1fr}}
+figure{margin:0}
+figcaption{font-size:14px;margin-top:14px;line-height:1.55}
+figcaption strong{color:var(--ch);font-weight:500;display:block;font-size:15px}
+.browser{background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 24px 50px -28px rgba(45,41,38,.35);overflow:hidden}
+.bbar{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line);background:#FBFAF8}
+.bbar i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.bbar span{margin-left:12px;flex:1;background:#fff;border:1px solid var(--line);border-radius:999px;font-size:11.5px;color:var(--gm);padding:3px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scr{background:var(--cream);font-size:12.5px;line-height:1.5;color:var(--mu)}
+.scr h5{font:300 26px/1.1 var(--serif);color:var(--ch);margin:0}
+.scr h6{font:500 13.5px/1.3 var(--sans);color:var(--ch);margin:0}
+.snav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 18px;background:#fff;border-bottom:1px solid var(--line)}
+.snav nav{display:flex;gap:14px;font-size:11.5px;color:var(--mu);flex-wrap:wrap}
+.snav .pill{padding:6px 12px;min-height:0;font-size:11px}
+.sb{padding:18px}
+.mini-eb{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--sd);font-weight:600;margin-bottom:6px;display:block}
+.av{width:44px;height:44px;border-radius:50%;flex:none;background:radial-gradient(circle at 30% 30%,#DCE8DD,#9DBBA0);display:grid;place-items:center;font:500 15px var(--serif);color:var(--sd)}
+.chip{display:inline-block;border-radius:999px;padding:2px 9px;font-size:10.5px;background:var(--pale);color:var(--sd);margin:0 4px 4px 0;border:1px solid rgba(196,217,198,.7)}
+.chip.on{background:var(--sd);color:#fff;border-color:var(--sd)}
+.mcard{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px}
+.phone{width:min(100%,290px);margin:0 auto;background:#1f1d1b;border-radius:44px;padding:10px;box-shadow:0 30px 60px -30px rgba(45,41,38,.55)}
+.phone .scr{border-radius:34px;overflow:hidden;min-height:560px;position:relative}
+.notch{width:96px;height:26px;background:#1f1d1b;border-radius:0 0 16px 16px;margin:0 auto}
+.pbar{display:flex;justify-content:space-between;font-size:11px;font-weight:600;color:var(--ch);padding:6px 22px 0}
+.meter{height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+.meter b{display:block;height:100%;background:var(--sage);border-radius:99px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.kpis .mcard b{display:block;font:400 22px/1.1 var(--serif);color:var(--ch)}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.col{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px}
+.col h6{display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:8px}
+.col .mcard{padding:8px;margin-bottom:7px;font-size:11px;background:var(--cream)}
+.mod{display:grid;grid-template-columns:110px repeat(4,minmax(0,1fr));gap:6px;align-items:center;font-size:11px;margin-bottom:6px}
+.cell{height:26px;border-radius:6px;display:grid;place-items:center;font-size:10px;border:1px solid var(--line);background:#fff}
+.cell.d{background:var(--sd);color:#fff;border-color:var(--sd)}
+.cell.r{background:var(--sl);color:var(--sd);border-color:var(--sl)}
+.cell.w{background:var(--pale);color:var(--sd)}
+.split{display:flex;height:34px;border-radius:999px;overflow:hidden;font-size:11px;font-weight:600}
+.split b{display:flex;align-items:center;padding:0 12px;color:#fff;white-space:nowrap}
+.areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.area{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px}
+.area .logo{--lf:var(--sd)}
+.subbrands{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.sg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}@media(max-width:600px){.sg{grid-template-columns:1fr}}
+.subbrands .card{display:flex;justify-content:center;padding:26px 18px}
+@media(max-width:760px){.subbrands{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.subbrands{grid-template-columns:1fr}}
+@media(max-width:560px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.areas{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis{grid-template-columns:1fr}.mod{grid-template-columns:80px repeat(4,minmax(0,1fr))}}
+
+/* money */
+.flow{display:grid;gap:14px;margin-top:28px}
+.flow-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid rgba(196,217,198,.3);font-size:16px}
+.flow-row strong{font:300 30px/1 var(--serif);color:#fff}
+.note{font-size:14px;line-height:1.6;opacity:.9}
+.steps{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));margin-top:32px}
+.step{border-top:2px solid var(--sage);padding-top:16px}
+.step b{font:300 36px/1.1 var(--serif);color:var(--sd);display:block;margin-bottom:6px}
+.list{list-style:none;padding:0;margin:0}
+.list li{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.list li svg{margin-top:4px;color:var(--sage)}
+.sample{font-size:12.5px;color:var(--gm);margin-top:10px;text-align:right}
+footer{background:var(--ch);color:#BDB6AE;padding:56px 0;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:center}
+@media print{.top{position:static}.band{padding:64px 0}.browser,.phone,.opt.best{box-shadow:none}figure,.card,.tl,.pv,.bd tr,.options,.flow{break-inside:avoid}.pv,.pv-2{display:block}.pv figure+figure{margin-top:28px}.band{break-before:page}.hero+.band{break-before:auto}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="leaf" viewBox="0 0 180 220"><path d="M90 200 C20 150 10 80 90 20 C170 80 160 150 90 200Z" style="fill:var(--lf)"/><g style="stroke:var(--lv)" stroke-linecap="round"><line x1="90" y1="200" x2="90" y2="20" stroke-width="3"/><line x1="90" y1="120" x2="50" y2="80" stroke-width="2.5"/><line x1="90" y1="140" x2="130" y2="100" stroke-width="2.5"/><line x1="90" y1="160" x2="55" y2="130" stroke-width="2.5"/><line x1="90" y1="100" x2="125" y2="70" stroke-width="2.5"/></g></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <span class="logo sm"><svg viewBox="0 0 180 220"><use href="#leaf"/></svg><span><b>NewFuture</b><i>Therapy</i></span></span>
+    <nav class="nav" aria-label="Sections">
+      <a href="#options">Options</a><a href="#foundation">Foundation</a><a href="#business-3">Business 3</a><a href="#business-4">Business 4</a><a href="#together">Together</a><a href="#money">Payments</a><a href="#next">Next steps</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="options">
+  <div class="blob" style="width:420px;height:420px;left:-140px;top:-120px"></div>
+  <div class="blob" style="width:360px;height:360px;right:10%;bottom:-200px"></div>
+  <svg class="hero-leaf" viewBox="0 0 180 220" aria-hidden="true"><use href="#leaf"/></svg>
+  <div class="wrap">
+    <span class="eb">Build Proposal &middot; Businesses 3 and 4</span>
+    <h1>Growing NewFuture,<br><em style="font-style:italic">built on what already works</em></h1>
+    <p class="lede" style="margin-top:24px">You asked how the platform behind the Couples Relationship Programme could carry a counselling referral network and a wider wellbeing business. This proposal sets out what we would build for each, how long it takes, what it costs, and what you save by building both at once.</p>
+    <div class="meta"><span>Prepared for <strong>Laura and Esther, NewFuture Therapy</strong></span><span>Prepared by <strong>NullShift</strong></span><span>December 2026</span></div>
+
+    <div class="options">
+      <article class="opt">
+        <span class="k">Business 3</span>
+        <h3>Counselling Referral Service</h3>
+        <div class="price">&pound;1,850<s>&pound;7,950</s></div><div><span class="save">Max plan price</span></div>
+        <div class="weeks"><svg class="ic"><use href="#clock"/></svg>9 weeks to launch</div>
+        <ul>
+          <li><svg class="ic"><use href="#check"/></svg>Vetted counsellor network and public profiles</li>
+          <li><svg class="ic"><use href="#check"/></svg>Client matching, referral and availability</li>
+          <li><svg class="ic"><use href="#check"/></svg>Referral tracking and automated fee billing</li>
+        </ul>
+      </article>
+      <article class="opt">
+        <span class="k">Business 4</span>
+        <h3>NewFuture Wellbeing</h3>
+        <div class="price">&pound;2,480<s>&pound;12,950</s></div><div><span class="save">Max plan price</span></div>
+        <div class="weeks"><svg class="ic"><use href="#clock"/></svg>13 weeks to launch</div>
+        <ul>
+          <li><svg class="ic"><use href="#check"/></svg>Wellbeing hub website with six specialist areas</li>
+          <li><svg class="ic"><use href="#check"/></svg>Professional partner portal and course template</li>
+          <li><svg class="ic"><use href="#check"/></svg>Automatic 60/40 revenue split and sales reports</li>
+        </ul>
+      </article>
+      <article class="opt best">
+        <span class="k">Recommended &middot; Both Together</span>
+        <h3>Businesses 3 and 4</h3>
+        <div class="price">&pound;3,950<s>&pound;20,900</s></div>
+        <div><span class="save">Max plan price</span></div><p style="margin:10px 0 0;font-size:14px;color:#E8EFE9">&pound;380 less than buying both separately, and four weeks sooner</p>
+        <div class="weeks" style="margin-top:12px"><svg class="ic"><use href="#clock"/></svg>18 weeks to launch both</div>
+        <ul>
+          <li><svg class="ic"><use href="#check"/></svg>Shared foundations built once, not twice</li>
+          <li><svg class="ic"><use href="#check"/></svg>Referral service launches first, at week 10</li>
+          <li><svg class="ic"><use href="#check"/></svg>One joined-up NewFuture brand from day one</li>
+        </ul>
+      </article>
+    </div>
+    <div class="card" style="margin-top:24px;display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap"><div style="flex:1 1 320px"><h4 style="margin-bottom:6px">Discounted for the Max plan</h4><p style="margin:0;font-size:15px">These prices carry a discount for staying with us on the NullShift Max plan, our technical partner level: a developer who already knows your platform, helps shape what comes next, spots issues early and prioritises your future work. The standard build prices, shown crossed out, apply without the Max plan.</p></div></div>
+    <p style="font-size:14px;margin-top:20px">Fixed prices for the scope below. Timelines count from the week we start, once the discovery questions are answered. No VAT is added (NullShift is not VAT registered).</p>
+  </div>
+</section>
+
+<section class="band" id="foundation">
+  <div class="wrap">
+    <div class="prose">
+      <span class="eb">Why This Costs Less Than Starting Again</span>
+      <h2>Most of the hard work is already done</h2>
+      <p class="lede" style="margin-top:20px">Businesses 3 and 4 are not new platforms. They are new rooms in the house we have already built together. Every piece below is live today and would be reused, which is why the timelines are measured in weeks rather than months.</p>
+    </div>
+    <div class="reuse" id="reuse"></div>
+  </div>
+</section>
+
+<!-- ───────────── BUSINESS 3 ───────────── -->
+<section class="band pale" id="business-3">
+  <div class="wrap">
+    <div class="prose">
+      <span class="eb">Business 3 &middot; NewFuture Counselling Referral Service</span>
+      <h2>No enquiry turned away</h2>
+      <p class="lede" style="margin-top:20px">When your diaries are full, a client is matched with a carefully selected counsellor from your network instead of being sent away. You keep the relationship, the counsellor gains a well-matched client, and NewFuture earns an agreed referral fee, tracked and billed automatically.</p>
+    </div>
+
+    <div class="pv pv-2">
+      <figure>
+        <div class="browser">
+          <div class="bbar"><i></i><i></i><i></i><span>newfuturetherapy.co.uk/find-a-counsellor</span></div>
+          <div class="scr">
+            <div class="snav"><span class="logo sm"><svg viewBox="0 0 180 220"><use href="#leaf"/></svg><span><b>NewFuture</b><i>Therapy</i></span></span><nav><span>Counselling</span><span>Programmes</span><span style="color:var(--sd);font-weight:600">Find a Counsellor</span><span>Contact</span></nav></div>
+            <div style="background:var(--pale);padding:22px 18px;text-align:center">
+              <span class="mini-eb">Our Counsellor Network</span>
+              <h5>Find the Right Counsellor for You</h5>
+              <p style="margin:8px auto 0;max-width:420px">Every counsellor in our network is qualified, insured and shares our commitment to compassion, curiosity and connection.</p>
+            </div>
+            <div class="sb">
+              <div style="margin-bottom:12px"><span class="chip on">Online</span><span class="chip">Wakefield</span><span class="chip on">Relationships</span><span class="chip">Anxiety</span><span class="chip">Grief and loss</span><span class="chip">LGBTQIA+ affirming</span><span class="chip">Evenings</span></div>
+              <div style="display:grid;gap:10px" id="b3dir"></div>
+            </div>
+          </div>
+        </div>
+        <figcaption><strong>Find a Counsellor</strong>Public profiles with qualifications, registration body, specialisms, how they work and fees. Clients filter by need, format and availability, or let us match them.</figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><div class="scr">
+          <div class="notch"></div>
+          <div class="pbar"><span>9:41</span><span>100%</span></div>
+          <div style="padding:18px 18px 22px">
+            <span class="mini-eb">Step 3 of 3</span>
+            <div class="meter" style="margin-bottom:16px"><b style="width:100%"></b></div>
+            <h5 style="font-size:24px">We have found three counsellors who could be a good fit</h5>
+            <p style="margin:8px 0 14px">Based on what you told us: relationship difficulties, online sessions, weekday evenings.</p>
+            <div id="b3match" style="display:grid;gap:9px"></div>
+            <p style="font-size:11px;margin:12px 0 10px">You choose who to contact. There is no pressure, and you do not pay anything extra for being referred.</p>
+            <span class="pill primary" style="width:100%;justify-content:center;font-size:12px;padding:10px">Send My Enquiry <svg class="ic" style="width:14px;height:14px"><use href="#arrow"/></svg></span>
+          </div>
+        </div></div>
+        <figcaption style="text-align:center"><strong>Gentle matching</strong>A short, warm questionnaire suggests counsellors. The client chooses, gives consent, and the counsellor receives the referral.</figcaption>
+      </figure>
+    </div>
+
+    <figure style="margin-top:36px">
+      <div class="browser">
+        <div class="bbar"><i></i><i></i><i></i><span>newfuturetherapy.co.uk/admin/referrals</span></div>
+        <div class="scr">
+          <div class="snav"><span class="logo sm"><svg viewBox="0 0 180 220"><use href="#leaf"/></svg><span><b>NewFuture</b><i>Team</i></span></span><nav><span>Members</span><span>Programmes</span><span style="color:var(--sd);font-weight:600">Referrals</span><span>Network</span><span>Marketing</span></nav></div>
+          <div class="sb">
+            <div style="display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:14px"><div><span class="mini-eb">Referral Pipeline</span><h5>December</h5></div><div class="kpis" style="min-width:min(100%,420px)"><div class="mcard">Enquiries<b>38</b></div><div class="mcard">Matched<b>31</b></div><div class="mcard">Fees this month<b>&pound;320</b></div></div></div>
+            <div class="cols" id="b3cols"></div>
+          </div>
+        </div>
+      </div>
+      <figcaption><strong>Referral tracking for your team</strong>Every enquiry moves from new, to matched, to first session booked, to fee collected. Counsellors confirm outcomes in their own portal, and referral fees are billed to them automatically.</figcaption>
+    </figure>
+    <p class="sample">Names, numbers and profiles in these previews are sample content for illustration.</p>
+
+    <h3 style="margin:64px 0 20px">What we would build</h3>
+    <table class="bd"><thead><tr><th>Workstream</th><th>What it includes</th><th>Time</th></tr></thead><tbody id="b3table"></tbody>
+      <tfoot><tr><td>Business 3 total</td><td>Includes a pilot with your first three to five counsellors before public launch</td><td>&pound;1,850<br><span style="font-size:12px;font-weight:400;color:var(--mu)">Max plan price<br>Standard &pound;7,950</span></td></tr></tfoot></table>
+
+    <div class="tl"><h4 style="margin-bottom:14px">Timeline: 9 weeks</h4><div id="b3tl"></div></div>
+
+    <div class="card tint" style="margin-top:24px">
+      <h4 style="margin-bottom:6px">A note on referral fees and ethics</h4>
+      <p style="margin:0;font-size:15px">The build lets you choose the referral model: a flat fee per referral that becomes a first session, or a percentage of sessions booked. Clients always pay the counsellor's usual fee and are told plainly how the network works, so the referral never costs them more. We suggest you confirm your chosen model against the BACP Ethical Framework and with your insurer before launch.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── BUSINESS 4 ───────────── -->
+<section class="band" id="business-4">
+  <div class="wrap">
+    <div class="prose">
+      <span class="eb">Business 4 &middot; NewFuture Wellbeing</span>
+      <h2>One home for six specialist areas</h2>
+      <p class="lede" style="margin-top:20px">A wider website and app where carefully selected professionals publish their own programmes using the same template, videos, reflections and exercises that make the Couples Relationship Programme work. They write and record; you approve; we build it in. Payments split 60/40 automatically, and everyone sees their own sales.</p>
+    </div>
+
+    <div class="subbrands" id="subbrands"></div>
+    <p style="font-size:14px;margin-top:12px">Each area keeps the NewFuture leaf and type, so the six read as one family. We would finalise the names with you in discovery.</p>
+
+    <div class="pv">
+      <figure>
+        <div class="browser">
+          <div class="bbar"><i></i><i></i><i></i><span>newfuturewellbeing.co.uk</span></div>
+          <div class="scr">
+            <div class="snav"><span class="logo sm"><svg viewBox="0 0 180 220"><use href="#leaf"/></svg><span><b>NewFuture</b><i>Wellbeing</i></span></span><nav><span>Areas</span><span>Programmes</span><span>Find a Counsellor</span><span>About</span></nav><span class="pill primary">Sign In</span></div>
+            <div style="background:var(--pale);padding:30px 22px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;align-items:center;position:relative;overflow:hidden">
+              <div><span class="mini-eb">Growth Begins With Understanding</span><h5 style="font-size:32px">Support for every part of your wellbeing</h5><p style="margin:10px 0 14px;max-width:380px">Programmes and counselling from professionals who share our standards and values, for adults of every age and every stage of life.</p><span class="pill primary" style="font-size:11.5px;padding:8px 14px;min-height:0">Explore Programmes <svg class="ic" style="width:14px;height:14px"><use href="#arrow"/></svg></span></div>
+              <div style="height:170px;border-radius:14px;background:radial-gradient(ellipse at 30% 35%,#DCE8DD 0,#B8D0BB 45%,#8FAE93 100%);position:relative;overflow:hidden"><svg viewBox="0 0 180 220" style="position:absolute;right:16px;bottom:-20px;height:180px;opacity:.35;--lf:#fff;--lv:#8FAE93"><use href="#leaf"/></svg></div>
+            </div>
+            <div class="sb"><span class="mini-eb">Six Specialist Areas</span><div class="areas" id="areas"></div></div>
+          </div>
+        </div>
+        <figcaption><strong>The NewFuture Wellbeing hub</strong>One home page, six specialist areas, and clear signposting between programmes and counselling, so a programme customer can find a counsellor and a counsellor's client can find a programme.</figcaption>
+      </figure>
+    </div>
+
+    <div class="pv pv-2">
+      <figure>
+        <div class="browser">
+          <div class="bbar"><i></i><i></i><i></i><span>newfuturewellbeing.co.uk/partners/my-programme</span></div>
+          <div class="scr">
+            <div class="snav"><span class="logo sm"><svg viewBox="0 0 180 220"><use href="#leaf"/></svg><span><b>NewFuture</b><i>Partners</i></span></span><nav><span style="color:var(--sd);font-weight:600">My Programme</span><span>Guidance Videos</span><span>Sales</span><span>Payouts</span></nav></div>
+            <div class="sb">
+              <span class="mini-eb">NewFuture Nutrition</span>
+              <h5>Eating Well, Living Well</h5>
+              <p style="margin:6px 0 14px">Your programme template: five modules, four parts each. 12 of 20 parts written.</p>
+              <div class="mod" style="color:var(--gm)"><span></span><span>Part 1</span><span>Part 2</span><span>Part 3</span><span>Part 4</span></div>
+              <div id="tmpl"></div>
+              <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:11px"><span><span class="cell d" style="display:inline-block;width:12px;height:12px;vertical-align:middle"></span> Approved</span><span><span class="cell r" style="display:inline-block;width:12px;height:12px;vertical-align:middle"></span> With NewFuture for review</span><span><span class="cell w" style="display:inline-block;width:12px;height:12px;vertical-align:middle"></span> Drafting</span><span><span class="cell" style="display:inline-block;width:12px;height:12px;vertical-align:middle"></span> Not started</span></div>
+              <div class="mcard" style="margin-top:14px;display:flex;gap:10px;align-items:start"><div class="av" style="width:30px;height:30px;font-size:12px">E</div><div><h6 style="font-size:12px">Esther left a comment on Module 2, Part 3</h6><p style="margin:2px 0 0;font-size:11.5px">Lovely reflection. Could the exercise include an example for someone cooking for one?</p></div></div>
+            </div>
+          </div>
+        </div>
+        <figcaption><strong>Partner portal and course template</strong>Partners write each part into the same structure, with guidance videos alongside. You review, comment and approve part by part before anything goes live.</figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><div class="scr">
+          <div class="notch"></div>
+          <div class="pbar"><span>9:41</span><span>100%</span></div>
+          <div style="padding:16px 16px 20px">
+            <span class="mini-eb">Explore</span>
+            <h5 style="font-size:24px">Programmes for you</h5>
+            <div style="margin:10px 0 12px"><span class="chip on">All</span><span class="chip">Therapy</span><span class="chip">Nutrition</span><span class="chip">Mindfulness</span><span class="chip">Pilates</span></div>
+            <div id="appcat" style="display:grid;gap:9px"></div>
+          </div>
+        </div></div>
+        <figcaption style="text-align:center"><strong>The app, widened</strong>The existing iOS app becomes a catalogue across all six areas. Purchases stay on the website, exactly as today.</figcaption>
+      </figure>
+    </div>
+
+    <figure style="margin-top:36px">
+      <div class="browser">
+        <div class="bbar"><i></i><i></i><i></i><span>newfuturewellbeing.co.uk/admin/sales</span></div>
+        <div class="scr">
+          <div class="snav"><span class="logo sm"><svg viewBox="0 0 180 220"><use href="#leaf"/></svg><span><b>NewFuture</b><i>Team</i></span></span><nav><span>Programmes</span><span>Partners</span><span style="color:var(--sd);font-weight:600">Sales</span><span>Approvals</span></nav></div>
+          <div class="sb sg">
+            <div>
+              <span class="mini-eb">Partner Sales &middot; December</span><h5>&pound;6,820 in programme sales</h5>
+              <div style="margin-top:14px" class="split"><b style="width:60%;background:var(--sage)">Partners 60% &middot; &pound;3,950</b><b style="width:40%;background:var(--sd)">NewFuture 40%</b></div>
+              <p style="margin:10px 0 0;font-size:11.5px">Split after the 3% + 40p payment fee. Paid to each partner's own account automatically.</p>
+              <div class="kpis" style="margin-top:14px"><div class="mcard">Partners<b>6</b></div><div class="mcard">Programmes live<b>9</b></div><div class="mcard">Sales<b>74</b></div></div>
+              <div class="mcard" style="margin-top:10px;display:flex;justify-content:space-between;align-items:center"><span>December statements ready</span><span style="color:var(--sd);font-weight:600">Download</span></div>
+            </div>
+            <div style="display:grid;gap:7px" id="sales"></div>
+          </div>
+        </div>
+      </div>
+      <figcaption><strong>Automated revenue sharing and reporting</strong>Every sale is split at the moment of payment. Partners see their own sales and payouts; you see the whole picture and download monthly statements.</figcaption>
+    </figure>
+    <p class="sample">Names, numbers and programmes in these previews are sample content for illustration.</p>
+
+    <h3 style="margin:64px 0 20px">What we would build</h3>
+    <table class="bd"><thead><tr><th>Workstream</th><th>What it includes</th><th>Time</th></tr></thead><tbody id="b4table"></tbody>
+      <tfoot><tr><td>Business 4 total</td><td>Includes your first partner programme as the pilot, built to the template</td><td>&pound;2,480<br><span style="font-size:12px;font-weight:400;color:var(--mu)">Max plan price<br>Standard &pound;12,950</span></td></tr></tfoot></table>
+
+    <div class="tl"><h4 style="margin-bottom:14px">Timeline: 13 weeks</h4><div id="b4tl"></div></div>
+
+    <div class="grid g2" style="margin-top:24px">
+      <div class="card tint"><h4 style="margin-bottom:6px">Each new partner programme after launch</h4><p style="margin:0;font-size:15px">Once a partner's completed template is approved, we build it into the platform for a fixed <strong style="color:var(--ch)">&pound;895 per programme</strong>, usually live within two weeks. That covers loading the content and videos, the exercises and reflections, the app, checkout and a full check before release.</p></div>
+      <div class="card tint"><h4 style="margin-bottom:6px">Instructional videos for partners</h4><p style="margin:0;font-size:15px">The portal hosts your guidance videos on developing course content. You record them; we place them beside each step of the template so partners learn as they write.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── TOGETHER ───────────── -->
+<section class="band pale" id="together">
+  <div class="wrap">
+    <div class="prose">
+      <span class="eb">Both Together</span>
+      <h2>Build once, use twice</h2>
+      <p class="lede" style="margin-top:20px">Businesses 3 and 4 need several of the same foundations: vetting and onboarding professionals, signed agreements, connected payment accounts, a portal of their own, and the wider NewFuture brand. Built together, each is made once and shared, which saves four weeks and a further &pound;380.</p>
+    </div>
+    <div class="grid g3" style="margin-top:36px">
+      <div class="card"><div class="dash"></div><h4>Separately</h4><div class="price" style="font-size:44px">&pound;4,330</div><p style="margin:0">Max plan prices, 22 weeks back to back (standard &pound;20,900)</p></div>
+      <div class="card"><div class="dash"></div><h4>Together</h4><div class="price" style="font-size:44px;color:var(--sd)">&pound;3,950</div><p style="margin:0">Max plan price, 18 weeks, referral service live at week 10</p></div>
+      <div class="card"><div class="dash"></div><h4>What is shared</h4><p style="margin:10px 0 0">Professional applications and vetting, credential and insurance checks, e-signed agreements, payout account set-up, the professional portal and the NewFuture Wellbeing brand.</p></div>
+    </div>
+    <div class="tl"><h4 style="margin-bottom:14px">Combined timeline: 18 weeks</h4><div id="bothtl"></div>
+      <div class="legend"><span><i style="background:#8FAE93"></i>Shared foundations</span><span><i style="background:var(--sage)"></i>Business 3</span><span><i style="background:var(--sd)"></i>Business 4</span></div></div>
+  </div>
+</section>
+
+<!-- ───────────── MONEY ───────────── -->
+<section class="band dark" id="money">
+  <div class="wrap">
+    <div class="grid g2" style="align-items:start;gap:56px">
+      <div>
+        <span class="eb">How the Money Moves</span>
+        <h2>A &pound;100 programme sale, start to finish</h2>
+        <p class="lede" style="margin-top:20px;color:#E8EFE9">Payments work exactly as they do for the Couples Relationship Programme today, with one addition: the partner's share goes straight to their own account at the moment of sale. Nobody has to calculate or send anything by hand.</p>
+        <p class="note">We have assumed the 60/40 split is worked out after the payment fee. If you would prefer the split on the full price, that is a setting, not a rebuild.</p>
+      </div>
+      <div class="flow">
+        <div class="flow-row"><span>Customer pays</span><strong>&pound;100.00</strong></div>
+        <div class="flow-row"><span>Payment fee (3% + 40p, card processing included, as today)</span><strong>&minus;&pound;3.40</strong></div>
+        <div class="flow-row"><span>Professional partner, 60%</span><strong>&pound;57.96</strong></div>
+        <div class="flow-row" style="border:0"><span>NewFuture, 40%</span><strong>&pound;38.64</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── NEXT ───────────── -->
+<section class="band" id="next">
+  <div class="wrap">
+    <div class="grid" style="gap:72px">
+      <div>
+        <span class="eb">Paying for the Build</span>
+        <h2>Three ways to pay</h2>
+        <div class="steps">
+          <div class="step"><b>In full</b>One payment on signing, at the prices shown above.</div>
+          <div class="step"><b>4 payments</b>Four monthly payments. The pay-monthly price adds 5%.</div>
+          <div class="step"><b>12 months</b>Twelve monthly payments. The pay-monthly price adds 7%.</div>
+        </div>
+        <div style="overflow-x:auto;margin-top:28px"><table class="bd pay"><thead><tr><th>Option</th><th>In full</th><th>4 monthly payments</th><th>12 monthly payments</th></tr></thead><tbody id="pay"></tbody></table></div>
+        <p style="font-size:13.5px;margin-top:10px">All at Max plan prices. The pay-monthly price is the total you pay when spreading the cost, shown in full beside each monthly amount. The last payment is adjusted by a few pence so the total is exact. Payment terms are set out in full in your agreement before you sign.</p>
+        <p style="margin-top:28px">Every build carries our 60-day build warranty: if anything does not do what the signed scope says, we fix it free. The discounted build prices apply while you are on the Max plan; your monthly fee is confirmed in writing before anything changes. The 3% + 40p payment fee stays as it is.</p>
+      </div>
+      <div>
+        <span class="eb">What We Need From You</span>
+        <h2>Before we start</h2>
+        <ul class="list" style="margin-top:28px" id="needs"></ul>
+      </div>
+    </div>
+    <div class="card tint center" style="margin-top:64px;padding:48px 28px">
+      <h3>Ready when you are</h3>
+      <p class="lede" style="margin:14px auto 22px">Choose one option, or both together, and we will send a scope to sign and book the first discovery session. There is no pressure, and we are happy to talk any of this through.</p>
+      <span class="pill primary">Talk It Through With Us <svg class="ic"><use href="#arrow"/></svg></span>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="logo on-dark"><svg viewBox="0 0 180 220"><use href="#leaf"/></svg><span><b>NewFuture</b><i>Therapy</i></span></span>
+    <span>Build proposal prepared by NullShift for NewFuture Therapy &middot; Wakefield &amp; Online &middot; December 2026</span>
+  </div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const chk='<svg class="ic"><use href="#check"/></svg>';
+
+$('reuse').innerHTML=[
+ ['Programme engine','Modules, parts, videos, Be Curious reflections, Questions For You and Together, worksheets and progress tracking.'],
+ ['Course editor','Your team already edits lessons without code. Partners get the same editor, limited to their own programme.'],
+ ['Payments with Stripe','Card checkout, one-off purchases, refunds and the 3% + 40p fee, running through connected accounts.'],
+ ['Referral and partner codes','Partner records, tracked links and codes from the referral system become the base for referral tracking.'],
+ ['iOS app','Sign-in, lessons, reflections, reminders and offline downloads. It grows into a multi-programme catalogue.'],
+ ['Team area','Admin roles, member management, Feature Drop updates and the security work from our recent audit.'],
+].map(([t,b])=>`<div class="card"><div class="dash"></div><h4>${t}</h4><p>${b}</p></div>`).join('');
+
+$('b3dir').innerHTML=[
+ ['PS','Priya Shah','MBACP (Accred) · Online and Leeds',['Relationships','Anxiety','Evenings'],'Next available: this week'],
+ ['JE','Jordan Ellis','UKCP registered · Online',['Relationships','LGBTQIA+ affirming','Non-monogamy'],'Next available: next week'],
+ ['MR','Morgan Reid','MBACP · Online and Wakefield',['Grief and loss','Later life','Couples'],'Waiting list: 2 weeks'],
+].map(([i,n,q,tags,a])=>`<div class="mcard" style="display:flex;gap:12px;align-items:center"><div class="av">${i}</div><div style="flex:1"><h6>${n}</h6><div style="font-size:11px;margin:1px 0 5px">${q}</div>${tags.map(t=>`<span class="chip">${t}</span>`).join('')}</div><div style="text-align:right;font-size:10.5px;color:var(--sd);font-weight:500;max-width:110px">${a}</div></div>`).join('');
+
+$('b3match').innerHTML=[['PS','Priya Shah','Relationships · Tue and Thu evenings'],['JE','Jordan Ellis','Relationships · Mon and Wed evenings'],['TK','Taylor Khan','Couples · Thursday evenings']]
+ .map(([i,n,d],k)=>`<div class="mcard" style="display:flex;gap:10px;align-items:center;${k===0?'border-color:var(--sage);background:var(--pale)':''}"><div class="av" style="width:36px;height:36px;font-size:13px">${i}</div><div style="flex:1"><h6 style="font-size:12.5px">${n}</h6><div style="font-size:10.5px">${d}</div></div>${k===0?'<span style="color:var(--sd)">'+chk+'</span>':''}</div>`).join('');
+
+$('b3cols').innerHTML=[
+ ['New',4,['Enquiry · Online · Anxiety','Enquiry · Wakefield · Couples']],
+ ['Matched',7,['With P. Shah · awaiting reply','With J. Ellis · accepted']],
+ ['First session',12,['M. Reid · 14 Dec','T. Khan · 16 Dec']],
+ ['Fee collected',8,['P. Shah · £40 · paid','J. Ellis · £40 · paid']],
+].map(([h,n,c])=>`<div class="col"><h6><span>${h}</span><span style="color:var(--sd)">${n}</span></h6>${c.map(x=>`<div class="mcard">${x}</div>`).join('')}</div>`).join('');
+
+$('b3table').innerHTML=[
+ ['Discovery and referral model','Agree vetting criteria, matching questions, referral fee model and counsellor terms. Content and page plan signed off.','1 week'],
+ ['Counsellor network and vetting','Application form, qualification, registration and insurance uploads, expiry reminders, review and approval by your team, e-signed network agreement.','2 weeks'],
+ ['Profiles and directory','Public counsellor profiles, specialisms, formats, fees, photos, search filters and Find a Counsellor pages built for search engines.','1.5 weeks'],
+ ['Matching and referral','Client enquiry questionnaire, suggested matches, client consent, warm handover emails to client and counsellor, overflow from your own contact form when you are full.','2 weeks'],
+ ['Counsellor portal and availability','Counsellors set availability, accept or decline referrals, confirm first sessions and update their profile.','1.5 weeks'],
+ ['Referral tracking and fees','Pipeline for your team, outcome tracking, automatic referral fee billing through Stripe, monthly statements and reporting.','1.5 weeks'],
+ ['Pilot and launch','Testing, accessibility checks, a pilot with your first counsellors, privacy policy updates, launch.','1 week'],
+].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+
+$('b4table').innerHTML=[
+ ['Discovery and brand family','Confirm the six areas, sub-brand names, partner terms and the 60/40 model. Site map and wireframes signed off.','1.5 weeks'],
+ ['Wellbeing hub website','NewFuture Wellbeing home, six specialist area pages, partner profiles, cross-signposting between programmes and counselling, search-friendly pages.','3 weeks'],
+ ['Partner onboarding','Applications, vetting, e-signed partner agreement, payout account set-up through Stripe so partners are paid directly.','2 weeks'],
+ ['Partner portal and course template','The five-module, four-part template, guidance video library, drafting in the course editor, submit for review, comments and part-by-part approval.','3.5 weeks'],
+ ['Multi-programme catalogue and checkout','Programmes grouped by area, programme pages, purchases, automatic 60/40 split at payment, refunds that reverse the split correctly.','2.5 weeks'],
+ ['Sales reporting','Partner sales and payout dashboard, NewFuture overview across all partners, monthly statements to download.','1.5 weeks'],
+ ['App update','Multi-programme catalogue and area filters in the iOS app, new programmes downloadable offline, App Store review.','2 weeks'],
+ ['Pilot and launch','Your first partner programme built to the template as the pilot, testing, accessibility checks, policy updates, launch.','1.5 weeks'],
+].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+
+/* timelines: [label, start week (0-based), length, class] */
+function tl(id,weeks,rows){
+ const u=`calc(100% / ${weeks})`;
+ const ticks=Array.from({length:weeks},(_,i)=>i+1).filter(w=>w===1||w%2===0||w===weeks).map(w=>`<b style="left:${(w-.5)/weeks*100}%">${w}</b>`).join('');
+ $(id).innerHTML=`<div class="tl-head"><div style="font-size:12px;color:var(--gm)">Week</div><div class="ticks">${ticks}</div></div>`+
+ rows.map(([l,s,n,c])=>`<div class="tl-row"><span>${l}</span><div class="track" style="--u:${u}"><div class="bar ${c}" style="left:${s/weeks*100}%;width:${n/weeks*100}%">${n} wk</div></div></div>`).join('');
+}
+tl('b3tl',9,[['Discovery and referral model',0,1,'b3'],['Network and vetting',1,2,'b3'],['Profiles and directory',2,1.5,'b3'],['Matching and referral',3.5,2,'b3'],['Counsellor portal',4.5,1.5,'b3'],['Tracking and fees',6,1.5,'b3'],['Pilot and launch',8,1,'b3']]);
+tl('b4tl',13,[['Discovery and brand',0,1.5,'b4'],['Wellbeing hub website',1.5,3,'b4'],['Partner onboarding',2.5,2,'b4'],['Portal and template',4.5,3.5,'b4'],['Catalogue and checkout',7,2.5,'b4'],['Sales reporting',9,1.5,'b4'],['App update',9.5,2,'b4'],['Pilot and launch',11.5,1.5,'b4']]);
+tl('bothtl',18,[['Joint discovery',0,1.5,'sh'],['Professional onboarding, vetting, payouts',1.5,2.5,'sh'],['Professional portal and brand family',3,2,'sh'],['Directory, matching, availability',4,3,'b3'],['Referral tracking, pilot, launch',7,3,'b3'],['Wellbeing hub website',5,3,'b4'],['Course template and approvals',8,3.5,'b4'],['Catalogue, 60/40 checkout, reports',10.5,3.5,'b4'],['App update',13.5,2,'b4'],['Partner pilot and launch',15.5,2.5,'b4']]);
+
+$('subbrands').innerHTML=['Therapy','Nutrition','Family Therapy','Coaching','Pilates','Mindfulness']
+ .map(s=>`<div class="card"><span class="logo"><svg viewBox="0 0 180 220"><use href="#leaf"/></svg><span><b>NewFuture</b><i>${s}</i></span></span></div>`).join('');
+
+$('areas').innerHTML=[['Therapy','Counselling and relationship programmes'],['Nutrition','Food, energy and everyday habits'],['Family Therapy','Support for families of every shape'],['Coaching','Direction, confidence and change'],['Pilates','Strength and movement at any age'],['Mindfulness','Calm, attention and rest']]
+ .map(([t,d])=>`<div class="area"><div class="dash" style="margin-bottom:8px;width:22px"></div><h6>${t}</h6><div style="font-size:11px;margin-top:2px">${d}</div></div>`).join('');
+
+const st=['d','d','d','d','d','d','r','r','d','w','w','r','w','','','','','','',''];
+$('tmpl').innerHTML=['Getting started','Food and mood','Habits','Eating together','Looking ahead'].map((m,i)=>`<div class="mod"><span style="color:var(--ch);font-weight:500">${i+1}. ${m}</span>${[0,1,2,3].map(p=>{const c=st[i*4+p];return `<span class="cell ${c}">${c==='d'?'<svg class="ic" style="width:12px;height:12px"><use href="#check"/></svg>':c==='r'?'Review':c==='w'?'Draft':''}</span>`}).join('')}</div>`).join('');
+
+$('appcat').innerHTML=[['Therapy','Couples Relationship Programme','7 modules · Laura and Esther'],['Nutrition','Eating Well, Living Well','5 modules · Sample partner'],['Mindfulness','Finding Calm','5 modules · Sample partner'],['Pilates','Strong at Every Age','5 modules · Sample partner']]
+ .map(([a,t,m],k)=>`<div class="mcard" style="display:flex;gap:10px;align-items:center"><div style="width:46px;height:46px;border-radius:10px;flex:none;background:radial-gradient(circle at 30% 30%,${k?'#DCE8DD,#9DBBA0':'#C4D9C6,#3A5A40'})"></div><div><span class="mini-eb" style="font-size:8.5px;margin:0">${a}</span><h6 style="font-size:12.5px">${t}</h6><div style="font-size:10.5px">${m}</div></div></div>`).join('');
+
+$('sales').innerHTML=[['Eating Well, Living Well','Nutrition','£2,140'],['Finding Calm','Mindfulness','£1,880'],['Strong at Every Age','Pilates','£1,520'],['Parenting Together','Family Therapy','£1,280']]
+ .map(([t,a,v])=>`<div class="mcard" style="display:flex;justify-content:space-between;gap:10px;align-items:center"><div><h6 style="font-size:12px">${t}</h6><div style="font-size:10.5px">${a}</div></div><b style="font:400 18px var(--serif);color:var(--ch)">${v}</b></div>`).join('');
+
+$('pay').innerHTML=[
+ ['Counselling Referral Service','£1,850','£485.63','£1,942.50','£164.96','£1,979.50'],
+ ['NewFuture Wellbeing','£2,480','£651.00','£2,604.00','£221.13','£2,653.60'],
+ ['Both together','£3,950','£1,036.88','£4,147.50','£352.21','£4,226.50'],
+].map(([n,f,q,qt,m,mt])=>`<tr><td>${n}</td><td data-l="In full">${f}<small>paid on signing</small></td><td data-l="4 monthly payments">${q} a month<small>${qt} pay-monthly price</small></td><td data-l="12 monthly payments">${m} a month<small>${mt} pay-monthly price</small></td></tr>`).join('');
+$('needs').innerHTML=[
+ 'Your referral fee model and the standards a counsellor must meet to join the network',
+ 'Which of the six areas launch first, and your first partner for the Business 4 pilot',
+ 'Three to five counsellors happy to pilot the referral service',
+ 'Terms for counsellors and partners (we can supply drafts for your solicitor, as with the IP agreement)',
+ 'Your guidance videos for partners, which you record and we place in the portal',
+].map(t=>`<li>${chk}<span>${t}</span></li>`).join('');
+}
+</script>
+</body>
+</html>
