@@ -330,6 +330,7 @@ export async function Block({
           coupleSection={block.coupleSection}
           partnerNote={block.partnerNote}
           closing={block.closing}
+          statement={block.statement}
           saved={
             saved
               ? {

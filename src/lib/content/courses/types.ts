@@ -6,6 +6,8 @@ export interface PairedQuestion {
   label: string;
   /** The therapists' follow-on prompts, shown beneath the question. */
   hint?: string;
+  /** true shows the hint in its own "Hint" box rather than as plain text. */
+  hintBox?: boolean;
   /** Adds a 1–10 slider above the written answer. */
   scale?: { low: string; high: string };
 }
@@ -131,6 +133,8 @@ export type LessonBlock =
         /** scale: ordered single-choice labels; choices: multi-select. */
         options?: string[];
         hint?: string;
+        /** true shows the hint in its own "Hint" box rather than small text. */
+        hintBox?: boolean;
         /** Optional section heading rendered above this field. */
         section?: string;
       }[];
@@ -149,6 +153,8 @@ export type LessonBlock =
         question: string;
         pull: string;
       };
+      /** A final statement in its own box at the bottom. */
+      statement?: string;
     }
   | {
       /** The programme's signature activity: each partner answers the
@@ -175,7 +181,8 @@ export type LessonBlock =
         intro?: string;
         /** How to come back together, as the therapists describe it. */
         steps?: string[];
-        questions: { id: string; label: string; hint?: string }[];
+        /** hintBox: show the hint in its own "Hint" box rather than plain text. */
+        questions: { id: string; label: string; hint?: string; hintBox?: boolean }[];
       };
       /** Check-in style comparisons: my question id -> the partner question
          it should sit beside (e.g. "How do I think you are?" beside their

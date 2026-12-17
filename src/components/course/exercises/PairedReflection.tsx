@@ -22,6 +22,7 @@ import SideBySide, { type SideBySideRow } from "@/components/course/exercises/Si
 import RefreshNote, { usePartnerRefresh } from "@/components/course/exercises/PartnerRefresh";
 import type { PairedQuestion } from "@/lib/content/courses";
 import StatementBox from "@/components/course/exercises/StatementBox";
+import HintBox from "@/components/course/exercises/HintBox";
 import { splitQuote } from "@/components/course/blocks/speechMarks";
 
 /* The closing quote: the words in speech marks, the credit beneath. */
@@ -74,7 +75,7 @@ interface PairedReflectionProps {
     title: string;
     intro?: string;
     steps?: string[];
-    questions: { id: string; label: string; hint?: string }[];
+    questions: { id: string; label: string; hint?: string; hintBox?: boolean }[];
   };
   compare?: Record<string, string>;
   revealNote?: string;
@@ -368,7 +369,7 @@ export default function PairedReflection({
             {individual.questions.map((q) => (
               <li key={q.id} className="border-l-2 border-sage-light pl-4">
                 <p className="font-body text-base text-charcoal font-medium">{q.label}</p>
-                {q.hint && <p className="font-body text-sm text-muted mt-1">{q.hint}</p>}
+                {q.hint && (q.hintBox ? <div className="mt-2"><HintBox hint={q.hint} /></div> : <p className="font-body text-sm text-muted mt-1">{q.hint}</p>)}
               </li>
             ))}
           </ol>
@@ -392,7 +393,7 @@ export default function PairedReflection({
                 {q.label}
               </label>
               {q.hint ? (
-                <p className={hintClass}>{q.hint}</p>
+                q.hintBox ? <div className="mt-3"><HintBox hint={q.hint} /></div> : <p className={hintClass}>{q.hint}</p>
               ) : (
                 <div className="mb-3" />
               )}
@@ -558,7 +559,7 @@ export default function PairedReflection({
             {together.questions.map((q) => (
               <li key={q.id} className="border-l-2 border-sage-light pl-4">
                 <p className="font-body text-base text-charcoal font-medium">{q.label}</p>
-                {q.hint && <p className="font-body text-sm text-muted mt-1">{q.hint}</p>}
+                {q.hint && (q.hintBox ? <div className="mt-2"><HintBox hint={q.hint} /></div> : <p className="font-body text-sm text-muted mt-1">{q.hint}</p>)}
               </li>
             ))}
           </ul>
@@ -573,7 +574,7 @@ export default function PairedReflection({
                 <label htmlFor={`${exerciseId}-together-${q.id}`} className={questionLabelClass}>
                   {q.label}
                 </label>
-                {q.hint ? <p className={hintClass}>{q.hint}</p> : <div className="mb-3" />}
+                {q.hint ? (q.hintBox ? <div className="mt-3"><HintBox hint={q.hint} /></div> : <p className={hintClass}>{q.hint}</p>) : <div className="mb-3" />}
                 <textarea
                   id={`${exerciseId}-together-${q.id}`}
                   name={`together-${q.id}`}

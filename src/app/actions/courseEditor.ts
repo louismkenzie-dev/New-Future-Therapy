@@ -21,6 +21,7 @@ import { extractText } from "@/lib/courseEditor/extract";
 import { formatFromSource, refineDraft } from "@/lib/courseEditor/format";
 import { loadCourse } from "@/lib/content/courses/live";
 import { LIMITS, rateLimitByIp } from "@/lib/rateLimit";
+import { supabaseAdmin } from "@/lib/supabase";
 
 export interface EditorFormState {
   status: "idle" | "success" | "error";
@@ -316,4 +317,21 @@ export async function restoreLesson(formData: FormData): Promise<void> {
   await restoreLessonVersion(lessonId, versionId);
   revalidateCourse(lessonId);
   redirect(`/admin/course/${encodeURIComponent(lessonId)}?restored=1`);
+}
+
+/** How many members have saved answers to a reflection, so the editor can
+   tell whether changing its shape would lose any. -1 if it cannot tell. */
+export async function countSavedAnswers(exerciseId: string): Promise<number> {
+  await guard();
+  if (!exerciseId) return 0;
+  const { count, error } = await supabaseAdmin()
+    .from("exercise_responses")
+    .select("id", { count: "exact", head: true })
+    .eq("course_id", COURSE_ID)
+    .like("exercise_id", `${exerciseId.replace(/[\\%_]/g, "\\$&")}%`);
+  if (error) {
+    console.error("Counting saved answers failed:", error);
+    return -1;
+  }
+  return count ?? 0;
 }

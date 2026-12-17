@@ -27,6 +27,11 @@ export function slugify(input: string): string {
 }
 
 /* Buttons back to earlier answers: each needs wording and an exercise. */
+/** A hint shown in its own "Hint" box: only kept while there is a hint. */
+function hintBox(q: Record<string, unknown>): true | undefined {
+  return q.hintBox === true && typeof q.hint === "string" && q.hint.trim() ? true : undefined;
+}
+
 function lookBackList(v: unknown): LookBackLink[] | undefined {
   const links = objList(v)
     .map((l) => ({ label: str(l.label).trim(), exerciseId: str(l.exerciseId).trim() }))
@@ -139,6 +144,7 @@ function normaliseBlock(raw: Obj, index: number): LessonBlock | null {
           type: (["text", "scale", "choices"].includes(str(f.type)) ? str(f.type) : "text") as "text" | "scale" | "choices",
           options: strList(f.options).length ? strList(f.options) : undefined,
           hint: optStr(f.hint),
+          hintBox: hintBox(f),
           section: optStr(f.section),
         }))
         .filter((f) => f.label);
@@ -165,6 +171,7 @@ function normaliseBlock(raw: Obj, index: number): LessonBlock | null {
         closing: closing
           ? { heading: str(closing.heading), body: str(closing.body), question: str(closing.question), pull: str(closing.pull) }
           : undefined,
+        statement: optStr(raw.statement),
       };
     }
     case "pairedReflection": {
@@ -177,13 +184,14 @@ function normaliseBlock(raw: Obj, index: number): LessonBlock | null {
             id: idFor(q.id, `q${i + 1}`),
             label: str(q.label),
             hint: optStr(q.hint),
+            hintBox: hintBox(q),
             scale: scale ? { low: str(scale.low, "Low"), high: str(scale.high, "High") } : undefined,
           };
         })
         .filter((q) => q.label);
       if (!questions.length) return null;
       const togetherQuestions = objList(tog.questions)
-        .map((q, i) => ({ id: idFor(q.id, `together${i + 1}`), label: str(q.label), hint: optStr(q.hint) }))
+        .map((q, i) => ({ id: idFor(q.id, `together${i + 1}`), label: str(q.label), hint: optStr(q.hint), hintBox: hintBox(q) }))
         .filter((q) => q.label);
       const compare = isObj(raw.compare)
         ? Object.fromEntries(Object.entries(raw.compare).filter(([, v]) => typeof v === "string") as [string, string][])

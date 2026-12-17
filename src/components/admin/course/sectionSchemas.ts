@@ -9,9 +9,32 @@ import type { LessonBlock } from "@/lib/content/courses";
 
 type Obj = Record<string, unknown>;
 
+/** An optional box that stays folded away as an "Add a …" button until it
+   is wanted, so a section only shows the boxes it uses. */
+interface AddableBox {
+  /** e.g. "Add a Final Statement Box". */
+  addLabel?: string;
+  /** What the box starts with when added, e.g. "Questions For You". */
+  startWith?: string;
+}
+
 type BaseField =
-  | { type: "text"; key: string; label: string; hint?: string; required?: boolean; placeholder?: string }
-  | { type: "area"; key: string; label: string; hint?: string; required?: boolean; rows?: number; placeholder?: string }
+  | ({ type: "text"; key: string; label: string; hint?: string; required?: boolean; placeholder?: string } & AddableBox)
+  | ({ type: "area"; key: string; label: string; hint?: string; required?: boolean; rows?: number; placeholder?: string } & AddableBox)
+  | {
+      /** A tick box that stores true, or nothing when unticked. */
+      type: "check";
+      key: string;
+      label: string;
+      hint?: string;
+    }
+  | {
+      /** On a journal: turns it into a paired reflection with Questions
+          Together, once the editor has checked no answers would be lost. */
+      type: "addTogether";
+      key: string;
+      label: string;
+    }
   | { type: "select"; key: string; label: string; hint?: string; options: { value: string; label: string }[]; numeric?: boolean }
   | {
       /** A select whose choices come from elsewhere in the same section. */
@@ -116,6 +139,34 @@ const noteBelow = (what: string): FieldSpec => ({
   hint: `Optional. Shown as ordinary text below the ${what}, not as another one. ${LINE_HINT}`,
   rows: 3,
 });
+/** The final statement box at the bottom of a reflection. */
+const finalStatement = (): FieldSpec => ({
+  type: "area",
+  key: "statement",
+  label: "Final statement box",
+  hint: `Shown in its own green box at the very bottom. Empty it to take the box away. ${LINE_HINT}`,
+  rows: 3,
+  addLabel: "Add a Final Statement Box",
+});
+/** A hint under a question, and whether it sits in its own Hint box. */
+const hintFields = (plainNote: string): FieldSpec[] => [
+  {
+    type: "area",
+    key: "hint",
+    label: "Hint",
+    hint: "Help shown under the question. Empty it to take the hint away.",
+    rows: 2,
+    addLabel: "Add a Hint Box",
+  },
+  {
+    type: "check",
+    key: "hintBox",
+    label: "Show the hint in its own Hint box",
+    hint: `Ticked: the hint sits in a small green box headed “Hint”. Unticked: ${plainNote}`,
+    showIf: (q) => typeof q.hint === "string" && q.hint.trim() !== "",
+  },
+];
+
 const title = (label = "Title"): FieldSpec => ({ type: "text", key: "title", label, required: true });
 
 /** Buttons that open the member's own answers to an earlier exercise. */
@@ -453,7 +504,7 @@ export const SECTION_SPECS: Record<string, SectionSpec> = {
             itemLabel: "Question",
             fields: [
               { type: "area", key: "label", label: "Question", required: true, rows: 2 },
-              { type: "area", key: "hint", label: "Follow-on prompts", hint: "Optional. Shown smaller beneath the question.", rows: 2 },
+              ...hintFields("it shows as ordinary text under the question."),
               {
                 type: "group",
                 key: "scale",
@@ -466,7 +517,7 @@ export const SECTION_SPECS: Record<string, SectionSpec> = {
                 optional: { addLabel: "Add a 1 to 10 Slider", newValue: () => ({ low: "", high: "" }) },
               },
             ],
-            newItem: () => ({ id: newId("q"), label: "", hint: "" }),
+            newItem: () => ({ id: newId("q"), label: "", hintBox: true }),
           },
         ],
       },
@@ -485,9 +536,9 @@ export const SECTION_SPECS: Record<string, SectionSpec> = {
             itemLabel: "Question",
             fields: [
               { type: "area", key: "label", label: "Question", required: true, rows: 2 },
-              { type: "area", key: "hint", label: "Follow-on prompts", hint: "Optional.", rows: 2 },
+              ...hintFields("it shows as ordinary text under the question."),
             ],
-            newItem: () => ({ id: newId("together"), label: "", hint: "" }),
+            newItem: () => ({ id: newId("together"), label: "", hintBox: true }),
           },
         ],
       },
@@ -495,12 +546,12 @@ export const SECTION_SPECS: Record<string, SectionSpec> = {
       {
         type: "group",
         key: "closing",
-        label: "Closing line",
+        label: "Closing quote",
         hint: "Shown as a quote in speech marks. To credit someone, put their name on its own last line starting with a dash, e.g. — Laura & Esther, NewFuture Therapy",
         fields: [{ type: "area", key: "text", label: "Closing line", required: true, rows: 2 }],
-        optional: { addLabel: "Add a Closing Line", newValue: () => ({ text: "" }) },
+        optional: { addLabel: "Add a Closing Quote", newValue: () => ({ text: "" }) },
       },
-      { type: "area", key: "statement", label: "Final statement", hint: `Optional. Shown in its own box at the bottom. ${LINE_HINT}`, rows: 3 },
+      finalStatement(),
     ],
     template: () => ({
       kind: "pairedReflection",
@@ -516,10 +567,18 @@ export const SECTION_SPECS: Record<string, SectionSpec> = {
     fields: [
       title(),
       intro(),
-      { type: "text", key: "questionsTitle", label: "Heading for the questions box", hint: "Optional, e.g. Questions For You. The questions then sit in their own box under this heading." },
+      {
+        type: "text",
+        key: "questionsTitle",
+        label: "Questions For You box: heading",
+        hint: "The questions sit in their own box under this heading. Empty it to take the box away.",
+        addLabel: "Add a Questions For You Box",
+        startWith: "Questions For You",
+      },
       { type: "questionsWithHints", key: "prompts", label: "Questions" },
-      { type: "area", key: "statement", label: "Final statement", hint: `Optional. Shown in its own box at the bottom. ${LINE_HINT}`, rows: 3 },
+      finalStatement(),
       lookBack(),
+      { type: "addTogether", key: "together", label: "Questions Together" },
     ],
     template: () => ({ kind: "journal", exerciseId: newId("journal"), title: "", prompts: [""] }),
   },
@@ -529,11 +588,19 @@ export const SECTION_SPECS: Record<string, SectionSpec> = {
     fields: [
       title(),
       intro(),
-      { type: "text", key: "questionsTitle", label: "Heading for the questions box", hint: "Optional, e.g. Questions For You. The questions then sit in their own box under this heading." },
+      {
+        type: "text",
+        key: "questionsTitle",
+        label: "Questions For You box: heading",
+        hint: "The questions sit in their own box under this heading. Empty it to take the box away.",
+        addLabel: "Add a Questions For You Box",
+        startWith: "Questions For You",
+      },
       { type: "questionsWithHints", key: "prompts", label: "Questions" },
-      { type: "area", key: "statement", label: "Final statement", hint: `Optional. Shown in its own box at the bottom. ${LINE_HINT}`, rows: 3 },
+      finalStatement(),
       { type: "text", key: "partnerNote", label: "Note shown to the partner", placeholder: "Shared with you, in their own words." },
       lookBack(),
+      { type: "addTogether", key: "together", label: "Questions Together" },
     ],
     template: () => ({
       kind: "sharedJournal",
@@ -579,7 +646,7 @@ export const SECTION_SPECS: Record<string, SectionSpec> = {
         ],
         newItem: () => ({ id: newId("field"), label: "", type: "text" }),
       },
-      { type: "area", key: "statement", label: "Final statement", hint: `Optional. Shown in its own box at the bottom. ${LINE_HINT}`, rows: 3 },
+      finalStatement(),
     ],
     template: () => ({
       kind: "checkin",
@@ -602,7 +669,7 @@ export const SECTION_SPECS: Record<string, SectionSpec> = {
         fields: [
           { type: "text", key: "section", label: "Section heading above this question", hint: "Optional." },
           { type: "area", key: "label", label: "Question", required: true, rows: 2 },
-          { type: "area", key: "hint", label: "Hint", hint: "Optional. Shown smaller beneath the question.", rows: 2 },
+          ...hintFields("it shows as small text under the question."),
           { type: "select", key: "type", label: "How they answer", options: fieldTypeOptions() },
           {
             type: "lines",
@@ -613,7 +680,7 @@ export const SECTION_SPECS: Record<string, SectionSpec> = {
             showIf: (f) => f.type === "choices" || f.type === "scale",
           },
         ],
-        newItem: () => ({ id: newId("field"), label: "", type: "text" }),
+        newItem: () => ({ id: newId("field"), label: "", type: "text", hintBox: true }),
       },
       {
         type: "group",
@@ -634,8 +701,9 @@ export const SECTION_SPECS: Record<string, SectionSpec> = {
                 type: "area",
                 key: "hint",
                 label: "Hint",
-                hint: "Optional. Shown in a small Hint box under the question. Leave empty to leave it out.",
+                hint: "Shown in a small Hint box under the question. Empty it to take the box away.",
                 rows: 2,
+                addLabel: "Add a Hint Box",
               },
             ],
             newItem: () => ({ id: newId("together"), label: "" }),
@@ -662,6 +730,7 @@ export const SECTION_SPECS: Record<string, SectionSpec> = {
           newValue: () => ({ heading: "", body: "", question: "", pull: "" }),
         },
       },
+      finalStatement(),
     ],
     template: () => ({
       kind: "worksheet",
@@ -739,4 +808,57 @@ export function sectionLabel(kind: string): string {
 export function newSection(kind: string): LessonBlock | null {
   const make = SECTION_SPECS[kind]?.template;
   return make ? (make() as unknown as LessonBlock) : null;
+}
+
+/** What the "Add a Section" menu offers: every section kind, plus ready-made
+   boxes that are an existing kind filled in a particular way. */
+export interface AddChoice {
+  value: string;
+  label: string;
+  description: string;
+  make: () => Obj;
+}
+
+const PRESETS: Record<string, AddChoice> = {
+  callout: {
+    value: "statementBox",
+    label: "Statement box",
+    description: "A statement on its own in a green box, with no heading.",
+    make: () => ({ kind: "callout", title: "", body: "" }),
+  },
+};
+
+export const ADD_CHOICES: AddChoice[] = Object.entries(SECTION_SPECS).flatMap(([kind, spec]) => {
+  if (!spec.template) return [];
+  const own: AddChoice = { value: kind, label: spec.label, description: spec.description, make: spec.template };
+  return PRESETS[kind] ? [own, PRESETS[kind]] : [own];
+});
+
+/** A journal turned into a paired reflection, so it can have Questions
+   Together. Its questions, hints, heading and final statement carry across;
+   the exercise id stays the same. Only safe while nobody has saved answers
+   to it, because journal answers are stored by position, not by question. */
+export function journalToPaired(journal: Obj): Obj {
+  const prompts = Array.isArray(journal.prompts) ? (journal.prompts as unknown[]).map((p) => String(p ?? "")) : [];
+  const hints = Array.isArray(journal.hints) ? (journal.hints as unknown[]).map((h) => String(h ?? "")) : [];
+  const out: Obj = {
+    kind: "pairedReflection",
+    exerciseId: journal.exerciseId,
+    title: journal.title ?? "",
+    individual: {
+      title: (typeof journal.questionsTitle === "string" && journal.questionsTitle.trim()) || "Questions For You",
+      questions: prompts.map((label, i) => {
+        const q: Obj = { id: newId("q"), label };
+        if (hints[i]?.trim()) {
+          q.hint = hints[i];
+          q.hintBox = true;
+        }
+        return q;
+      }),
+    },
+    together: { title: "Questions Together", questions: [{ id: newId("together"), label: "", hintBox: true }] },
+  };
+  if (typeof journal.intro === "string" && journal.intro.trim()) out.intro = journal.intro;
+  if (typeof journal.statement === "string" && journal.statement.trim()) out.statement = journal.statement;
+  return out;
 }
