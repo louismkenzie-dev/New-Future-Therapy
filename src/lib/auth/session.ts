@@ -12,7 +12,6 @@ export interface Profile {
   id: string;
   displayName: string;
   pronouns: string | null;
-  stripeCustomerId: string | null;
   complimentaryAccess: boolean;
   deactivatedAt: string | null;
 }
@@ -27,17 +26,20 @@ interface ProfileRow {
   id: string;
   display_name: string;
   pronouns: string | null;
-  stripe_customer_id: string | null;
   complimentary_access: boolean;
   deactivated_at: string | null;
 }
 
+/* The Stripe customer id is billing data a member's partner must not see, so
+   it is never read with the member's own (RLS) client. Only billing code
+   reads it, with the server-only admin client, for this member's own row.
+   (Security audit, 17 Dec 2026: the partner read policy on profiles exposed
+   it. The matching column revoke is in supabase/pending/.) */
 function mapProfile(row: ProfileRow): Profile {
   return {
     id: row.id,
     displayName: row.display_name,
     pronouns: row.pronouns,
-    stripeCustomerId: row.stripe_customer_id,
     complimentaryAccess: row.complimentary_access,
     deactivatedAt: row.deactivated_at,
   };
@@ -55,7 +57,7 @@ export const getUser = cache(async (): Promise<SessionUser | null> => {
   const { data: profile } = await supabase
     .from("profiles")
     .select(
-      "id, display_name, pronouns, stripe_customer_id, complimentary_access, deactivated_at"
+      "id, display_name, pronouns, complimentary_access, deactivated_at"
     )
     .eq("id", user.id)
     .maybeSingle();

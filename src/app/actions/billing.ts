@@ -22,6 +22,17 @@ import {
 } from "@/lib/billing/programme";
 import { START_PATH, bundlePrice } from "@/lib/billing/bundles";
 
+/* Read with the server-only admin client: members (and their partners) cannot
+   read stripe_customer_id through RLS. */
+async function storedCustomerId(userId: string): Promise<string | null> {
+  const { data } = await supabaseAdmin()
+    .from("profiles")
+    .select("stripe_customer_id")
+    .eq("id", userId)
+    .maybeSingle();
+  return (data?.stripe_customer_id as string | null | undefined) ?? null;
+}
+
 async function customerIdFor(
   userId: string,
   email: string,
@@ -66,7 +77,7 @@ export async function startCheckout(formData: FormData): Promise<void> {
     user.id,
     user.email,
     user.profile.displayName,
-    user.profile.stripeCustomerId
+    await storedCustomerId(user.id)
   );
 
   // Arrived through a referral partner's link? Apply their code for this
@@ -164,7 +175,7 @@ export async function buyProgramme(formData: FormData): Promise<void> {
     user.id,
     user.email,
     user.profile.displayName,
-    user.profile.stripeCustomerId
+    await storedCustomerId(user.id)
   );
 
   // When referrals are switched on here, base the application fee below on
@@ -219,7 +230,7 @@ export async function buyProgramme(formData: FormData): Promise<void> {
 export async function openBillingPortal(): Promise<void> {
   const user = await requireUser("/account");
 
-  const customerId = user.profile.stripeCustomerId;
+  const customerId = await storedCustomerId(user.id);
   if (!customerId) redirect("/account");
 
   const session = await stripe().billingPortal.sessions.create({
