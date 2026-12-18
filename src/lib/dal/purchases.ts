@@ -11,11 +11,19 @@ async function feesFor(
 ): Promise<{ totalFee: number | null; stripeFee: number | null; transferId: string | null }> {
   if (!paymentIntentId) return { totalFee: null, stripeFee: null, transferId: null };
   try {
-    const pi = await stripe().paymentIntents.retrieve(paymentIntentId, {
-      expand: ["latest_charge.balance_transaction"],
-    });
+    const read = () =>
+      stripe().paymentIntents.retrieve(paymentIntentId, { expand: ["latest_charge.balance_transaction"] });
+    let pi = await read();
+    const btOf = (p: Stripe.PaymentIntent) =>
+      p.latest_charge && typeof p.latest_charge !== "string" ? p.latest_charge.balance_transaction : null;
+    /* Straight after payment Stripe may not have settled the fee yet
+       (seen 17 Dec 2026 when the buyer's return beat the webhook): wait once. */
+    if (!btOf(pi)) {
+      await new Promise((resolve) => setTimeout(resolve, 2000));
+      pi = await read();
+    }
     const charge = pi.latest_charge;
-    const bt = charge && typeof charge !== "string" ? charge.balance_transaction : null;
+    const bt = btOf(pi);
     const transfer = charge && typeof charge !== "string" ? charge.transfer : null;
     return {
       totalFee: pi.application_fee_amount ?? null,
@@ -91,7 +99,27 @@ export async function recordPurchaseFromCheckout(session: Stripe.Checkout.Sessio
     )
     .select("id");
   if (error) throw new Error(error.message);
-  if (!inserted?.length) return; // already recorded on an earlier delivery
+
+  if (!inserted?.length) {
+    /* Already recorded, by the buyer's return or an earlier delivery. If
+       that call could not read Stripe's fee yet, fill it in now, so the
+       shortfall check below still runs. */
+    if (stripeFee === null) return;
+    const { data: missing, error: missingError } = await supabaseAdmin()
+      .from("programme_purchases")
+      .select("id")
+      .like("stripe_checkout_session_id", `${session.id}%`)
+      .is("stripe_fee_pence", null);
+    if (missingError) throw new Error(missingError.message);
+    if (!missing?.length) return; // fees already recorded: nothing to do
+    for (let i = 0; i < moduleIds.length; i++) {
+      await supabaseAdmin()
+        .from("programme_purchases")
+        .update({ total_fee_pence: totalFees[i], stripe_fee_pence: stripeFees[i] })
+        .eq("stripe_checkout_session_id", i === 0 ? session.id : `${session.id}:${moduleIds[i]}`)
+        .is("stripe_fee_pence", null);
+    }
+  }
 
   /* The practice covers any Stripe fee above 3% + 40p (Louis, 3 Dec 2026):
      take the difference back from the payment's transfer to the practice,
