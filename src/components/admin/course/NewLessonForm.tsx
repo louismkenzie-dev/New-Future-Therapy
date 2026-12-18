@@ -88,7 +88,7 @@ export default function NewLessonForm({
       <div className="flex flex-wrap items-center gap-4">
         <button type="submit" disabled={pending} className={primaryButton}>
           {pending ? <Sparkles size={16} className="animate-pulse" /> : <Wand2 size={16} />}
-          {pending ? "Formatting your lesson…" : "Format Into a Lesson"}
+          {pending ? "Formatting your lesson…" : "Format into a lesson"}
         </button>
         <span className="font-body text-xs text-muted">
           {pending

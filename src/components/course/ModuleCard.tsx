@@ -58,7 +58,7 @@ export default function ModuleCard({
               className="mt-4 inline-flex items-center gap-2 min-h-[44px] font-body text-sm text-sage-dark border border-sage-light rounded-full px-5 hover:bg-sage-pale transition-colors duration-200"
             >
               <Lock size={14} aria-hidden />
-              Not in your programme yet · Add This Module
+              Not in your programme yet · Add this module
               <ArrowRight size={14} aria-hidden />
             </Link>
           ) : (

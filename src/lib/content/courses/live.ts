@@ -6,6 +6,7 @@ import type { Course, CourseModule, Lesson, LessonBlock } from "./types";
 import { normaliseBlocks, readFinish } from "./validate";
 import { lessonMinutes } from "./timing";
 import { splitExerciseId } from "./sharedAnswers";
+import { sentenceCaseTitles } from "@/lib/app/sentenceCase";
 
 /* The live course: built-in content (in code) merged with what the
    therapists have added or changed in the course editor (in the database).
@@ -94,7 +95,25 @@ function toLesson(row: LessonRow): LiveLesson {
   };
 }
 
-export async function loadCourse(
+/* Options for reading the live course.
+   - includeDrafts: also return draft lessons (admin preview and editor).
+   - asWritten: return titles exactly as typed in the editor. The course
+     editor needs this so saving never rewrites Laura and Esther's wording.
+     Everywhere else gets titles in sentence case (Louis, 18 Dec 2026), the
+     same conversion the iOS app uses. Roll back without a code change:
+     APP_ORIGINAL_TITLE_CASE=1 in Vercel, then redeploy. */
+export interface LoadOptions {
+  includeDrafts?: boolean;
+  asWritten?: boolean;
+}
+
+export async function loadCourse(courseId: string, options: LoadOptions = {}): Promise<Course | undefined> {
+  const course = await loadCourseAsWritten(courseId, options);
+  if (!course || options.asWritten) return course;
+  return sentenceCaseTitles(course);
+}
+
+async function loadCourseAsWritten(
   courseId: string,
   options: { includeDrafts?: boolean } = {}
 ): Promise<Course | undefined> {
@@ -148,7 +167,7 @@ export async function loadCourse(
 export async function getLessonLive(
   courseId: string,
   lessonId: string,
-  options: { includeDrafts?: boolean } = {}
+  options: LoadOptions = {}
 ): Promise<(FlatLesson & { course: Course; prev?: FlatLesson; next?: FlatLesson }) | undefined> {
   const course = await loadCourse(courseId, options);
   if (!course) return undefined;

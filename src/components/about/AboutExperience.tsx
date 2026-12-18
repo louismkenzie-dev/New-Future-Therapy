@@ -29,32 +29,32 @@ const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
 /* ── Our journey so far, in the founders' own words ── */
 const JOURNEY: { era: string; title: string; icon: typeof Users; body: string[] }[] = [
   {
-    era: "The Beginning",
-    title: "Two Sisters, One Path",
+    era: "The beginning",
+    title: "Two sisters, one path",
     icon: Users,
     body: [
       "We are Esther and Laura — identical twins, born in Bristol and raised in Leicestershire. We have walked remarkably similar paths our whole lives, often without planning to.",
     ],
   },
   {
-    era: "First Venture",
-    title: "Our First Business",
+    era: "First venture",
+    title: "Our first business",
     icon: Briefcase,
     body: [
       "Our first business together saw us establishing a base in Yorkshire and setting up a recruitment company. Even then, the heart of the work was helping people reach their potential and create positive change.",
     ],
   },
   {
-    era: "A Turning Point",
-    title: "Family & Wellbeing",
+    era: "A turning point",
+    title: "Family & wellbeing",
     icon: HeartPulse,
     body: [
       "Next, career breaks to raise our young families led us to re-training and qualifying as personal trainers and setting up and running a business in the health, fitness and wellbeing sector. Once again, we found ourselves drawn to the human side of change. We became fascinated by what helps people grow, what holds them back. How support, understanding and encouragement can enable people to move forward through difficult periods in their lives. Our work focused on physical wellbeing, lifestyle change and personal development, and it was here that we saw first-hand the powerful connection between emotional wellbeing, self-belief, resilience and lasting change.",
     ],
   },
   {
-    era: "The Retraining",
-    title: "Ten Plus Years of Learning, Training and Growth",
+    era: "The retraining",
+    title: "Ten plus years of learning, training and growth",
     icon: GraduationCap,
     body: [
       "Our curiosity about people and relationships led us back into education. Over ten plus years, we trained and qualified as counsellors while continuing to develop our knowledge in areas including trauma, anxiety, depression, attachment, relationships, intimacy and couples therapy. The more we learned, the more passionate we became about helping our clients understand themselves, strengthen their relationships and create meaningful change in their lives.",
@@ -97,11 +97,11 @@ const TWINS = [
         body: "We can help you navigate the emotional impact of menopause and perimenopause — including changes in mood, identity, confidence, intimacy and relationships — with understanding and without judgement.",
       },
       {
-        label: "Complex Family Dynamics",
+        label: "Complex family dynamics",
         body: "We can help you understand the impact of difficult family relationships, emotionally immature parenting, narcissistic behaviours, family conflict, boundaries, people-pleasing, guilt and feelings of responsibility for others. Together, we can explore how these experiences may have shaped your sense of self, relationships and emotional wellbeing, helping you develop healthier patterns, stronger boundaries and greater self-understanding.",
       },
       {
-        label: "Sex & Intimacy",
+        label: "Sex & intimacy",
         body: "We can help you explore difficulties relating to sex, intimacy and desire in a safe, non-judgemental space. This may include differences in desire, loss of intimacy, sexual confidence, the impact of trauma, relationship difficulties, body image concerns, menopause-related changes and reconnecting with yourself or your partner.",
       },
     ],
@@ -199,7 +199,7 @@ const TWINS = [
   },
 ];
 
-const HEADLINE = "Our Journey So Far".split(" ");
+const HEADLINE = "Our journey so far".split(" ");
 
 function TwinPanel({ twin, flip }: { twin: (typeof TWINS)[number]; flip: boolean }) {
   const story = therapistStories[twin.name as "Esther" | "Laura"];
@@ -255,7 +255,7 @@ function TwinPanel({ twin, flip }: { twin: (typeof TWINS)[number]; flip: boolean
       <div className={flip ? "md:order-1" : ""}>
         <Reveal>
           <p className="font-body text-xs text-sage-dark uppercase tracking-[0.3em] mb-3">
-            Therapist &amp; Co-founder
+            Therapist &amp; co-founder
           </p>
           <h3 className="font-heading text-5xl md:text-6xl font-light text-charcoal mb-6">
             {twin.name}
@@ -348,7 +348,7 @@ function TwinPanel({ twin, flip }: { twin: (typeof TWINS)[number]; flip: boolean
             className="group flex w-full items-center gap-2.5 font-body text-sm text-sage-dark hover:text-charcoal transition-colors duration-200"
           >
             <GraduationCap size={17} strokeWidth={1.75} />
-            <span className="font-medium">Qualifications &amp; Training</span>
+            <span className="font-medium">Qualifications &amp; training</span>
             <span className="text-muted">({twin.qualifications.length})</span>
             <ChevronDown
               size={16}
@@ -436,7 +436,7 @@ export default function AboutExperience() {
             className="nf-rise font-body text-xs sm:text-sm text-sage-dark uppercase tracking-[0.3em] mb-6"
             style={riseStyle(0.1, 16, 0.8)}
           >
-            Our Story
+            Our story
           </p>
 
           <h1 className="font-heading text-5xl sm:text-6xl md:text-7xl font-light text-charcoal leading-tight mb-8">
@@ -485,10 +485,10 @@ export default function AboutExperience() {
         <div className="max-w-3xl mx-auto relative z-10">
           <Reveal className="text-center mb-16">
             <p className="font-body text-xs text-sage-dark uppercase tracking-[0.3em] mb-4">
-              The Journey
+              The journey
             </p>
             <h2 className="font-heading text-4xl md:text-5xl font-light text-charcoal">
-              From Then to Now
+              From then to now
             </h2>
           </Reveal>
 
@@ -547,10 +547,10 @@ export default function AboutExperience() {
         <div className="relative z-10 max-w-5xl mx-auto">
           <Reveal className="text-center mb-12">
             <p className="font-body text-xs text-sage-dark uppercase tracking-[0.3em] mb-4">
-              Inside The Room
+              Inside the room
             </p>
             <h2 className="font-heading text-4xl md:text-5xl font-light text-charcoal">
-              Where the Work Happens
+              Where the work happens
             </h2>
           </Reveal>
 
@@ -616,7 +616,7 @@ export default function AboutExperience() {
                   transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
                 >
                   <Users size={15} strokeWidth={1.75} />
-                  Individuals &amp; Couples
+                  Individuals &amp; couples
                 </motion.span>
               </motion.div>
 
@@ -633,7 +633,7 @@ export default function AboutExperience() {
                   transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 1 }}
                 >
                   <HeartPulse size={15} strokeWidth={1.75} />
-                  Wakefield &amp; Online
+                  Wakefield &amp; online
                 </motion.span>
               </motion.div>
             </div>
@@ -647,10 +647,10 @@ export default function AboutExperience() {
         <div className="max-w-6xl mx-auto relative z-10">
           <Reveal className="text-center mb-20 md:mb-28">
             <p className="font-body text-xs text-sage-dark uppercase tracking-[0.3em] mb-4">
-              Meet Us Individually
+              Meet us individually
             </p>
             <h2 className="font-heading text-4xl md:text-6xl font-light text-charcoal">
-              Two Voices, One Practice
+              Two voices, one practice
             </h2>
           </Reveal>
 
@@ -676,11 +676,11 @@ export default function AboutExperience() {
           <p className="font-body text-base text-cream/85 leading-relaxed mb-10 max-w-lg mx-auto">
             Whether you come to Esther or Laura, you will find a warm,
             compassionate and non-judgemental space to begin. Accredited
-            members of BACP &mdash; Wakefield &amp; Online.
+            members of BACP &mdash; Wakefield &amp; online.
           </p>
           <Button asChild size="lg" variant="onDark">
             <Link href="/contact">
-            Book a Free Consultation
+            Book a free consultation
             <ArrowRight size={16} />
             </Link>
           </Button>

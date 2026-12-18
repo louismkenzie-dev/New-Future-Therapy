@@ -15,7 +15,7 @@ export default function RegisterInterestForm({ testerKey }: { testerKey: string 
   const [state, formAction, pending] = useActionState(registerInterest, initialState);
 
   if (state.status === "success") {
-    return <FormSuccessPanel title="Thank You" message={state.message} />;
+    return <FormSuccessPanel title="Thank you" message={state.message} />;
   }
 
   return (
@@ -39,12 +39,12 @@ export default function RegisterInterestForm({ testerKey }: { testerKey: string 
       </div>
 
       <div>
-        <label htmlFor="ri-role" className={fieldLabel}>Your Role or Organisation</label>
+        <label htmlFor="ri-role" className={fieldLabel}>Your role or organisation</label>
         <input id="ri-role" name="role" autoComplete="organization" className={fieldClass} />
       </div>
 
       <fieldset>
-        <legend className={fieldLabel}>Would You Like Your Partner to Have Access Too?</legend>
+        <legend className={fieldLabel}>Would you like your partner to have access too?</legend>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label htmlFor="ri-partner-name" className="sr-only">Partner&rsquo;s name</label>
@@ -59,14 +59,14 @@ export default function RegisterInterestForm({ testerKey }: { testerKey: string 
       </fieldset>
 
       <div>
-        <label htmlFor="ri-message" className={fieldLabel}>Anything You Would Like to Ask or Tell Us</label>
+        <label htmlFor="ri-message" className={fieldLabel}>Anything you would like to ask or tell us</label>
         <textarea id="ri-message" name="message" rows={4} className={`${fieldClass} resize-y`} />
       </div>
 
       {state.status === "error" && <FormErrorBox message={state.message} />}
 
       <button type="submit" disabled={pending} className={submitClass}>
-        {pending ? "Sending..." : "Register Your Interest"}
+        {pending ? "Sending..." : "Register your interest"}
         {!pending && <ArrowRight size={16} />}
       </button>
     </form>

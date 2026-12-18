@@ -62,7 +62,7 @@ export default function HomeHero() {
           className="nf-rise font-body text-xs sm:text-sm text-sage-dark uppercase tracking-[0.25em] mb-5 sm:mb-6"
           style={riseStyle(0.1, 16, 0.8)}
         >
-          Face-to-Face Counselling in Wakefield &amp; Online
+          Face-to-face counselling in Wakefield &amp; online
         </p>
 
         <h1 className="font-heading text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-light text-charcoal leading-tight mb-6 sm:mb-8">
@@ -87,7 +87,7 @@ export default function HomeHero() {
         <div className="nf-rise flex flex-col sm:flex-row gap-4 justify-center" style={riseStyle(1.0)}>
           <Button asChild size="lg">
             <Link href="/contact">
-            Book a Free Consultation
+            Book a free consultation
             <ArrowRight size={16} />
             </Link>
           </Button>

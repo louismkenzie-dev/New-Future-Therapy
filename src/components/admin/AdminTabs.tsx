@@ -12,7 +12,7 @@ const tabs = [
   { href: "/admin/testers", label: "Testers", icon: FlaskConical },
   { href: "/admin/referrals", label: "Referrals", icon: Handshake },
   { href: "/admin/revenue", label: "Revenue", icon: TrendingUp },
-  { href: "/admin/new-builds", label: "New Builds", icon: Blocks },
+  { href: "/admin/new-builds", label: "New builds", icon: Blocks },
   { href: "/admin/brand", label: "Brand", icon: Palette },
   { href: "/admin/team", label: "Team", icon: ShieldCheck },
 ];

@@ -14,7 +14,7 @@ import PrintButton from "@/components/course/PrintButton";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Your Certificate",
+  title: "Your certificate",
   robots: { index: false },
 };
 
@@ -57,7 +57,7 @@ export default async function CertificatePage({
         <div className="max-w-md text-center">
           <Award size={44} className="text-sage mx-auto mb-6" strokeWidth={1.25} />
           <h1 className="font-heading text-4xl font-light text-charcoal mb-4">
-            Nearly There
+            Nearly there
           </h1>
           <p className="font-body text-base text-muted leading-relaxed mb-8">
             You have completed {completed} of {total} lessons. Your certificate
@@ -68,7 +68,7 @@ export default async function CertificatePage({
             href="/learn"
             className="inline-flex items-center gap-2 font-body text-sm bg-sage-dark text-cream px-8 py-4 rounded-full hover:bg-charcoal transition-colors duration-200"
           >
-            Continue the Course
+            Continue the course
             <ArrowRight size={16} />
           </Link>
         </div>
@@ -101,7 +101,7 @@ export default async function CertificatePage({
               <Logo />
             </div>
             <p className="font-body text-xs text-sage-dark uppercase tracking-[0.3em] mb-6">
-              Certificate of Completion
+              Certificate of completion
             </p>
             <span className="block w-10 h-0.5 bg-sage mx-auto mb-10" aria-hidden="true" />
 
@@ -127,7 +127,7 @@ export default async function CertificatePage({
               {course.title}
             </p>
             <p className="font-heading text-base italic text-muted mt-1">
-              A Course in Compassion, Curiosity and Connection
+              A course in compassion, curiosity and connection
             </p>
 
             <span className="block w-10 h-0.5 bg-sage mx-auto my-10" aria-hidden="true" />
@@ -142,7 +142,7 @@ export default async function CertificatePage({
               <div>
                 <p className="font-heading text-xl text-charcoal">{today}</p>
                 <p className="font-body text-xs text-muted uppercase tracking-widest mt-1">
-                  Date of Completion
+                  Date of completion
                 </p>
               </div>
             </div>
@@ -152,7 +152,7 @@ export default async function CertificatePage({
             <PrintButton />
             <div className="bg-white rounded-2xl border border-grey-light shadow-sm p-8 text-left">
               <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em] mb-3">
-                A Thank You, From Us
+                A thank you, from us
               </p>
               <p className="font-body text-sm text-muted leading-relaxed">
                 As a course graduate, we would like to offer you a discount on

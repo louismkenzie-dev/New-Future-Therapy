@@ -24,13 +24,13 @@ export default async function AdminReferralsPage() {
   return (
     <section className="min-h-[80vh] bg-cream px-6 py-16">
       <div className="max-w-5xl mx-auto">
-        <AdminPageHeading title="Referral Partners" />
+        <AdminPageHeading title="Referral partners" />
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
           {[
             { label: "Partners", value: String(partners.filter((p) => p.active).length) },
-            { label: "Sales Through Referrals", value: formatPence(sales) },
-            { label: "Commission Owed", value: formatPence(owed) },
+            { label: "Sales through referrals", value: formatPence(sales) },
+            { label: "Commission owed", value: formatPence(owed) },
           ].map((s) => (
             <div key={s.label} className="bg-white rounded-2xl border border-grey-light shadow-sm p-6">
               <p className="font-body text-xs text-sage-dark uppercase tracking-widest mb-2">{s.label}</p>
@@ -40,7 +40,7 @@ export default async function AdminReferralsPage() {
         </div>
 
         <div className="bg-white rounded-2xl border border-grey-light shadow-sm p-6 md:p-8 mb-8">
-          <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em] mb-4">Rates by Course</p>
+          <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em] mb-4">Rates by course</p>
           <ul className="space-y-2 mb-4">
             {referralCourses().map(({ course, terms }) => (
               <li key={course.id} className="font-body text-sm text-charcoal">
@@ -52,7 +52,7 @@ export default async function AdminReferralsPage() {
           <p className="font-body text-sm text-muted leading-relaxed max-w-3xl">
             Each course sets its own rates. The discount applies to every payment{" "}
             {REFERRAL_DURATION.summary}, and commission is worked out on the amount actually paid,
-            after the discount. Pay partners by bank transfer, then press &ldquo;Mark as Paid&rdquo;.
+            after the discount. Pay partners by bank transfer, then press &ldquo;Mark as paid&rdquo;.
           </p>
         </div>
 
@@ -98,7 +98,7 @@ export default async function AdminReferralsPage() {
                     ["Clients", String(p.clients)],
                     ["Payments", String(p.payments)],
                     ["Owed", formatPence(p.owedPence)],
-                    ["Paid So Far", formatPence(p.paidPence)],
+                    ["Paid so far", formatPence(p.paidPence)],
                   ].map(([k, v]) => (
                     <div key={k}>
                       <dt className="font-body text-xs text-muted uppercase tracking-widest mb-1">{k}</dt>
@@ -107,12 +107,12 @@ export default async function AdminReferralsPage() {
                   ))}
                 </dl>
                 <div className="flex flex-wrap gap-3">
-                  <CopyButton text={referralLink(p.code)} label="Copy Their Link" />
+                  <CopyButton text={referralLink(p.code)} label="Copy their link" />
                   {p.owedPence > 0 && (
                     <form action={markPartnerPaid}>
                       <input type="hidden" name="id" value={p.id} />
                       <button type="submit" className={secondaryButton}>
-                        Mark {formatPence(p.owedPence)} as Paid
+                        Mark {formatPence(p.owedPence)} as paid
                       </button>
                     </form>
                   )}
@@ -120,7 +120,7 @@ export default async function AdminReferralsPage() {
                     <input type="hidden" name="id" value={p.id} />
                     <input type="hidden" name="active" value={p.active ? "false" : "true"} />
                     <button type="submit" className={secondaryButton}>
-                      {p.active ? "Pause Code" : "Turn Code Back On"}
+                      {p.active ? "Pause code" : "Turn code back on"}
                     </button>
                   </form>
                 </div>
@@ -131,7 +131,7 @@ export default async function AdminReferralsPage() {
 
         {recent.length > 0 && (
           <>
-            <h2 className="font-heading text-3xl font-light text-charcoal mb-5">Recent Referral Payments</h2>
+            <h2 className="font-heading text-3xl font-light text-charcoal mb-5">Recent referral payments</h2>
             <div className="bg-white rounded-2xl border border-grey-light shadow-sm overflow-x-auto">
               <table className="w-full text-left">
                 <thead>

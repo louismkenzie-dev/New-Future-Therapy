@@ -65,12 +65,12 @@ export default function CookieBanner() {
                   We use essential cookies to keep the site working, and — only
                   with your permission — anonymous video analytics to understand
                   how our videos are watched. You can change your choice at any
-                  time via Cookie Settings in the footer. Read more in our{" "}
+                  time via Cookie settings in the footer. Read more in our{" "}
                   <Link
                     href="/cookie-policy"
                     className="text-sage-dark underline underline-offset-2 hover:text-charcoal transition-colors duration-200"
                   >
-                    Cookie Policy
+                    Cookie policy
                   </Link>
                   .
                 </p>
@@ -83,14 +83,14 @@ export default function CookieBanner() {
                 onClick={() => choose("all")}
                 className={buttonVariants({ className: "flex-1 sm:flex-none" })}
               >
-                Accept All
+                Accept all
               </button>
               <button
                 type="button"
                 onClick={() => choose("essential")}
                 className={buttonVariants({ variant: "outline", className: "flex-1 sm:flex-none" })}
               >
-                Essential Only
+                Essential only
               </button>
             </div>
           </div>

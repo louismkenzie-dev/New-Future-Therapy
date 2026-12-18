@@ -116,7 +116,7 @@ export default async function ArticlePage({
             className="inline-flex items-center gap-1.5 font-body text-sm text-sage-dark hover:text-charcoal transition-colors duration-200 mb-8"
           >
             <ArrowLeft size={15} />
-            All Articles
+            All articles
           </Link>
           <div className="flex items-center gap-3 mb-5">
             <span className="font-body text-sm text-sage-dark uppercase tracking-[0.2em]">
@@ -186,7 +186,7 @@ export default async function ArticlePage({
           {article.faqs && article.faqs.length > 0 && (
             <Reveal className="mt-16">
               <h2 className="font-heading text-3xl font-light text-charcoal mb-8">
-                Common Questions
+                Common questions
               </h2>
               <div className="space-y-6">
                 {article.faqs.map((faq) => (
@@ -246,7 +246,7 @@ export default async function ArticlePage({
             </p>
             <Button asChild size="lg">
               <Link href="/contact">
-              Book a Free Consultation
+              Book a free consultation
               <ArrowRight size={16} />
               </Link>
             </Button>

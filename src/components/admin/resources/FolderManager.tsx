@@ -149,7 +149,7 @@ export default function FolderManager({
           className="inline-flex items-center gap-2 min-h-[44px] font-body text-sm bg-sage-dark text-cream px-5 py-2.5 rounded-full hover:bg-charcoal transition-colors duration-200 disabled:opacity-60 shrink-0"
         >
           <FolderPlus size={15} />
-          Add Folder
+          Add folder
         </button>
       </form>
 

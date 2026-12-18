@@ -12,7 +12,7 @@ export default function CookieSettingsLink({
 }) {
   return (
     <button type="button" onClick={openCookieSettings} className={className}>
-      Cookie Settings
+      Cookie settings
     </button>
   );
 }

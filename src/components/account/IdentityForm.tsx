@@ -69,7 +69,7 @@ export default function IdentityForm({ saved, consented }: { saved: IdentityAnsw
 
       <div>
         <label htmlFor="account-orientation" className={labelClass}>
-          Sexual Orientation <span className="normal-case tracking-normal">(optional)</span>
+          Sexual orientation <span className="normal-case tracking-normal">(optional)</span>
         </label>
         <SelectField
           id="account-orientation"
@@ -109,7 +109,7 @@ export default function IdentityForm({ saved, consented }: { saved: IdentityAnsw
       {state.status === "error" && <FormError message={state.message} />}
       {state.status === "success" && <FormSuccess message={state.message} />}
 
-      <SubmitButton pending={isPending} label="Save These Answers" pendingLabel="Saving…" />
+      <SubmitButton pending={isPending} label="Save these answers" pendingLabel="Saving…" />
       {hasSaved && (
         <button
           type="submit"
@@ -118,7 +118,7 @@ export default function IdentityForm({ saved, consented }: { saved: IdentityAnsw
           disabled={isPending}
           className="w-full inline-flex items-center justify-center font-body text-sm border border-grey-light text-charcoal px-8 py-4 rounded-full hover:border-sage-light hover:text-sage-dark transition-colors duration-200 disabled:opacity-60"
         >
-          Remove My Answers
+          Remove my answers
         </button>
       )}
     </form>

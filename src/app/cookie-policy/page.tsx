@@ -8,11 +8,11 @@ const description =
   "Which cookies and similar technologies the NewFuture Therapy website uses, what they do, and how you can control them.";
 
 export const metadata: Metadata = {
-  title: "Cookie Policy",
+  title: "Cookie policy",
   description,
   alternates: { canonical: "/cookie-policy" },
   openGraph: {
-    title: "Cookie Policy | NewFuture Therapy",
+    title: "Cookie policy | NewFuture Therapy",
     description,
     url: "/cookie-policy",
   },
@@ -66,14 +66,14 @@ export default function CookiePolicyPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Cookies & Similar Technologies"
-        title="Cookie Policy"
+        eyebrow="Cookies & similar technologies"
+        title="Cookie policy"
         lede="A plain-English explanation of the small pieces of information this website stores on your device, what each one does, and how you stay in control."
       />
 
       <article className="py-20 px-6 bg-cream">
         <div className="max-w-3xl mx-auto">
-          <Section title="What Cookies Are">
+          <Section title="What cookies are">
             <p>
               Cookies are small text files placed on your device when you
               visit a website. Alongside cookies, websites can use similar
@@ -90,7 +90,7 @@ export default function CookiePolicyPage() {
             </p>
           </Section>
 
-          <Section title="Essential Cookies (Always On)">
+          <Section title="Essential cookies (always on)">
             <p>
               These are required for the site to function and cannot be
               switched off. None of them are used for advertising or to track
@@ -118,11 +118,11 @@ export default function CookiePolicyPage() {
             </div>
           </Section>
 
-          <Section title="Optional Analytics (Only With Your Consent)">
+          <Section title="Optional analytics (only with your consent)">
             <div className="bg-white rounded-2xl border border-grey-light p-6">
               <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-2">
                 <code className="font-body text-sm text-sage-dark bg-sage-pale px-2.5 py-0.5 rounded-full border border-sage-light/60">
-                  Mux Data
+                  Mux data
                 </code>
                 <span className="font-body text-xs text-muted uppercase tracking-widest">
                   Video analytics
@@ -135,15 +135,15 @@ export default function CookiePolicyPage() {
                 video is watched, playback quality and general technical
                 information — to help us understand which videos are helpful
                 and keep them streaming smoothly. This only happens if you
-                choose <strong className="text-charcoal">Accept All</strong>{" "}
+                choose <strong className="text-charcoal">Accept all</strong>{" "}
                 in the cookie banner. If you choose{" "}
-                <strong className="text-charcoal">Essential Only</strong>,
+                <strong className="text-charcoal">Essential only</strong>,
                 videos still play normally, with no analytics attached.
               </p>
             </div>
           </Section>
 
-          <Section title="Changing Your Mind">
+          <Section title="Changing your mind">
             <p>
               You can change your cookie choice at any time — withdrawing
               consent is as easy as giving it. Open{" "}
@@ -153,7 +153,7 @@ export default function CookiePolicyPage() {
             </p>
           </Section>
 
-          <Section title="More Information">
+          <Section title="More information">
             <p>
               How we handle personal information more broadly is covered in
               our{" "}
@@ -161,7 +161,7 @@ export default function CookiePolicyPage() {
                 href="/privacy-policy"
                 className="text-sage-dark underline underline-offset-2 hover:text-charcoal transition-colors duration-200"
               >
-                Privacy &amp; Data Protection Policy
+                Privacy &amp; data protection policy
               </Link>
               . For independent guidance about cookies and your rights, visit
               the Information Commissioner&rsquo;s Office at{" "}

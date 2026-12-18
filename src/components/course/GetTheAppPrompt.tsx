@@ -61,7 +61,7 @@ export default function GetTheAppPrompt() {
           <div className="relative bg-white rounded-2xl border border-grey-light shadow-sm p-5 pr-14">
             <span className="block w-8 h-0.5 bg-sage mb-3" aria-hidden="true" />
             <h2 className="font-heading text-2xl font-light text-charcoal leading-tight mb-1.5">
-              Your Programme Feels Best in Our App
+              Your programme feels best in our app
             </h2>
             <p className="font-body text-base text-muted leading-relaxed mb-4">
               Your lessons, your progress and your reflections, in one calm place on your iPhone.
@@ -71,7 +71,7 @@ export default function GetTheAppPrompt() {
               href={APP_URL}
               className="inline-flex items-center justify-center gap-2 min-h-[48px] font-body text-sm bg-sage-dark text-cream px-6 py-3 rounded-full hover:bg-charcoal transition-colors duration-200"
             >
-              Get the App
+              Get the app
               <ArrowRight size={16} />
             </a>
             <button

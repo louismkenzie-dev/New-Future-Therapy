@@ -6,19 +6,19 @@ import { ChevronDown, Lightbulb } from "lucide-react";
 const BOXES: { name: string; how: string }[] = [
   {
     name: "Hint box",
-    how: "Open the reflection, find the question, and press “Add a Hint Box” under it. In paired reflections and worksheets, tick “Show the hint in its own Hint box” to put it in the green Hint box.",
+    how: "Open the reflection, find the question, and press “Add a hint box” under it. In paired reflections and worksheets, tick “Show the hint in its own Hint box” to put it in the green Hint box.",
   },
   {
-    name: "Questions For You box",
-    how: "In a journal, press “Add a Questions For You Box”. The questions then sit in their own box under that heading. Paired reflections always have one.",
+    name: "Questions for you box",
+    how: "In a journal, press “Add a Questions for you box”. The questions then sit in their own box under that heading. Paired reflections always have one.",
   },
   {
-    name: "Questions Together",
-    how: "Paired reflections have it already. In a worksheet press “Add a Together Section”. In a journal, press “Add Questions Together” at the bottom of the section.",
+    name: "Questions together",
+    how: "Paired reflections have it already. In a worksheet press “Add a together section”. In a journal, press “Add Questions together” at the bottom of the section.",
   },
   {
     name: "Final statement box",
-    how: "At the bottom of a reflection, journal, check-in or worksheet, press “Add a Final Statement Box”. For a statement on its own between sections, add a “Statement box” section.",
+    how: "At the bottom of a reflection, journal, check-in or worksheet, press “Add a final statement box”. For a statement on its own between sections, add a “Statement box” section.",
   },
   {
     name: "Statement under cards, steps or click-to-open sections",
@@ -26,7 +26,7 @@ const BOXES: { name: string; how: string }[] = [
   },
   {
     name: "Quote box",
-    how: "Add a “Quote” section and put the name in “Who said it”. For the quote at the end of a paired reflection, press “Add a Closing Quote”.",
+    how: "Add a “Quote” section and put the name in “Who said it”. For the quote at the end of a paired reflection, press “Add a closing quote”.",
   },
   {
     name: "Separate boxes for a list of points",
@@ -37,8 +37,8 @@ const BOXES: { name: string; how: string }[] = [
     how: "In a journal, press “Add a Button” under “Buttons back to earlier answers” and choose which earlier reflection it opens.",
   },
   {
-    name: "Well Done box",
-    how: "Open “End of Lesson Screen”, under the list of sections.",
+    name: "Well done box",
+    how: "Open “end of lesson screen”, under the list of sections.",
   },
 ];
 

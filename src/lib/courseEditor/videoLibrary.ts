@@ -51,7 +51,7 @@ function collect(course: Course | undefined, into: Map<string, VideoUsage[]>): v
 /* Every playback ID the course shows, drafts included. */
 export async function videoUsage(): Promise<Map<string, VideoUsage[]>> {
   const usage = new Map<string, VideoUsage[]>();
-  collect(await loadCourse(courses[0].id, { includeDrafts: true }), usage);
+  collect(await loadCourse(courses[0].id, { includeDrafts: true, asWritten: true }), usage);
   return usage;
 }
 

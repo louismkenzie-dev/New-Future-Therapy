@@ -10,7 +10,7 @@ export default function PrintButton() {
       className="inline-flex items-center gap-2 font-body text-sm bg-sage-dark text-cream px-8 py-4 rounded-full hover:bg-charcoal transition-colors duration-200"
     >
       <Printer size={16} />
-      Print or Save Your Certificate
+      Print or save your certificate
     </button>
   );
 }

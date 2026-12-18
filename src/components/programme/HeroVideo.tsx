@@ -66,7 +66,7 @@ export default function HeroVideo({
           metadata={{
             video_id: `trailer/${playbackId}`,
             video_title: title,
-            player_name: "NewFuture Course Player",
+            player_name: "NewFuture course player",
           }}
           style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
         />
@@ -88,13 +88,13 @@ export default function HeroVideo({
           </span>
           <span className="absolute left-4 right-4 bottom-3.5 md:left-8 md:right-8 md:bottom-7 flex items-end justify-between gap-4">
             <span>
-              <span className="block font-body text-xs text-sage-light uppercase tracking-[0.25em] mb-1">A Welcome</span>
+              <span className="block font-body text-xs text-sage-light uppercase tracking-[0.25em] mb-1">A welcome</span>
               <span className="block font-heading text-2xl md:text-4xl font-light text-cream leading-tight">
                 Meet Laura and Esther
               </span>
             </span>
             <span className="hidden sm:inline-flex shrink-0 items-center min-h-[36px] font-body text-sm text-cream border border-cream/50 px-4 rounded-full">
-              Watch the Welcome
+              Watch the welcome
             </span>
           </span>
         </button>
@@ -102,7 +102,7 @@ export default function HeroVideo({
         <>
           {still}
           <span className="absolute left-4 bottom-3.5 md:left-8 md:bottom-7">
-            <span className="block font-body text-xs text-sage-light uppercase tracking-[0.25em] mb-1">A Welcome</span>
+            <span className="block font-body text-xs text-sage-light uppercase tracking-[0.25em] mb-1">A welcome</span>
             <span className="block font-heading text-2xl md:text-4xl font-light text-cream leading-tight">
               Meet Laura and Esther
             </span>

@@ -9,7 +9,7 @@ import { Spotlight } from "@/components/ui/spotlight";
 import { Button } from "@/components/ui/button";
 
 const description =
-  "Thoughtful articles on relationships, anxiety, starting therapy and growing through life's changes — from Esther and Laura at NewFuture Therapy. Wakefield & Online.";
+  "Thoughtful articles on relationships, anxiety, starting therapy and growing through life's changes — from Esther and Laura at NewFuture Therapy. Wakefield & online.";
 
 export const metadata: Metadata = {
   title: "Articles",
@@ -36,7 +36,7 @@ export default function ArticlesPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Reflections & Resources"
+        eyebrow="Reflections & resources"
         title="Articles"
         lede="Gentle, practical writing on relationships, anxiety, starting therapy and the changes that shape a life. No jargon, no pressure — just thoughts we hope you find helpful."
       />
@@ -101,7 +101,7 @@ export default function ArticlesPage() {
           </p>
           <Button asChild size="lg">
             <Link href="/contact">
-            Get in Touch
+            Get in touch
             <ArrowRight size={16} />
             </Link>
           </Button>

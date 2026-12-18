@@ -34,7 +34,7 @@ export default function ConfirmLinkForm({
           href={type === "recovery" ? "/forgot-password" : "/login"}
           className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 font-body text-sm bg-sage-dark text-cream px-8 py-4 rounded-full hover:bg-charcoal transition-colors duration-200"
         >
-          {type === "recovery" ? "Request a New Link" : "Go to Sign In"}
+          {type === "recovery" ? "Request a new link" : "Go to sign in"}
           <ArrowRight size={16} aria-hidden="true" />
         </Link>
       ) : (
@@ -43,7 +43,7 @@ export default function ConfirmLinkForm({
           disabled={isPending}
           className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 font-body text-sm bg-sage-dark text-cream px-8 py-4 rounded-full hover:bg-charcoal transition-colors duration-200 disabled:opacity-60 disabled:cursor-not-allowed"
         >
-          {isPending ? "One Moment…" : label}
+          {isPending ? "One moment…" : label}
           {!isPending && <ArrowRight size={16} aria-hidden="true" />}
         </button>
       )}

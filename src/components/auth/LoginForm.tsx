@@ -64,7 +64,7 @@ export default function LoginForm({
 
       {state.status === "error" && <FormError message={state.message} />}
 
-      <SubmitButton pending={isPending} label="Sign In" pendingLabel="Signing in…" />
+      <SubmitButton pending={isPending} label="Sign in" pendingLabel="Signing in…" />
     </form>
   );
 }

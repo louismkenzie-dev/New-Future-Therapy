@@ -87,7 +87,7 @@ export default function JournalExercise({
       <div className="flex items-center gap-3 mb-2">
         <PenLine size={18} className="text-sage-dark" />
         <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em]">
-          {kind === "sharedJournal" ? "Reflection · Shareable" : "Private Reflection"}
+          {kind === "sharedJournal" ? "Reflection · Shareable" : "Private reflection"}
         </p>
       </div>
       <h3 className="font-heading text-2xl font-light text-charcoal mb-3">
@@ -120,7 +120,7 @@ export default function JournalExercise({
             href={`/signup?next=${encodeURIComponent(`/learn/${courseId}/${lessonId}`)}`}
             className="inline-flex items-center gap-2 font-body text-sm bg-sage-dark text-cream px-6 py-3 rounded-full hover:bg-charcoal transition-colors duration-200"
           >
-            Create an Account to Save Your Reflections
+            Create an account to save your reflections
           </Link>
         </div>
       ) : (
@@ -162,8 +162,8 @@ export default function JournalExercise({
               {isPending
                 ? "Saving…"
                 : saved
-                  ? "Update Reflection"
-                  : "Save Reflection"}
+                  ? "Update reflection"
+                  : "Save reflection"}
             </button>
           </form>
 
@@ -198,8 +198,8 @@ export default function JournalExercise({
                       className="font-body text-sm border border-grey-light text-charcoal px-5 py-2.5 rounded-full hover:border-sage-light hover:text-sage-dark transition-colors duration-200"
                     >
                       {saved.isShared
-                        ? `Stop Sharing With ${partnerName}`
-                        : `Share With ${partnerName}`}
+                        ? `Stop sharing with ${partnerName}`
+                        : `Share with ${partnerName}`}
                     </button>
                   </form>
                 </div>

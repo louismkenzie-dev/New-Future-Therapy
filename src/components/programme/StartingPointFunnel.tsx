@@ -80,19 +80,19 @@ const WHO: { id: PathWho; icon: LucideIcon; title: string; body: string }[] = [
   {
     id: "together",
     icon: UsersRound,
-    title: "Both of Us, Together",
+    title: "Both of us, together",
     body: "You will each have your own private login, linked to each other.",
   },
   {
     id: "solo",
     icon: UserRound,
-    title: "Me First",
+    title: "Me first",
     body: "Begin on your own. A partner can join later, if and when it feels right.",
   },
   {
     id: "unsure",
     icon: CircleHelp,
-    title: "We Have Not Decided",
+    title: "We have not decided",
     body: "That is fine. One purchase covers you both, whenever you are ready.",
   },
 ];
@@ -101,19 +101,19 @@ const PACE: { id: PathPace; icon: LucideIcon; title: string; body: string }[] = 
   {
     id: "focused",
     icon: Route,
-    title: "With What Matters Most Now",
+    title: "With what matters most now",
     body: "A short path of the modules closest to what brought you here.",
   },
   {
     id: "whole",
     icon: Layers,
-    title: "With the Whole Programme",
+    title: "With the whole programme",
     body: "Every module, in the order Laura and Esther designed.",
   },
   {
     id: "decide",
     icon: Compass,
-    title: "Help Us Decide",
+    title: "Help us decide",
     body: "Show us what you would recommend, and why.",
   },
 ];
@@ -266,7 +266,7 @@ export default function StartingPointFunnel({
                 </>
               ) : (
                 <p className="flex-1 pr-11 text-center font-body text-xs text-sage-dark uppercase tracking-[0.25em]">
-                  Your Tailored Path
+                  Your tailored path
                 </p>
               )}
             </div>
@@ -292,7 +292,7 @@ export default function StartingPointFunnel({
                   className="inline-flex items-center gap-2 min-h-[44px] font-body text-sm text-sage-dark hover:text-charcoal transition-colors duration-200"
                 >
                   <ArrowLeft size={16} aria-hidden />
-                  The Programme
+                  The programme
                 </Link>
               )}
               <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em]" aria-live="polite">
@@ -317,8 +317,8 @@ export default function StartingPointFunnel({
           {step === "reasons" && (
             <motion.div key="reasons" {...slide} className="max-w-5xl mx-auto">
               <Question
-                eyebrow="Your Starting Point"
-                title="What Brings You Here Today?"
+                eyebrow="Your starting point"
+                title="What brings you here today?"
                 lede="Choose as many as feel true. There are no wrong answers, and nothing you choose here is shared with anyone."
               />
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4" role="group" aria-label="What brings you here today?">
@@ -379,8 +379,8 @@ export default function StartingPointFunnel({
           {step === "who" && (
             <motion.div key="who" {...slide} className="max-w-3xl mx-auto">
               <Question
-                eyebrow="Your Starting Point"
-                title="Who Will Be Taking Part?"
+                eyebrow="Your starting point"
+                title="Who will be taking part?"
                 lede="The programme works whether you begin together or one of you goes first."
               />
               <Choices
@@ -397,8 +397,8 @@ export default function StartingPointFunnel({
           {step === "pace" && (
             <motion.div key="pace" {...slide} className="max-w-3xl mx-auto">
               <Question
-                eyebrow="Your Starting Point"
-                title="How Would You Like to Begin?"
+                eyebrow="Your starting point"
+                title="How would you like to begin?"
                 lede="Either way, you can add more later, and there is no timetable to keep to."
               />
               <Choices options={PACE} chosen={pace} onChoose={finish} />
@@ -429,7 +429,7 @@ export default function StartingPointFunnel({
                   />
                 ))}
               </svg>
-              <p className="font-heading text-4xl font-light text-charcoal">Shaping Your Path</p>
+              <p className="font-heading text-4xl font-light text-charcoal">Shaping your path</p>
               <p className="font-body text-base text-muted mt-3">Matching what you told us to the modules.</p>
             </motion.div>
           )}
@@ -582,8 +582,8 @@ function Result({
     <PriceCard
       key="bundle"
       lead={lead === "bundle"}
-      eyebrow={lead === "bundle" ? "Recommended for You" : "A Shorter Path"}
-      title="Your Tailored Path"
+      eyebrow={lead === "bundle" ? "Recommended for you" : "A shorter path"}
+      title="Your tailored path"
       was={oneByOne}
       wasLabel="bought one by one"
       now={bundleShown}
@@ -600,7 +600,7 @@ function Result({
         scope="bundle"
         moduleIds={path.map((m) => m.id)}
         pricePence={realBundle}
-        label="Begin Your Tailored Path"
+        label="Begin your tailored path"
         signupsOpen={signupsOpen}
         primary={lead === "bundle"}
       />
@@ -610,8 +610,8 @@ function Result({
     <PriceCard
       key="full"
       lead={lead === "full"}
-      eyebrow={lead === "full" ? "Recommended for You" : "Or Take Everything"}
-      title="The Full Programme"
+      eyebrow={lead === "full" ? "Recommended for you" : "Or take everything"}
+      title="The full programme"
       was={allOneByOne > fullPrice.pence ? allOneByOne : undefined}
       wasLabel="bought one by one"
       now={fullPrice.pence}
@@ -631,7 +631,7 @@ function Result({
         courseId={courseId}
         scope="programme"
         pricePence={fullPrice.example ? null : fullPrice.pence}
-        label="Begin the Full Programme"
+        label="Begin the full programme"
         signupsOpen={signupsOpen}
         primary={lead === "full"}
       />
@@ -641,9 +641,9 @@ function Result({
   return (
     <div className="max-w-6xl mx-auto">
       <div className="text-center max-w-3xl mx-auto mb-8 md:mb-14">
-        <p className="max-md:hidden font-body text-sm text-sage-dark uppercase tracking-[0.25em] mb-4">Your Tailored Path</p>
+        <p className="max-md:hidden font-body text-sm text-sage-dark uppercase tracking-[0.25em] mb-4">Your tailored path</p>
         <h1 className="font-heading text-[2.1rem] sm:text-5xl md:text-6xl font-light text-charcoal leading-tight">
-          {lead === "full" ? "The Whole Journey, in Your Own Time" : "A Path Shaped Around You"}
+          {lead === "full" ? "The whole journey, in your own time" : "A path shaped around you"}
         </h1>
         <p className="font-body text-base md:text-lg text-muted leading-relaxed mt-4 md:mt-6">
           {chosen.length ? `Because you told us that ${joinWords(chosen.map((r) => r.echo))}, ` : ""}
@@ -674,8 +674,8 @@ function Result({
                   <Leaf className="w-6 h-6 md:w-[30px] md:h-[30px]" strokeWidth={1.5} aria-hidden />
                 </span>
               }
-              label="Included With Every Purchase"
-              title="The Introduction"
+              label="Included with every purchase"
+              title="The introduction"
               body="A welcome from Laura and Esther, how the programme works, and your shared ground rules."
             />
             {path.map((m, i) => (
@@ -701,7 +701,7 @@ function Result({
 
           {next.length > 0 && (
             <div className="mt-8 rounded-2xl bg-white/70 border border-sage-light/50 p-6">
-              <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em] mb-3">When You Are Ready</p>
+              <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em] mb-3">When you are ready</p>
               <p className="font-body text-base text-muted leading-relaxed mb-4">
                 {lead === "full"
                   ? "The full programme then carries on through:"
@@ -736,7 +736,7 @@ function Result({
             <div className="flex items-center gap-4">
               <div className="flex-1 min-w-0">
                 <p className="font-body text-xs text-sage-dark uppercase tracking-[0.2em] truncate">
-                  {lead === "bundle" ? "Your Tailored Path" : "The Full Programme"}
+                  {lead === "bundle" ? "Your tailored path" : "The full programme"}
                   {(lead === "bundle" ? bundleExample : fullPrice.example) ? " · Example" : ""}
                 </p>
                 <p className="flex items-baseline gap-2">
@@ -757,14 +757,14 @@ function Result({
                 aria-haspopup="dialog"
                 className="shrink-0 inline-flex items-center justify-center gap-2 min-h-[52px] font-body text-sm bg-sage-dark text-cream px-6 rounded-full"
               >
-                Ways to Begin
+                Ways to begin
                 <ArrowRight size={16} aria-hidden />
               </button>
             </div>
           </div>,
           document.body
         )}
-      <BottomSheet open={sheet} onClose={() => setSheet(false)} eyebrow="No Pressure, No Timetable" title="Ways to Begin">
+      <BottomSheet open={sheet} onClose={() => setSheet(false)} eyebrow="No pressure, no timetable" title="Ways to begin">
         <div className="grid gap-4">
           {consentNeeded && (
             <p className="font-body text-sm text-charcoal bg-white border border-sage-light rounded-xl px-4 py-3" role="alert">
@@ -781,13 +781,13 @@ function Result({
       </BottomSheet>
 
       <div className="mt-12 md:mt-16 pt-10 border-t border-sage-light/60 grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
-        <FootNote icon={Lock} title="Your Answers Stay With You">
+        <FootNote icon={Lock} title="Your answers stay with you">
           What you chose here is kept on this device only. It is never sent to us or shared with anyone.
         </FootNote>
-        <FootNote icon={Clock} title="No Pressure, No Timetable">
+        <FootNote icon={Clock} title="No pressure, no timetable">
           Begin when you are ready and move at your own pace. Your progress is saved as you go.
         </FootNote>
-        <FootNote icon={MessagesSquare} title="Rather Talk First?">
+        <FootNote icon={MessagesSquare} title="Rather talk first?">
           We offer a free 15-minute initial consultation.{" "}
           <Link href="/contact" className="text-sage-dark underline underline-offset-4 hover:text-charcoal">
             Get in touch
@@ -803,20 +803,20 @@ function Result({
           className="inline-flex items-center gap-2 min-h-[44px] font-body text-sm text-sage-dark hover:text-charcoal transition-colors duration-200"
         >
           <RotateCcw size={15} aria-hidden />
-          Change My Answers
+          Change my answers
         </button>
         <Link
           href="/couples-relationship-programme#modules"
           className="inline-flex items-center gap-2 min-h-[44px] font-body text-sm text-sage-dark hover:text-charcoal transition-colors duration-200"
         >
-          See Every Module
+          See every module
           <ArrowRight size={15} aria-hidden />
         </Link>
         <Link
           href="/login?next=/learn"
           className="inline-flex items-center gap-2 min-h-[44px] font-body text-sm text-sage-dark hover:text-charcoal transition-colors duration-200"
         >
-          Already a Member? Log In
+          Already a member? Log in
         </Link>
       </div>
     </div>

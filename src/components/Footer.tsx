@@ -4,12 +4,12 @@ import CookieSettingsLink from "@/components/CookieSettingsLink";
 
 const footerLinks = [
   { href: "/", label: "Home" },
-  { href: "/about", label: "About Us" },
-  { href: "/our-approach", label: "Our Approach" },
-  { href: "/how-we-can-help", label: "How We Can Help" },
+  { href: "/about", label: "About us" },
+  { href: "/our-approach", label: "Our approach" },
+  { href: "/how-we-can-help", label: "How we can help" },
   { href: "/counselling-wakefield", label: "Counselling in Wakefield" },
   { href: "/articles", label: "Articles" },
-  { href: "/resources", label: "Client Resources" },
+  { href: "/resources", label: "Client resources" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -51,7 +51,7 @@ export default function Footer() {
           {/* Contact */}
           <div>
             <h3 className="font-heading text-lg font-semibold text-cream mb-5 tracking-wide">
-              Get in Touch
+              Get in touch
             </h3>
             <p className="font-body text-sm text-cream/60 leading-relaxed mb-4">
               We offer a free 15-minute initial consultation so you can find out
@@ -61,7 +61,7 @@ export default function Footer() {
               href="/contact"
               className="inline-block font-body text-sm border border-sage-light text-sage-light px-5 py-2 rounded-full hover:bg-sage-light hover:text-charcoal transition-all duration-200"
             >
-              Book a Consultation
+              Book a consultation
             </Link>
           </div>
         </div>
@@ -72,13 +72,13 @@ export default function Footer() {
           </p>
           <div className="flex items-center gap-6">
             <p className="font-body text-xs text-cream/65">
-              Accredited members of BACP &bull; Wakefield &amp; Online
+              Accredited members of BACP &bull; Wakefield &amp; online
             </p>
             <Link
               href="/admin"
               className="font-body text-xs text-cream/55 hover:text-sage-light inline-flex items-center pointer-coarse:min-h-11 transition-colors duration-200"
             >
-              Team Login
+              Team login
             </Link>
           </div>
         </div>
@@ -89,19 +89,19 @@ export default function Footer() {
             href="/privacy-policy"
             className="font-body text-xs text-cream/65 hover:text-sage-light transition-colors duration-200"
           >
-            Privacy &amp; Data Protection
+            Privacy &amp; data protection
           </Link>
           <Link
             href="/terms"
             className="font-body text-xs text-cream/65 hover:text-sage-light transition-colors duration-200"
           >
-            Terms &amp; Conditions
+            Terms &amp; conditions
           </Link>
           <Link
             href="/cookie-policy"
             className="font-body text-xs text-cream/65 hover:text-sage-light transition-colors duration-200"
           >
-            Cookie Policy
+            Cookie policy
           </Link>
           <CookieSettingsLink className="font-body text-xs text-cream/65 hover:text-sage-light transition-colors duration-200" />
           <a

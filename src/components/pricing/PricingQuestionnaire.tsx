@@ -86,7 +86,7 @@ export default function PricingQuestionnaire({ formKey }: { formKey: string }) {
   if (state.status === "success") {
     return (
       <div className="max-w-3xl mx-auto">
-        <FormSuccessPanel title="Thank You" message={state.message} />
+        <FormSuccessPanel title="Thank you" message={state.message} />
       </div>
     );
   }
@@ -95,7 +95,7 @@ export default function PricingQuestionnaire({ formKey }: { formKey: string }) {
     <div ref={topRef} className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-[240px_minmax(0,1fr)] gap-8 lg:gap-12 scroll-mt-28">
       {/* Section rail */}
       <nav aria-label="Sections" className="lg:sticky lg:top-28 self-start flex lg:flex-col gap-2 overflow-x-auto -mx-6 px-6 lg:mx-0 lg:px-0 pb-1">
-        {[...PRICING_SECTIONS.map((s) => s.title), "Review and Send"].map((title, i) => {
+        {[...PRICING_SECTIONS.map((s) => s.title), "Review and send"].map((title, i) => {
           const qs = PRICING_SECTIONS[i]?.questions ?? [];
           const full = qs.length > 0 && qs.every((q) => isAnswered(answers[q.id]));
           const current = step === i;
@@ -149,7 +149,7 @@ export default function PricingQuestionnaire({ formKey }: { formKey: string }) {
                 <span />
               )}
               <button type="button" className={submitClass} onClick={() => goTo(step + 1)}>
-                {step === REVIEW - 1 ? "Review and Send" : `Next: ${PRICING_SECTIONS[step + 1].title}`}
+                {step === REVIEW - 1 ? "Review and send" : `Next: ${PRICING_SECTIONS[step + 1].title}`}
                 <ArrowRight size={16} />
               </button>
             </div>
@@ -159,7 +159,7 @@ export default function PricingQuestionnaire({ formKey }: { formKey: string }) {
             <Honeypot />
             <input type="hidden" name="key" value={formKey} />
             <input type="hidden" name="payload" value={JSON.stringify({ answers, time })} />
-            <h2 className="font-heading text-4xl md:text-5xl font-light text-charcoal">Review and Send</h2>
+            <h2 className="font-heading text-4xl md:text-5xl font-light text-charcoal">Review and send</h2>
             <p className="font-body text-muted mt-2 mb-8">
               Check your answers below. You can go back to any section to change them, then send them when you are ready.
             </p>
@@ -214,7 +214,7 @@ export default function PricingQuestionnaire({ formKey }: { formKey: string }) {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8">
               <div>
                 <label htmlFor="pq-name" className={fieldLabel}>
-                  Your Name <span className="text-sage-dark">*</span>
+                  Your name <span className="text-sage-dark">*</span>
                 </label>
                 <input
                   id="pq-name"
@@ -227,7 +227,7 @@ export default function PricingQuestionnaire({ formKey }: { formKey: string }) {
                 />
               </div>
               <div>
-                <label htmlFor="pq-email" className={fieldLabel}>Your Email</label>
+                <label htmlFor="pq-email" className={fieldLabel}>Your email</label>
                 <input
                   id="pq-email"
                   name="email"
@@ -251,7 +251,7 @@ export default function PricingQuestionnaire({ formKey }: { formKey: string }) {
                 <ArrowLeft size={16} /> Back
               </button>
               <button type="submit" disabled={pending} className={submitClass}>
-                {pending ? "Sending..." : "Send My Answers"}
+                {pending ? "Sending..." : "Send my answers"}
                 {!pending && <ArrowRight size={16} />}
               </button>
             </div>
@@ -369,7 +369,7 @@ function CourseTimeBox({
       <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] gap-6 items-center">
         <div>
           <h2 id="course-time" className="flex items-center gap-3 font-heading text-3xl font-light">
-            <Clock size={24} className="text-sage-light" /> Total Course Time
+            <Clock size={24} className="text-sage-light" /> Total course time
           </h2>
           <p className="font-body text-sm text-sage-light mt-2">Roughly how long the whole programme takes to watch and work through.</p>
         </div>
@@ -407,7 +407,7 @@ function CourseTimeBox({
           </>
         ) : (
           <span className="text-sage-light">
-            No time entered yet. Add an exact price in Course Price to see the price per hour.
+            No time entered yet. Add an exact price in Course price to see the price per hour.
           </span>
         )}
       </div>

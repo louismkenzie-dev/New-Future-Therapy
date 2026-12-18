@@ -31,7 +31,7 @@ export function teamInviteEmail(o: {
     html: emailLayout({
       site: o.site,
       preheader: `${by} has set up a team account for you. Choose your password to get started.`,
-      eyebrow: "Team Area",
+      eyebrow: "Team area",
       heading: `Welcome to the team, ${name}`,
       bodyHtml:
         p(`Hello ${name},`) +
@@ -43,7 +43,7 @@ export function teamInviteEmail(o: {
           `From then on, sign in at ${strong("newfuturetherapy.co.uk/login")} with ${strong(email)}.`,
           `We recognise your team account and take you straight to the team area: enquiries, members, the course editor and more.`,
         ]),
-      button: { label: "Set Up My Account", url: o.url },
+      button: { label: "Set up my account", url: o.url },
       afterButtonHtml: `This link is personal to you, works once and expires in ${o.days} days.`,
       reason: `You are receiving this because ${by} added ${email} to the NewFuture Therapy team. If you were not expecting it, you can ignore this email and nothing will change.`,
     }),
@@ -91,7 +91,7 @@ export function memberInviteEmail(o: {
           "At your own pace"
         ),
       closingHtml: signOff(),
-      button: { label: o.existing ? "Sign In" : "Choose My Password", url: o.url },
+      button: { label: o.existing ? "Sign in" : "Choose my password", url: o.url },
       afterButtonHtml: o.existing ? undefined : `This link works once and expires in ${o.days} days.`,
       reason: "You are receiving this because Laura or Esther invited you to Growing Together.",
     }),
@@ -114,7 +114,7 @@ export function passwordResetEmail(o: { site: string; url: string; minutes: numb
     html: emailLayout({
       site: o.site,
       preheader: "Use this link to choose a new password. If you did not ask for it, you can ignore this email.",
-      eyebrow: "Your Account",
+      eyebrow: "Your account",
       heading: "Choose a new password",
       bodyHtml:
         p("Hello,") +
@@ -125,7 +125,7 @@ export function passwordResetEmail(o: { site: string; url: string; minutes: numb
           "If you did not ask for this, you do not need to do anything. Your password stays the same and nobody can change it without this email.",
           "Not you?"
         ),
-      button: { label: "Choose a New Password", url: o.url },
+      button: { label: "Choose a new password", url: o.url },
       afterButtonHtml: `For your security this link works once and expires in ${o.minutes} minutes.`,
       reason: "You are receiving this because someone asked to reset the password for this email address.",
     }),
@@ -147,7 +147,7 @@ export function passwordChangedEmail(o: { site: string; when: string; team?: boo
     html: emailLayout({
       site: o.site,
       preheader: "A quick note to confirm your password was changed.",
-      eyebrow: o.team ? "Team Area" : "Your Account",
+      eyebrow: o.team ? "Team area" : "Your account",
       heading: "Your password has been changed",
       bodyHtml:
         p("Hello,") +
@@ -157,7 +157,7 @@ export function passwordChangedEmail(o: { site: string; when: string; team?: boo
           `If you did not change it, please reset your password straight away using the button below, then reply to this email so we can help.`,
           "Not you?"
         ),
-      button: { label: "Reset My Password", url: resetUrl },
+      button: { label: "Reset my password", url: resetUrl },
       reason: "We send this whenever an account password changes, to keep your account safe.",
     }),
     text: textEmail([
@@ -178,12 +178,12 @@ export function confirmEmailEmail(o: { site: string; url: string; name?: string 
     html: emailLayout({
       site: o.site,
       preheader: "One last step to finish creating your NewFuture Therapy account.",
-      eyebrow: "Your Account",
+      eyebrow: "Your account",
       heading: name ? `Welcome, ${name}` : "Welcome",
       bodyHtml:
         p("Thank you for creating a NewFuture Therapy account. There is just one last step: please confirm this is your email address.") +
         p("Once confirmed, you will be taken straight to your course area."),
-      button: { label: "Confirm My Email", url: o.url },
+      button: { label: "Confirm my email", url: o.url },
       afterButtonHtml: "This link expires in 24 hours.",
       reason: "You are receiving this because this address was used to create an account. If that was not you, you can ignore this email.",
     }),
@@ -205,14 +205,14 @@ export function teamSignInEmail(o: { site: string; name: string; when: string; d
     html: emailLayout({
       site: o.site,
       preheader: "Your team account was just used to sign in.",
-      eyebrow: "Team Area",
+      eyebrow: "Team area",
       heading: "A new sign-in to your account",
       bodyHtml:
         p(`Hello ${name},`) +
         p("Your team account was just used to sign in to the NewFuture Therapy team area. Because the team area holds client enquiries, we let you know every time.") +
         panel(`${strong(escapeHtml(o.when))}<br />${escapeHtml(o.device)}`, "Sign-in details") +
         p("If this was you, there is nothing more to do. If it was not, please reset your password straight away."),
-      button: { label: "Reset My Password", url: `${o.site.replace(/\/$/, "")}/forgot-password` },
+      button: { label: "Reset my password", url: `${o.site.replace(/\/$/, "")}/forgot-password` },
       reason: "We send this for every team sign-in, to keep client information safe.",
     }),
     text: textEmail([

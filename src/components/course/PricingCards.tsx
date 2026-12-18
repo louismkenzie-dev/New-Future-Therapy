@@ -85,7 +85,7 @@ export default function PricingCards({ plans, courseId }: PricingCardsProps) {
           tinted={false}
         />
         <PlanCard
-          name="Joint Couples"
+          name="Joint couples"
           tagline="For partners learning side by side"
           plan={couples}
           interval={interval}
@@ -172,7 +172,7 @@ function PlanCard({
             type="submit"
             className="w-full inline-flex items-center justify-center gap-2 font-body text-sm bg-sage-dark text-cream px-8 py-4 rounded-full hover:bg-charcoal transition-colors duration-200"
           >
-            Begin With {name}
+            Begin with {name}
             <ArrowRight size={16} />
           </button>
         </form>

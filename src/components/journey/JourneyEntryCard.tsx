@@ -60,7 +60,7 @@ export default function JourneyEntryCard({ entry }: { entry: JourneyEntryView })
               disabled={pending}
               className="inline-flex items-center min-h-[44px] font-body text-sm bg-sage-dark text-cream px-6 py-2.5 rounded-full hover:bg-charcoal transition-colors duration-200 disabled:opacity-50"
             >
-              {pending ? "Saving…" : "Save Changes"}
+              {pending ? "Saving…" : "Save changes"}
             </button>
             <button
               type="button"
@@ -111,7 +111,7 @@ export default function JourneyEntryCard({ entry }: { entry: JourneyEntryView })
                 onClick={() => setConfirming(false)}
                 className="inline-flex items-center min-h-[44px] px-4 rounded-full font-body text-sm text-muted hover:text-charcoal transition-colors duration-200"
               >
-                Keep It
+                Keep it
               </button>
             </form>
           ) : (

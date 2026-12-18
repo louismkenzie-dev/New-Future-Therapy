@@ -17,7 +17,7 @@ export default async function NewLessonPage({
 }) {
   if (!(await isAdmin())) redirect("/admin/login");
   const { module } = await searchParams;
-  const course = await loadCourse(courses[0].id, { includeDrafts: true });
+  const course = await loadCourse(courses[0].id, { includeDrafts: true, asWritten: true });
   if (!course) redirect("/admin/course");
 
   const modules = course.modules.map((m) => ({
@@ -35,8 +35,8 @@ export default async function NewLessonPage({
           <ArrowLeft size={15} />
           Back to the course
         </Link>
-        <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em] mb-3">Course Editor</p>
-        <h1 className="font-heading text-4xl md:text-5xl font-light text-charcoal mb-4">Add a Lesson</h1>
+        <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em] mb-3">Course editor</p>
+        <h1 className="font-heading text-4xl md:text-5xl font-light text-charcoal mb-4">Add a lesson</h1>
         <p className="font-body text-base text-muted leading-relaxed mb-10 max-w-2xl">
           Upload what you have — a video script, a question sheet, a worksheet — exactly as you
           wrote it. The editor keeps your words and arranges them into short steps: cards, journeys,

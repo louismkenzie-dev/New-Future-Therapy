@@ -15,7 +15,7 @@ import type { ResponseRecord } from "@/lib/dal/responses";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Lesson Preview",
+  title: "Lesson preview",
   robots: { index: false, follow: false },
 };
 
@@ -55,7 +55,7 @@ export default async function LessonPreviewPage({
               className="inline-flex items-center gap-2 min-h-[44px] font-body text-sm text-sage-light hover:text-cream transition-colors duration-200"
             >
               <ArrowLeft size={16} />
-              Back to Editor
+              Back to editor
             </Link>
             <p className="font-body text-xs text-cream/70 uppercase tracking-[0.25em]">
               Preview · nothing is saved

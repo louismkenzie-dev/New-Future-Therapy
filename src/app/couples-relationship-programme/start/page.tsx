@@ -13,7 +13,7 @@ import { SIGNUPS_OPEN } from "@/lib/launch";
    all live in src/lib/billing/bundles.ts. */
 
 export const metadata: Metadata = {
-  title: "Find Your Starting Point",
+  title: "Find your starting point",
   description:
     "Three short questions to find the right place to begin the Couples Relationship Programme from NewFuture Therapy: a tailored path of modules, or the full programme.",
   alternates: { canonical: "/couples-relationship-programme/start" },

@@ -103,7 +103,7 @@ export default function VideoUploader({
         <div className="space-y-3">
           <button type="button" onClick={() => inputRef.current?.click()} className={secondaryButton}>
             <Upload size={16} />
-            Upload a Video From Your Computer
+            Upload a video from your computer
           </button>
           <p className="font-body text-xs text-muted">
             MP4 or MOV straight from your phone or camera. Large files are fine — it uploads directly
@@ -112,7 +112,7 @@ export default function VideoUploader({
           {error && <FormError message={error} />}
           {libraryFull && (
             <Link href="/admin/course/videos" target="_blank" className={secondaryButton}>
-              Open the Video Library
+              Open the video library
             </Link>
           )}
         </div>

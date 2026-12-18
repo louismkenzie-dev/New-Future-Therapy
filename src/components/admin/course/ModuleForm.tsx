@@ -29,12 +29,12 @@ export default function ModuleForm({
     return module ? (
       <button type="button" onClick={() => setOpenForm(true)} className={secondaryButton}>
         <PenLine size={16} />
-        Edit Title and Introduction
+        Edit title and introduction
       </button>
     ) : (
       <button type="button" onClick={() => setOpenForm(true)} className={secondaryButton}>
         <Plus size={16} />
-        Add a Module
+        Add a module
       </button>
     );
   }
@@ -82,7 +82,7 @@ export default function ModuleForm({
       {state.status === "success" && <FormSuccess message={state.message} />}
       <div className="flex flex-wrap gap-3">
         <button type="submit" disabled={pending} className={primaryButton}>
-          {pending ? "Saving…" : module ? "Save Module" : "Add Module"}
+          {pending ? "Saving…" : module ? "Save module" : "Add module"}
         </button>
         {(!module || builtIn) && (
           <button type="button" onClick={() => setOpenForm(false)} className={secondaryButton}>

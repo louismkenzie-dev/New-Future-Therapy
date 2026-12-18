@@ -72,7 +72,7 @@ export default function LessonFinish({
               crossesModule ? "text-sage-light" : "text-sage-dark"
             }`}
           >
-            Up Next{crossesModule ? ` · ${moduleLabel(next.module)}` : ""}
+            Up next{crossesModule ? ` · ${moduleLabel(next.module)}` : ""}
           </p>
           <p className={`font-heading text-2xl md:text-3xl font-light leading-snug ${crossesModule ? "text-cream" : "text-charcoal"}`}>
             {crossesModule ? next.module.title : next.lesson.title}
@@ -125,7 +125,7 @@ export default function LessonFinish({
               className="inline-flex items-center gap-1.5 min-h-[44px] font-body text-sm text-muted hover:text-sage-dark transition-colors duration-200"
             >
               <ArrowLeft size={14} />
-              Previous Lesson
+              Previous lesson
             </Link>
           )}
           {!preview?.embedded && (
@@ -134,7 +134,7 @@ export default function LessonFinish({
             className="inline-flex items-center gap-1.5 min-h-[44px] font-body text-sm text-muted hover:text-sage-dark transition-colors duration-200"
           >
             <LayoutGrid size={14} />
-            {preview ? "Course Editor" : "All Modules"}
+            {preview ? "Course editor" : "All modules"}
           </Link>
           )}
           {interactive && !preview && completed && (
@@ -146,7 +146,7 @@ export default function LessonFinish({
                 type="submit"
                 className="inline-flex items-center min-h-[44px] font-body text-sm text-muted hover:text-sage-dark transition-colors duration-200"
               >
-                Mark as Not Yet Finished
+                Mark as not yet finished
               </button>
             </form>
           )}

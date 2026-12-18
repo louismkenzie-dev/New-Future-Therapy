@@ -86,14 +86,14 @@ export default function ProgrammeHero({
               href={START_PATH}
               className="inline-flex items-center justify-center gap-2 min-h-[52px] font-body text-sm bg-sage-dark text-cream px-8 py-4 rounded-full hover:bg-charcoal transition-colors duration-200"
             >
-              Find Your Starting Point
+              Find your starting point
               <ArrowRight size={16} aria-hidden />
             </Link>
             <Link
               href={signedIn ? "/learn" : "/login?next=/learn"}
               className="inline-flex items-center justify-center gap-2 min-h-[52px] font-body text-sm bg-white/70 border border-grey-light text-charcoal px-8 py-4 rounded-full hover:border-sage-light hover:text-sage-dark transition-colors duration-200"
             >
-              {signedIn ? "Continue Your Programme" : "Log In"}
+              {signedIn ? "Continue your programme" : "Log in"}
             </Link>
           </div>
           <p className="nf-rise font-body text-sm text-muted mt-4 md:mt-5" style={riseStyle(0.85, 12, 0.8)}>
@@ -139,7 +139,7 @@ export default function ProgrammeHero({
             transition={{ duration: 0.9, delay: 1.5, ease: EASE }}
           >
             <motion.div {...drift(9, 10)} className="w-48 bg-white rounded-2xl border border-grey-light shadow-sm p-5 text-left">
-              <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em] mb-3">Relationship Check-In</p>
+              <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em] mb-3">Relationship check-in</p>
               {[
                 { label: "How am I?", to: 0.72 },
                 { label: "How are we?", to: 0.58 },
@@ -184,7 +184,7 @@ export default function ProgrammeHero({
             <motion.div {...drift(10, 9)} className="w-48 bg-sage-dark rounded-2xl shadow-sm p-5 text-left">
               <p className="inline-flex items-center gap-2 font-body text-xs text-sage-light uppercase tracking-[0.25em] mb-2">
                 <Sparkles size={14} aria-hidden />
-                Tailored to You
+                Tailored to you
               </p>
               <p className="font-heading text-xl font-light text-cream leading-snug">
                 A path of modules chosen for where you are now

@@ -14,11 +14,11 @@ const description =
   "Compassionate counselling and couples therapy in Wakefield and online. Esther and Laura are BACP-registered therapists offering a free 15-minute consultation. Individuals and couples, all ages, LGBTQIA+ affirming.";
 
 export const metadata: Metadata = {
-  title: "Counselling in Wakefield & Online",
+  title: "Counselling in Wakefield & online",
   description,
   alternates: { canonical: "/counselling-wakefield" },
   openGraph: {
-    title: "Counselling in Wakefield & Online | NewFuture Therapy",
+    title: "Counselling in Wakefield & online | NewFuture Therapy",
     description,
     url: "/counselling-wakefield",
   },
@@ -112,7 +112,7 @@ export default function CounsellingWakefieldPage() {
       "@context": "https://schema.org",
       "@type": "Service",
       serviceType: "Counselling and psychotherapy",
-      name: "Counselling in Wakefield & Online",
+      name: "Counselling in Wakefield & online",
       description,
       provider: {
         "@type": "MedicalBusiness",
@@ -134,7 +134,7 @@ export default function CounsellingWakefieldPage() {
         {
           "@type": "ListItem",
           position: 2,
-          name: "Counselling in Wakefield & Online",
+          name: "Counselling in Wakefield & online",
           item: `${SITE_URL}/counselling-wakefield`,
         },
       ],
@@ -169,8 +169,8 @@ export default function CounsellingWakefieldPage() {
       />
 
       <PageHeader
-        eyebrow="Wakefield & Online"
-        title="Counselling & Therapy in Wakefield"
+        eyebrow="Wakefield & online"
+        title="Counselling & therapy in Wakefield"
         lede="Compassionate, non-judgemental counselling for individuals and couples — face to face in Wakefield or online wherever you are. We offer a free 15-minute initial consultation, with no pressure and no commitment."
       />
 
@@ -207,10 +207,10 @@ export default function CounsellingWakefieldPage() {
         <div className="max-w-6xl mx-auto">
           <Reveal className="text-center mb-14">
             <p className="font-body text-sm text-sage-dark uppercase tracking-[0.25em] mb-3">
-              How We Can Help
+              How we can help
             </p>
             <h2 className="font-heading text-4xl md:text-5xl font-light text-charcoal">
-              What We Support You With
+              What we support you with
             </h2>
           </Reveal>
           <StaggerGroup className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -247,10 +247,10 @@ export default function CounsellingWakefieldPage() {
         <div className="max-w-5xl mx-auto">
           <Reveal className="text-center mb-14">
             <p className="font-body text-sm text-sage-dark uppercase tracking-[0.25em] mb-3">
-              Getting Started
+              Getting started
             </p>
             <h2 className="font-heading text-4xl md:text-5xl font-light text-charcoal">
-              How It Works
+              How it works
             </h2>
           </Reveal>
           <StaggerGroup className="grid grid-cols-1 sm:grid-cols-2 gap-6">
@@ -279,10 +279,10 @@ export default function CounsellingWakefieldPage() {
         <div className="max-w-3xl mx-auto">
           <Reveal className="text-center mb-12">
             <p className="font-body text-sm text-sage-dark uppercase tracking-[0.25em] mb-3">
-              Good to Know
+              Good to know
             </p>
             <h2 className="font-heading text-4xl md:text-5xl font-light text-charcoal">
-              Frequently Asked Questions
+              Frequently asked questions
             </h2>
           </Reveal>
           <div className="space-y-5">
@@ -377,7 +377,7 @@ export default function CounsellingWakefieldPage() {
             </p>
             <Button asChild size="lg" variant="onDark">
               <Link href="/contact">
-              Get in Touch
+              Get in touch
               <ArrowRight size={16} />
               </Link>
             </Button>

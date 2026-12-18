@@ -31,8 +31,8 @@ export default async function EditLessonPage({
 
   const [lesson, course, live, versions] = await Promise.all([
     getEditorLesson(lessonId),
-    loadCourse(courses[0].id, { includeDrafts: true }),
-    getLessonLive(courses[0].id, lessonId, { includeDrafts: true }),
+    loadCourse(courses[0].id, { includeDrafts: true, asWritten: true }),
+    getLessonLive(courses[0].id, lessonId, { includeDrafts: true, asWritten: true }),
     listLessonVersions(lessonId),
   ]);
   if (!lesson || !course) notFound();
@@ -74,7 +74,7 @@ export default async function EditLessonPage({
               className="inline-flex items-center gap-2 min-h-[44px] font-body text-sm border border-grey-light text-charcoal px-6 py-3 rounded-full hover:border-sage-light hover:text-sage-dark transition-colors duration-200"
             >
               <Eye size={15} />
-              Open Preview
+              Open preview
             </Link>
             {lesson.status === "published" && (
               <Link
@@ -83,7 +83,7 @@ export default async function EditLessonPage({
                 className="inline-flex items-center gap-2 min-h-[44px] font-body text-sm border border-grey-light text-muted px-6 py-3 rounded-full hover:border-sage-light hover:text-sage-dark transition-colors duration-200"
               >
                 <ExternalLink size={15} />
-                View Live
+                View live
               </Link>
             )}
           </div>
@@ -93,7 +93,7 @@ export default async function EditLessonPage({
           <div className="mb-8 flex items-start gap-3 bg-sage-pale border border-sage-light/60 rounded-2xl p-5">
             <History size={18} className="text-sage-dark shrink-0 mt-0.5" />
             <p className="font-body text-sm text-sage-dark leading-relaxed">
-              The earlier version has been put back. The version you replaced is kept under Earlier Versions
+              The earlier version has been put back. The version you replaced is kept under Earlier versions
               if you need it again.
             </p>
           </div>
@@ -113,7 +113,7 @@ export default async function EditLessonPage({
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_420px] gap-8 items-start">
           <div className="space-y-8">
             <div className="bg-white rounded-2xl border border-grey-light shadow-sm p-6 md:p-8">
-              <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em] mb-4">Ask for a Change</p>
+              <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em] mb-4">Ask for a change</p>
               <RefineForm lessonId={lesson.id} />
             </div>
 
@@ -159,7 +159,7 @@ export default async function EditLessonPage({
               />
             </div>
             <p className="font-body text-xs text-muted text-center mt-3">
-              Updates each time you press Save Changes. Tap through with Continue, just as a member would.
+              Updates each time you press Save changes. Tap through with Continue, just as a member would.
             </p>
           </div>
         </div>

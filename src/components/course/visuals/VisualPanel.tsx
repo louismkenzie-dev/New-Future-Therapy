@@ -116,7 +116,7 @@ export default function VisualPanel({
             className="inline-flex items-center gap-1.5 min-h-[44px] -mr-2 px-2 font-body text-sm text-sage-dark hover:text-charcoal transition-colors duration-200"
           >
             <EyeOff size={15} />
-            Hide Visuals
+            Hide visuals
           </button>
         </div>
         <div className="relative px-4 sm:px-6 pb-6 sm:pb-7 pt-1 sm:pt-2">

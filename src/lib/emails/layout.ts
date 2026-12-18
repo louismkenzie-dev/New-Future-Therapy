@@ -164,7 +164,7 @@ export function emailLayout(o: LayoutOptions): string {
         </td></tr>
         <tr><td align="center" style="padding:30px 24px 0;">
           <img src="${site}/email/leaf.png" width="18" height="25" alt="" style="display:block;border:0;width:18px;height:25px;margin:0 auto 12px;" />
-          <p style="margin:0 0 6px;font-family:${SANS};font-size:12px;line-height:1.6;color:${C.footer};">NewFuture Therapy &middot; Wakefield &amp; Online &middot; Registered with BACP</p>
+          <p style="margin:0 0 6px;font-family:${SANS};font-size:12px;line-height:1.6;color:${C.footer};">NewFuture Therapy &middot; Wakefield &amp; online &middot; Registered with BACP</p>
           <p style="margin:0 0 6px;font-family:${SERIF};font-style:italic;font-size:15px;line-height:1.5;color:${C.muted};">Growth begins with understanding.</p>
           ${
             o.reason
@@ -182,5 +182,5 @@ export function emailLayout(o: LayoutOptions): string {
 
 /* Plain-text twin: every email goes out with both parts. */
 export function textEmail(parts: (string | false | undefined | null)[]): string {
-  return [...parts.filter(Boolean), "NewFuture Therapy · Wakefield & Online · Registered with BACP"].join("\n\n");
+  return [...parts.filter(Boolean), "NewFuture Therapy · Wakefield & online · Registered with BACP"].join("\n\n");
 }

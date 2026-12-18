@@ -74,7 +74,7 @@ export async function createLessonFromUpload(
   const pasted = formData.get("pastedText")?.toString().trim() ?? "";
   const files = formData.getAll("files").filter((f): f is File => f instanceof File && f.size > 0);
 
-  const course = await loadCourse(COURSE_ID, { includeDrafts: true });
+  const course = await loadCourse(COURSE_ID, { includeDrafts: true, asWritten: true });
   const module = course?.modules.find((m) => m.id === moduleId);
   if (!module) return { status: "error", message: "Please choose which module this lesson belongs to." };
 

@@ -41,7 +41,7 @@ export default function SideBySide({
   rows,
   viewerFirst,
   partnerFirst,
-  heading = "Side by Side",
+  heading = "Side by side",
 }: {
   rows: SideBySideRow[];
   viewerFirst: string;

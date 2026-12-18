@@ -46,13 +46,13 @@ export default function PartnerCard({
   return (
     <div className="bg-white rounded-2xl border border-grey-light shadow-sm p-8">
       <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em] mb-3">
-        Your Partner
+        Your partner
       </p>
 
       {couple?.status === "active" ? (
         <>
           <h2 className="font-heading text-2xl font-light text-charcoal mb-4">
-            Linked With {couple.partnerName ?? "Your Partner"}
+            Linked with {couple.partnerName ?? "Your partner"}
           </h2>
           <p className="font-body text-sm text-muted leading-relaxed mb-6">
             You are learning side by side. Each of you keeps your own private
@@ -73,7 +73,7 @@ export default function PartnerCard({
                     className="inline-flex items-center gap-2 font-body text-sm border border-grey-light text-charcoal px-6 py-3 rounded-full hover:border-red-200 hover:text-red-600 transition-colors duration-200"
                   >
                     <Unlink size={15} />
-                    Yes, Unlink Our Accounts
+                    Yes, unlink our accounts
                   </button>
                 </form>
                 <button
@@ -81,7 +81,7 @@ export default function PartnerCard({
                   onClick={() => setConfirmingUnlink(false)}
                   className="font-body text-sm text-muted px-4 py-3 hover:text-charcoal transition-colors duration-200"
                 >
-                  Keep the Link
+                  Keep the link
                 </button>
               </div>
             </div>
@@ -92,17 +92,17 @@ export default function PartnerCard({
               className="inline-flex items-center gap-2 font-body text-sm border border-grey-light text-muted px-6 py-3 rounded-full hover:border-sage-light hover:text-charcoal transition-colors duration-200"
             >
               <Unlink size={15} />
-              Unlink Accounts
+              Unlink accounts
             </button>
           )}
         </>
       ) : couple?.status === "suspended" ? (
         <>
           <h2 className="font-heading text-2xl font-light text-charcoal mb-4">
-            Link Paused
+            Link paused
           </h2>
           <p className="font-body text-sm text-muted leading-relaxed">
-            The Joint Couples plan that covered your link has ended, so sharing
+            The Joint couples plan that covered your link has ended, so sharing
             is paused. Everything you both wrote is safe — resubscribing
             restores your shared space exactly as it was.
           </p>
@@ -111,8 +111,8 @@ export default function PartnerCard({
         <>
           <h2 className="font-heading text-2xl font-light text-charcoal mb-4">
             {couple?.status === "pending"
-              ? "Invitation Waiting"
-              : "Learn Side by Side"}
+              ? "Invitation waiting"
+              : "Learn side by side"}
           </h2>
 
           {canInvitePartner ? (
@@ -120,7 +120,7 @@ export default function PartnerCard({
               <p className="font-body text-sm text-muted leading-relaxed mb-6">
                 {couple?.status === "pending"
                   ? "Your invitation has not been accepted yet. You can create a fresh link at any time — each new link replaces the last."
-                  : "Your Joint Couples plan covers two linked accounts. Create a private invitation link and send it to your partner however you prefer."}
+                  : "Your Joint couples plan covers two linked accounts. Create a private invitation link and send it to your partner however you prefer."}
               </p>
 
               {state.status === "success" && state.inviteUrl ? (
@@ -169,10 +169,10 @@ export default function PartnerCard({
                   >
                     <Link2 size={15} />
                     {isPending
-                      ? "Creating Your Link…"
+                      ? "Creating your link…"
                       : couple?.status === "pending"
-                        ? "Create a Fresh Invitation Link"
-                        : "Create an Invitation Link"}
+                        ? "Create a fresh invitation link"
+                        : "Create an invitation link"}
                   </button>
                 </form>
               )}
@@ -185,7 +185,7 @@ export default function PartnerCard({
                 href="/courses"
                 className="text-sage-dark underline underline-offset-4 hover:text-charcoal transition-colors duration-200"
               >
-                Joint Couples plan
+                Joint couples plan
               </Link>
               . Each of you keeps a fully private space, and you choose —
               reflection by reflection — what to share.

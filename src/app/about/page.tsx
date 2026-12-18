@@ -5,11 +5,11 @@ const description =
   "Meet Esther and Laura — identical twin sisters, therapists, and co-founders of NewFuture Therapy. Walk their journey from recruitment to qualified therapists.";
 
 export const metadata: Metadata = {
-  title: "About Us",
+  title: "About us",
   description,
   alternates: { canonical: "/about" },
   openGraph: {
-    title: "About Us | NewFuture Therapy",
+    title: "About us | NewFuture Therapy",
     description,
     url: "/about",
   },

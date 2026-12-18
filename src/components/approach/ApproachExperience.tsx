@@ -26,17 +26,17 @@ const EASE_OUT: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const SCENES: Scene[] = [
   {
     icon: BookOpen,
-    eyebrow: "Your Story",
+    eyebrow: "Your story",
     line: "Every person carries a unique story — shaped by experience, relationships, challenge and strength.",
   },
   {
     icon: HandHeart,
-    eyebrow: "No Blame",
+    eyebrow: "No blame",
     line: "We do not look for blame, judgement or fault. We look for curiosity, understanding and compassion. We believe that greater awareness creates greater choice and opens the door to meaningful change.",
   },
   {
     icon: Sunrise,
-    eyebrow: "Safety First",
+    eyebrow: "Safety first",
     line: "Meaningful change happens when people feel safe enough to explore their experiences with curiosity, compassion and openness.",
   },
 ];
@@ -78,7 +78,7 @@ const COMMITMENTS = [
   "We will never pathologise who you are. Who you love, how you identify and how your mind works are not problems to be fixed.",
 ];
 
-const HEADLINE = "The NewFuture Therapy Ethos".split(" ");
+const HEADLINE = "The NewFuture Therapy ethos".split(" ");
 
 export default function ApproachExperience() {
   const heroRef = useRef<HTMLElement>(null);
@@ -128,7 +128,7 @@ export default function ApproachExperience() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.1, ease: EASE_OUT }}
           >
-            How We Work
+            How we work
           </motion.p>
 
           <h1 className="font-heading text-5xl sm:text-6xl md:text-7xl font-light text-charcoal leading-tight mb-8">
@@ -191,10 +191,10 @@ export default function ApproachExperience() {
         <div className="max-w-3xl mx-auto relative z-10">
           <Reveal className="text-center mb-16">
             <p className="font-body text-xs text-sage-dark uppercase tracking-[0.3em] mb-4">
-              Our Core Principles
+              Our core principles
             </p>
             <h2 className="font-heading text-4xl md:text-6xl font-light text-charcoal">
-              Compassion, Curiosity &amp; Connection
+              Compassion, curiosity &amp; connection
             </h2>
           </Reveal>
 
@@ -233,10 +233,10 @@ export default function ApproachExperience() {
         <div className="max-w-2xl mx-auto">
           <Reveal className="mb-16">
             <p className="font-body text-xs text-sage-dark uppercase tracking-[0.3em] mb-4">
-              In The Room
+              In the room
             </p>
             <h2 className="font-heading text-4xl md:text-5xl font-light text-charcoal">
-              What This Means in Practice
+              What this means in practice
             </h2>
           </Reveal>
           <IlluminateList items={PRACTICE_POINTS} />
@@ -259,10 +259,10 @@ export default function ApproachExperience() {
         <div className="max-w-3xl mx-auto relative z-10">
           <Reveal className="text-center mb-14">
             <p className="font-body text-xs text-sage-light uppercase tracking-[0.3em] mb-4">
-              A Founder Priority
+              A founder priority
             </p>
             <h2 className="font-heading text-4xl md:text-5xl font-light text-cream mb-5">
-              Our Commitment to Inclusivity
+              Our commitment to inclusivity
             </h2>
             <p className="font-body text-base text-cream/75 leading-relaxed max-w-xl mx-auto">
               Inclusion is not a line in our policy — it is the foundation of
@@ -289,12 +289,12 @@ export default function ApproachExperience() {
       {/* ── Finale: the promise, illuminated word by word ── */}
       <ScrollIlluminate
         text="At NewFuture Therapy, we believe that growth begins with understanding, curiosity and compassion."
-        eyebrow="Our Promise"
+        eyebrow="Our promise"
       >
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <Button asChild size="lg" variant="onDark">
             <Link href="/how-we-can-help">
-            How We Can Help
+            How we can help
             <ArrowRight size={16} />
             </Link>
           </Button>
@@ -302,7 +302,7 @@ export default function ApproachExperience() {
             href="/contact"
             className="inline-flex items-center justify-center gap-2 min-h-[48px] font-body text-sm border border-sage-light text-sage-light px-8 py-4 rounded-full hover:bg-sage-light hover:text-charcoal transition-all duration-200"
           >
-            Book a Free Consultation
+            Book a free consultation
           </Link>
         </div>
       </ScrollIlluminate>

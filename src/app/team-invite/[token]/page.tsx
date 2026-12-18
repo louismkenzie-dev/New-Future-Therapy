@@ -6,7 +6,7 @@ import { findTeamInvite } from "@/lib/teamAuth";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Your Team Account",
+  title: "Your team account",
   robots: { index: false, follow: false },
 };
 
@@ -17,8 +17,8 @@ export default async function TeamInvitePage({ params }: { params: Promise<{ tok
   if (!invite) {
     return (
       <AuthCard
-        eyebrow="Team Area"
-        title="This Link Has Expired"
+        eyebrow="Team area"
+        title="This link has expired"
         lede="Team invitations work for seven days and can only be used once. If you have already chosen your password, simply sign in. Otherwise, please ask the team for a fresh invitation."
         footer={{ text: "Already set up?", linkLabel: "Sign in", href: "/login?next=/admin" }}
       >
@@ -30,8 +30,8 @@ export default async function TeamInvitePage({ params }: { params: Promise<{ tok
   const firstName = invite.name.split(" ")[0];
   return (
     <AuthCard
-      eyebrow="Team Area"
-      title={firstName ? `Welcome, ${firstName}` : "Welcome to the Team"}
+      eyebrow="Team area"
+      title={firstName ? `Welcome, ${firstName}` : "Welcome to the team"}
       lede={`${invite.invitedBy ?? "The team"} has set up your own NewFuture Therapy team account. Choose a password and we will take you straight to the team area.`}
       footer={{ text: "Already set up?", linkLabel: "Sign in", href: "/login?next=/admin" }}
     >

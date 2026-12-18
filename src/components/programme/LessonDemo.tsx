@@ -23,7 +23,7 @@ const DEMO_SCENES: Scene[] = [
     motif: "pair",
     approx: 0,
     label: "Your story",
-    eyebrow: "Module 1 · Your Relationship Journey",
+    eyebrow: "Module 1 · Your relationship journey",
     title: "Every relationship has a story",
     body: "A beginning, a middle and where it is right now. Before anything else, we start with yours.",
   },
@@ -32,7 +32,7 @@ const DEMO_SCENES: Scene[] = [
     template: "ladder",
     approx: 0,
     label: "Your nervous system",
-    eyebrow: "Module 2 · Your Nervous System",
+    eyebrow: "Module 2 · Your nervous system",
     title: "Why we respond the way we do",
     items: [
       { icon: "sun", title: "Settled", body: "Safe, open and connected" },
@@ -45,7 +45,7 @@ const DEMO_SCENES: Scene[] = [
     template: "orbit",
     approx: 0,
     label: "How we work",
-    eyebrow: "Throughout the Programme",
+    eyebrow: "Throughout the programme",
     title: "Compassion, curiosity and connection",
     items: [
       { icon: "hand-heart", title: "Compassion", body: "For yourself and each other" },
@@ -58,7 +58,7 @@ const DEMO_SCENES: Scene[] = [
     template: "breath",
     approx: 0,
     label: "A moment to settle",
-    eyebrow: "Practices You Can Use",
+    eyebrow: "Practices you can use",
     title: "A moment to settle",
     body: "Short practices sit inside the lessons, ready whenever you need them.",
   },
@@ -67,7 +67,7 @@ const DEMO_SCENES: Scene[] = [
     template: "yourTurn",
     approx: 0,
     label: "Your turn",
-    eyebrow: "Then It Is Your Turn",
+    eyebrow: "Then it is your turn",
     title: "Reflect privately, share only what you choose",
     body: "Each lesson ends with questions for you, and conversations for you both.",
   },
@@ -113,7 +113,7 @@ export default function LessonDemo({
       {/* Title bar */}
       <div className="flex items-center justify-between gap-4 px-5 sm:px-6 py-3 border-b border-grey-light">
         <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em] truncate">
-          A Lesson, in Miniature
+          A lesson, in miniature
         </p>
         <span className="shrink-0 font-body text-xs text-sage-dark bg-sage-pale border border-sage-light/50 px-3 py-1 rounded-full">
           Demo
@@ -139,7 +139,7 @@ export default function LessonDemo({
               className="absolute left-4 bottom-4 inline-flex items-center gap-2 min-h-[44px] font-body text-sm bg-cream/95 text-charcoal pl-4 pr-5 rounded-full hover:bg-white transition-colors duration-200"
             >
               <Play size={15} className="text-sage-dark" aria-hidden />
-              Watch the Welcome
+              Watch the welcome
             </a>
             <span className="absolute right-4 bottom-4 hidden sm:inline-flex items-center justify-center w-11 h-11 rounded-full bg-charcoal/50 text-cream" aria-hidden>
               <Captions size={18} />

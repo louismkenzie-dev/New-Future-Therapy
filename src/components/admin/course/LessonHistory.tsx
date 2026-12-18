@@ -25,7 +25,7 @@ export default function LessonHistory({
     <details className="group">
       <summary className="flex items-center gap-2 cursor-pointer list-none min-h-[44px] font-body text-sm text-charcoal hover:text-sage-dark">
         <History size={16} aria-hidden />
-        Earlier Versions{versions.length > 0 && ` · ${versions.length}`}
+        Earlier versions{versions.length > 0 && ` · ${versions.length}`}
       </summary>
       <div className="mt-4 space-y-3">
         <p className="font-body text-sm text-muted leading-relaxed">
@@ -54,7 +54,7 @@ export default function LessonHistory({
                   <input type="hidden" name="versionId" value={v.id} />
                   <button type="submit" className={secondaryButton}>
                     <RotateCcw size={15} aria-hidden />
-                    Put This Version Back
+                    Put this version back
                   </button>
                 </form>
               </li>

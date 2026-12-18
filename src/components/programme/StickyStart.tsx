@@ -40,7 +40,7 @@ export default function StickyStart({ note }: { note: string }) {
               href={START_PATH}
               className="shrink-0 inline-flex items-center justify-center gap-2 min-h-[48px] font-body text-sm bg-sage-dark text-cream px-6 rounded-full"
             >
-              Get Started
+              Get started
               <ArrowRight size={16} aria-hidden />
             </Link>
           </div>

@@ -13,17 +13,17 @@ interface Swatch {
 
 const GREENS: Swatch[] = [
   { nm: "Cream", hx: "#F5F3EF", us: "Default page background. Never pure white.", dark: true },
-  { nm: "Sage Pale", hx: "#EBF2EC", us: "Tinted alternating bands, info panels.", dark: true },
-  { nm: "Sage Light", hx: "#C4D9C6", us: "Accents on dark, borders on hover.", dark: true },
+  { nm: "Sage pale", hx: "#EBF2EC", us: "Tinted alternating bands, info panels.", dark: true },
+  { nm: "Sage light", hx: "#C4D9C6", us: "Accents on dark, borders on hover.", dark: true },
   { nm: "Sage", hx: "#6B8C6F", us: "Eyebrows, secondary CTAs, small accents." },
-  { nm: "Sage Dark", hx: "#3A5A40", us: "Primary buttons, quote bands, the leaf." },
+  { nm: "Sage dark", hx: "#3A5A40", us: "Primary buttons, quote bands, the leaf." },
 ];
 
 const NEUTRALS: Swatch[] = [
   { nm: "Charcoal", hx: "#2D2926", us: "Headings and the footer background." },
-  { nm: "Muted Brown-Grey", hx: "#5C5651", us: "Body copy throughout." },
-  { nm: "Grey Mid", hx: "#8C8680", us: "Soft / secondary text, placeholders." },
-  { nm: "Grey Light", hx: "#E4E0DB", us: "1px borders and dividers.", dark: true },
+  { nm: "Muted Brown-grey", hx: "#5C5651", us: "Body copy throughout." },
+  { nm: "Grey mid", hx: "#8C8680", us: "Soft / secondary text, placeholders." },
+  { nm: "Grey light", hx: "#E4E0DB", us: "1px borders and dividers.", dark: true },
   { nm: "White", hx: "#FFFFFF", us: "Cards only — never the page.", dark: true, ring: true },
 ];
 
@@ -77,7 +77,7 @@ export default function ColourPalette() {
     <>
       <div>
         <h3 className="mb-6 font-heading text-2xl font-medium text-charcoal">
-          Greens &amp; Surfaces
+          Greens &amp; surfaces
         </h3>
         <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-5">
           {GREENS.map(card)}
@@ -85,7 +85,7 @@ export default function ColourPalette() {
       </div>
       <div className="mt-12">
         <h3 className="mb-6 font-heading text-2xl font-medium text-charcoal">
-          Neutrals &amp; Text
+          Neutrals &amp; text
         </h3>
         <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-5">
           {NEUTRALS.map(card)}

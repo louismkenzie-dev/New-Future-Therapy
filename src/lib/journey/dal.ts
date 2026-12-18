@@ -77,7 +77,7 @@ export async function listEntries(userId: string): Promise<JourneyLoad> {
     .order("created_at", { ascending: false })
     .limit(200);
   if (error) {
-    console.error("Our Journey: could not list entries", error.message);
+    console.error("Our journey: could not list entries", error.message);
     return { ok: false, entries: [] };
   }
   return { ok: true, entries: ((data ?? []) as Row[]).map(mapRow) };
@@ -105,7 +105,7 @@ export async function createEntry(
     .select(COLUMNS)
     .single();
   if (error || !data) {
-    console.error("Our Journey: could not save an entry", error?.message);
+    console.error("Our journey: could not save an entry", error?.message);
     return null;
   }
   return mapRow(data as Row);

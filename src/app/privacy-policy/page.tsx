@@ -7,11 +7,11 @@ const description =
   "How NewFuture Therapy collects, uses, stores and protects your personal information, in line with UK GDPR and the BACP Ethical Framework.";
 
 export const metadata: Metadata = {
-  title: "Privacy & Data Protection Policy",
+  title: "Privacy & data protection policy",
   description,
   alternates: { canonical: "/privacy-policy" },
   openGraph: {
-    title: "Privacy & Data Protection Policy | NewFuture Therapy",
+    title: "Privacy & data protection policy | NewFuture Therapy",
     description,
     url: "/privacy-policy",
   },
@@ -57,14 +57,14 @@ export default function PrivacyPolicyPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Your Privacy Matters"
-        title="Privacy & Data Protection Policy"
+        eyebrow="Your privacy matters"
+        title="Privacy & data protection policy"
         lede="How we collect, use, store and protect your personal information — in line with UK GDPR and the ethical standards of the BACP."
       />
 
       <article className="py-20 px-6 bg-cream">
         <div className="max-w-3xl mx-auto">
-          <Section title="Who We Are">
+          <Section title="Who we are">
             <p>
               NewFuture Therapy provides relationship education,
               psychoeducational resources, online programmes and counselling
@@ -74,7 +74,7 @@ export default function PrivacyPolicyPage() {
             </p>
           </Section>
 
-          <Section title="Your Privacy and Data Protection">
+          <Section title="Your privacy and data protection">
             <p>
               At NewFuture Therapy we are committed to protecting your privacy
               and handling your personal information responsibly. This Privacy
@@ -99,7 +99,7 @@ export default function PrivacyPolicyPage() {
             </p>
           </Section>
 
-          <Section title="Data We May Collect">
+          <Section title="Data we may collect">
             <p>We may collect the following information:</p>
             <Bullets
               items={[
@@ -114,7 +114,7 @@ export default function PrivacyPolicyPage() {
             />
           </Section>
 
-          <Section title="Why We Collect Your Data">
+          <Section title="Why we collect your data">
             <p>Your personal data is collected for the following purposes:</p>
             <Bullets
               items={[
@@ -129,7 +129,7 @@ export default function PrivacyPolicyPage() {
             />
           </Section>
 
-          <Section title="Data Security">
+          <Section title="Data security">
             <p>
               We use reasonable technical, administrative and organisational
               measures to protect your information from loss, misuse,
@@ -137,7 +137,7 @@ export default function PrivacyPolicyPage() {
             </p>
           </Section>
 
-          <Section title="How Long Your Data Is Kept">
+          <Section title="How long your data is kept">
             <p>
               Personal data are kept for a maximum of 7 years after the end of
               therapy, as required by our professional insurance provider and
@@ -146,7 +146,7 @@ export default function PrivacyPolicyPage() {
             </p>
           </Section>
 
-          <Section title="Your Rights">
+          <Section title="Your rights">
             <p>Under GDPR, you have the following rights:</p>
             <Bullets
               items={[
@@ -159,7 +159,7 @@ export default function PrivacyPolicyPage() {
             />
           </Section>
 
-          <Section title="Limits of Confidentiality">
+          <Section title="Limits of confidentiality">
             <p>
               Your personal data and anything discussed in sessions are
               confidential. However, there are legal and ethical circumstances
@@ -177,7 +177,7 @@ export default function PrivacyPolicyPage() {
             </p>
           </Section>
 
-          <Section title="Marketing Communication">
+          <Section title="Marketing communication">
             <p>
               We will only send marketing communications where you have
               consented or where we have another lawful basis to do so. You
@@ -185,7 +185,7 @@ export default function PrivacyPolicyPage() {
             </p>
           </Section>
 
-          <Section title="How to Contact Us">
+          <Section title="How to contact us">
             <p>
               NewFuture Therapy, The Courtyard, 225 Denby Dale Road, Wakefield
               WF2 7AJ. You can also reach us through our{" "}
@@ -199,7 +199,7 @@ export default function PrivacyPolicyPage() {
             </p>
           </Section>
 
-          <Section title="Complaints About the Use of Your Personal Information">
+          <Section title="Complaints about the use of your personal information">
             <p>
               If you have concerns about the use of your personal information,
               in the first instance you must lodge your complaint with
@@ -247,14 +247,14 @@ export default function PrivacyPolicyPage() {
                 href="/cookie-policy"
                 className="text-sage-dark underline underline-offset-2 hover:text-charcoal transition-colors duration-200"
               >
-                Cookie Policy
+                Cookie policy
               </Link>{" "}
               and{" "}
               <Link
                 href="/terms"
                 className="text-sage-dark underline underline-offset-2 hover:text-charcoal transition-colors duration-200"
               >
-                Terms &amp; Conditions
+                Terms &amp; conditions
               </Link>
               .
             </p>

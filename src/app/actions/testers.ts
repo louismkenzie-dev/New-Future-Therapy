@@ -33,7 +33,7 @@ async function emailAccessLink(opts: {
   // A welcome link even for existing accounts: someone who claimed before
   // but never set a password still needs one, and it only reaches their inbox.
   const url = `${siteUrl()}/welcome/${await issueWelcomeToken(opts.userId)}`;
-  const button = "Choose Your Password";
+  const button = "Choose your password";
 
   const intro = opts.invitedBy
     ? `${escapeHtml(opts.invitedBy)} has invited you to try <strong style="color:#3A5A40;">Growing Together</strong>, our online relationship programme for couples, with them. Your place is completely free of charge.`
@@ -134,7 +134,7 @@ export async function claimTesterAccess(_prev: TesterFormState, formData: FormDa
       sendToOwners({
         subject: `New programme tester: ${name}${partner ? ` and ${partnerName}` : ""}`,
         html: brandedEmail({
-          heading: "A New Tester Has Joined",
+          heading: "A new tester has joined",
           bodyHtml:
             para(
               `<strong style="color:#3A5A40;">${escapeHtml(name)}</strong> (${escapeHtml(email)}) has claimed free access from the private tester page.`
@@ -147,7 +147,7 @@ export async function claimTesterAccess(_prev: TesterFormState, formData: FormDa
                 )
               : "") +
             para(`${used + (partner ? 2 : 1)} of ${cap} free places are now taken.`),
-          button: { label: "See All Testers", url: `${siteUrl()}/admin/testers` },
+          button: { label: "See all testers", url: `${siteUrl()}/admin/testers` },
         }),
         text: `${name} (${email}) claimed free access from the private tester page.${
           partner ? ` Partner: ${partnerName} (${partnerEmail}).` : ""
@@ -228,7 +228,7 @@ export async function submitFeedback(_prev: TesterFormState, formData: FormData)
       subject: `Programme feedback from ${name}${partnerInterest ? " (interested in referrals)" : ""}`,
       replyTo: email,
       html: brandedEmail({
-        heading: "New Programme Feedback",
+        heading: "New programme feedback",
         bodyHtml:
           para(`From <strong style="color:#3A5A40;">${escapeHtml(name)}</strong> (${escapeHtml(email)}). Reply to this email to answer them directly.`) +
           block("Overall rating", rating ? `${rating} out of 5` : "") +
@@ -238,7 +238,7 @@ export async function submitFeedback(_prev: TesterFormState, formData: FormData)
           block("Professional perspective", professionalView) +
           block("Referral partnership", partnerInterest ? "Yes, they would like to talk about becoming a referral partner." : "") +
           block("Quoting", mayQuote ? "They are happy for their feedback to be quoted anonymously." : "Please do not quote this feedback."),
-        button: { label: "See All Feedback", url: `${siteUrl()}/admin/testers` },
+        button: { label: "See all feedback", url: `${siteUrl()}/admin/testers` },
       }),
       text:
         `Programme feedback from ${name} (${email})\n` +
@@ -318,7 +318,7 @@ export async function registerInterest(_prev: TesterFormState, formData: FormDat
       subject: `Registered interest: ${name}`,
       replyTo: email,
       html: brandedEmail({
-        heading: "Someone Would Like to Work Together",
+        heading: "Someone would like to work together",
         bodyHtml:
           para(
             `<strong style="color:#3A5A40;">${escapeHtml(name)}</strong> (${escapeHtml(email)}) has registered their interest from the private invitation page. Reply to this email to get in touch and arrange their complimentary access.`
@@ -326,7 +326,7 @@ export async function registerInterest(_prev: TesterFormState, formData: FormDat
           block("Role or organisation", role) +
           block("Partner to include", partner) +
           block("Message", message),
-        button: { label: "Give Them Access", url: `${siteUrl()}/admin/members` },
+        button: { label: "Give them access", url: `${siteUrl()}/admin/members` },
       }),
       text: `${name} (${email}) registered their interest from the private invitation page.\n${note}\n\nGive them access: ${siteUrl()}/admin/members`,
     }).catch((err) => console.error("Interest email failed:", err))

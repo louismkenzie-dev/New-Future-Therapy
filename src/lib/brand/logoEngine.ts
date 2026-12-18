@@ -100,9 +100,9 @@ interface BuildResult {
 export const COLOURWAYS: Record<ColourwayKey, Colourway> = {
   sage: { label: "Primary", leaf: COLOURS.sageDark, nf: COLOURS.sageDark, th: COLOURS.muted, bg: COLOURS.cream, swatch: COLOURS.sageDark },
   reversed: { label: "Reversed", leaf: COLOURS.sageLight, nf: COLOURS.cream, th: COLOURS.sageLight, bg: COLOURS.charcoal, swatch: COLOURS.charcoal, onDark: true },
-  monoDark: { label: "Mono Charcoal", leaf: COLOURS.charcoal, nf: COLOURS.charcoal, th: COLOURS.charcoal, bg: COLOURS.cream, swatch: COLOURS.charcoal },
-  monoLight: { label: "Mono Cream", leaf: COLOURS.cream, nf: COLOURS.cream, th: COLOURS.cream, bg: COLOURS.sageDark, swatch: COLOURS.cream, onDark: true },
-  sageSolid: { label: "Full Sage", leaf: COLOURS.sage, nf: COLOURS.sage, th: COLOURS.sage, bg: COLOURS.sagePale, swatch: COLOURS.sage },
+  monoDark: { label: "Mono charcoal", leaf: COLOURS.charcoal, nf: COLOURS.charcoal, th: COLOURS.charcoal, bg: COLOURS.cream, swatch: COLOURS.charcoal },
+  monoLight: { label: "Mono cream", leaf: COLOURS.cream, nf: COLOURS.cream, th: COLOURS.cream, bg: COLOURS.sageDark, swatch: COLOURS.cream, onDark: true },
+  sageSolid: { label: "Full sage", leaf: COLOURS.sage, nf: COLOURS.sage, th: COLOURS.sage, bg: COLOURS.sagePale, swatch: COLOURS.sage },
 };
 
 export const COLOURWAY_ORDER: ColourwayKey[] = [
@@ -119,11 +119,11 @@ export interface VariantInfo {
   desc: string;
 }
 export const VARIANTS: VariantInfo[] = [
-  { key: "primary", name: "Primary Lockup", desc: "Leaf with the stacked wordmark. The default mark — use it wherever space allows." },
-  { key: "horizontal", name: "Horizontal Lockup", desc: "Leaf and wordmark on one line. For letterhead, email signatures and tight headers." },
-  { key: "stacked", name: "Stacked / Centred", desc: "Leaf above a centred wordmark. For covers, stamps and social profile images." },
+  { key: "primary", name: "Primary lockup", desc: "Leaf with the stacked wordmark. The default mark — use it wherever space allows." },
+  { key: "horizontal", name: "Horizontal lockup", desc: "Leaf and wordmark on one line. For letterhead, email signatures and tight headers." },
+  { key: "stacked", name: "Stacked / centred", desc: "Leaf above a centred wordmark. For covers, stamps and social profile images." },
   { key: "wordmark", name: "Wordmark", desc: "Type only, no leaf. Use when the leaf already appears nearby." },
-  { key: "leaf", name: "Leaf Mark", desc: "The symbol alone. App icon, favicon, watermark and pattern building-block." },
+  { key: "leaf", name: "Leaf mark", desc: "The symbol alone. App icon, favicon, watermark and pattern building-block." },
 ];
 
 // ——— Measurement context (lazily created; uses page-loaded webfonts) ———

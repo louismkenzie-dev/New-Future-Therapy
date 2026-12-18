@@ -13,7 +13,7 @@ import { safeNext } from "@/lib/safeRedirect";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Participation Agreement",
+  title: "Participation agreement",
   robots: { index: false },
 };
 
@@ -31,7 +31,7 @@ export default async function AgreementPage({
       <section className="bg-sage-pale pt-10 pb-8 md:pt-16 md:pb-12 px-5 md:px-6">
         <div className="max-w-3xl mx-auto text-center">
           <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em] mb-4">
-            Before You Begin · Last updated {AGREEMENT_UPDATED}
+            Before you begin · Last updated {AGREEMENT_UPDATED}
           </p>
           <h1 className="font-heading text-4xl md:text-5xl font-light text-charcoal leading-tight">
             Couples Participation Agreement

@@ -71,7 +71,7 @@ export default function QuizExercise({
       <div className="flex items-center gap-3 mb-2">
         <Compass size={18} className="text-sage-dark" />
         <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em]">
-          Gentle Self-Reflection
+          Gentle self-reflection
         </p>
       </div>
       <h3 className="font-heading text-2xl font-light text-charcoal mb-3">
@@ -84,7 +84,7 @@ export default function QuizExercise({
           href={`/signup?next=${encodeURIComponent(`/learn/${courseId}/${lessonId}`)}`}
           className="inline-flex items-center gap-2 font-body text-sm bg-sage-dark text-cream px-6 py-3 rounded-full hover:bg-charcoal transition-colors duration-200"
         >
-          Create an Account to Take This Reflection
+          Create an account to take this reflection
         </Link>
       ) : (
         <>
@@ -130,14 +130,14 @@ export default function QuizExercise({
               disabled={isPending}
               className="inline-flex items-center gap-2 font-body text-sm bg-sage-dark text-cream px-6 py-3 rounded-full hover:bg-charcoal transition-colors duration-200 disabled:opacity-60 disabled:cursor-not-allowed"
             >
-              {isPending ? "Saving…" : saved ? "Update My Answers" : "See My Reflection"}
+              {isPending ? "Saving…" : saved ? "Update my answers" : "See my reflection"}
             </button>
           </form>
 
           {results.length > 0 && (
             <div className="mt-10 space-y-4">
               <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em]">
-                Your Reflection — held lightly
+                Your reflection — held lightly
               </p>
               {results.map((profile) => (
                 <div

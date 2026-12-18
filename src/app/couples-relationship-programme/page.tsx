@@ -91,17 +91,17 @@ const PHOTOS = [
 const HOW_IT_WORKS = [
   {
     icon: Compass,
-    title: "Tell Us What Brings You Here",
+    title: "Tell us what brings you here",
     body: "Three short questions, in your own time. Nothing you choose is shared with anyone.",
   },
   {
     icon: Route,
-    title: "Receive Your Tailored Path",
+    title: "Receive your tailored path",
     body: "We suggest the modules that fit, explain why, and show the saving for taking them together.",
   },
   {
     icon: Sprout,
-    title: "Begin Together, Privately",
+    title: "Begin together, privately",
     body: "Two linked logins, each fully private. Watch, reflect and talk, at a pace that suits you both.",
   },
 ];
@@ -191,9 +191,9 @@ export default async function CouplesProgrammePage() {
         <FloatingLeaves />
         <div className="max-w-6xl mx-auto relative z-10">
           <Reveal className="text-center max-w-3xl mx-auto mb-10 md:mb-14">
-            <p className="font-body text-sm text-sage-dark uppercase tracking-[0.25em] mb-3">How It Feels</p>
+            <p className="font-body text-sm text-sage-dark uppercase tracking-[0.25em] mb-3">How it feels</p>
             <h2 className="font-heading text-4xl md:text-5xl font-light text-charcoal mb-6">
-              Guided by Laura and Esther, Wherever You Are
+              Guided by Laura and Esther, wherever you are
             </h2>
             <p className="font-body text-base text-muted leading-relaxed">
               Video lessons, guided reflections and practical exercises, created and recorded by Laura and
@@ -219,7 +219,7 @@ export default async function CouplesProgrammePage() {
                 href={`/learn/${course.id}/${previewLesson.id}`}
                 className="inline-flex items-center justify-center gap-2 min-h-[48px] font-body text-sm border border-grey-light bg-white text-charcoal px-8 rounded-full hover:border-sage-light hover:text-sage-dark transition-colors duration-200"
               >
-                Try the Free Preview
+                Try the free preview
                 <ArrowRight size={16} aria-hidden />
               </Link>
             </Reveal>
@@ -231,9 +231,9 @@ export default async function CouplesProgrammePage() {
       <section className="py-16 md:py-24 px-6 bg-sage-pale">
         <div className="max-w-6xl mx-auto">
           <Reveal className="text-center max-w-3xl mx-auto mb-12 md:mb-14">
-            <p className="font-body text-sm text-sage-dark uppercase tracking-[0.25em] mb-3">Is This for You?</p>
+            <p className="font-body text-sm text-sage-dark uppercase tracking-[0.25em] mb-3">Is this for you?</p>
             <h2 className="font-heading text-4xl md:text-5xl font-light text-charcoal mb-6">
-              Who Is the Programme Designed For?
+              Who is the programme designed for?
             </h2>
             <p className="font-body text-base md:text-lg text-muted leading-relaxed">{DESIGNED_FOR.lede}</p>
           </Reveal>
@@ -260,9 +260,9 @@ export default async function CouplesProgrammePage() {
       <section className="py-16 md:py-24 px-6 bg-cream">
         <div className="max-w-6xl mx-auto">
           <Reveal className="text-center max-w-3xl mx-auto mb-12 md:mb-16">
-            <p className="font-body text-sm text-sage-dark uppercase tracking-[0.25em] mb-3">Alongside Every Module</p>
+            <p className="font-body text-sm text-sage-dark uppercase tracking-[0.25em] mb-3">Alongside every module</p>
             <h2 className="font-heading text-4xl md:text-5xl font-light text-charcoal mb-6">
-              Tools to Support Your Relationship Journey
+              Tools to support your relationship journey
             </h2>
             <p className="font-body text-base text-muted leading-relaxed">{PROGRAMME_TOOLS_INTRO}</p>
           </Reveal>
@@ -312,9 +312,9 @@ export default async function CouplesProgrammePage() {
       <section className="py-16 md:py-24 px-6 bg-sage-pale">
         <div className="max-w-6xl mx-auto">
           <Reveal className="text-center mb-16">
-            <p className="font-body text-sm text-sage-dark uppercase tracking-[0.25em] mb-3">Inside the Programme</p>
+            <p className="font-body text-sm text-sage-dark uppercase tracking-[0.25em] mb-3">Inside the programme</p>
             <h2 className="font-heading text-4xl md:text-5xl font-light text-charcoal mb-4">
-              More Than Watching: Reflecting, Talking, Practising
+              More than watching: reflecting, talking, practising
             </h2>
             <p className="font-body text-base text-muted max-w-2xl mx-auto">
               Between the videos, the programme gives you somewhere to think, and gentle ways to bring what
@@ -353,9 +353,9 @@ export default async function CouplesProgrammePage() {
             </Parallax>
           </div>
           <Reveal>
-            <p className="font-body text-sm text-sage-dark uppercase tracking-[0.25em] mb-3">Your Guides</p>
+            <p className="font-body text-sm text-sage-dark uppercase tracking-[0.25em] mb-3">Your guides</p>
             <h2 className="font-heading text-4xl md:text-5xl font-light text-charcoal mb-6">
-              Two Therapists, in Every Lesson
+              Two therapists, in every lesson
             </h2>
             <p className="font-heading text-2xl font-light italic text-charcoal leading-snug mb-8">
               Growth begins with understanding, and we will be with you for each step of it.
@@ -383,9 +383,9 @@ export default async function CouplesProgrammePage() {
       {marquee.length >= 4 && (
         <section className="py-16 md:py-24 bg-sage-dark overflow-hidden">
           <Reveal className="text-center mb-14 px-6">
-            <p className="font-body text-sm text-sage-light uppercase tracking-[0.25em] mb-3">Every Lesson</p>
+            <p className="font-body text-sm text-sage-light uppercase tracking-[0.25em] mb-3">Every lesson</p>
             <h2 className="font-heading text-4xl md:text-5xl font-light text-cream mb-4">
-              {lessonCount} Lessons, Each With Its Own Moving Graphics
+              {lessonCount} Lessons, each with its own moving graphics
             </h2>
             <p className="font-body text-base text-sage-light max-w-2xl mx-auto">
               Animated illustrations play beside every video, in step with what Laura and Esther are saying,
@@ -400,12 +400,12 @@ export default async function CouplesProgrammePage() {
       <section id="modules" className="py-16 md:py-24 px-6 bg-cream scroll-mt-24">
         <div className="max-w-6xl mx-auto">
           <Reveal className="text-center mb-16">
-            <p className="font-body text-sm text-sage-dark uppercase tracking-[0.25em] mb-3">What Each Module Offers</p>
+            <p className="font-body text-sm text-sage-dark uppercase tracking-[0.25em] mb-3">What each module offers</p>
             <h2 className="font-heading text-4xl md:text-5xl font-light text-charcoal mb-4">
-              {modules.length} Modules, One Path
+              {modules.length} Modules, one path
             </h2>
             <p className="font-body text-base text-muted max-w-2xl mx-auto">
-              Each module has its own guided learning sections, videos, Questions For You and Questions
+              Each module has its own guided learning sections, videos, Questions for you and Questions
               Together. Open any of them to see who would benefit, what you will learn and what is included.
               Times include the videos, the reading and the reflections.
             </p>
@@ -468,7 +468,7 @@ export default async function CouplesProgrammePage() {
                       meta={`${intro.lessons.length} ${intro.lessons.length === 1 ? "lesson" : "lessons"} · about ${formatMinutes(totalTime(intro.lessons).totalMinutes)}`}
                       price={INTRO_INCLUDED}
                       note={INTRO_NOTE}
-                      buttonLabel="See What the Introduction Offers"
+                      buttonLabel="See what the introduction offers"
                       overview={intro.overview}
                     />
                   )}
@@ -520,9 +520,9 @@ export default async function CouplesProgrammePage() {
         <span className="pointer-events-none absolute -right-40 -top-20 w-[28rem] h-[28rem] rounded-full bg-sage-light/40 blur-3xl" aria-hidden />
         <div className="max-w-6xl mx-auto relative grid grid-cols-1 lg:grid-cols-[1fr_1.15fr] gap-10 lg:gap-16 items-center">
           <Reveal>
-            <p className="font-body text-sm text-sage-dark uppercase tracking-[0.25em] mb-3">Our Hope for You</p>
+            <p className="font-body text-sm text-sage-dark uppercase tracking-[0.25em] mb-3">Our hope for you</p>
             <h2 className="font-heading text-4xl md:text-5xl font-light text-charcoal mb-6">
-              What We Hope You Will Take Away
+              What we hope you will take away
             </h2>
             <p className="font-heading text-2xl md:text-3xl font-light italic text-charcoal leading-snug mb-6">
               {TAKEAWAYS.intro}
@@ -550,9 +550,9 @@ export default async function CouplesProgrammePage() {
       <section id="options" className="py-16 md:py-24 px-6 bg-cream scroll-mt-24">
         <div className="max-w-6xl mx-auto">
           <Reveal className="text-center mb-14">
-            <p className="font-body text-sm text-sage-dark uppercase tracking-[0.25em] mb-3">Ways to Begin</p>
+            <p className="font-body text-sm text-sage-dark uppercase tracking-[0.25em] mb-3">Ways to begin</p>
             <h2 className="font-heading text-4xl md:text-5xl font-light text-charcoal mb-4">
-              A Path Tailored to You, or the Full Programme
+              A path tailored to you, or the full programme
             </h2>
             <p className="font-body text-base text-muted max-w-xl mx-auto">
               One payment, no subscription, and one purchase covers you and your partner.
@@ -581,14 +581,14 @@ export default async function CouplesProgrammePage() {
             <Reveal delay={0.15}>
               <div className="bg-white rounded-2xl border border-grey-light shadow-sm p-8 md:p-10 h-full">
                 <div className="flex items-center justify-between gap-3 mb-3">
-                  <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em]">Everything, in Order</p>
+                  <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em]">Everything, in order</p>
                   {fullShown.example && (
                     <span className="shrink-0 font-body text-xs text-charcoal bg-sage-pale border border-sage-light px-3 py-1 rounded-full">
                       Example price
                     </span>
                   )}
                 </div>
-                <h3 className="font-heading text-3xl font-light text-charcoal">The Full Programme</h3>
+                <h3 className="font-heading text-3xl font-light text-charcoal">The full programme</h3>
                 <p className="flex flex-wrap items-baseline gap-x-3 mt-4">
                   <span className="font-heading text-5xl font-light text-sage-dark">{formatPence(fullShown.pence)}</span>
                   {oneByOne > fullShown.pence && (
@@ -602,8 +602,8 @@ export default async function CouplesProgrammePage() {
                   {[
                     `The Introduction and all ${modules.length} modules`,
                     "Two linked accounts, each fully private",
-                    "Every Questions For You, Questions Together and printable worksheet",
-                    "Your Personal Journal and Relationship Check-In",
+                    "Every Questions for you, Questions together and printable worksheet",
+                    "Your personal journal and relationship check-in",
                     "Keep your access and come back at any time",
                   ].map((f) => (
                     <li key={f} className="flex gap-3 font-body text-sm text-muted leading-relaxed">
@@ -613,7 +613,7 @@ export default async function CouplesProgrammePage() {
                   ))}
                 </ul>
                 <div className="mt-8">
-                  <BuyForm courseId={course.id} scope="programme" pricePence={fullPrice} label="Begin the Full Programme" />
+                  <BuyForm courseId={course.id} scope="programme" pricePence={fullPrice} label="Begin the full programme" />
                 </div>
               </div>
             </Reveal>
@@ -629,7 +629,7 @@ export default async function CouplesProgrammePage() {
       <section className="py-16 md:py-24 px-6 bg-sage-dark relative overflow-hidden">
         <div className="max-w-3xl mx-auto text-center relative z-10">
           <Reveal>
-            <p className="font-body text-sm text-sage-light uppercase tracking-[0.25em] mb-6">Everyone Is Welcome Here</p>
+            <p className="font-body text-sm text-sage-light uppercase tracking-[0.25em] mb-6">Everyone is welcome here</p>
             <p className="font-heading text-3xl md:text-4xl font-light italic text-cream leading-snug">
               Whatever shape your love takes, and whatever season of life you are in, this programme was written
               with you in mind.
@@ -648,8 +648,8 @@ export default async function CouplesProgrammePage() {
       <section className="py-16 md:py-24 px-6 bg-cream">
         <div className="max-w-3xl mx-auto">
           <Reveal className="text-center mb-12">
-            <p className="font-body text-sm text-sage-dark uppercase tracking-[0.25em] mb-3">Questions, Answered</p>
-            <h2 className="font-heading text-4xl md:text-5xl font-light text-charcoal">Before You Begin</h2>
+            <p className="font-body text-sm text-sage-dark uppercase tracking-[0.25em] mb-3">Questions, answered</p>
+            <h2 className="font-heading text-4xl md:text-5xl font-light text-charcoal">Before you begin</h2>
           </Reveal>
           <Accordion
             items={PROGRAMME_FAQS.map((faq, i) => ({
@@ -666,7 +666,7 @@ export default async function CouplesProgrammePage() {
       <section className="py-16 md:py-24 px-6 bg-charcoal">
         <div className="max-w-3xl mx-auto text-center">
           <Reveal>
-            <h2 className="font-heading text-4xl md:text-5xl font-light text-cream mb-6">Growth Begins With Understanding</h2>
+            <h2 className="font-heading text-4xl md:text-5xl font-light text-cream mb-6">Growth begins with understanding</h2>
             <p className="font-body text-base text-sage-light leading-relaxed mb-10 max-w-xl mx-auto">
               Begin when you are ready, at your own pace, with no pressure. If you would rather talk first, we
               offer a free 15-minute initial consultation.
@@ -674,7 +674,7 @@ export default async function CouplesProgrammePage() {
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button asChild size="lg" variant="onCharcoal">
                 <Link href={START_PATH}>
-                Find Your Starting Point
+                Find your starting point
                 <ArrowRight size={16} aria-hidden />
                 </Link>
               </Button>
@@ -682,7 +682,7 @@ export default async function CouplesProgrammePage() {
                 href="/contact"
                 className="inline-flex items-center justify-center gap-2 min-h-[44px] font-body text-sm border border-sage-light text-sage-light px-8 py-4 rounded-full hover:bg-sage-dark transition-colors duration-200"
               >
-                Book a Free Consultation
+                Book a free consultation
               </Link>
             </div>
           </Reveal>

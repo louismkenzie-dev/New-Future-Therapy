@@ -12,10 +12,10 @@ import {
 } from "lucide-react";
 
 const links = [
-  { href: "/learn", label: "My Course", icon: BookOpen, exactish: true },
-  { href: "/learn/journey", label: "Our Journey", icon: NotebookPen },
-  { href: "/learn/path", label: "Learning Path", icon: Route },
-  { href: "/learn/shared", label: "Shared With Me", icon: HeartHandshake },
+  { href: "/learn", label: "My course", icon: BookOpen, exactish: true },
+  { href: "/learn/journey", label: "Our journey", icon: NotebookPen },
+  { href: "/learn/path", label: "Learning path", icon: Route },
+  { href: "/learn/shared", label: "Shared with me", icon: HeartHandshake },
   { href: "/account", label: "Account", icon: UserRound },
 ];
 
@@ -73,7 +73,7 @@ export default function MemberNav() {
                   >
                     <Icon size={18} strokeWidth={active ? 2.25 : 2} />
                   </span>
-                  {label === "Shared With Me" ? "Shared" : label === "Learning Path" ? "Path" : label}
+                  {label === "Shared with me" ? "Shared" : label === "Learning path" ? "Path" : label}
                 </Link>
               </li>
             );

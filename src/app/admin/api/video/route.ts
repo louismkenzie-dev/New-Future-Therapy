@@ -51,7 +51,7 @@ export async function POST(request: Request): Promise<NextResponse> {
       return NextResponse.json(
         {
           error:
-            "The video library is full. Open the Video Library from the course page, delete any videos marked “Not used”, then try this upload again.",
+            "The video library is full. Open the video library from the course page, delete any videos marked “Not used”, then try this upload again.",
           libraryFull: true,
         },
         { status: 409 }

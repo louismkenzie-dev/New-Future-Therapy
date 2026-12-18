@@ -156,8 +156,8 @@ export default function SharedResponseCard({
           {reactionPending
             ? "Sending…"
             : response.existingReaction
-              ? "Update My Response"
-              : "Send My Response"}
+              ? "Update my response"
+              : "Send my response"}
         </button>
       </form>
 
@@ -201,7 +201,7 @@ export default function SharedResponseCard({
                 className="inline-flex items-center gap-2 font-body text-sm bg-sage-dark text-cream px-6 py-3 rounded-full hover:bg-charcoal transition-colors duration-200 disabled:opacity-60"
               >
                 <BookmarkPlus size={15} />
-                {bookmarkPending ? "Saving…" : "Save to My Path"}
+                {bookmarkPending ? "Saving…" : "Save to my path"}
               </button>
               <button
                 type="button"
@@ -219,7 +219,7 @@ export default function SharedResponseCard({
             className="inline-flex items-center gap-2 font-body text-sm border border-grey-light text-charcoal px-6 py-3 rounded-full hover:border-sage-light hover:text-sage-dark transition-colors duration-200"
           >
             <BookmarkPlus size={16} />
-            Add to My Learning Path
+            Add to my learning path
           </button>
         )}
       </div>

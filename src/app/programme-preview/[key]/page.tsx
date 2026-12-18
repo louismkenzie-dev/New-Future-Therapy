@@ -24,7 +24,7 @@ const SELF_SERVE_ACCESS = false;
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "A Private Invitation: Working Together",
+  title: "A private invitation: working together",
   description: "A private invitation from Laura and Esther to collaborate with NewFuture Therapy and experience our online relationship programme for couples.",
   robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
   referrer: "no-referrer",
@@ -36,11 +36,11 @@ const AREAS = [
     body: "A welcome from Laura and Esther, an overview of what the programme is — and what it is not — and an opportunity for couples to agree on shared ground rules before beginning Module One.",
   },
   {
-    title: "Relationship Journey",
+    title: "Relationship journey",
     body: "Every relationship has a story — a beginning, a middle and where it is today. Before exploring anything else, we invite couples to reflect on theirs.",
   },
   {
-    title: "Nervous System",
+    title: "Nervous system",
     body: "Understanding why they respond the way they do, how their nervous systems influence their relationship and what helps them find their way back to connection.",
   },
   {
@@ -48,19 +48,19 @@ const AREAS = [
     body: "Exploring how their early experiences influence their attachment strategies, the way they connect and what they each need to feel secure within their relationship.",
   },
   {
-    title: "Communication and Conflict",
+    title: "Communication and conflict",
     body: "Developing healthier ways of listening, expressing their needs and having meaningful conversations that help both partners feel heard and understood. Recognising the patterns behind their disagreements, understanding their emotional responses and exploring healthier ways to navigate conflict and reconnect.",
   },
   {
-    title: "Sex and Intimacy",
+    title: "Sex and intimacy",
     body: "Exploring emotional and physical closeness, developing a greater understanding of sexual desire and building the confidence to communicate openly about their individual and shared needs.",
   },
   {
-    title: "Boundaries, Privacy and Secrecy",
+    title: "Boundaries, privacy and secrecy",
     body: "Understanding the importance of healthy boundaries and how to communicate them with clarity, confidence and respect. Exploring the differences between privacy and secrecy, the importance of individual autonomy and the value of shared relationship agreements.",
   },
   {
-    title: "Bringing It All Together",
+    title: "Bringing it all together",
     body: "Reflecting on what they have learnt throughout the programme, reinforcing how each area interconnects and encouraging couples to integrate their new understanding, tools and skills into their everyday relationship.",
   },
 ];
@@ -87,8 +87,8 @@ export default async function ProgrammePreviewPage({ params }: { params: Promise
         <div aria-hidden="true" className="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-sage-light/40 blur-3xl" />
         <div aria-hidden="true" className="pointer-events-none absolute -bottom-32 -left-24 w-[28rem] h-[28rem] rounded-full bg-sage-light/30 blur-3xl" />
         <div className="relative max-w-3xl mx-auto text-center">
-          <p className={eyebrow}>A Private Invitation</p>
-          <h1 className="font-heading text-5xl md:text-7xl font-light text-charcoal leading-tight">Working Together</h1>
+          <p className={eyebrow}>A private invitation</p>
+          <h1 className="font-heading text-5xl md:text-7xl font-light text-charcoal leading-tight">Working together</h1>
           <p className="font-body text-lg text-muted leading-relaxed max-w-2xl mx-auto mt-6">
             An invitation to collaborate with NewFuture Therapy and explore how our new online
             relationship programme for couples could benefit your clients and wider professional
@@ -96,10 +96,10 @@ export default async function ProgrammePreviewPage({ params }: { params: Promise
           </p>
           <div className="flex flex-wrap justify-center gap-3 mt-10">
             <a href="#register" className={pillPrimary}>
-              Register Your Interest <ArrowRight size={16} />
+              Register your interest <ArrowRight size={16} />
             </a>
             <Link href="/about" className={pillSecondary}>
-              About Us
+              About us
             </Link>
           </div>
         </div>
@@ -153,8 +153,8 @@ export default async function ProgrammePreviewPage({ params }: { params: Promise
       <section className="bg-sage-pale py-24 px-6">
         <div className="max-w-6xl mx-auto">
           <Reveal className="text-center max-w-3xl mx-auto mb-14">
-            <p className={eyebrow}>Inside the Programme</p>
-            <h2 className="font-heading text-4xl md:text-5xl font-light text-charcoal leading-tight">What Couples Explore Together</h2>
+            <p className={eyebrow}>Inside the programme</p>
+            <h2 className="font-heading text-4xl md:text-5xl font-light text-charcoal leading-tight">What couples explore together</h2>
             <p className="font-body text-base text-muted leading-relaxed mt-5">
               Short educational videos, practical activities, private reflections and shared
               exercises designed to encourage deeper understanding and meaningful conversations.
@@ -181,9 +181,9 @@ export default async function ProgrammePreviewPage({ params }: { params: Promise
       <section id="free-access" className="bg-cream py-24 px-6 scroll-mt-24">
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-16">
           <Reveal className="lg:col-span-2">
-            <p className={eyebrow}>Your Free Access</p>
+            <p className={eyebrow}>Your free access</p>
             <h2 className="font-heading text-4xl md:text-5xl font-light text-charcoal leading-tight mb-6">
-              Experience It Together, With Our Compliments
+              Experience it together, with our compliments
             </h2>
             <p className="font-body text-base text-muted leading-relaxed mb-8">
               We are pleased to invite you and your partner to experience the programme completely
@@ -210,7 +210,7 @@ export default async function ProgrammePreviewPage({ params }: { params: Promise
                 <ClaimAccessForm testerKey={key} />
               ) : (
                 <div className="text-center py-8">
-                  <h3 className="font-heading text-3xl font-light text-charcoal mb-3">All Free Places Have Been Taken</h3>
+                  <h3 className="font-heading text-3xl font-light text-charcoal mb-3">All free places have been taken</h3>
                   <p className="font-body text-base text-muted leading-relaxed">
                     Thank you so much for your interest. Please get in touch with Laura or Esther
                     directly and they will be glad to help.
@@ -228,8 +228,8 @@ export default async function ProgrammePreviewPage({ params }: { params: Promise
         <div aria-hidden="true" className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 w-[40rem] h-[40rem] rounded-full bg-sage/30 blur-3xl" />
         <div className="relative max-w-6xl mx-auto">
           <Reveal className="text-center max-w-3xl mx-auto mb-14">
-            <p className="font-body text-sm text-sage-light uppercase tracking-[0.25em] mb-4">An Opportunity to Collaborate</p>
-            <h2 className="font-heading text-4xl md:text-5xl font-light text-cream leading-tight">A Professional Referral Partnership</h2>
+            <p className="font-body text-sm text-sage-light uppercase tracking-[0.25em] mb-4">An opportunity to collaborate</p>
+            <h2 className="font-heading text-4xl md:text-5xl font-light text-cream leading-tight">A professional referral partnership</h2>
             <div className="font-body text-lg text-cream/85 leading-relaxed mt-5 space-y-4">
               <p>
                 We really value your professional perspective, both before and during the early
@@ -248,12 +248,12 @@ export default async function ProgrammePreviewPage({ params }: { params: Promise
             {[
               {
                 figure: `${terms.commissionPercent}%`,
-                label: "Referral Recognition",
+                label: "Referral recognition",
                 body: `You will receive a ${terms.commissionPercent}% referral fee for every programme purchased using your unique referral code.`,
               },
               {
                 figure: `${terms.discountPercent}%`,
-                label: "Discount for Your Clients",
+                label: "Discount for your clients",
                 body: `Your clients and contacts will receive a ${terms.discountPercent}% discount on the programme price when using your unique referral code.`,
               },
             ].map((card) => (
@@ -271,7 +271,7 @@ export default async function ProgrammePreviewPage({ params }: { params: Promise
               href="#register"
               className="inline-flex items-center gap-2 min-h-[48px] font-body text-sm bg-cream text-sage-dark px-8 py-4 rounded-full hover:bg-white transition-colors duration-200"
             >
-              Register Your Interest <ArrowRight size={16} />
+              Register your interest <ArrowRight size={16} />
             </a>
           </Reveal>
         </div>
@@ -281,9 +281,9 @@ export default async function ProgrammePreviewPage({ params }: { params: Promise
       <section id="register" className="bg-cream py-24 px-6 scroll-mt-24">
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-16">
           <Reveal className="lg:col-span-2">
-            <p className={eyebrow}>Your Honest Feedback</p>
+            <p className={eyebrow}>Your honest feedback</p>
             <h2 className="font-heading text-4xl md:text-5xl font-light text-charcoal leading-tight mb-6">
-              Let Us Know Your Thoughts
+              Let us know your thoughts
             </h2>
             <p className="font-body text-base text-muted leading-relaxed mb-5">
               If you are interested in working with us, simply share your details here. We will be
@@ -304,9 +304,9 @@ export default async function ProgrammePreviewPage({ params }: { params: Promise
       <section id="feedback" className="bg-sage-pale py-24 px-6 scroll-mt-24">
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-16">
           <Reveal className="lg:col-span-2">
-            <p className={eyebrow}>Already Exploring the Programme?</p>
+            <p className={eyebrow}>Already exploring the programme?</p>
             <h2 className="font-heading text-4xl md:text-5xl font-light text-charcoal leading-tight mb-6">
-              Share Your Feedback
+              Share your feedback
             </h2>
             <p className="font-body text-base text-muted leading-relaxed">
               Your feedback will help us make any final refinements before the programme opens to

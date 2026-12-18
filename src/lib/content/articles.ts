@@ -41,9 +41,9 @@ export interface Article {
 export const articles: Article[] = [
   {
     slug: "when-to-consider-couples-counselling",
-    title: "How to Know When It Is Time for Couples Counselling",
+    title: "How to know when it is time for couples counselling",
     description:
-      "Wondering whether couples counselling could help? Here are the gentle signs it might be time to reach out — for any relationship, at any stage. Wakefield & Online.",
+      "Wondering whether couples counselling could help? Here are the gentle signs it might be time to reach out — for any relationship, at any stage. Wakefield & online.",
     excerpt:
       "Many couples wait years before reaching out. Here are some gentle signs that talking to someone together might help — and what to expect when you do.",
     keywords: [
@@ -134,16 +134,16 @@ export const articles: Article[] = [
       },
     ],
     related: [
-      { href: "/how-we-can-help/relationships", label: "Relationships, Couples, Sexuality & Identity" },
-      { href: "/counselling-wakefield", label: "Counselling in Wakefield & Online" },
-      { href: "/articles/what-to-expect-first-therapy-session", label: "What to Expect From Your First Therapy Session" },
+      { href: "/how-we-can-help/relationships", label: "Relationships, couples, sexuality & identity" },
+      { href: "/counselling-wakefield", label: "Counselling in Wakefield & online" },
+      { href: "/articles/what-to-expect-first-therapy-session", label: "What to expect from your first therapy session" },
     ],
   },
   {
     slug: "what-to-expect-first-therapy-session",
-    title: "What to Expect From Your First Therapy Session",
+    title: "What to expect from your first therapy session",
     description:
-      "Nervous about starting therapy? Here is what actually happens in a first counselling session, so you can arrive knowing what to expect. Wakefield & Online, BACP-registered.",
+      "Nervous about starting therapy? Here is what actually happens in a first counselling session, so you can arrive knowing what to expect. Wakefield & online, BACP-registered.",
     excerpt:
       "Feeling nervous before a first session is completely normal. Here is what actually happens, so you can arrive knowing what to expect.",
     keywords: [
@@ -153,7 +153,7 @@ export const articles: Article[] = [
       "first counselling session nerves",
       "counselling Wakefield",
     ],
-    category: "Getting Started",
+    category: "Getting started",
     published: "2026-06-19",
     readingMinutes: 5,
     intro: [
@@ -227,9 +227,9 @@ export const articles: Article[] = [
       },
     ],
     related: [
-      { href: "/our-approach", label: "Our Approach" },
-      { href: "/how-we-can-help", label: "How We Can Help" },
-      { href: "/articles/when-to-consider-couples-counselling", label: "How to Know When It Is Time for Couples Counselling" },
+      { href: "/our-approach", label: "Our approach" },
+      { href: "/how-we-can-help", label: "How we can help" },
+      { href: "/articles/when-to-consider-couples-counselling", label: "How to know when it is time for couples counselling" },
     ],
   },
 ];

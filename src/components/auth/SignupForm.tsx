@@ -27,7 +27,7 @@ export default function SignupForm({ next }: { next: string }) {
 
       <div>
         <label htmlFor="name" className={labelClass}>
-          Your Name
+          Your name
           <RequiredMark />
         </label>
         <input
@@ -42,7 +42,7 @@ export default function SignupForm({ next }: { next: string }) {
 
       <div>
         <label htmlFor="pronouns" className={labelClass}>
-          Pronouns (Optional)
+          Pronouns (optional)
         </label>
         <input
           id="pronouns"
@@ -84,7 +84,7 @@ export default function SignupForm({ next }: { next: string }) {
 
       <SubmitButton
         pending={isPending}
-        label="Create Account"
+        label="Create account"
         pendingLabel="Creating your account…"
       />
 

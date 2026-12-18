@@ -122,7 +122,7 @@ export default function StoryVideo({
         className={`inline-flex items-center gap-2 font-body text-sm bg-sage-dark text-cream px-6 py-3 rounded-full hover:bg-charcoal transition-colors duration-200 ${className}`}
       >
         <Play size={15} className="fill-current" />
-        Watch {name}&rsquo;s Story
+        Watch {name}&rsquo;s story
       </button>
     ) : (
       <button
@@ -210,7 +210,7 @@ export default function StoryVideo({
                           animate={{ opacity: 1 }}
                           transition={{ duration: 0.7, delay: 1.5 }}
                         >
-                          {name}&rsquo;s Story
+                          {name}&rsquo;s story
                         </motion.span>
                       </span>
                     </motion.button>
@@ -231,7 +231,7 @@ export default function StoryVideo({
                         metadata={{
                           video_id: `therapist-story/${story.playbackId}`,
                           video_title: `${name} — Therapist Story`,
-                          player_name: "NewFuture Profile Player",
+                          player_name: "NewFuture profile player",
                         }}
                         style={{ width: "100%", height: "100%" }}
                       />
@@ -241,7 +241,7 @@ export default function StoryVideo({
               </div>
 
               <p className="text-center font-body text-sm text-cream/70 mt-4">
-                {name} &middot; Therapist &amp; Co-founder
+                {name} &middot; therapist &amp; co-founder
               </p>
             </motion.div>
           </div>,

@@ -15,7 +15,7 @@ const description =
   "The NewFuture Therapy brand at a glance — our logo suite (with high-resolution SVG and PNG downloads), colour palette, typography and voice, in one place.";
 
 export const metadata: Metadata = {
-  title: "Brand Guidelines",
+  title: "Brand guidelines",
   description,
   robots: { index: false, follow: false },
 };
@@ -64,7 +64,7 @@ export default async function BrandGuidelinesPage() {
             className="inline-flex items-center gap-2 font-body text-sm text-sage-dark hover:text-charcoal transition-colors duration-200"
           >
             <ArrowLeft size={15} />
-            Back to Admin Dashboard
+            Back to admin dashboard
           </Link>
         </div>
       </div>
@@ -86,8 +86,8 @@ export default async function BrandGuidelinesPage() {
       />
 
       <PageHeader
-        eyebrow="Visual Identity"
-        title="Brand Guidelines"
+        eyebrow="Visual identity"
+        title="Brand guidelines"
         lede="Everything you need to present NewFuture Therapy consistently and with care — our logos, colours, type and voice, in one place. Growth begins with understanding."
       />
 
@@ -96,10 +96,10 @@ export default async function BrandGuidelinesPage() {
         <div className="mx-auto max-w-3xl">
           <Reveal>
             <p className="mb-4 font-body text-xs uppercase tracking-[0.2em] text-grey-mid">
-              01 — Our Story
+              01 — our story
             </p>
             <p className="mb-3 font-body text-sm uppercase tracking-[0.25em] text-sage-dark">
-              The Brand at a Glance
+              The brand at a glance
             </p>
             <h2 className="font-heading text-4xl font-light text-charcoal md:text-5xl">
               Growth begins with understanding.
@@ -145,8 +145,8 @@ export default async function BrandGuidelinesPage() {
       <section className="bg-sage-pale px-6 py-24">
         <div className="mx-auto max-w-6xl">
           <SectionHead
-            num="02 — The Logo Suite"
-            eyebrow="Logos & Downloads"
+            num="02 — the logo suite"
+            eyebrow="Logos & downloads"
             title="One leaf, five lockups"
             lede="The logo is the sage leaf glyph beside the stacked “NewFuture / Therapy” wordmark. Choose the lockup that fits the space, pick a colourway, and download a crisp vector (SVG) or a high-resolution transparent PNG. Leaf veins are knocked out, so every mark sits cleanly on any background."
           />
@@ -154,7 +154,7 @@ export default async function BrandGuidelinesPage() {
 
           <Reveal className="mt-12">
             <p className="mb-6 text-center font-body text-sm uppercase tracking-[0.25em] text-sage-dark">
-              The Logo in Motion
+              The logo in motion
             </p>
             <IntroVideoCard />
           </Reveal>
@@ -165,8 +165,8 @@ export default async function BrandGuidelinesPage() {
       <section className="bg-cream px-6 py-24">
         <div className="mx-auto max-w-6xl">
           <SectionHead
-            num="03 — Protecting the Mark"
-            eyebrow="Clear Space & Minimum Size"
+            num="03 — protecting the mark"
+            eyebrow="Clear space & minimum size"
             title="Give it room to breathe"
           />
           <LogoDiagrams />
@@ -177,8 +177,8 @@ export default async function BrandGuidelinesPage() {
       <section className="bg-sage-pale px-6 py-24">
         <div className="mx-auto max-w-6xl">
           <SectionHead
-            num="04 — Logo Misuse"
-            eyebrow="Do Not"
+            num="04 — logo misuse"
+            eyebrow="Do not"
             title="Eight ways to break the logo"
             lede="The logo is fixed artwork. Always use the supplied files, unaltered. These are the most common mistakes — please avoid them all."
           />
@@ -191,7 +191,7 @@ export default async function BrandGuidelinesPage() {
         <div className="mx-auto max-w-6xl">
           <SectionHead
             num="05 — Colour"
-            eyebrow="The Palette"
+            eyebrow="The palette"
             title="Calm greens, warm neutrals"
             lede="One green family carries the brand, grounded in warm cream and charcoal — never pure white or black. Click any swatch to copy its hex."
           />
@@ -204,7 +204,7 @@ export default async function BrandGuidelinesPage() {
         <div className="mx-auto max-w-6xl">
           <SectionHead
             num="06 — Typography"
-            eyebrow="Type System"
+            eyebrow="Type system"
             title="An elegant serif, a quiet sans"
             lede="Cormorant Garamond carries every heading — large and light, italic for pull quotes. DM Sans handles body copy, navigation and buttons. Both load free from Google Fonts."
           />
@@ -284,7 +284,7 @@ export default async function BrandGuidelinesPage() {
           <Reveal className="mt-8 rounded-2xl border border-grey-light bg-white p-8 shadow-sm md:p-12">
             <div className="mb-8 flex flex-wrap items-baseline justify-between gap-6 border-b border-grey-light pb-6">
               <h3 className="font-heading text-2xl font-medium text-charcoal">
-                The Type Scale
+                The type scale
               </h3>
               <span className="font-body text-sm text-muted">
                 As used across the brand
@@ -297,7 +297,7 @@ export default async function BrandGuidelinesPage() {
                   { role: "Page title", sample: "A new future", spec: "Cormorant · 60px · 300", style: { fontFamily: "var(--font-heading)", fontWeight: 300, fontSize: "2.6rem", lineHeight: 1 } as React.CSSProperties },
                   { role: "Section", sample: "A new future", spec: "Cormorant · 48px · 300", style: { fontFamily: "var(--font-heading)", fontWeight: 300, fontSize: "2rem", lineHeight: 1 } as React.CSSProperties },
                   { role: "Card title", sample: "A new future", spec: "Cormorant · 20px · 500", style: { fontFamily: "var(--font-heading)", fontWeight: 500, fontSize: "1.25rem" } as React.CSSProperties },
-                  { role: "Eyebrow", sample: "A New Future", spec: "DM Sans · 14px · 0.25em", style: { fontFamily: "var(--font-body)", fontSize: "0.875rem", textTransform: "uppercase", letterSpacing: "0.25em", color: "#3A5A40" } as React.CSSProperties },
+                  { role: "Eyebrow", sample: "A new future", spec: "DM Sans · 14px · 0.25em", style: { fontFamily: "var(--font-body)", fontSize: "0.875rem", textTransform: "uppercase", letterSpacing: "0.25em", color: "#3A5A40" } as React.CSSProperties },
                   { role: "Body", sample: "A safe, compassionate and non-judgemental space.", spec: "DM Sans · 16px · 1.65", style: { fontFamily: "var(--font-body)", fontSize: "1rem", lineHeight: 1.65, color: "#5C5651" } as React.CSSProperties },
                 ].map((row) => (
                   <tr key={row.role} className="border-b border-grey-light last:border-b-0">
@@ -322,8 +322,8 @@ export default async function BrandGuidelinesPage() {
       <section className="bg-cream px-6 py-24">
         <div className="mx-auto max-w-6xl">
           <SectionHead
-            num="07 — Voice & Tone"
-            eyebrow="How We Speak"
+            num="07 — voice & tone"
+            eyebrow="How we speak"
             title="Warm, measured, reassuring"
             lede="We write in first-person plural “we”, speaking directly to “you”. British English, no contractions in body copy, and never an emoji. Every page lowers the barrier to reaching out."
           />
@@ -364,7 +364,7 @@ export default async function BrandGuidelinesPage() {
           <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
             <Reveal className="rounded-2xl border border-sage-light/50 bg-sage-pale p-8">
               <div className="mb-5 flex items-center gap-3 font-body text-sm font-semibold uppercase tracking-wider text-sage-dark">
-                <Check size={18} strokeWidth={2.4} /> We Say
+                <Check size={18} strokeWidth={2.4} /> We say
               </div>
               <ul>
                 {[
@@ -389,7 +389,7 @@ export default async function BrandGuidelinesPage() {
 
             <Reveal className="rounded-2xl border border-grey-light bg-white p-8">
               <div className="mb-5 flex items-center gap-3 font-body text-sm font-semibold uppercase tracking-wider text-grey-mid">
-                <X size={18} strokeWidth={2.4} /> We Avoid
+                <X size={18} strokeWidth={2.4} /> We avoid
               </div>
               <ul>
                 {[
@@ -412,14 +412,14 @@ export default async function BrandGuidelinesPage() {
 
           <Reveal className="mt-12 text-center">
             <p className="mb-4 font-body text-sm uppercase tracking-[0.25em] text-sage-dark">
-              Signature Phrases
+              Signature phrases
             </p>
             <div className="mx-auto flex max-w-3xl flex-wrap justify-center gap-3">
               {[
                 "growth begins with understanding",
                 "compassion, curiosity and connection",
                 "a safe, compassionate and non-judgemental space",
-                "Wakefield & Online",
+                "Wakefield & online",
                 "Registered with BACP",
                 "you set the pace",
                 "there is no pressure and no commitment",

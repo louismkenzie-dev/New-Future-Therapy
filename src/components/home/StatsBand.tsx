@@ -11,7 +11,7 @@ const STATS = [
     suffix: "",
     label: "Therapists — and twin sisters",
     href: "/about",
-    aria: "Meet Esther and Laura on our About page",
+    aria: "Meet Esther and Laura on our about page",
   },
   {
     value: 10,

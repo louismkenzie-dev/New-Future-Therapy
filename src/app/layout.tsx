@@ -27,11 +27,11 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://newfuturetherapy.c
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "NewFuture Therapy | Counselling & Couples Therapy in Wakefield & Online",
+    default: "NewFuture Therapy | Counselling & couples therapy in Wakefield & online",
     template: "%s | NewFuture Therapy",
   },
   description:
-    "Compassionate, inclusive counselling and couples therapy for adults of all ages (18+). Esther and Laura are BACP-accredited therapists specialising in relationships, anxiety, trauma, self-esteem and more. LGBTQIA+ affirming. Wakefield & Online.",
+    "Compassionate, inclusive counselling and couples therapy for adults of all ages (18+). Esther and Laura are BACP-accredited therapists specialising in relationships, anxiety, trauma, self-esteem and more. LGBTQIA+ affirming. Wakefield & online.",
   applicationName: "NewFuture Therapy",
   authors: [{ name: "NewFuture Therapy" }],
   creator: "NewFuture Therapy",
@@ -52,16 +52,16 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: "NewFuture Therapy",
-    title: "NewFuture Therapy | Counselling & Couples Therapy in Wakefield & Online",
+    title: "NewFuture Therapy | Counselling & couples therapy in Wakefield & online",
     description:
-      "Compassionate, inclusive counselling and couples therapy for adults of all ages. BACP-accredited, LGBTQIA+ affirming. Wakefield & Online.",
+      "Compassionate, inclusive counselling and couples therapy for adults of all ages. BACP-accredited, LGBTQIA+ affirming. Wakefield & online.",
     locale: "en_GB",
   },
   twitter: {
     card: "summary_large_image",
-    title: "NewFuture Therapy | Counselling & Couples Therapy in Wakefield & Online",
+    title: "NewFuture Therapy | Counselling & couples therapy in Wakefield & online",
     description:
-      "Compassionate, inclusive counselling and couples therapy. BACP-accredited, LGBTQIA+ affirming. Wakefield & Online.",
+      "Compassionate, inclusive counselling and couples therapy. BACP-accredited, LGBTQIA+ affirming. Wakefield & online.",
   },
   robots: {
     index: true,

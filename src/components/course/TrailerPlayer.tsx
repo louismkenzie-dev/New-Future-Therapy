@@ -29,7 +29,7 @@ export default function TrailerPlayer({
         metadata={{
           video_id: `trailer/${playbackId}`,
           video_title: title,
-          player_name: "NewFuture Course Player",
+          player_name: "NewFuture course player",
         }}
         style={{ aspectRatio: "16 / 9", width: "100%" }}
       />

@@ -48,7 +48,7 @@ export default function ProfileForm({
 
       <div>
         <label htmlFor="account-name" className={labelClass}>
-          Your Name
+          Your name
           <RequiredMark />
         </label>
         <input
@@ -98,7 +98,7 @@ export default function ProfileForm({
       {state.status === "error" && <FormError message={state.message} />}
       {state.status === "success" && <FormSuccess message={state.message} />}
 
-      <SubmitButton pending={isPending} label="Save Details" pendingLabel="Saving…" />
+      <SubmitButton pending={isPending} label="Save details" pendingLabel="Saving…" />
     </form>
   );
 }

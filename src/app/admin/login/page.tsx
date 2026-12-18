@@ -22,10 +22,10 @@ export default async function AdminLoginPage() {
 
   const heading =
     state.kind === "member"
-      ? "No Team Access"
+      ? "No team access"
       : state.kind === "stale"
-        ? "Please Sign In Again"
-        : "Team Sign In";
+        ? "Please sign in again"
+        : "Team sign in";
   const lede =
     state.kind === "member"
       ? `You are signed in as ${state.email}, which is a course account rather than a team account. The team area is only open to the NewFuture Therapy team.`
@@ -41,7 +41,7 @@ export default async function AdminLoginPage() {
         </div>
         <div className="text-center mb-8">
           <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em] mb-3">
-            Team Area
+            Team area
           </p>
           <h1 className="font-heading text-3xl font-light text-charcoal mb-4">{heading}</h1>
           <p className="font-body text-base text-muted leading-relaxed">{lede}</p>
@@ -53,14 +53,14 @@ export default async function AdminLoginPage() {
               href="/learn"
               className="w-full inline-flex items-center justify-center gap-2 font-body text-sm bg-sage-dark text-cream px-8 py-4 rounded-full hover:bg-charcoal transition-colors duration-200"
             >
-              Go to My Course <ArrowRight size={16} />
+              Go to my course <ArrowRight size={16} />
             </Link>
             <form action={signOutForTeamSignIn}>
               <button
                 type="submit"
                 className="w-full inline-flex items-center justify-center gap-2 font-body text-sm border border-grey-light text-charcoal px-8 py-4 rounded-full hover:border-sage-light transition-colors duration-200"
               >
-                Sign Out and Use a Team Account
+                Sign out and use a team account
               </button>
             </form>
           </div>
@@ -69,7 +69,7 @@ export default async function AdminLoginPage() {
             href="/login?next=/admin"
             className="w-full inline-flex items-center justify-center gap-2 font-body text-sm bg-sage-dark text-cream px-8 py-4 rounded-full hover:bg-charcoal transition-colors duration-200"
           >
-            Sign In <ArrowRight size={16} />
+            Sign in <ArrowRight size={16} />
           </Link>
         )}
 
