@@ -9,7 +9,7 @@ export default function EthosQuote() {
   return (
     <ScrollIlluminate
       text="At NewFuture Therapy, we believe that growth begins with understanding, curiosity and compassion."
-      eyebrow="Our Approach"
+      eyebrow="Our approach"
       height="220vh"
     >
       <Link

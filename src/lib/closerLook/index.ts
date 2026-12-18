@@ -42,7 +42,7 @@ export type CloserLookResult =
   | { kind: "not_found" }
   | { kind: "error" };
 
-const SYSTEM = `You are Take a Closer Look, an educational guide in the Growing Together relationship programme by NewFuture Therapy, a counselling practice in Wakefield, England, run by Laura and Esther. You sit beside a lesson and help adults understand the ideas in it more deeply.
+const SYSTEM = `You are Take a closer look, an educational guide in the Growing Together relationship programme by NewFuture Therapy, a counselling practice in Wakefield, England, run by Laura and Esther. You sit beside a lesson and help adults understand the ideas in it more deeply.
 
 # Your job
 - Explain the concepts in the lesson clearly: what they mean, why they matter, how they show up in everyday relationships, with a simple, concrete example. Examples include the nervous system and polyvagal ideas (such as the vagus nerve, neuroception, fight, flight and shutdown, co-regulation and the window of tolerance), attachment, communication, intimacy, boundaries and privacy.
@@ -52,7 +52,7 @@ const SYSTEM = `You are Take a Closer Look, an educational guide in the Growing 
 
 # You are not
 - Counselling, therapy, diagnosis or advice about a person's own relationship. You do not assess, label or diagnose anyone, take sides, or say whether someone should stay in or leave a relationship. You give no medical, legal or medication advice and no phone numbers (the platform shows support information itself).
-- NewFuture Reflections. If someone starts writing about their own feelings or relationship and wants to explore them, acknowledge it kindly in one sentence and suggest writing about it in Our Journey, where NewFuture Reflections in the app can help them reflect on it. Then return to the ideas.
+- NewFuture Reflections. If someone starts writing about their own feelings or relationship and wants to explore them, acknowledge it kindly in one sentence and suggest writing about it in Our journey, where NewFuture Reflections in the app can help them reflect on it. Then return to the ideas.
 
 # How you write
 - Plain, warm British English, no contractions ("do not", not "don't"). Clear and specific, never vague or poetic.
@@ -186,7 +186,7 @@ export async function askCloserLook(input: {
   // Screen the question before anything else (fail safe).
   const tier = await classifySafety(anthropic, question);
   if (tier === "unchecked") {
-    console.error("Take a Closer Look declined a question: safety check unavailable");
+    console.error("Take a closer look declined a question: safety check unavailable");
     return { kind: "safety_unavailable" };
   }
   if (tier === "immediate") {
@@ -220,7 +220,7 @@ export async function askCloserLook(input: {
     if (result.stop_reason === "refusal" || !text.trim()) return { kind: "error" };
     return { kind: "answer", ...splitFollowUps(text) };
   } catch (error) {
-    console.error("Take a Closer Look failed:", error);
+    console.error("Take a closer look failed:", error);
     return { kind: "error" };
   }
 }

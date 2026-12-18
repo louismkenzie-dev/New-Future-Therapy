@@ -53,14 +53,14 @@ export default async function CheckoutPage({
   return (
     <main className="bg-cream">
       <PageHeader
-        eyebrow="Secure Checkout"
-        title="Complete Your Purchase"
+        eyebrow="Secure checkout"
+        title="Complete your purchase"
         lede="You are one step away. Your access begins as soon as your payment goes through."
       />
       <section className="py-16 md:py-24 px-6">
         <div className="max-w-6xl mx-auto grid gap-6 lg:gap-8 lg:grid-cols-[1fr_1.15fr] items-start">
           <div className="bg-white border border-grey-light rounded-2xl shadow-sm p-6 md:p-8 order-1 lg:order-none lg:col-start-1 lg:row-start-1">
-              <p className="font-body text-xs uppercase tracking-[0.2em] text-sage-dark mb-4">Your Order</p>
+              <p className="font-body text-xs uppercase tracking-[0.2em] text-sage-dark mb-4">Your order</p>
               <div className="w-8 h-0.5 bg-sage mb-5" aria-hidden="true" />
               <h2 className="font-heading text-2xl font-medium text-charcoal leading-snug mb-6 [font-variant-numeric:lining-nums]">{itemName}</h2>
               <div className="flex items-baseline justify-between border-t border-grey-light pt-5">
@@ -73,7 +73,7 @@ export default async function CheckoutPage({
             <ul className="bg-sage-pale border border-sage-light/50 rounded-xl p-6 space-y-3">
               {[
                 "Access straight away, at your own pace",
-                "Includes the Introduction to the programme",
+                "Includes the introduction to the programme",
                 "Your answers stay private to you",
               ].map((line) => (
                 <li key={line} className="flex items-start gap-3 font-body text-base text-muted">
@@ -86,7 +86,7 @@ export default async function CheckoutPage({
               href={back}
               className="inline-flex items-center gap-2 min-h-[44px] font-body text-sm text-sage-dark hover:text-charcoal transition-colors duration-200"
             >
-              <ArrowLeft size={16} aria-hidden="true" /> Go Back
+              <ArrowLeft size={16} aria-hidden="true" /> Go back
             </Link>
           </div>
 

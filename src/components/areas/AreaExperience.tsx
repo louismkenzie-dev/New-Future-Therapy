@@ -150,10 +150,10 @@ export default function AreaExperience({
         <div className="max-w-4xl mx-auto relative z-10">
           <Reveal className="text-center mb-14">
             <p className="font-body text-sm text-sage-dark uppercase tracking-[0.25em] mb-3">
-              Together We Can Explore
+              Together we can explore
             </p>
             <h2 className="font-heading text-4xl md:text-5xl font-light text-charcoal">
-              Whatever You Bring
+              Whatever you bring
             </h2>
           </Reveal>
 
@@ -250,7 +250,7 @@ export default function AreaExperience({
           </p>
           <Button asChild size="lg" variant="onDark">
             <Link href="/contact">
-            Book a Free Consultation
+            Book a free consultation
             <ArrowRight size={16} />
             </Link>
           </Button>

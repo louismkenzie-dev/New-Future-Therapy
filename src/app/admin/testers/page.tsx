@@ -44,11 +44,11 @@ export default async function AdminTestersPage() {
   return (
     <section className="min-h-[80vh] bg-cream px-6 py-16">
       <div className="max-w-5xl mx-auto">
-        <AdminPageHeading title="Programme Testers" />
+        <AdminPageHeading title="Programme testers" />
 
         {/* The private link */}
         <div className="bg-white rounded-2xl border border-grey-light shadow-sm p-6 md:p-8 mb-8">
-          <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em] mb-2">Your Private Tester Page</p>
+          <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em] mb-2">Your private tester page</p>
           <p className="font-body text-sm text-muted leading-relaxed mb-5 max-w-2xl">
             Share this link only with people you trust. Anyone with it can claim free access for
             themselves and a partner, until the free places run out. It is hidden from search
@@ -68,7 +68,7 @@ export default async function AdminTestersPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-6 border-t border-grey-light">
             <form action={updateTesterCap} className="flex flex-wrap items-end gap-3">
               <div>
-                <label htmlFor="cap" className={labelClass}>Free Places ({used} taken)</label>
+                <label htmlFor="cap" className={labelClass}>Free places ({used} taken)</label>
                 <input id="cap" name="cap" type="number" min={0} max={10000} defaultValue={cap} className={`${inputClass} w-32`} />
               </div>
               <button type="submit" className={secondaryButton}>Save</button>
@@ -80,7 +80,7 @@ export default async function AdminTestersPage() {
               </p>
               <button type="submit" className={secondaryButton}>
                 <RefreshCw size={15} />
-                Change the Link
+                Change the link
               </button>
             </form>
           </div>

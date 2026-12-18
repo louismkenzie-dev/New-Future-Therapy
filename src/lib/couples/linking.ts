@@ -27,7 +27,7 @@ export async function createInviteFor(userId: string, complimentary: boolean): P
     return {
       status: "error",
       message:
-        "Partner invitations are part of the Joint Couples plan. You can switch plans from Manage Billing.",
+        "Partner invitations are part of the Joint couples plan. You can switch plans from Manage Billing.",
     };
   }
 
@@ -116,7 +116,7 @@ export async function acceptInviteFor(userId: string, token: string): Promise<In
     return {
       status: "error",
       message:
-        "Your partner's Joint Couples plan is no longer active, so this invitation cannot be accepted right now.",
+        "Your partner's Joint couples plan is no longer active, so this invitation cannot be accepted right now.",
     };
   }
 

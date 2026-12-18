@@ -12,15 +12,15 @@ export const DESIGNED_FOR = {
     "The NewFuture Therapy Couples Relationship Programme is designed for adults aged 18 and over, whether single, partnered, monogamous, non-monogamous, polyamorous, LGBTQIA+ or questioning.",
   cards: [
     {
-      title: "On Your Own or Together",
+      title: "On your own or together",
       body: "You can complete the programme individually or alongside a partner, exploring your own experiences before deciding what you feel comfortable sharing.",
     },
     {
-      title: "Whatever Is Happening for You",
+      title: "Whatever is happening for you",
       body: "You do not need to be experiencing relationship difficulties to benefit. The programme is equally relevant to those who want to better understand themselves, strengthen an existing relationship or develop healthier ways of relating in future relationships.",
     },
     {
-      title: "On Its Own or Alongside Counselling",
+      title: "On its own or alongside counselling",
       body: "The programme can also be used as a standalone educational resource or alongside individual or couples counselling.",
     },
   ],
@@ -36,7 +36,7 @@ export const PROGRAMME_TOOLS_INTRO =
 export const PROGRAMME_TOOLS: { id: string; title: string; body: string[]; list?: string[] }[] = [
   {
     id: "questions-for-you",
-    title: "Questions For You",
+    title: "Questions for you",
     body: [
       "Guided individual reflections designed to help you explore your thoughts, feelings, experiences, needs and relationship patterns.",
       "Your reflections are private from your partner unless you choose to share them. There is no expectation to share everything you have written.",
@@ -44,7 +44,7 @@ export const PROGRAMME_TOOLS: { id: string; title: string; body: string[]; list?
   },
   {
     id: "questions-together",
-    title: "Questions Together",
+    title: "Questions together",
     body: [
       "Guided conversations designed to help you explore your different experiences, needs and perspectives with curiosity and respect.",
       "The purpose is not necessarily to agree, but to develop a greater understanding of each other.",
@@ -52,29 +52,29 @@ export const PROGRAMME_TOOLS: { id: string; title: string; body: string[]; list?
   },
   {
     id: "moment-to-notice",
-    title: "A Moment to Notice",
+    title: "A moment to notice",
     body: [
       "Short, interactive opportunities to notice your thoughts, feelings, behaviours and responses without judgement.",
     ],
   },
   {
     id: "journal",
-    title: "Your Personal Journal",
+    title: "Your personal journal",
     body: [
       "A dedicated space to explore your experiences, capture your learning and reflect on what feels meaningful to you throughout your relationship journey.",
     ],
   },
   {
     id: "check-in",
-    title: "Your Relationship Check-In",
+    title: "Your relationship check-in",
     body: [
       "A guided opportunity to regularly check in with yourself and your partner using three simple questions:",
     ],
-    list: ["How Am I?", "How Do I Think You Are?", "How Do I Think We Are?"],
+    list: ["How am I?", "How do I think you are?", "How do I think we are?"],
   },
   {
     id: "ai-reflections",
-    title: "AI-Supported Reflections",
+    title: "AI-supported reflections",
     body: [
       "Optional AI-supported reflection opportunities designed to encourage further curiosity, self-awareness and personal exploration.",
       "These are educational tools, not counselling, professional assessments or emergency support.",
@@ -82,7 +82,7 @@ export const PROGRAMME_TOOLS: { id: string; title: string; body: string[]; list?
   },
   {
     id: "learning-path",
-    title: "Your Learning Path",
+    title: "Your learning path",
     body: [
       "Work through the programme at your own pace, revisit topics that feel particularly relevant to you and continue your learning when you feel ready.",
     ],
@@ -118,7 +118,7 @@ export const TAKEAWAYS = {
 /* Shown beside the photographs in "Your Guides". */
 export const WHY_LAURA_AND_ESTHER: string[] = [
   "Counsellors and couples therapists, registered with BACP.",
-  "The programme is built on the same foundations as their work with couples in Wakefield & Online.",
+  "The programme is built on the same foundations as their work with couples in Wakefield & online.",
   "Every video, reflection and exercise was written and recorded by them.",
 ];
 

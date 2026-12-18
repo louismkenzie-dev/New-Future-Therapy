@@ -19,7 +19,7 @@ import { PROGRAMME_PATH } from "@/lib/billing/programme";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "My Account",
+  title: "My account",
   robots: { index: false },
 };
 
@@ -28,13 +28,13 @@ function planLabel(
 ): string {
   if (!entitlement.active) return "No active plan";
   if (entitlement.source === "complimentary") return "Complimentary access";
-  if (entitlement.source === "partner") return "Joint Couples — via your partner";
+  if (entitlement.source === "partner") return "Joint couples — via your partner";
   if (entitlement.source === "purchase") {
     return entitlement.modules === "all"
       ? "The full programme"
       : `${entitlement.modules.length} ${entitlement.modules.length === 1 ? "module" : "modules"} and the Introduction`;
   }
-  return entitlement.plan === "couples" ? "Joint Couples" : "Individual";
+  return entitlement.plan === "couples" ? "Joint couples" : "Individual";
 }
 
 export default async function AccountPage() {
@@ -50,8 +50,8 @@ export default async function AccountPage() {
       <AppShell />
       <MemberNav />
       <PageHeader
-        eyebrow="Your Account"
-        title="My Account"
+        eyebrow="Your account"
+        title="My account"
         lede="Your details, your plan, and how you share with a partner — all in one calm place."
       />
 
@@ -60,10 +60,10 @@ export default async function AccountPage() {
           <div className="space-y-8">
             <div className="bg-white rounded-2xl border border-grey-light shadow-sm p-8">
               <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em] mb-3">
-                Your Details
+                Your details
               </p>
               <h2 className="font-heading text-2xl font-light text-charcoal mb-6">
-                Who You Are
+                Who you are
               </h2>
               <ProfileForm
                 defaultName={user.profile.displayName}
@@ -75,10 +75,10 @@ export default async function AccountPage() {
             {identity.available && (
               <div className="bg-white rounded-2xl border border-grey-light shadow-sm p-8">
                 <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em] mb-3">
-                  About You
+                  About you
                 </p>
                 <h2 className="font-heading text-2xl font-light text-charcoal mb-6">
-                  Gender and Orientation
+                  Gender and orientation
                 </h2>
                 <IdentityForm
                   saved={identity.answers}
@@ -91,7 +91,7 @@ export default async function AccountPage() {
           <div className="space-y-8">
             <div className="bg-white rounded-2xl border border-grey-light shadow-sm p-8">
               <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em] mb-3">
-                Your Plan
+                Your plan
               </p>
               <h2 className="font-heading text-2xl font-light text-charcoal mb-4">
                 {planLabel(entitlement)}
@@ -133,7 +133,7 @@ export default async function AccountPage() {
                         className="inline-flex items-center gap-2 font-body text-sm bg-sage-dark text-cream px-6 py-3 rounded-full hover:bg-charcoal transition-colors duration-200"
                       >
                         <CreditCard size={16} />
-                        Manage Billing
+                        Manage billing
                       </button>
                     </form>
                   )}
@@ -148,7 +148,7 @@ export default async function AccountPage() {
                     href={`${PROGRAMME_PATH}#options`}
                     className="inline-flex items-center gap-2 font-body text-sm bg-sage-dark text-cream px-6 py-3 rounded-full hover:bg-charcoal transition-colors duration-200"
                   >
-                    Explore the Programme
+                    Explore the programme
                     <ArrowRight size={16} />
                   </Link>
                 </>
@@ -170,10 +170,10 @@ export default async function AccountPage() {
 
             <div className="bg-white rounded-2xl border border-grey-light shadow-sm p-8">
               <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em] mb-3">
-                Participation Agreement
+                Participation agreement
               </p>
               <h2 className="font-heading text-2xl font-light text-charcoal mb-4">
-                What We Each Agreed To
+                What we each agreed to
               </h2>
               <p className="font-body text-sm text-muted leading-relaxed mb-6">
                 The Couples Participation Agreement you accepted before starting
@@ -184,17 +184,17 @@ export default async function AccountPage() {
                 href="/learn/agreement"
                 className="inline-flex items-center gap-2 font-body text-sm border border-grey-light text-charcoal px-6 py-3 rounded-full hover:border-sage-light hover:text-sage-dark transition-colors duration-200"
               >
-                Read the Agreement
+                Read the agreement
                 <ArrowRight size={16} />
               </Link>
             </div>
 
             <div className="bg-white rounded-2xl border border-grey-light shadow-sm p-8">
               <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em] mb-3">
-                Signed In
+                Signed in
               </p>
               <h2 className="font-heading text-2xl font-light text-charcoal mb-4">
-                Your Session
+                Your session
               </h2>
               <p className="font-body text-sm text-muted leading-relaxed mb-6">
                 You are signed in as {user.email}. Signing out will not affect
@@ -206,7 +206,7 @@ export default async function AccountPage() {
                   className="inline-flex items-center gap-2 font-body text-sm border border-grey-light text-charcoal px-6 py-3 rounded-full hover:border-sage-light hover:text-sage-dark transition-colors duration-200"
                 >
                   <LogOut size={16} />
-                  Sign Out
+                  Sign out
                 </button>
               </form>
             </div>

@@ -19,7 +19,7 @@ import PurchaseCelebration from "@/components/purchase/PurchaseCelebration";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Programme Overview",
+  title: "Programme overview",
   robots: { index: false },
 };
 
@@ -69,7 +69,7 @@ export default async function CourseOverviewPage({
       // Nothing behind the moment yet: the agreement comes first.
       return (
         <>
-          <PageHeader eyebrow="Your Programme" title={course.title} lede={course.strapline} />
+          <PageHeader eyebrow="Your programme" title={course.title} lede={course.strapline} />
           <PurchaseCelebration summary={summary} />
         </>
       );
@@ -97,7 +97,7 @@ async function ProgrammeOverview({
   return (
     <>
       <PageHeader
-        eyebrow="Your Programme"
+        eyebrow="Your programme"
         title={course.title}
         lede={course.strapline}
       />

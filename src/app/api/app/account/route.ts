@@ -35,7 +35,7 @@ export const dynamic = "force-dynamic";
 function planLabel(entitlement: Entitlement): string {
   if (!entitlement.active) return "No programme yet";
   if (entitlement.source === "complimentary") return "Complimentary access";
-  if (entitlement.source === "partner") return "Joint Couples, through your partner";
+  if (entitlement.source === "partner") return "Joint couples, through your partner";
   if (entitlement.source === "purchase") {
     return entitlement.modules === "all"
       ? "The full programme"
@@ -164,7 +164,7 @@ export async function POST(request: Request) {
       if (result.status === "error") {
         // The website's wording points at billing; the app has none.
         return fail(
-          result.message?.includes("Joint Couples plan")
+          result.message?.includes("Joint couples plan")
             ? "Partner invitations are not part of your programme at the moment."
             : (result.message ?? "Something went wrong creating your invitation. Please try again.")
         );

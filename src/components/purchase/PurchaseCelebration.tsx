@@ -188,7 +188,7 @@ function Celebration({
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: d(0.9), delay: t(2.1), ease: EXHALE }}
         >
-          Payment Confirmed
+          Payment confirmed
         </motion.p>
         <motion.h2
           id="celebration-title"
@@ -197,7 +197,7 @@ function Celebration({
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: d(1.1), delay: t(2.35), ease: EXHALE }}
         >
-          Welcome to Your Programme
+          Welcome to your programme
         </motion.h2>
         <motion.p
           className="font-body text-base md:text-lg text-sage-pale leading-relaxed"
@@ -233,7 +233,7 @@ function Celebration({
                   onClick={onContinue}
                   className="inline-flex items-center gap-2 min-h-[44px] font-body text-sm bg-cream text-sage-dark px-7 py-3 rounded-full hover:bg-sage-pale transition-colors duration-300"
                 >
-                  Let Us Show You Around
+                  Let us show you around
                   <ArrowRight size={16} aria-hidden />
                 </button>
                 {/* A hairline that fills as the pause runs out */}
@@ -294,22 +294,22 @@ function StepOpened({ summary }: { summary: CelebrationSummary }) {
 const HOW_IT_WORKS = [
   {
     icon: BookOpen,
-    title: "Short Lessons, at Your Pace",
+    title: "Short lessons, at your pace",
     body: "Each module is a set of lessons with video and reading. Take one at a time, pause whenever you like, and pick up where you left off.",
   },
   {
     icon: PenLine,
-    title: "Questions For You",
+    title: "Questions for you",
     body: "Private reflections for you alone. Nobody else sees what you write unless you choose to share it.",
   },
   {
     icon: Users,
-    title: "Questions Together",
+    title: "Questions together",
     body: "Conversations to have with your partner. You each answer in your own space, then see your answers side by side.",
   },
   {
     icon: NotebookPen,
-    title: "Our Journey",
+    title: "Our journey",
     body: "A journal for the moments that matter along the way, so you can look back on how far you have come.",
   },
 ];
@@ -370,7 +370,7 @@ function StepPartner({ summary }: { summary: CelebrationSummary }) {
       <p className="font-body text-base text-muted leading-relaxed mb-6">
         The programme is designed to be taken side by side. Create a private link and send it to your partner
         however you prefer. When they join, you each keep your own private space, and you choose what to share.
-        You can also do this later from My Account.
+        You can also do this later from My account.
       </p>
       {state.status === "success" && state.inviteUrl ? (
         <div className="space-y-3">
@@ -402,10 +402,10 @@ function StepPartner({ summary }: { summary: CelebrationSummary }) {
           <button type="submit" disabled={pending} className={primaryButton}>
             <Link2 size={15} aria-hidden />
             {pending
-              ? "Creating Your Link…"
+              ? "Creating your link…"
               : partner.status === "pending"
-                ? "Create a Fresh Invitation Link"
-                : "Create an Invitation Link"}
+                ? "Create a fresh invitation link"
+                : "Create an invitation link"}
           </button>
         </form>
       )}
@@ -443,7 +443,7 @@ function StepBegin({ summary }: { summary: CelebrationSummary }) {
         >
           <Smartphone size={22} className="text-sage-dark shrink-0" aria-hidden />
           <span className="font-body text-sm text-charcoal leading-relaxed">
-            Prefer your phone? Sign in to the New Future Therapy app with the same account.
+            Prefer your phone? Sign in to the NewFuture Wellbeing app with the same account.
           </span>
         </a>
       )}
@@ -490,14 +490,14 @@ export default function PurchaseCelebration({ summary }: { summary: CelebrationS
   const toWelcome = useCallback(() => setPhase((p) => (p === "celebrate" ? "welcome" : p)), []);
 
   const steps = [
-    { eyebrow: "What Is Now Open", title: "Your Programme Is Ready", body: <StepOpened summary={summary} /> },
-    { eyebrow: "How It Works", title: "Growth Begins With Understanding", body: <StepHowItWorks /> },
+    { eyebrow: "What is now open", title: "Your programme is ready", body: <StepOpened summary={summary} /> },
+    { eyebrow: "How it works", title: "Growth begins with understanding", body: <StepHowItWorks /> },
     ...(summary.partner.canInvite || summary.partner.status === "active"
-      ? [{ eyebrow: "Your Partner", title: "Learn Side by Side", body: <StepPartner summary={summary} /> }]
+      ? [{ eyebrow: "Your partner", title: "Learn side by side", body: <StepPartner summary={summary} /> }]
       : []),
     {
-      eyebrow: "Your First Step",
-      title: summary.agreed ? "Whenever You Are Ready" : "One Last Step",
+      eyebrow: "Your first step",
+      title: summary.agreed ? "Whenever you are ready" : "One last step",
       body: <StepBegin summary={summary} />,
     },
   ];
@@ -550,7 +550,7 @@ export default function PurchaseCelebration({ summary }: { summary: CelebrationS
                       onClick={closeToProgramme}
                       className="min-h-[44px] px-2 font-body text-sm text-muted hover:text-charcoal transition-colors duration-300"
                     >
-                      {summary.agreed ? "Skip for Now" : "Skip to the Agreement"}
+                      {summary.agreed ? "Skip for now" : "Skip to the agreement"}
                     </button>
                   </div>
 
@@ -590,7 +590,7 @@ export default function PurchaseCelebration({ summary }: { summary: CelebrationS
                       )}
                       {last ? (
                         <a href={finishHref} className={primaryButton}>
-                          {summary.agreed ? summary.beginLabel : "Read the Agreement"}
+                          {summary.agreed ? summary.beginLabel : "Read the agreement"}
                           <ArrowRight size={16} aria-hidden />
                         </a>
                       ) : (

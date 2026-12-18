@@ -6,7 +6,7 @@ import { requireUser } from "@/lib/auth/session";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Share Your Feedback",
+  title: "Share your feedback",
   robots: { index: false },
 };
 
@@ -16,8 +16,8 @@ export default async function MemberFeedbackPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Your Feedback"
-        title="Let Us Know Your Thoughts"
+        eyebrow="Your feedback"
+        title="Let us know your thoughts"
         lede="Your honest feedback helps us shape the programme before it opens to everyone. It goes straight to Laura and Esther, and you can send more whenever you like."
       />
       <section className="py-16 md:py-24 px-6 bg-cream">

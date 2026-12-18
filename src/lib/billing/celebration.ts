@@ -97,7 +97,7 @@ export function celebrationSummary(
     receiptEmail: session.customer_details?.email ?? null,
     opened,
     beginHref,
-    beginLabel: start ? (start.number === 0 ? "Begin With the Introduction" : `Begin Module ${start.number}`) : "Begin",
+    beginLabel: start ? (start.number === 0 ? "Begin with the introduction" : `Begin Module ${start.number}`) : "Begin",
     agreed: opts.agreed,
     partner: opts.partner,
     appUrl: process.env.NEXT_PUBLIC_IOS_APP_URL || null,

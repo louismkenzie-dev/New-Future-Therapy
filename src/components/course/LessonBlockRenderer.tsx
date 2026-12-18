@@ -21,6 +21,7 @@ import PhotoPlaceholder from "@/components/PhotoPlaceholder";
 import type { LessonBlock } from "@/lib/content/courses";
 import { getPlaybackTokens, getTranscriptCues } from "@/lib/mux";
 import { scenesForVideo, resolveSceneTimes } from "@/lib/content/courses/visuals";
+import { sentenceCaseTitles } from "@/lib/app/sentenceCase";
 import {
   TOGETHER_SUFFIX,
   getCoupleResponse,
@@ -142,13 +143,13 @@ export async function Block({
       ]);
       const visuals =
         scenes && block.kind === "video"
-          ? { scenes, times: resolveSceneTimes(scenes, cues, block.durationSeconds || 0) }
+          ? { scenes: sentenceCaseTitles(scenes), times: resolveSceneTimes(scenes, cues, block.durationSeconds || 0) }
           : null;
       return (
         <div>
           {block.title && (
             <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em] mb-4">
-              {block.kind === "audio" ? "Audio Practice" : "Watch"} ·{" "}
+              {block.kind === "audio" ? "Audio practice" : "Watch"} ·{" "}
               {block.title}
             </p>
           )}
@@ -573,7 +574,7 @@ export async function Block({
               href={`/signup?next=${encodeURIComponent(`/learn/${courseId}/${lessonId}`)}`}
               className="inline-flex items-center gap-2 font-body text-sm border border-sage text-sage-dark px-6 py-3 rounded-full hover:bg-white transition-colors duration-200 shrink-0"
             >
-              Sign Up to Download
+              Sign up to download
             </Link>
           )}
         </div>

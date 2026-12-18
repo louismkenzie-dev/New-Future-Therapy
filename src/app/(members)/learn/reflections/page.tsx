@@ -10,7 +10,7 @@ import { deleteReflectionsSession } from "@/app/actions/reflections";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Earlier Conversation",
+  title: "Earlier conversation",
   robots: { index: false },
 };
 
@@ -31,7 +31,7 @@ export default async function EarlierConversationPage({
 
   return (
     <>
-      <PageHeader eyebrow="Earlier Conversation" title={session.title} />
+      <PageHeader eyebrow="Earlier conversation" title={session.title} />
       <section className="py-16 px-6 bg-cream">
         <div className="max-w-3xl mx-auto">
           <Link
@@ -39,7 +39,7 @@ export default async function EarlierConversationPage({
             className="inline-flex items-center gap-2 min-h-[44px] mb-6 font-body text-sm text-sage-dark hover:text-charcoal transition-colors duration-200"
           >
             <ArrowLeft size={16} />
-            Back to Our Journey
+            Back to Our journey
           </Link>
           <div className="bg-white rounded-2xl border border-grey-light shadow-sm p-6 space-y-4">
             {messages.map((m, i) => (

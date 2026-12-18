@@ -30,7 +30,7 @@ export default async function AdminMemberDetailPage({
         <div className="flex flex-wrap items-end justify-between gap-6 mb-10">
           <div>
             <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em] mb-3">
-              Admin Dashboard
+              Admin dashboard
             </p>
             <h1 className="font-heading text-4xl md:text-5xl font-light text-charcoal">
               {member.name}
@@ -42,7 +42,7 @@ export default async function AdminMemberDetailPage({
               className="inline-flex items-center gap-2 min-h-[44px] font-body text-sm border border-sage text-sage-dark px-6 py-3 rounded-full hover:bg-sage-pale transition-colors duration-200"
             >
               <LogOut size={15} />
-              Sign Out
+              Sign out
             </button>
           </form>
         </div>
@@ -66,7 +66,7 @@ export default async function AdminMemberDetailPage({
               [
                 "Plan",
                 member.plan === "couples"
-                  ? "Joint Couples"
+                  ? "Joint couples"
                   : member.plan === "individual"
                     ? "Individual"
                     : member.plan === "complimentary"
@@ -107,7 +107,7 @@ export default async function AdminMemberDetailPage({
         {/* Actions */}
         <div className="bg-white rounded-2xl border border-grey-light shadow-sm p-8 space-y-6">
           <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em]">
-            Manage This Member
+            Manage this member
           </p>
 
           <div className="flex flex-wrap gap-3">
@@ -124,8 +124,8 @@ export default async function AdminMemberDetailPage({
               >
                 <Gift size={15} />
                 {member.plan === "complimentary"
-                  ? "Revoke Complimentary Access"
-                  : "Grant Complimentary Access"}
+                  ? "Revoke complimentary access"
+                  : "Grant complimentary access"}
               </button>
             </form>
 
@@ -138,8 +138,8 @@ export default async function AdminMemberDetailPage({
                 >
                   <Unlink size={15} />
                   {member.partnerPending
-                    ? "Cancel Pending Invite"
-                    : "Unlink Couple"}
+                    ? "Cancel pending invite"
+                    : "Unlink couple"}
                 </button>
               </form>
             )}
@@ -161,8 +161,8 @@ export default async function AdminMemberDetailPage({
               >
                 <ShieldOff size={15} />
                 {member.deactivated
-                  ? "Reactivate Account"
-                  : "Deactivate Account"}
+                  ? "Reactivate account"
+                  : "Deactivate account"}
               </button>
             </form>
           </div>

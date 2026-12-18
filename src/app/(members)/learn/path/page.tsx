@@ -12,7 +12,7 @@ import { getLessonLive } from "@/lib/content/courses/live";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Your Learning Path",
+  title: "Your learning path",
   robots: { index: false },
 };
 
@@ -30,8 +30,8 @@ export default async function LearningPathPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Your Learning Path"
-        title="What You Are Keeping"
+        eyebrow="Your learning path"
+        title="What you are keeping"
         lede="Notes you have written for yourself, and reflections from your partner you chose to hold on to — your own gathered map of the journey."
       />
 
@@ -63,12 +63,12 @@ export default async function LearningPathPage() {
                         {item.kind === "note" ? (
                           <>
                             <StickyNote size={14} />
-                            Your Note
+                            Your note
                           </>
                         ) : (
                           <>
                             <BookmarkCheck size={14} />
-                            Kept From Your Partner
+                            Kept from your partner
                           </>
                         )}
                       </p>

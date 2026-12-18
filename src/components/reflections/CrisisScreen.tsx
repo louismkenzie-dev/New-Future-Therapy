@@ -86,7 +86,7 @@ export default function CrisisScreen({
         className="inline-flex items-center gap-2 min-h-[44px] font-body text-sm border border-sage text-sage-dark px-6 py-3 rounded-full hover:bg-sage-pale transition-colors duration-200"
       >
         {variant === "unchecked"
-          ? "Go Back and Try Again"
+          ? "Go back and try again"
           : "I am okay to close this for now"}
       </button>
     </div>

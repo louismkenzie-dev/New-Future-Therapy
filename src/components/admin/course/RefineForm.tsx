@@ -55,7 +55,7 @@ export default function RefineForm({ lessonId }: { lessonId: string }) {
       <div className="flex flex-wrap items-center gap-4">
         <button type="submit" disabled={pending} className={primaryButton}>
           {pending ? <Sparkles size={16} className="animate-pulse" /> : <Wand2 size={16} />}
-          {pending ? "Making the change…" : "Make This Change"}
+          {pending ? "Making the change…" : "Make this change"}
         </button>
         {pending && <span className="font-body text-xs text-muted">Usually under a minute.</span>}
       </div>

@@ -5,7 +5,7 @@ import LoginForm from "@/components/auth/LoginForm";
 import { SIGNUPS_OPEN } from "@/lib/launch";
 
 export const metadata: Metadata = {
-  title: "Sign In",
+  title: "Sign in",
   robots: { index: false },
 };
 
@@ -21,8 +21,8 @@ export default async function LoginPage({
 
   return (
     <AuthCard
-      eyebrow="Welcome Back"
-      title="Sign In"
+      eyebrow="Welcome back"
+      title="Sign in"
       lede={
         safeNext.startsWith("/admin")
           ? "Sign in with your own team account and we will take you straight to the team area."

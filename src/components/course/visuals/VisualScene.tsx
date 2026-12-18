@@ -567,7 +567,7 @@ function YourTurn({ scene, canReflect }: { scene: Scene; canReflect: boolean }) 
             href={`/learn/journey?prompt=${encodeURIComponent(scene.reflectPrompt)}`}
             className="inline-flex items-center gap-2 min-h-[48px] font-body text-sm bg-sage-dark text-cream px-6 py-3 rounded-full hover:bg-charcoal transition-colors duration-200"
           >
-            Write in Our Journey
+            Write in Our journey
             <ArrowRight size={16} />
           </a>
         </motion.div>

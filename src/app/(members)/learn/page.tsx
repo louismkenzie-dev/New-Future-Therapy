@@ -14,7 +14,7 @@ import { loadCourse } from "@/lib/content/courses/live";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "My Course",
+  title: "My course",
   robots: { index: false },
 };
 
@@ -54,8 +54,8 @@ export default async function LearnDashboard({
   return (
     <>
       <PageHeader
-        eyebrow="Member Home"
-        title={`Welcome Back, ${firstName}`}
+        eyebrow="Member home"
+        title={`Welcome back, ${firstName}`}
         lede={
           completed === 0
             ? "Your course is ready whenever you are. There is no pace to keep — begin gently."
@@ -78,7 +78,7 @@ export default async function LearnDashboard({
           <Reveal className="md:col-span-2">
             <div className="bg-white rounded-2xl border border-grey-light shadow-sm p-8 md:p-10 h-full flex flex-col">
               <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em] mb-3">
-                {completed === 0 ? "Begin Here" : "Continue Where You Left Off"}
+                {completed === 0 ? "Begin here" : "Continue where you left off"}
               </p>
               <p className="font-body text-sm text-muted mb-1">
                 {moduleLabel(nextUp.module)} · {nextUp.module.title}
@@ -94,7 +94,7 @@ export default async function LearnDashboard({
                   href={`/learn/${course.id}/${nextUp.lesson.id}`}
                   className="inline-flex items-center gap-2 font-body text-sm bg-sage-dark text-cream px-8 py-4 rounded-full hover:bg-charcoal transition-colors duration-200"
                 >
-                  {completed === 0 ? "Begin the Course" : "Continue the Course"}
+                  {completed === 0 ? "Begin the course" : "Continue the course"}
                   <ArrowRight size={16} />
                 </Link>
               </div>
@@ -105,7 +105,7 @@ export default async function LearnDashboard({
           <Reveal delay={0.1}>
             <div className="bg-white rounded-2xl border border-grey-light shadow-sm p-8 h-full flex flex-col">
               <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em] mb-3">
-                Your Progress
+                Your progress
               </p>
               <p className="font-heading text-5xl font-light text-charcoal">
                 {percent}%
@@ -146,7 +146,7 @@ export default async function LearnDashboard({
             >
               <Route size={24} className="text-sage-dark mb-4" />
               <h3 className="font-body text-xl font-medium text-charcoal mb-2">
-                Your Learning Path
+                Your learning path
               </h3>
               <p className="font-body text-sm text-muted leading-relaxed">
                 Your saved notes and the reflections you have gathered along
@@ -162,7 +162,7 @@ export default async function LearnDashboard({
             >
               <HeartHandshake size={24} className="text-sage-dark mb-4" />
               <h3 className="font-body text-xl font-medium text-charcoal mb-2">
-                Shared With You
+                Shared with you
               </h3>
               <p className="font-body text-sm text-muted leading-relaxed">
                 Reflections your partner has chosen to share with you — read
@@ -179,7 +179,7 @@ export default async function LearnDashboard({
               >
                 <MessageSquareHeart size={28} className="text-sage-dark shrink-0" />
                 <div className="flex-1">
-                  <h3 className="font-body text-xl font-medium text-charcoal mb-1">Share Your Feedback</h3>
+                  <h3 className="font-body text-xl font-medium text-charcoal mb-1">Share your feedback</h3>
                   <p className="font-body text-sm text-muted leading-relaxed">
                     You are one of our first guests. Tell Laura and Esther what is working and what
                     could be better. It goes straight to them.

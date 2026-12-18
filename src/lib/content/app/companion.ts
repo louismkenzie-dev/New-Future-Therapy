@@ -170,7 +170,7 @@ export const CARD_SOURCES: CardSource[] = [
 /* The calm-down tool, from Before You Begin and Module 2. */
 export const CALM = {
   pause: {
-    title: "If a Conversation Becomes Heated",
+    title: "If a conversation becomes heated",
     body:
       "If you become overwhelmed, or a conversation becomes heated and you are unable to engage constructively, stop rather than pushing through it. Take some time to regulate, and return when you both feel able.",
     lessonId: "welcome-to-the-programme",
@@ -211,7 +211,7 @@ export const CALM = {
     ],
   },
   breathing: {
-    title: "Slow Your Breathing",
+    title: "Slow your breathing",
     lessonId: "hierarchy-neuroception-co-regulation",
     steps: [
       "Breathe in gently for 6 seconds, and out slowly for 8.",
@@ -224,7 +224,7 @@ export const CALM = {
     gentler: "If that count feels uncomfortable, shorten it: slow and comfortable matters more than the numbers.",
   },
   notice: {
-    title: "Notice What Is Happening",
+    title: "Notice what is happening",
     intro: "Your nervous system is constantly looking for cues of safety and threat. Gently notice:",
     lessonId: "hierarchy-neuroception-co-regulation",
     items: [
@@ -234,7 +234,7 @@ export const CALM = {
     ],
   },
   returning: {
-    title: "Coming Back Together",
+    title: "Coming back together",
     body:
       "A pause works best when there is an intention to return. When you both feel ready, agree when you will come back to the conversation, and what each of you might need before you do.",
     lessonId: "our-ground-rules",

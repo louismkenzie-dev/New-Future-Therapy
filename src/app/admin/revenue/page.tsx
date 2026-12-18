@@ -68,10 +68,10 @@ export default async function AdminRevenuePage() {
         <div className="flex flex-wrap items-end justify-between gap-6 mb-10">
           <div>
             <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em] mb-3">
-              Admin Dashboard
+              Admin dashboard
             </p>
             <h1 className="font-heading text-4xl md:text-5xl font-light text-charcoal">
-              Course Revenue
+              Course revenue
             </h1>
           </div>
           <form action={logout}>
@@ -80,7 +80,7 @@ export default async function AdminRevenuePage() {
               className="inline-flex items-center gap-2 min-h-[44px] font-body text-sm border border-sage text-sage-dark px-6 py-3 rounded-full hover:bg-sage-pale transition-colors duration-200"
             >
               <LogOut size={15} />
-              Sign Out
+              Sign out
             </button>
           </form>
         </div>
@@ -113,7 +113,7 @@ export default async function AdminRevenuePage() {
         {/* 12-month strip */}
         <div className="bg-white rounded-2xl border border-grey-light shadow-sm p-8 mb-12">
           <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em] mb-6">
-            Revenue, Last Twelve Months
+            Revenue, last twelve months
           </p>
           {stripeRevenue.available ? (
             <div className="flex items-end gap-2 h-40" role="img" aria-label="Monthly revenue bars">
@@ -144,7 +144,7 @@ export default async function AdminRevenuePage() {
         {/* Recent activity */}
         <div className="bg-white rounded-2xl border border-grey-light shadow-sm p-8">
           <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em] mb-6">
-            Recent Activity
+            Recent activity
           </p>
           {activity.length === 0 ? (
             <p className="font-body text-sm text-muted">

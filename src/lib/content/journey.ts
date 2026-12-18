@@ -17,7 +17,7 @@ export interface JourneyTopicPrompts {
 export const JOURNEY_TOPICS: JourneyTopicPrompts[] = [
   {
     id: "each_other",
-    label: "Each Other",
+    label: "Each other",
     detail: "How you are feeling about your partner and your relationship.",
     prompts: [
       "A moment recently when I felt close to my partner, and what made it feel that way.",
@@ -41,7 +41,7 @@ export const JOURNEY_TOPICS: JourneyTopicPrompts[] = [
   },
   {
     id: "the_course",
-    label: "The Course",
+    label: "The course",
     detail: "What the programme is bringing up for you.",
     prompts: [
       "What has stayed with me from the programme this week?",
@@ -54,10 +54,10 @@ export const JOURNEY_TOPICS: JourneyTopicPrompts[] = [
 ];
 
 export const JOURNEY_TOPIC_LABELS: Record<JourneyTopic, string> = {
-  each_other: "Each Other",
+  each_other: "Each other",
   yourself: "Yourself",
-  the_course: "The Course",
-  free: "In My Own Words",
+  the_course: "The course",
+  free: "In my own words",
 };
 
 export const JOURNEY_MAX_CHARS = 10_000;

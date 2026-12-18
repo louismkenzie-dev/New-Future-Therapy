@@ -36,7 +36,7 @@ export async function saveJourneyEntry(
   const entry = await createEntry(user.id, { topic, prompt: cleanPrompt(formData.get("prompt")), text });
   if (!entry) return { status: "error", message: "Something went wrong saving. Please try again." };
   revalidatePath(PATH);
-  return { status: "success", message: "Saved to Our Journey. It is private to you.", savedAt: Date.now() };
+  return { status: "success", message: "Saved to Our journey. It is private to you.", savedAt: Date.now() };
 }
 
 export async function editJourneyEntry(

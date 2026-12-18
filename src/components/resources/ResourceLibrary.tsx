@@ -107,7 +107,7 @@ function ResourceCard({
 
       <div className="mt-auto flex items-center justify-between">
         <span className="inline-flex items-center gap-1.5 font-body text-sm text-sage-dark group-hover:gap-2.5 transition-all duration-300">
-          View Resource
+          View resource
           <ArrowRight size={15} />
         </span>
         <a
@@ -210,7 +210,7 @@ export default function ResourceLibrary({
               : "bg-white text-muted border-grey-light hover:border-sage-light hover:text-charcoal"
           }`}
         >
-          All Resources
+          All resources
         </button>
         {visibleCategories.map((category) => (
           <button
@@ -239,7 +239,7 @@ export default function ResourceLibrary({
           <div className="flex items-center gap-3 mb-8">
             <span className="w-8 h-0.5 bg-sage" aria-hidden="true" />
             <h2 className="font-heading text-3xl font-light text-charcoal">
-              Newest Resources
+              Newest resources
             </h2>
           </div>
           <StaggerGroup className="grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -263,7 +263,7 @@ export default function ResourceLibrary({
         <div className="flex items-center gap-3 mb-8">
           <span className="w-8 h-0.5 bg-sage" aria-hidden="true" />
           <h2 className="font-heading text-3xl font-light text-charcoal">
-            The Full Library
+            The full library
           </h2>
         </div>
       )}

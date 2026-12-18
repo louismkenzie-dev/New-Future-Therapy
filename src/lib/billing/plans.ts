@@ -42,14 +42,14 @@ export const PLAN_INFO: Record<PlanKey, PlanInfo> = {
     plan: "couples",
     interval: "month",
     amountPence: 3800,
-    label: "Joint Couples · Monthly",
+    label: "Joint couples · Monthly",
   },
   couples_annual: {
     key: "couples_annual",
     plan: "couples",
     interval: "year",
     amountPence: 29_000,
-    label: "Joint Couples · Annual",
+    label: "Joint couples · Annual",
   },
 };
 

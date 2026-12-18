@@ -111,7 +111,7 @@ export default function LessonVideoPlayer({
           video_id: `${courseId}/${lessonId}`,
           video_title: title,
           video_series: courseId,
-          player_name: "NewFuture Course Player",
+          player_name: "NewFuture course player",
         }}
         onTimeUpdate={(event) => {
           if (!canTrack) return;
@@ -197,7 +197,7 @@ export default function LessonVideoPlayer({
             className="mt-3 inline-flex items-center gap-2 min-h-[44px] px-5 rounded-full border border-sage-light bg-white font-body text-sm text-sage-dark hover:border-sage transition-colors duration-200"
           >
             <Sparkles size={15} />
-            Show Visuals
+            Show visuals
           </button>
         )}
       </div>

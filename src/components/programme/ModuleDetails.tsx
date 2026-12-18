@@ -20,7 +20,7 @@ export default function ModuleDetails({
   price,
   overview,
   note,
-  buttonLabel = "See What This Module Offers",
+  buttonLabel = "See what this module offers",
 }: {
   label: string;
   title: string;
@@ -88,13 +88,13 @@ export function ModuleDetailsFooter({
           onClick={onNavigate}
           className="flex-1 md:flex-none inline-flex items-center justify-center min-h-[48px] font-body text-sm border border-sage-dark text-sage-dark px-5 rounded-full hover:bg-sage-pale transition-colors duration-200"
         >
-          Ways to Begin
+          Ways to begin
         </Link>
         <Link
           href={START_PATH}
           className="flex-1 md:flex-none inline-flex items-center justify-center gap-2 min-h-[48px] font-body text-sm bg-sage-dark text-cream px-5 rounded-full hover:bg-charcoal transition-colors duration-200"
         >
-          Get Started
+          Get started
           <ArrowRight size={16} aria-hidden />
         </Link>
       </div>

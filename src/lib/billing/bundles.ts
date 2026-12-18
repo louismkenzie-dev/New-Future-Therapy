@@ -33,7 +33,7 @@ export const PATH_REASONS: PathReason[] = [
   {
     id: "trust",
     icon: "shield",
-    title: "Trust Has Been Shaken",
+    title: "Trust has been shaken",
     body: "An affair, a betrayal or something hidden has come to light, and we are working out what comes next.",
     echo: "trust has been shaken",
     core: ["nervous-system", "communication", "boundaries-privacy-and-secrecy"],
@@ -42,7 +42,7 @@ export const PATH_REASONS: PathReason[] = [
   {
     id: "conflict",
     icon: "repeat",
-    title: "We Keep Having the Same Argument",
+    title: "We keep having the same argument",
     body: "Disagreements escalate quickly, or end with one of us shutting down.",
     echo: "the same arguments keep returning",
     core: ["nervous-system", "communication"],
@@ -51,7 +51,7 @@ export const PATH_REASONS: PathReason[] = [
   {
     id: "distance",
     icon: "unlink",
-    title: "We Have Grown Apart",
+    title: "We have grown apart",
     body: "Life has become busy, and we feel more like housemates than partners.",
     echo: "you have grown apart",
     core: ["your-relationship-journey", "attachment"],
@@ -60,7 +60,7 @@ export const PATH_REASONS: PathReason[] = [
   {
     id: "intimacy",
     icon: "heart",
-    title: "Intimacy Feels Different",
+    title: "Intimacy feels different",
     body: "Closeness, affection or desire has changed, and it is hard to talk about.",
     echo: "intimacy feels different",
     core: ["attachment", "sex-and-intimacy"],
@@ -69,7 +69,7 @@ export const PATH_REASONS: PathReason[] = [
   {
     id: "talking",
     icon: "messages",
-    title: "It Is Hard to Talk About What Matters",
+    title: "It is hard to talk about what matters",
     body: "We avoid the difficult conversations, or they do not go the way we hope.",
     echo: "it is hard to talk about what matters",
     core: ["nervous-system", "communication"],
@@ -78,7 +78,7 @@ export const PATH_REASONS: PathReason[] = [
   {
     id: "change",
     icon: "sunrise",
-    title: "We Are Going Through a Big Change",
+    title: "We are going through a big change",
     body: "A new home, becoming parents, children leaving, illness, loss or retirement.",
     echo: "you are going through a big change",
     core: ["your-relationship-journey", "nervous-system"],
@@ -87,7 +87,7 @@ export const PATH_REASONS: PathReason[] = [
   {
     id: "boundaries",
     icon: "fence",
-    title: "We Need Clearer Boundaries",
+    title: "We need clearer boundaries",
     body: "Time, family, phones, privacy or independence keep causing tension.",
     echo: "you would like clearer boundaries",
     core: ["communication", "boundaries-privacy-and-secrecy"],
@@ -96,7 +96,7 @@ export const PATH_REASONS: PathReason[] = [
   {
     id: "growing",
     icon: "sprout",
-    title: "Things Are Good, and We Want to Keep Growing",
+    title: "Things are good, and we want to keep growing",
     body: "Nothing is wrong. We would like to understand each other even better.",
     echo: "you want to keep growing together",
     core: ["your-relationship-journey", "attachment"],
@@ -106,7 +106,7 @@ export const PATH_REASONS: PathReason[] = [
   {
     id: "unsure",
     icon: "compass",
-    title: "We Are Not Sure Yet",
+    title: "We are not sure yet",
     body: "Something feels off, and we cannot quite name it.",
     echo: "you are not sure yet where to begin",
     core: ["your-relationship-journey", "nervous-system"],

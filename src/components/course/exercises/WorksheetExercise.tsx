@@ -180,7 +180,7 @@ export default function WorksheetExercise({
           {/* Two pieces rather than "Worksheet · Shareable", so on a phone the
               separator dot is never left stranded at the start of a line. */}
           <p className="flex flex-wrap items-center gap-x-3 gap-y-2 font-body text-xs text-sage-dark uppercase tracking-[0.25em]">
-            Reflection Worksheet
+            Reflection worksheet
             <span className="inline-flex items-center rounded-full border border-sage-light bg-white/70 px-3 py-1 text-[11px] tracking-[0.2em]">
               Shareable
             </span>
@@ -307,7 +307,7 @@ export default function WorksheetExercise({
                 disabled={isPending}
                 className="inline-flex items-center gap-2 min-h-[44px] font-body text-sm bg-sage-dark text-cream px-8 py-3 rounded-full hover:bg-charcoal transition-colors duration-200 disabled:opacity-60"
               >
-                {isPending ? "Saving…" : "Save My Reflections"}
+                {isPending ? "Saving…" : "Save my reflections"}
               </button>
               <span className="inline-flex items-center gap-1.5 font-body text-xs text-muted">
                 <Lock size={13} />
@@ -356,7 +356,7 @@ export default function WorksheetExercise({
                     className="inline-flex items-center gap-2 min-h-[44px] font-body text-sm border border-sage text-sage-dark px-6 py-3 rounded-full hover:bg-white transition-colors duration-200"
                   >
                     <HeartHandshake size={15} />
-                    Share With {partnerName}
+                    Share with {partnerName}
                   </button>
                 </form>
               </div>

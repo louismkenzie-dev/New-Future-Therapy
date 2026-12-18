@@ -28,25 +28,25 @@ export function standardFinish({
   const crossesModule = Boolean(next && next.module.id !== module.id);
   if (isLast) {
     return {
-      heading: "You Have Completed the Programme",
+      heading: "You have completed the programme",
       message: "Take a moment together to notice how far you have come. Your certificate is ready.",
-      firstButton: "Complete and Finish",
-      returnButton: "View Your Certificate",
+      firstButton: "Complete and finish",
+      returnButton: "View your certificate",
     };
   }
   if (crossesModule) {
     return {
       heading: `${moduleLabel(module)} Complete`,
       message: "Take a breath before moving on. Everything you wrote is saved, and you can come back to it whenever you like.",
-      firstButton: `Complete and Start ${moduleLabel(next!.module)}`,
+      firstButton: `Complete and start ${moduleLabel(next!.module)}`,
       returnButton: `Start ${moduleLabel(next!.module)}`,
     };
   }
   return {
-    heading: completed ? "Lesson Complete" : "Well Done",
+    heading: completed ? "Lesson complete" : "Well done",
     message: "Everything you wrote is saved. Carry on when you are ready, or come back another day. There is no pace to keep.",
-    firstButton: "Complete and Continue",
-    returnButton: "Continue to the Next Lesson",
+    firstButton: "Complete and continue",
+    returnButton: "Continue to the next lesson",
   };
 }
 

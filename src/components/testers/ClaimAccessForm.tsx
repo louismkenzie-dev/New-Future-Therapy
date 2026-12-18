@@ -13,7 +13,7 @@ export default function ClaimAccessForm({ testerKey }: { testerKey: string }) {
   const [state, formAction, pending] = useActionState(claimTesterAccess, initialState);
 
   if (state.status === "success") {
-    return <FormSuccessPanel title="Your Place Is Ready" message={state.message} />;
+    return <FormSuccessPanel title="Your place is ready" message={state.message} />;
   }
 
   return (
@@ -22,11 +22,11 @@ export default function ClaimAccessForm({ testerKey }: { testerKey: string }) {
       <input type="hidden" name="key" value={testerKey} />
 
       <fieldset className="space-y-4">
-        <legend className="font-heading text-2xl font-light text-charcoal mb-4">About You</legend>
+        <legend className="font-heading text-2xl font-light text-charcoal mb-4">About you</legend>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label htmlFor="claim-name" className={fieldLabel}>
-              First Name <span className="text-sage-dark">*</span>
+              First name <span className="text-sage-dark">*</span>
             </label>
             <input id="claim-name" name="name" required autoComplete="given-name" className={fieldClass} />
           </div>
@@ -40,7 +40,7 @@ export default function ClaimAccessForm({ testerKey }: { testerKey: string }) {
       </fieldset>
 
       <fieldset className="space-y-4">
-        <legend className="font-heading text-2xl font-light text-charcoal mb-1">Your Partner</legend>
+        <legend className="font-heading text-2xl font-light text-charcoal mb-1">Your partner</legend>
         <p className="font-body text-sm text-muted leading-relaxed">
           Optional. Add your partner and we will invite them too, so you can share reflections as
           you go. You are just as welcome to explore the programme on your own.
@@ -48,13 +48,13 @@ export default function ClaimAccessForm({ testerKey }: { testerKey: string }) {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label htmlFor="claim-partner-name" className={fieldLabel}>
-              Partner&rsquo;s First Name
+              Partner&rsquo;s first name
             </label>
             <input id="claim-partner-name" name="partner-name" autoComplete="off" className={fieldClass} />
           </div>
           <div>
             <label htmlFor="claim-partner-email" className={fieldLabel}>
-              Partner&rsquo;s Email
+              Partner&rsquo;s email
             </label>
             <input id="claim-partner-email" name="partner-email" type="email" autoComplete="off" className={fieldClass} />
           </div>
@@ -78,7 +78,7 @@ export default function ClaimAccessForm({ testerKey }: { testerKey: string }) {
             rel="noopener noreferrer"
             className="text-sage-dark underline underline-offset-2 hover:text-charcoal transition-colors duration-200"
           >
-            Privacy &amp; Data Protection Policy
+            Privacy &amp; data protection policy
           </a>
           . <span className="text-sage-dark">*</span>
         </label>
@@ -87,7 +87,7 @@ export default function ClaimAccessForm({ testerKey }: { testerKey: string }) {
       {state.status === "error" && <FormErrorBox message={state.message} />}
 
       <button type="submit" disabled={pending} className={submitClass}>
-        {pending ? "Setting Up Your Access…" : "Claim Our Free Access"}
+        {pending ? "Setting up your access…" : "Claim our free access"}
         {!pending && <ArrowRight size={16} />}
       </button>
     </form>

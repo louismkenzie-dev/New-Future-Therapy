@@ -52,7 +52,7 @@ export default function LockedModule({
               scope="module"
               moduleId={module.id}
               pricePence={modulePrice(courseId, module.id)}
-              label="Add This Module"
+              label="Add this module"
               from="learn"
             />
           )}
@@ -60,7 +60,7 @@ export default function LockedModule({
             courseId={courseId}
             scope="programme"
             pricePence={fullProgrammePrice(courseId)}
-            label="Unlock the Full Programme"
+            label="Unlock the full programme"
             from="learn"
             variant={single ? "secondary" : "primary"}
           />
@@ -70,7 +70,7 @@ export default function LockedModule({
           href={`/learn/${courseId}`}
           className="inline-flex items-center gap-2 min-h-[44px] mt-6 font-body text-sm text-sage-dark hover:text-charcoal transition-colors duration-200"
         >
-          Back to Your Programme
+          Back to your programme
           <ArrowRight size={15} aria-hidden />
         </Link>
       </div>

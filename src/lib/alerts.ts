@@ -102,7 +102,7 @@ function alertHtml(firstName: string, when: string): string {
           </p>
         </td></tr>
       </table>
-      <p style="margin:20px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:11px;color:#8C8680;">NewFuture Therapy &middot; Wakefield &amp; Online</p>
+      <p style="margin:20px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:11px;color:#8C8680;">NewFuture Therapy &middot; Wakefield &amp; online</p>
     </td></tr>
   </table>
 </body>
@@ -143,7 +143,7 @@ For confidentiality, the enquiry itself is not included in this email. Sign in t
 
 ${SITE_URL}/admin
 
-— NewFuture Therapy · Wakefield & Online`,
+— NewFuture Therapy · Wakefield & online`,
       }),
     });
     if (!response.ok) {

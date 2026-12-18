@@ -23,7 +23,7 @@ export default function AddNoteForm() {
       <div className="flex items-center gap-3 mb-4">
         <StickyNote size={18} className="text-sage-dark" />
         <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em]">
-          Add a Note
+          Add a note
         </p>
       </div>
       <form action={formAction} className="space-y-4">
@@ -46,7 +46,7 @@ export default function AddNoteForm() {
           disabled={isPending}
           className="inline-flex items-center gap-2 font-body text-sm bg-sage-dark text-cream px-6 py-3 rounded-full hover:bg-charcoal transition-colors duration-200 disabled:opacity-60 disabled:cursor-not-allowed"
         >
-          {isPending ? "Saving…" : "Save to My Path"}
+          {isPending ? "Saving…" : "Save to my path"}
         </button>
       </form>
     </div>

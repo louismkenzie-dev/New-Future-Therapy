@@ -121,7 +121,7 @@ function JournalDemo() {
   const typing = !reduce && count <= JOURNAL_TEXT.length;
   return (
     <div ref={ref} className="max-w-sm mx-auto bg-white rounded-xl border border-grey-light shadow-sm p-5">
-      <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em] mb-2">Sample Entry</p>
+      <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em] mb-2">Sample entry</p>
       <p className="font-heading text-2xl font-light italic text-charcoal leading-snug min-h-[6rem]">
         {shown}
         {typing && <span className="inline-block w-px h-6 bg-sage-dark align-middle ml-0.5 animate-pulse" />}
@@ -176,7 +176,7 @@ function WorksheetDemo() {
   return (
     <div ref={ref} className="max-w-[15rem] mx-auto bg-white rounded-xl border border-grey-light shadow-sm p-5">
       <span className="block w-8 h-0.5 bg-sage mb-3" />
-      <p className="font-heading text-xl font-light text-charcoal leading-tight mb-4">Our Reconnection Plan</p>
+      <p className="font-heading text-xl font-light text-charcoal leading-tight mb-4">Our reconnection plan</p>
       <div className="space-y-3">
         {[0, 1, 2].map((i) => {
           const ticked = step > i;
@@ -239,7 +239,7 @@ export default function WorksheetDemos() {
         className="lg:col-span-3"
         icon={SlidersHorizontal}
         eyebrow="Check-Ins"
-        title="A Simple Way to Start the Conversation"
+        title="A simple way to start the conversation"
         body="A short, regular check-in gives you both a calm place to begin, and shows how things shift over time."
       >
         <CheckInDemo />
@@ -247,8 +247,8 @@ export default function WorksheetDemos() {
       <DemoCard
         className="lg:col-span-3"
         icon={NotebookPen}
-        eyebrow="Your Personal Journal"
-        title="Space to Think Before You Speak"
+        eyebrow="Your personal journal"
+        title="Space to think before you speak"
         body="Guided questions help you find your own words first. Everything you write is encrypted and private to you."
       >
         <JournalDemo />
@@ -256,8 +256,8 @@ export default function WorksheetDemos() {
       <DemoCard
         className="lg:col-span-2"
         icon={Share2}
-        eyebrow="Linked Accounts"
-        title="Share Only What You Choose"
+        eyebrow="Linked accounts"
+        title="Share only what you choose"
         body="You each have your own login. Nothing reaches your partner unless you decide to share it."
       >
         <ShareDemo />
@@ -265,8 +265,8 @@ export default function WorksheetDemos() {
       <DemoCard
         className="lg:col-span-2"
         icon={MessagesSquare}
-        eyebrow="Worksheets and Plans"
-        title="Practical Tools You Keep"
+        eyebrow="Worksheets and plans"
+        title="Practical tools you keep"
         body="Worksheets and shared plans turn what you learn into something you can return to on a difficult day."
       >
         <WorksheetDemo />
@@ -274,8 +274,8 @@ export default function WorksheetDemos() {
       <DemoCard
         className="md:col-span-2 lg:col-span-2"
         icon={Sparkles}
-        eyebrow="AI-Supported Reflections"
-        title="A Gentle Prompt When You Are Stuck"
+        eyebrow="AI-supported reflections"
+        title="A gentle prompt when you are stuck"
         body="Optional reflection prompts help you notice themes in what you have written. They support your thinking and never replace therapy."
       >
         <ReflectionsDemo />

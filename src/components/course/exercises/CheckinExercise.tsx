@@ -71,8 +71,8 @@ export default function CheckinExercise({
         <CalendarHeart size={18} className="text-sage-dark" />
         <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em]">
           Check-In
-          {cadence === "weekly" && " · A Weekly Practice"}
-          {cadence === "monthly" && " · A Monthly Practice"}
+          {cadence === "weekly" && " · A weekly practice"}
+          {cadence === "monthly" && " · A monthly practice"}
         </p>
       </div>
       <h3 className="font-heading text-2xl font-light text-charcoal mb-3">
@@ -112,7 +112,7 @@ export default function CheckinExercise({
           href={`/signup?next=${encodeURIComponent(`/learn/${courseId}/${lessonId}`)}`}
           className="inline-flex items-center gap-2 font-body text-sm bg-sage-dark text-cream px-6 py-3 rounded-full hover:bg-charcoal transition-colors duration-200"
         >
-          Create an Account to Begin This Check-In
+          Create an account to begin this check-in
         </Link>
         </div>
         </>
@@ -213,7 +213,7 @@ export default function CheckinExercise({
             disabled={isPending}
             className="inline-flex items-center gap-2 font-body text-sm bg-sage-dark text-cream px-6 py-3 rounded-full hover:bg-charcoal transition-colors duration-200 disabled:opacity-60 disabled:cursor-not-allowed"
           >
-            {isPending ? "Saving…" : saved ? "Update Check-In" : "Save Check-In"}
+            {isPending ? "Saving…" : saved ? "Update check-in" : "Save check-in"}
           </button>
         </form>
       )}

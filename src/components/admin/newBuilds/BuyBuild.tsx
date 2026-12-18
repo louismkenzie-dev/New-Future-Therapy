@@ -29,7 +29,7 @@ export default function BuyBuild({ offer, disabled }: { offer: BuildOffer; disab
       <input type="hidden" name="expectedTotal" value={chosen.total} />
       <fieldset>
         <legend className="font-body text-xs text-sage-dark uppercase tracking-[0.2em] mb-3">
-          How Would You Like To Pay?
+          How would you like to pay?
         </legend>
         <div className="flex flex-col gap-2">
           {offer.paymentOptions.map((p) => {
@@ -51,7 +51,7 @@ export default function BuyBuild({ offer, disabled }: { offer: BuildOffer; disab
                 <span className="flex-1">
                   <span className="flex items-center gap-2 font-body text-sm font-medium text-charcoal">
                     {p.rail === "bank_transfer" ? <Landmark size={15} className="text-sage-dark" /> : <CalendarClock size={15} className="text-sage-dark" />}
-                    {p.option === "full" ? "Pay in Full" : `${p.count} Monthly Payments`}
+                    {p.option === "full" ? "Pay in full" : `${p.count} monthly payments`}
                   </span>
                   <span className="block font-body text-sm text-muted mt-0.5">
                     {p.option === "full"
@@ -96,7 +96,7 @@ export default function BuyBuild({ offer, disabled }: { offer: BuildOffer; disab
         className="mt-5 inline-flex items-center gap-2 min-h-[44px] font-body text-sm bg-sage-dark text-cream px-7 py-3 rounded-full hover:bg-charcoal transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
       >
         {pending || state.goTo ? <LoaderCircle size={16} className="animate-spin" /> : null}
-        {chosen.rail === "direct_debit" ? "Set Up Direct Debit" : "Buy and Send Invoice"}
+        {chosen.rail === "direct_debit" ? "Set up direct debit" : "Buy and send invoice"}
         <ArrowRight size={16} />
       </button>
       {chosen.rail === "direct_debit" && (

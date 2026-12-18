@@ -8,10 +8,10 @@ import type { ModuleOverview as Overview } from "@/lib/content/courses";
    file. */
 
 const SECTIONS: { heading: string; key: keyof Pick<Overview, "whoWouldBenefit" | "whatYouWillLearn" | "howItCanHelp" | "whatsIncluded"> }[] = [
-  { heading: "Who Would Benefit?", key: "whoWouldBenefit" },
-  { heading: "What You Will Learn", key: "whatYouWillLearn" },
-  { heading: "How This Module Can Help", key: "howItCanHelp" },
-  { heading: "What’s Included?", key: "whatsIncluded" },
+  { heading: "Who would benefit?", key: "whoWouldBenefit" },
+  { heading: "What you will learn", key: "whatYouWillLearn" },
+  { heading: "How this module can help", key: "howItCanHelp" },
+  { heading: "What’s included?", key: "whatsIncluded" },
 ];
 
 export default function ModuleOverview({ overview }: { overview: Overview }) {

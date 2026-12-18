@@ -18,14 +18,14 @@ import { Button } from "@/components/ui/button";
 export const dynamic = "force-dynamic";
 
 const description =
-  "Free worksheets, factsheets and articles from Esther and Laura at NewFuture Therapy — practical resources on anxiety, relationships, boundaries, self-esteem and more. View online, download as a PDF or print. Wakefield & Online.";
+  "Free worksheets, factsheets and articles from Esther and Laura at NewFuture Therapy — practical resources on anxiety, relationships, boundaries, self-esteem and more. View online, download as a PDF or print. Wakefield & online.";
 
 export const metadata: Metadata = {
-  title: "Client Resources",
+  title: "Client resources",
   description,
   alternates: { canonical: "/resources" },
   openGraph: {
-    title: "Client Resources | NewFuture Therapy",
+    title: "Client resources | NewFuture Therapy",
     description,
     url: "/resources",
   },
@@ -57,8 +57,8 @@ export default async function ResourcesPage() {
   return (
     <>
       <PageHeader
-        eyebrow="For Our Clients"
-        title="Client Resources"
+        eyebrow="For our clients"
+        title="Client resources"
         lede="A growing library of worksheets, factsheets and articles to support you between sessions. Every resource is free to read online, download as a PDF or print — take whatever is helpful, at your own pace."
       />
 
@@ -97,7 +97,7 @@ export default async function ResourcesPage() {
           </p>
           <Button asChild size="lg">
             <Link href="/contact">
-            Book a Free Consultation
+            Book a free consultation
             <ArrowRight size={16} />
             </Link>
           </Button>

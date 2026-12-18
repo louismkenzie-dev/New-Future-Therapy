@@ -109,14 +109,14 @@ export default function ResourceForm({
             type="text"
             required
             defaultValue={resource?.title ?? ""}
-            placeholder="e.g. Grounding Techniques for Anxious Moments"
+            placeholder="e.g. Grounding techniques for anxious moments"
             className={inputClass}
           />
         </div>
 
         <div>
           <label htmlFor="resource-description" className={labelClass}>
-            Short Description <span className="text-sage">*</span>
+            Short description <span className="text-sage">*</span>
           </label>
           <textarea
             id="resource-description"
@@ -130,7 +130,7 @@ export default function ResourceForm({
         </div>
 
         <div>
-          <span className={labelClass}>Resource Type</span>
+          <span className={labelClass}>Resource type</span>
           <div className="flex flex-wrap gap-3">
             {(
               [
@@ -166,7 +166,7 @@ export default function ResourceForm({
           {(
             [
               ["upload", "Upload a PDF", FileUp],
-              ["write", "Write it Here", PenLine],
+              ["write", "Write it here", PenLine],
             ] as const
           ).map(([value, label, Icon]) => (
             <button
@@ -196,7 +196,7 @@ export default function ResourceForm({
             )}
             <div>
               <label htmlFor="resource-file" className={labelClass}>
-                {resource?.fileUrl ? "Replace PDF (Optional)" : "PDF File"}
+                {resource?.fileUrl ? "Replace PDF (optional)" : "PDF file"}
                 {!resource?.fileUrl && <span className="text-sage"> *</span>}
               </label>
               <input
@@ -215,7 +215,7 @@ export default function ResourceForm({
         ) : (
           <div>
             <label htmlFor="resource-body" className={labelClass}>
-              Resource Content <span className="text-sage">*</span>
+              Resource content <span className="text-sage">*</span>
             </label>
             <textarea
               id="resource-body"
@@ -295,15 +295,15 @@ export default function ResourceForm({
               : pending
                 ? "Saving…"
                 : resource
-                  ? "Save Changes"
-                  : "Add to Library"}
+                  ? "Save changes"
+                  : "Add to library"}
           </button>
           <Link
             href="/admin/resources"
             className="inline-flex items-center gap-2 min-h-[44px] font-body text-sm border border-grey-light text-muted px-6 py-3 rounded-full hover:border-sage hover:text-sage-dark transition-colors duration-200"
           >
             <ArrowLeft size={15} />
-            Back to Resources
+            Back to resources
           </Link>
         </div>
       </div>

@@ -146,7 +146,7 @@ const finalStatement = (): FieldSpec => ({
   label: "Final statement box",
   hint: `Shown in its own green box at the very bottom. Empty it to take the box away. ${LINE_HINT}`,
   rows: 3,
-  addLabel: "Add a Final Statement Box",
+  addLabel: "Add a final statement box",
 });
 /** A hint under a question, and whether it sits in its own Hint box. */
 const hintFields = (plainNote: string): FieldSpec[] => [
@@ -156,7 +156,7 @@ const hintFields = (plainNote: string): FieldSpec[] => [
     label: "Hint",
     hint: "Help shown under the question. Empty it to take the hint away.",
     rows: 2,
-    addLabel: "Add a Hint Box",
+    addLabel: "Add a hint box",
   },
   {
     type: "check",
@@ -177,7 +177,7 @@ const lookBack = (): FieldSpec => ({
   itemLabel: "Button",
   hint: "Optional. Each button opens the member's own saved answers to an earlier reflection, in a pop-up they can read without leaving this lesson.",
   fields: [
-    { type: "text", key: "label", label: "Button wording", required: true, placeholder: "e.g. My Part 2 Answers" },
+    { type: "text", key: "label", label: "Button wording", required: true, placeholder: "e.g. My Part 2 answers" },
     { type: "exercise", key: "exerciseId", label: "Which earlier reflection it opens" },
   ],
   newItem: () => ({ label: "", exerciseId: "" }),
@@ -493,9 +493,9 @@ export const SECTION_SPECS: Record<string, SectionSpec> = {
       {
         type: "group",
         key: "individual",
-        label: "On Your Own",
+        label: "On your own",
         fields: [
-          { type: "text", key: "title", label: "Title", required: true, placeholder: "Questions For You" },
+          { type: "text", key: "title", label: "Title", required: true, placeholder: "Questions for you" },
           { type: "area", key: "intro", label: "Introduction", hint: "Optional.", rows: 2 },
           {
             type: "list",
@@ -514,7 +514,7 @@ export const SECTION_SPECS: Record<string, SectionSpec> = {
                   { type: "text", key: "low", label: "Words at the low end", required: true },
                   { type: "text", key: "high", label: "Words at the high end", required: true },
                 ],
-                optional: { addLabel: "Add a 1 to 10 Slider", newValue: () => ({ low: "", high: "" }) },
+                optional: { addLabel: "Add a 1 to 10 slider", newValue: () => ({ low: "", high: "" }) },
               },
             ],
             newItem: () => ({ id: newId("q"), label: "", hintBox: true }),
@@ -526,7 +526,7 @@ export const SECTION_SPECS: Record<string, SectionSpec> = {
         key: "together",
         label: "Together",
         fields: [
-          { type: "text", key: "title", label: "Title", required: true, placeholder: "Questions Together" },
+          { type: "text", key: "title", label: "Title", required: true, placeholder: "Questions together" },
           { type: "area", key: "intro", label: "Introduction", hint: "Optional.", rows: 2 },
           { type: "lines", key: "steps", label: "How to come back together", itemLabel: "Step", hint: "Optional." },
           {
@@ -549,7 +549,7 @@ export const SECTION_SPECS: Record<string, SectionSpec> = {
         label: "Closing quote",
         hint: "Shown as a quote in speech marks. To credit someone, put their name on its own last line starting with a dash, e.g. — Laura & Esther, NewFuture Therapy",
         fields: [{ type: "area", key: "text", label: "Closing line", required: true, rows: 2 }],
-        optional: { addLabel: "Add a Closing Quote", newValue: () => ({ text: "" }) },
+        optional: { addLabel: "Add a closing quote", newValue: () => ({ text: "" }) },
       },
       finalStatement(),
     ],
@@ -557,8 +557,8 @@ export const SECTION_SPECS: Record<string, SectionSpec> = {
       kind: "pairedReflection",
       exerciseId: newId("reflection"),
       title: "",
-      individual: { title: "Questions For You", questions: [{ id: newId("q"), label: "" }] },
-      together: { title: "Questions Together", questions: [] },
+      individual: { title: "Questions for you", questions: [{ id: newId("q"), label: "" }] },
+      together: { title: "Questions together", questions: [] },
     }),
   },
   journal: {
@@ -570,15 +570,15 @@ export const SECTION_SPECS: Record<string, SectionSpec> = {
       {
         type: "text",
         key: "questionsTitle",
-        label: "Questions For You box: heading",
+        label: "Questions for you box: heading",
         hint: "The questions sit in their own box under this heading. Empty it to take the box away.",
-        addLabel: "Add a Questions For You Box",
-        startWith: "Questions For You",
+        addLabel: "Add a Questions for you box",
+        startWith: "Questions for you",
       },
       { type: "questionsWithHints", key: "prompts", label: "Questions" },
       finalStatement(),
       lookBack(),
-      { type: "addTogether", key: "together", label: "Questions Together" },
+      { type: "addTogether", key: "together", label: "Questions together" },
     ],
     template: () => ({ kind: "journal", exerciseId: newId("journal"), title: "", prompts: [""] }),
   },
@@ -591,16 +591,16 @@ export const SECTION_SPECS: Record<string, SectionSpec> = {
       {
         type: "text",
         key: "questionsTitle",
-        label: "Questions For You box: heading",
+        label: "Questions for you box: heading",
         hint: "The questions sit in their own box under this heading. Empty it to take the box away.",
-        addLabel: "Add a Questions For You Box",
-        startWith: "Questions For You",
+        addLabel: "Add a Questions for you box",
+        startWith: "Questions for you",
       },
       { type: "questionsWithHints", key: "prompts", label: "Questions" },
       finalStatement(),
       { type: "text", key: "partnerNote", label: "Note shown to the partner", placeholder: "Shared with you, in their own words." },
       lookBack(),
-      { type: "addTogether", key: "together", label: "Questions Together" },
+      { type: "addTogether", key: "together", label: "Questions together" },
     ],
     template: () => ({
       kind: "sharedJournal",
@@ -703,14 +703,14 @@ export const SECTION_SPECS: Record<string, SectionSpec> = {
                 label: "Hint",
                 hint: "Shown in a small Hint box under the question. Empty it to take the box away.",
                 rows: 2,
-                addLabel: "Add a Hint Box",
+                addLabel: "Add a hint box",
               },
             ],
             newItem: () => ({ id: newId("together"), label: "" }),
           },
         ],
         optional: {
-          addLabel: "Add a Together Section",
+          addLabel: "Add a together section",
           newValue: () => ({ title: "Together", intro: "", groundRules: [], fields: [] }),
         },
       },
@@ -726,7 +726,7 @@ export const SECTION_SPECS: Record<string, SectionSpec> = {
           { type: "area", key: "pull", label: "Final line", hint: "Optional. Leave empty to leave it out.", rows: 2 },
         ],
         optional: {
-          addLabel: "Add a Closing",
+          addLabel: "Add a closing",
           newValue: () => ({ heading: "", body: "", question: "", pull: "" }),
         },
       },
@@ -846,7 +846,7 @@ export function journalToPaired(journal: Obj): Obj {
     exerciseId: journal.exerciseId,
     title: journal.title ?? "",
     individual: {
-      title: (typeof journal.questionsTitle === "string" && journal.questionsTitle.trim()) || "Questions For You",
+      title: (typeof journal.questionsTitle === "string" && journal.questionsTitle.trim()) || "Questions for you",
       questions: prompts.map((label, i) => {
         const q: Obj = { id: newId("q"), label };
         if (hints[i]?.trim()) {
@@ -856,7 +856,7 @@ export function journalToPaired(journal: Obj): Obj {
         return q;
       }),
     },
-    together: { title: "Questions Together", questions: [{ id: newId("together"), label: "", hintBox: true }] },
+    together: { title: "Questions together", questions: [{ id: newId("together"), label: "", hintBox: true }] },
   };
   if (typeof journal.intro === "string" && journal.intro.trim()) out.intro = journal.intro;
   if (typeof journal.statement === "string" && journal.statement.trim()) out.statement = journal.statement;

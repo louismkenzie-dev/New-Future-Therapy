@@ -23,7 +23,7 @@ export interface PricingSection {
 export const PRICING_SECTIONS: PricingSection[] = [
   {
     id: "price",
-    title: "Course Price",
+    title: "Course price",
     intro: "What the programme is worth, and who is buying it.",
     questions: [
       {
@@ -81,7 +81,7 @@ export const PRICING_SECTIONS: PricingSection[] = [
   },
   {
     id: "launch",
-    title: "Launch Offers",
+    title: "Launch offers",
     intro: "What happens on 1 January, and who receives a better deal.",
     questions: [
       {
@@ -118,7 +118,7 @@ export const PRICING_SECTIONS: PricingSection[] = [
   },
   {
     id: "tiers",
-    title: "Tiers and Extras",
+    title: "Tiers and extras",
     intro: "Whether there is more than one way to buy the programme.",
     questions: [
       { id: "count", title: "How many tiers?", options: ["One tier only", "Two: self-paced and premium", "Three tiers"] },
@@ -178,7 +178,7 @@ export const PRICING_SECTIONS: PricingSection[] = [
   },
   {
     id: "together",
-    title: "Working With Nullshift",
+    title: "Working with Nullshift",
     intro: "How NewFuture Therapy and Nullshift work together after launch.",
     questions: [
       {

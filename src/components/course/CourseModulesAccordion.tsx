@@ -99,7 +99,7 @@ export default function CourseModulesAccordion({
                             {lesson.title}
                             {lesson.preview && (
                               <span className="ml-2 font-body text-xs text-sage-dark bg-sage-pale border border-sage-light/50 rounded-full px-3 py-0.5">
-                                Free Preview
+                                Free preview
                               </span>
                             )}
                           </p>

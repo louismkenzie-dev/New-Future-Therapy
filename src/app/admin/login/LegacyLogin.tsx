@@ -23,7 +23,7 @@ export default function LegacyLogin() {
             htmlFor="password"
             className="block font-body text-xs text-muted uppercase tracking-widest mb-2"
           >
-            Team Password
+            Team password
           </label>
           <div className="relative">
             <Lock
@@ -52,7 +52,7 @@ export default function LegacyLogin() {
           disabled={isPending}
           className="w-full inline-flex items-center justify-center gap-2 font-body text-sm border border-sage-dark text-sage-dark px-8 py-3 rounded-full hover:bg-sage-pale transition-colors duration-200 disabled:opacity-60 disabled:cursor-not-allowed"
         >
-          {isPending ? "Signing in…" : "Sign In With Team Password"}
+          {isPending ? "Signing in…" : "Sign in with team password"}
           {!isPending && <ArrowRight size={16} />}
         </button>
         <p className="font-body text-xs text-muted text-center">

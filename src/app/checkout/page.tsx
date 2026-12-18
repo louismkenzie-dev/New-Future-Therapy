@@ -22,7 +22,7 @@ export default async function CheckoutUnavailablePage({
     <main className="bg-cream">
       <PageHeader
         eyebrow="Checkout"
-        title="We Could Not Open Checkout"
+        title="We could not open checkout"
         lede="Something went wrong on our side and you have not been charged. Please try again in a few minutes, or contact us and we will sort it out for you."
       />
       <section className="py-24 px-6">
@@ -31,13 +31,13 @@ export default async function CheckoutUnavailablePage({
             href={safeBackPath(back)}
             className="inline-flex items-center gap-2 min-h-[44px] font-body text-sm bg-sage-dark text-cream px-8 py-4 rounded-full hover:bg-charcoal transition-colors duration-200"
           >
-            Go Back <ArrowRight size={16} aria-hidden="true" />
+            Go back <ArrowRight size={16} aria-hidden="true" />
           </Link>
           <Link
             href="/contact"
             className="inline-flex items-center gap-2 min-h-[44px] font-body text-sm border border-sage-dark text-sage-dark px-8 py-4 rounded-full hover:bg-sage-pale transition-colors duration-200"
           >
-            Contact Us
+            Contact us
           </Link>
         </div>
       </section>

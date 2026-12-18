@@ -185,7 +185,7 @@ function Field({
             className="inline-flex items-center gap-1.5 min-h-[44px] -mt-3 font-body text-sm text-muted hover:text-red-600 px-2 shrink-0"
           >
             <X size={15} />
-            Remove Box
+            Remove box
           </button>
         </div>
         {spec.type === "text" ? (
@@ -585,7 +585,7 @@ function QuestionsWithHints({
                   label: "Hint",
                   hint: "Shown in a small green box headed “Hint” under the question. Empty it to take the box away.",
                   rows: 2,
-                  addLabel: "Add a Hint Box",
+                  addLabel: "Add a hint box",
                 }}
                 value={item.h}
                 onChange={(v) => setItems(items.map((x, j) => (j === i ? { ...x, h: typeof v === "string" ? v : "" } : x)))}
@@ -598,7 +598,7 @@ function QuestionsWithHints({
       </ol>
       <button type="button" onClick={() => setItems([...items, { q: "", h: "" }])} className={`${addButton} mt-4`}>
         <Plus size={16} />
-        Add a Question
+        Add a question
       </button>
     </fieldset>
   );
@@ -625,29 +625,29 @@ function AddTogether({ value, onChange }: { value: Obj; onChange: (next: Obj) =>
 
   return (
     <div className="rounded-xl border border-dashed border-sage-light bg-white p-4 sm:p-5 space-y-3">
-      <p className={labelClass}>Questions Together</p>
+      <p className={labelClass}>Questions together</p>
       <p className="font-body text-sm text-muted leading-relaxed">
-        Want partners to answer some questions together after the Questions For You? This adds a Questions Together box
+        Want partners to answer some questions together after the Questions for you? This adds a Questions together box
         underneath, with Hint boxes, just like the other paired reflections.
       </p>
       {step === "idle" && (
         <button type="button" onClick={check} disabled={pending} className={addButton}>
           <Users size={16} />
-          {pending ? "Checking…" : "Add Questions Together"}
+          {pending ? "Checking…" : "Add Questions together"}
         </button>
       )}
       {step === "confirm" && (
         <div className="rounded-xl bg-sage-pale/60 border border-sage-light/50 px-4 py-3 space-y-3">
           <p className="font-body text-sm text-charcoal leading-relaxed">
             Nobody has saved answers here yet, so it is safe to add. Your questions, hints and final statement stay as
-            they are, under Questions For You.
+            they are, under Questions for you.
             {hasLookBack && " The buttons back to earlier answers will be taken off, because this kind of reflection does not have them."}{" "}
-            Nothing changes for members until you press Save Changes.
+            Nothing changes for members until you press Save changes.
           </p>
           <div className="flex flex-wrap gap-3">
             <button type="button" onClick={() => onChange(journalToPaired(value))} className={addButton}>
               <Plus size={16} />
-              Yes, Add Questions Together
+              Yes, add Questions together
             </button>
             <button type="button" onClick={() => setStep("idle")} className="min-h-[44px] font-body text-sm text-muted px-3">
               Cancel
@@ -658,8 +658,8 @@ function AddTogether({ value, onChange }: { value: Obj; onChange: (next: Obj) =>
       {step === "blocked" && (
         <p className="font-body text-sm text-charcoal leading-relaxed rounded-xl bg-sage-pale/60 border border-sage-light/50 px-4 py-3">
           {count === 1 ? "One member has" : `${count} members have`} already saved answers here, and changing it now would
-          lose them. Instead, add a new “Paired reflection” section underneath this one (Add a Section, at the bottom) and put
-          the Questions Together there.
+          lose them. Instead, add a new “Paired reflection” section underneath this one (Add a section, at the bottom) and put
+          the Questions together there.
         </p>
       )}
       {step === "error" && (

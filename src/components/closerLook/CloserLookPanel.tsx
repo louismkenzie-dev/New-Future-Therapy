@@ -72,7 +72,7 @@ export default function CloserLookPanel({
           reply.kind === "rate_limited"
             ? "You have asked a lot in a short time. Please take a pause and come back a little later."
             : reply.kind === "unavailable"
-              ? "Take a Closer Look is not switched on yet. Your course works as normal in the meantime."
+              ? "Take a closer look is not switched on yet. Your course works as normal in the meantime."
               : "Something went wrong just now. Please try again in a moment."
         );
       }
@@ -105,7 +105,7 @@ export default function CloserLookPanel({
         <Lightbulb size={15} className="text-sage-dark shrink-0 mt-0.5" />
         <p className="font-body text-xs text-sage-dark leading-relaxed">
           An AI-supported guide that explains the ideas in this lesson in more depth. It is not counselling or
-          therapy. Nothing you ask here is saved. To reflect on your own feelings, write in Our Journey.
+          therapy. Nothing you ask here is saved. To reflect on your own feelings, write in Our journey.
         </p>
       </div>
 
@@ -138,7 +138,7 @@ export default function CloserLookPanel({
       {suggestions.length > 0 && !busy && (
         <div>
           <p className="font-body text-xs text-sage-dark uppercase tracking-[0.2em] mb-2">
-            {turns.length ? "Go Deeper" : "You Could Ask"}
+            {turns.length ? "Go deeper" : "You could ask"}
           </p>
           <ul className="grid gap-2">
             {suggestions.map((s) => (

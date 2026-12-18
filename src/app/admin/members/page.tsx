@@ -15,7 +15,7 @@ function planBadge(member: MemberListRow): { label: string; tinted: boolean } {
     case "individual":
       return { label: "Individual", tinted: true };
     case "couples":
-      return { label: "Joint Couples", tinted: true };
+      return { label: "Joint couples", tinted: true };
     case "complimentary":
       return { label: "Complimentary", tinted: true };
     default:
@@ -34,10 +34,10 @@ export default async function AdminMembersPage() {
         <div className="flex flex-wrap items-end justify-between gap-6 mb-10">
           <div>
             <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em] mb-3">
-              Admin Dashboard
+              Admin dashboard
             </p>
             <h1 className="font-heading text-4xl md:text-5xl font-light text-charcoal">
-              Course Members
+              Course members
             </h1>
           </div>
           <form action={logout}>
@@ -46,7 +46,7 @@ export default async function AdminMembersPage() {
               className="inline-flex items-center gap-2 min-h-[44px] font-body text-sm border border-sage text-sage-dark px-6 py-3 rounded-full hover:bg-sage-pale transition-colors duration-200"
             >
               <LogOut size={15} />
-              Sign Out
+              Sign out
             </button>
           </form>
         </div>

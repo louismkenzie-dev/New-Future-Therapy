@@ -17,12 +17,12 @@ export default function WelcomeForm({ token, email }: { token: string; email: st
       {/* Lets password managers save the new login against the right email. */}
       <input type="email" name="username" value={email} autoComplete="username" readOnly hidden />
       <div>
-        <p className={labelClass}>Your Email</p>
+        <p className={labelClass}>Your email</p>
         <p className="font-body text-base text-charcoal break-all">{email}</p>
       </div>
       <div>
         <label htmlFor="password" className={labelClass}>
-          Choose a Password
+          Choose a password
           <RequiredMark />
         </label>
         <PasswordInput id="password" autoComplete="new-password" minLength={8} autoFocus />
@@ -31,7 +31,7 @@ export default function WelcomeForm({ token, email }: { token: string; email: st
 
       {state.status === "error" && <FormError message={state.message} />}
 
-      <SubmitButton pending={isPending} label="Set My Password and Begin" pendingLabel="Setting up…" />
+      <SubmitButton pending={isPending} label="Set my password and begin" pendingLabel="Setting up…" />
     </form>
   );
 }

@@ -30,7 +30,7 @@ export default function FeedbackForm({
   const [state, formAction, pending] = useActionState(submitFeedback, initialState);
 
   if (state.status === "success") {
-    return <FormSuccessPanel title="Thank You" message={state.message} />;
+    return <FormSuccessPanel title="Thank you" message={state.message} />;
   }
 
   return (
@@ -62,7 +62,7 @@ export default function FeedbackForm({
       </div>
 
       <fieldset>
-        <legend className={fieldLabel}>Overall, How Would You Rate the Programme?</legend>
+        <legend className={fieldLabel}>Overall, how would you rate the programme?</legend>
         <div className="flex flex-wrap gap-2">
           {[1, 2, 3, 4, 5].map((n) => (
             <label key={n} className="cursor-pointer">
@@ -77,7 +77,7 @@ export default function FeedbackForm({
       </fieldset>
 
       <div>
-        <label htmlFor="fb-progress" className={fieldLabel}>How Far Have You Got?</label>
+        <label htmlFor="fb-progress" className={fieldLabel}>How far have you got?</label>
         <select id="fb-progress" name="progress" defaultValue="" className={fieldClass}>
           <option value="">Please select…</option>
           {PROGRESS.map((p) => (
@@ -89,17 +89,17 @@ export default function FeedbackForm({
       </div>
 
       <div>
-        <label htmlFor="fb-worked" className={fieldLabel}>What Worked Well for You?</label>
+        <label htmlFor="fb-worked" className={fieldLabel}>What worked well for you?</label>
         <textarea id="fb-worked" name="worked-well" rows={4} className={`${fieldClass} resize-y`} />
       </div>
 
       <div>
-        <label htmlFor="fb-improve" className={fieldLabel}>What Could Be Better, Clearer or Different?</label>
+        <label htmlFor="fb-improve" className={fieldLabel}>What could be better, clearer or different?</label>
         <textarea id="fb-improve" name="could-improve" rows={4} className={`${fieldClass} resize-y`} />
       </div>
 
       <div>
-        <label htmlFor="fb-pro" className={fieldLabel}>Your Professional Perspective</label>
+        <label htmlFor="fb-pro" className={fieldLabel}>Your professional perspective</label>
         <p className="font-body text-sm text-muted mb-2">
           Would it suit your clients or the people you work with? Is anything missing?
         </p>
@@ -128,7 +128,7 @@ export default function FeedbackForm({
       {state.status === "error" && <FormErrorBox message={state.message} />}
 
       <button type="submit" disabled={pending} className={submitClass}>
-        {pending ? "Sending…" : "Send My Feedback"}
+        {pending ? "Sending…" : "Send my feedback"}
         {!pending && <ArrowRight size={16} />}
       </button>
       <p className="font-body text-xs text-muted">

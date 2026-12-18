@@ -22,7 +22,7 @@ export default function ResetPasswordForm() {
     <form action={formAction} className="space-y-6">
       <div>
         <label htmlFor="password" className={labelClass}>
-          New Password
+          New password
           <RequiredMark />
         </label>
         <PasswordInput id="password" autoComplete="new-password" minLength={8} />
@@ -35,7 +35,7 @@ export default function ResetPasswordForm() {
 
       <SubmitButton
         pending={isPending}
-        label="Save New Password"
+        label="Save new password"
         pendingLabel="Saving…"
       />
     </form>

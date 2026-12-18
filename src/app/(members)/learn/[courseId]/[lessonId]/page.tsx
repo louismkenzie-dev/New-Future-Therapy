@@ -127,7 +127,7 @@ export default async function LessonPage({
             className="inline-flex items-center gap-2 min-h-[44px] -ml-1 mb-2 md:mb-4 px-1 font-body text-sm text-sage-dark hover:text-charcoal transition-colors duration-200"
           >
             <ArrowLeft size={16} />
-            All Modules
+            All modules
           </Link>
           <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em] mb-3 md:mb-4">
             {moduleLabel(module)} · {module.title}

@@ -27,7 +27,7 @@ export default async function AdminCoursePage() {
 
   const courseId = courses[0].id;
   const [course, editorLessons, editorModules] = await Promise.all([
-    loadCourse(courseId, { includeDrafts: true }),
+    loadCourse(courseId, { includeDrafts: true, asWritten: true }),
     listEditorLessons(courseId),
     listEditorModules(courseId),
   ]);
@@ -43,10 +43,10 @@ export default async function AdminCoursePage() {
         <div className="flex flex-wrap items-end justify-between gap-6 mb-12">
           <div>
             <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em] mb-3">
-              Admin Dashboard
+              Admin dashboard
             </p>
             <h1 className="font-heading text-4xl md:text-5xl font-light text-charcoal">
-              Course Editor
+              Course editor
             </h1>
             <p className="font-body text-base text-muted leading-relaxed mt-4 max-w-2xl">
               Upload a script, a question sheet or a worksheet and the editor formats it into a
@@ -60,7 +60,7 @@ export default async function AdminCoursePage() {
               className="inline-flex items-center gap-2 min-h-[44px] font-body text-sm border border-sage text-sage-dark px-6 py-3 rounded-full hover:bg-sage-pale transition-colors duration-200"
             >
               <LogOut size={15} />
-              Sign Out
+              Sign out
             </button>
           </form>
         </div>
@@ -73,7 +73,7 @@ export default async function AdminCoursePage() {
             className="inline-flex items-center gap-2 min-h-[44px] font-body text-sm bg-sage-dark text-cream px-6 py-3 rounded-full hover:bg-charcoal transition-colors duration-200"
           >
             <Plus size={16} />
-            Add a Lesson From Your Files
+            Add a lesson from your files
           </Link>
           <ModuleForm nextNumber={nextNumber} />
           <Link
@@ -81,14 +81,14 @@ export default async function AdminCoursePage() {
             className="inline-flex items-center gap-2 min-h-[44px] font-body text-sm border border-grey-light text-charcoal px-6 py-3 rounded-full hover:border-sage hover:text-sage-dark transition-colors duration-200"
           >
             <Film size={15} />
-            Video Library
+            Video library
           </Link>
           <Link
             href={`/learn/${courseId}`}
             className="inline-flex items-center gap-2 min-h-[44px] font-body text-sm border border-grey-light text-muted px-6 py-3 rounded-full hover:border-sage hover:text-sage-dark transition-colors duration-200"
           >
             <ExternalLink size={15} />
-            View as a Member
+            View as a member
           </Link>
         </div>
 

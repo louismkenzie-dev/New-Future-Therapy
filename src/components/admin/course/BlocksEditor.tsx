@@ -245,7 +245,7 @@ export default function BlocksEditor({
           <p className="font-body text-sm text-muted leading-relaxed">
             Tap a section to open it and change the words. Press Enter in any box to start a new line,
             and it will show as a new line on the site. Nothing changes for members until you press
-            Save Changes.
+            Save changes.
           </p>
 
           <BoxGuide />
@@ -336,7 +336,7 @@ export default function BlocksEditor({
                     )}
                     <div className="flex justify-end">
                       <button type="button" onClick={() => setOpen(null)} className={secondaryButton}>
-                        Done With This Section
+                        Done with this section
                       </button>
                     </div>
                   </div>
@@ -368,7 +368,7 @@ export default function BlocksEditor({
           />
 
           <div className="rounded-2xl border border-dashed border-sage-light bg-sage-pale/50 p-5">
-            <label htmlFor="add-section" className={labelClass}>Add a Section</label>
+            <label htmlFor="add-section" className={labelClass}>Add a section</label>
             <div className="flex flex-col sm:flex-row gap-3">
               <select id="add-section" value={addKind} onChange={(e) => setAddKind(e.target.value)} className={`${inputClass} text-base`}>
                 {ADD_CHOICES.map((c) => (
@@ -379,7 +379,7 @@ export default function BlocksEditor({
               </select>
               <button type="button" onClick={add} className={`${secondaryButton} bg-white shrink-0`}>
                 <Plus size={16} />
-                Add Section
+                Add section
               </button>
             </div>
             <p className="font-body text-xs text-muted mt-2">
@@ -402,7 +402,7 @@ export default function BlocksEditor({
         )}
         <div className="flex flex-wrap items-center gap-3">
           <button type="submit" disabled={pending || uploading > 0} className={primaryButton}>
-            {pending ? "Saving…" : uploading > 0 ? "Waiting for the Video to Finish…" : "Save Changes"}
+            {pending ? "Saving…" : uploading > 0 ? "Waiting for the video to finish…" : "Save changes"}
           </button>
           <p className="font-body text-sm text-muted" aria-live="polite">
             {dirty
@@ -421,7 +421,7 @@ export default function BlocksEditor({
             Shows the raw data behind every section. Only for technical changes; everything else can be done above.
           </p>
           <button type="button" onClick={toggleJson} className={secondaryButton}>
-            {jsonMode ? "Back to the Section List" : "Edit the Raw Data"}
+            {jsonMode ? "Back to the section list" : "Edit the raw data"}
           </button>
         </div>
       </details>
@@ -488,7 +488,7 @@ function FinishPanel({
       <div className="flex items-center gap-3 px-5 py-4">
         <span className="w-7 shrink-0" aria-hidden="true" />
         <button type="button" onClick={onToggle} aria-expanded={open} className="flex-1 min-w-0 text-left min-h-[44px]">
-          <span className="block font-body text-xs text-sage-dark uppercase tracking-widest">End of Lesson Screen</span>
+          <span className="block font-body text-xs text-sage-dark uppercase tracking-widest">End of lesson screen</span>
           <span className="block font-body text-sm text-charcoal truncate">
             {value.heading?.trim() || defaults.heading}
             {!custom && <span className="text-muted"> (standard wording)</span>}
@@ -539,15 +539,15 @@ function FinishPanel({
         </div>
         {nextTitle && (
           <p className="font-body text-sm text-muted leading-relaxed rounded-xl bg-sage-pale/60 border border-sage-light/50 px-4 py-3">
-            The “Up Next” card shows {nextCrossesModule ? "the next module" : "the next lesson"}, “{nextTitle}”, with its{" "}
+            The “up next” card shows {nextCrossesModule ? "the next module" : "the next lesson"}, “{nextTitle}”, with its{" "}
             {nextCrossesModule ? "introduction" : "one-line summary"}. To change that wording, open{" "}
-            {nextCrossesModule ? "the Course Editor page and use “Edit Title and Introduction” on that module" : "that lesson in the course editor and edit its Details box"}.
+            {nextCrossesModule ? "the course editor page and use “edit title and introduction” on that module" : "that lesson in the course editor and edit its Details box"}.
           </p>
         )}
         {custom && (
           <button type="button" onClick={() => onChange({})} className={secondaryButton}>
             <Undo2 size={16} />
-            Go Back to the Standard Wording
+            Go back to the standard wording
           </button>
         )}
       </div>

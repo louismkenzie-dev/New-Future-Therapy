@@ -27,10 +27,10 @@ export default async function EditResourcePage({
     <section className="min-h-[80vh] bg-cream px-6 py-16">
       <div className="max-w-4xl mx-auto">
         <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em] mb-3">
-          Client Resources
+          Client resources
         </p>
         <h1 className="font-heading text-4xl md:text-5xl font-light text-charcoal mb-12">
-          Edit Resource
+          Edit resource
         </h1>
         <AdminTabs />
         <ResourceForm resource={resource} folders={folders} />

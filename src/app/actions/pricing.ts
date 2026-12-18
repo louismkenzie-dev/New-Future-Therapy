@@ -96,8 +96,8 @@ export async function submitPricingAnswers(_prev: PricingFormState, formData: Fo
 
   const subject = `Pricing answers from ${name}`;
   const html = brandedEmail({
-    eyebrow: "Pricing Questionnaire",
-    heading: "Pricing Answers Received",
+    eyebrow: "Pricing questionnaire",
+    heading: "Pricing answers received",
     bodyHtml:
       `<p style="margin:0 0 14px;"><strong style="color:#3A5A40;">${escapeHtml(name)}</strong>${
         email ? ` (${escapeHtml(email)})` : ""

@@ -18,7 +18,7 @@ import { flattenSharedAnswers, sharedExerciseTitle } from "@/lib/content/courses
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Shared With You",
+  title: "Shared with you",
   robots: { index: false },
 };
 
@@ -30,8 +30,8 @@ export default async function SharedWithYouPage() {
     return (
       <>
         <PageHeader
-          eyebrow="Shared With You"
-          title="A Space for Two"
+          eyebrow="Shared with you"
+          title="A space for two"
           lede="When you link accounts with a partner, the reflections they choose to share with you will gather here."
         />
         <section className="py-16 px-6 bg-cream">
@@ -40,15 +40,15 @@ export default async function SharedWithYouPage() {
               <Users size={40} className="text-sage mx-auto mb-6" strokeWidth={1.5} />
               {couple?.status === "suspended" ? (
                 <p className="font-body text-base text-muted leading-relaxed mb-8">
-                  Your partner link is paused because the Joint Couples plan
+                  Your partner link is paused because the Joint couples plan
                   that covered it has ended. Everything you both wrote is safe —
                   resubscribing restores your shared space exactly as it was.
                 </p>
               ) : (
                 <p className="font-body text-base text-muted leading-relaxed mb-8">
                   {entitlement.canInvitePartner
-                    ? "You are on the Joint Couples plan — invite your partner from your account page, and this space will come alive."
-                    : "Sharing is part of the Joint Couples plan. With linked accounts, each of you can choose — reflection by reflection — what to share, and respond to each other gently."}
+                    ? "You are on the Joint couples plan — invite your partner from your account page, and this space will come alive."
+                    : "Sharing is part of the Joint couples plan. With linked accounts, each of you can choose — reflection by reflection — what to share, and respond to each other gently."}
                 </p>
               )}
               <Link
@@ -60,10 +60,10 @@ export default async function SharedWithYouPage() {
                 className="inline-flex items-center gap-2 font-body text-sm bg-sage-dark text-cream px-8 py-4 rounded-full hover:bg-charcoal transition-colors duration-200"
               >
                 {entitlement.canInvitePartner
-                  ? "Invite Your Partner"
+                  ? "Invite your partner"
                   : couple?.status === "suspended"
-                    ? "Go to Your Account"
-                    : "Explore the Couples Plan"}
+                    ? "Go to your account"
+                    : "Explore the couples plan"}
               </Link>
             </Reveal>
           </div>
@@ -117,7 +117,7 @@ export default async function SharedWithYouPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Shared With You"
+        eyebrow="Shared with you"
         title={`From ${partnerName}`}
         lede="Reflections your partner has chosen to let you see. Read them twice — once to react, once to understand — and respond with care."
       />

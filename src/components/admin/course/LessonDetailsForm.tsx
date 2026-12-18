@@ -79,7 +79,7 @@ export default function LessonDetailsForm({
       {state.status === "error" && <FormError message={state.message} />}
       {state.status === "success" && <FormSuccess message={state.message} />}
       <button type="submit" disabled={pending} className={primaryButton}>
-        {pending ? "Saving…" : "Save Details"}
+        {pending ? "Saving…" : "Save details"}
       </button>
     </form>
   );

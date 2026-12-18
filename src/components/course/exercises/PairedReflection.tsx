@@ -272,7 +272,7 @@ function SharePanel({
               className="inline-flex items-center gap-2 min-h-[44px] font-body text-sm bg-sage-dark text-cream px-6 py-3 rounded-full hover:bg-charcoal transition-colors duration-200"
             >
               <HeartHandshake size={15} />
-              Share My Answers With {partnerFirst}
+              Share my answers with {partnerFirst}
             </button>
           </form>
         </div>
@@ -377,7 +377,7 @@ export default function PairedReflection({
             href={`/signup?next=${encodeURIComponent(`/learn/${courseId}/${lessonId}`)}`}
             className="inline-flex items-center gap-2 font-body text-sm bg-sage-dark text-cream px-6 py-3 rounded-full hover:bg-charcoal transition-colors duration-200"
           >
-            Create an Account to Save Your Answers
+            Create an account to save your answers
           </Link>
         </div>
       ) : (
@@ -426,7 +426,7 @@ export default function PairedReflection({
               disabled={indPending}
               className="inline-flex items-center gap-2 min-h-[44px] font-body text-sm bg-sage-dark text-cream px-8 py-3 rounded-full hover:bg-charcoal transition-colors duration-200 disabled:opacity-60 disabled:cursor-not-allowed"
             >
-              {indPending ? "Saving…" : saved ? "Update My Answers" : "Save My Answers"}
+              {indPending ? "Saving…" : saved ? "Update my answers" : "Save my answers"}
             </button>
             <span className="inline-flex items-center gap-1.5 font-body text-xs text-muted">
               <Lock size={13} />
@@ -465,7 +465,7 @@ export default function PairedReflection({
         <div className="flex items-center gap-3 mb-2">
           <Users size={16} className="text-sage-dark" />
           <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em]">
-            Sharing Your Answers
+            Sharing your answers
           </p>
         </div>
         <p className="font-body text-base text-muted leading-relaxed">
@@ -477,7 +477,7 @@ export default function PairedReflection({
       </div>
     ) : (
       <SharePanel
-        heading="Sharing Your Answers"
+        heading="Sharing your answers"
         courseId={courseId}
         lessonId={lessonId}
         viewerFirst={viewerFirst}
@@ -506,7 +506,7 @@ export default function PairedReflection({
       : null;
   const togetherSharePanel = interactive && partner && together.questions.length > 0 && (
     <SharePanel
-      heading={`Sharing Your ${together.title}`}
+      heading={`Sharing your ${together.title}`}
       courseId={courseId}
       lessonId={lessonId}
       viewerFirst={viewerFirst}
@@ -596,8 +596,8 @@ export default function PairedReflection({
                 {togPending
                   ? "Saving…"
                   : togetherMine
-                    ? "Update My Answers"
-                    : "Save My Answers"}
+                    ? "Update my answers"
+                    : "Save my answers"}
               </button>
               <span className="inline-flex items-center gap-1.5 font-body text-xs text-muted">
                 <Lock size={13} />

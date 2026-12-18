@@ -5,11 +5,11 @@ const description =
   "The NewFuture Therapy ethos: a compassionate, curious and connected approach to therapy rooted in understanding.";
 
 export const metadata: Metadata = {
-  title: "Our Approach",
+  title: "Our approach",
   description,
   alternates: { canonical: "/our-approach" },
   openGraph: {
-    title: "Our Approach | NewFuture Therapy",
+    title: "Our approach | NewFuture Therapy",
     description,
     url: "/our-approach",
   },

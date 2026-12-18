@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import PageHeader from "@/components/PageHeader";
 
-export const metadata: Metadata = { title: "Email Confirmed" };
+export const metadata: Metadata = { title: "Email confirmed" };
 
 /* Where the confirmation link from an account made in the iOS app lands.
    No menu and nothing to buy: it sends the person back to the app. */
@@ -10,7 +10,7 @@ export default function AppEmailConfirmed() {
     <>
       <PageHeader
         eyebrow="NewFuture Wellbeing"
-        title="Your Email Is Confirmed"
+        title="Your email is confirmed"
         lede="Thank you. Please go back to the NewFuture Wellbeing app and sign in with your email address and password."
       />
       <section className="bg-cream py-16 px-6">

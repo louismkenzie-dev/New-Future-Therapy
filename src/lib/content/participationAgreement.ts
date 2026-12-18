@@ -23,7 +23,7 @@ export const AGREEMENT_SECTIONS: AgreementSection[] = [
     ],
   },
   {
-    heading: "An Educational Programme, Not Counselling",
+    heading: "An educational programme, not counselling",
     paragraphs: [
       "NewFuture Therapy programmes are educational and psychoeducational resources.",
       "Participation does not create a counselling, psychotherapy, coaching or therapeutic relationship with NewFuture Therapy.",
@@ -32,7 +32,7 @@ export const AGREEMENT_SECTIONS: AgreementSection[] = [
     ],
   },
   {
-    heading: "Separate Individual Accounts",
+    heading: "Separate individual accounts",
     paragraphs: [
       "Many NewFuture Therapy programmes provide separate accounts for each partner.",
       "Each participant is encouraged to complete activities independently and answer questions honestly and authentically.",
@@ -42,7 +42,7 @@ export const AGREEMENT_SECTIONS: AgreementSection[] = [
     ],
   },
   {
-    heading: "Shared Activities",
+    heading: "Shared activities",
     paragraphs: [
       "Some activities are designed to be completed individually before being discussed together. Others may be completed collaboratively.",
       "The purpose of sharing is not to determine who is right or wrong. The purpose is to increase understanding, empathy and connection.",
@@ -60,7 +60,7 @@ export const AGREEMENT_SECTIONS: AgreementSection[] = [
     ],
   },
   {
-    heading: "Privacy Between Partners",
+    heading: "Privacy between partners",
     paragraphs: [
       "NewFuture Therapy provides tools that allow participants to decide what information they wish to share.",
       "Once information has been voluntarily shared with a partner, NewFuture Therapy cannot control how that information is used, discussed or remembered outside the platform.",
@@ -68,7 +68,7 @@ export const AGREEMENT_SECTIONS: AgreementSection[] = [
     ],
   },
   {
-    heading: "Journals, Reflections and Personal Exercises",
+    heading: "Journals, reflections and personal exercises",
     paragraphs: [
       "Many programmes include journals, reflective exercises and personal self-exploration activities. These activities are designed to support learning and self-awareness.",
       "There is no expectation that every reflection, journal entry or personal insight must be shared.",
@@ -76,7 +76,7 @@ export const AGREEMENT_SECTIONS: AgreementSection[] = [
     ],
   },
   {
-    heading: "AI-Generated Summaries and Reflections",
+    heading: "AI-generated summaries and reflections",
     paragraphs: [
       "Some programme features may use artificial intelligence to provide summaries, reflective questions, educational prompts and learning insights. These features are designed to support reflection and learning.",
       "AI-generated content:",
@@ -92,7 +92,7 @@ export const AGREEMENT_SECTIONS: AgreementSection[] = [
     ],
   },
   {
-    heading: "Emotional Safety",
+    heading: "Emotional safety",
     paragraphs: [
       "Relationship growth can sometimes involve difficult conversations and uncomfortable emotions. Topics may include:",
     ],
@@ -113,7 +113,7 @@ export const AGREEMENT_SECTIONS: AgreementSection[] = [
     ],
   },
   {
-    heading: "Domestic Abuse, Coercive Control and Safety Concerns",
+    heading: "Domestic abuse, coercive control and safety concerns",
     paragraphs: [
       "These programmes are not designed for relationships involving ongoing domestic abuse, coercive control, intimidation, threats, fear or violence of any kind.",
       "Where safety concerns exist, specialist support should be sought. The physical and emotional safety of participants should always take priority over programme participation.",
@@ -121,7 +121,7 @@ export const AGREEMENT_SECTIONS: AgreementSection[] = [
     ],
   },
   {
-    heading: "If You Separate During the Programme",
+    heading: "If you separate during the programme",
     paragraphs: [
       "We recognise that some couples may decide to separate during the programme. Sometimes relationship education helps couples reconnect. Sometimes it helps couples gain clarity about the future of their relationship.",
       "If separation occurs:",
@@ -136,7 +136,7 @@ export const AGREEMENT_SECTIONS: AgreementSection[] = [
     ],
   },
   {
-    heading: "Respectful Participation",
+    heading: "Respectful participation",
     paragraphs: ["Participants agree to:"],
     bullets: [
       "Treat one another with dignity and respect",
@@ -151,7 +151,7 @@ export const AGREEMENT_SECTIONS: AgreementSection[] = [
     ],
   },
   {
-    heading: "Individual Responsibility",
+    heading: "Individual responsibility",
     paragraphs: ["Each participant remains responsible for:"],
     bullets: [
       "Their own choices",
@@ -165,7 +165,7 @@ export const AGREEMENT_SECTIONS: AgreementSection[] = [
     ],
   },
   {
-    heading: "Use of Programme Materials",
+    heading: "Use of programme materials",
     paragraphs: [
       "You may access and use the programme materials for your own personal learning. You may download and print any materials we make available for download, such as worksheets, for your own use. If you take the programme with a partner through linked accounts, you may use the materials together as part of the programme.",
       "Except as permitted by law, you must have our prior written permission to share programme materials outside your participation in the programme, upload or publish them elsewhere, sell or redistribute them, or use them to deliver your own courses, workshops or professional services. This applies to materials such as videos, lesson text, worksheets and reflection prompts.",
@@ -173,7 +173,7 @@ export const AGREEMENT_SECTIONS: AgreementSection[] = [
     ],
   },
   {
-    heading: "No Guarantee of Results",
+    heading: "No guarantee of results",
     paragraphs: [
       "Every relationship is unique.",
       "While many couples find relationship education beneficial, NewFuture Therapy makes no guarantee regarding outcomes, improvements, reconciliation, intimacy, communication or relationship satisfaction.",

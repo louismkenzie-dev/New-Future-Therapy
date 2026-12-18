@@ -7,7 +7,7 @@ import { ImageResponse } from "next/og";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 export const alt =
-  "NewFuture Therapy — Counselling & Couples Therapy in Wakefield & Online";
+  "NewFuture Therapy — counselling & couples therapy in Wakefield & online";
 
 const CREAM = "#F5F3EF";
 const SAGE = "#6B8C6F";
@@ -148,7 +148,7 @@ export default async function OpengraphImage() {
             textAlign: "center",
           }}
         >
-          Counselling &amp; Couples Therapy
+          Counselling &amp; couples therapy
         </div>
         <div
           style={{
@@ -160,7 +160,7 @@ export default async function OpengraphImage() {
             marginTop: 16,
           }}
         >
-          Wakefield &amp; Online  ·  Registered with BACP
+          Wakefield &amp; online  ·  Registered with BACP
         </div>
       </div>
     ),

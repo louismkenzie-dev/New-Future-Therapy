@@ -37,8 +37,8 @@ export default function YourPathCard({ saving }: { saving: string }) {
     <div className="relative bg-sage-dark rounded-2xl shadow-sm p-8 md:p-10 overflow-hidden h-full flex flex-col">
       <span className="pointer-events-none absolute -right-20 -top-24 w-72 h-72 rounded-full bg-sage/40 blur-3xl" aria-hidden />
       <div className="relative flex-1">
-        <p className="font-body text-xs text-sage-light uppercase tracking-[0.25em] mb-3">Recommended if You Are New</p>
-        <h3 className="font-heading text-3xl font-light text-cream">Your Tailored Path</h3>
+        <p className="font-body text-xs text-sage-light uppercase tracking-[0.25em] mb-3">Recommended if you are new</p>
+        <h3 className="font-heading text-3xl font-light text-cream">Your tailored path</h3>
         <p className="font-body text-base text-sage-light leading-relaxed mt-4">
           Tell us what brings you here, and we will suggest the modules that fit, {saving}.
         </p>
@@ -74,7 +74,7 @@ export default function YourPathCard({ saving }: { saving: string }) {
           href={START_PATH}
           className="w-full inline-flex items-center justify-center gap-2 min-h-[44px] font-body text-sm bg-cream text-charcoal px-8 py-4 rounded-full hover:bg-white transition-colors duration-200"
         >
-          {answered ? "Return to Your Tailored Path" : "Find Your Starting Point"}
+          {answered ? "Return to your tailored path" : "Find your starting point"}
           <ArrowRight size={16} aria-hidden />
         </Link>
         <p className="font-body text-xs text-sage-light mt-4 text-center">Three short questions. No account needed.</p>

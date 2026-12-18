@@ -6,7 +6,7 @@ import { findWelcomeInvite } from "@/lib/memberInvites";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Welcome to the Programme",
+  title: "Welcome to the programme",
   robots: { index: false, follow: false },
 };
 
@@ -18,7 +18,7 @@ export default async function WelcomePage({ params }: { params: Promise<{ token:
     return (
       <AuthCard
         eyebrow="Welcome"
-        title="This Link Has Expired"
+        title="This link has expired"
         lede="Welcome links work for fourteen days and can only be used once. If you have already set your password, simply sign in. Otherwise, please ask us for a fresh link."
         footer={{ text: "Already set your password?", linkLabel: "Sign in", href: "/login" }}
       >
@@ -31,7 +31,7 @@ export default async function WelcomePage({ params }: { params: Promise<{ token:
   return (
     <AuthCard
       eyebrow="Welcome"
-      title={firstName ? `Welcome, ${firstName}` : "Welcome to the Programme"}
+      title={firstName ? `Welcome, ${firstName}` : "Welcome to the programme"}
       lede="Your place on Growing Together, our couples programme, is ready. Choose a password and you will go straight in. There is nothing to pay."
       footer={{ text: "Already set your password?", linkLabel: "Sign in", href: "/login" }}
     >

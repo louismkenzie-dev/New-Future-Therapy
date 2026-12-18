@@ -47,7 +47,7 @@ export default function SubtitlesButton({ playbackId }: { playbackId: string }) 
     <div className="space-y-2">
       <button type="button" onClick={run} disabled={state === "busy"} className={secondaryButton}>
         <Captions size={16} />
-        {state === "busy" ? "Asking for subtitles…" : "Generate Subtitles for This Video"}
+        {state === "busy" ? "Asking for subtitles…" : "Generate subtitles for this video"}
       </button>
       <p className="font-body text-xs text-muted">
         Videos uploaded from now on get subtitles automatically. Use this for videos attached earlier.

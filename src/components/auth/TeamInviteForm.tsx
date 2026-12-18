@@ -16,12 +16,12 @@ export default function TeamInviteForm({ token, email }: { token: string; email:
       <input type="hidden" name="token" value={token} />
       <input type="email" name="username" value={email} autoComplete="username" readOnly hidden />
       <div>
-        <p className={labelClass}>You Will Sign In With</p>
+        <p className={labelClass}>You will sign in with</p>
         <p className="font-body text-base text-charcoal break-all">{email}</p>
       </div>
       <div>
         <label htmlFor="password" className={labelClass}>
-          Choose a Password
+          Choose a password
           <RequiredMark />
         </label>
         <PasswordInput id="password" autoComplete="new-password" minLength={12} autoFocus />
@@ -33,7 +33,7 @@ export default function TeamInviteForm({ token, email }: { token: string; email:
 
       {state.status === "error" && <FormError message={state.message} />}
 
-      <SubmitButton pending={isPending} label="Set Up My Account" pendingLabel="Setting up…" />
+      <SubmitButton pending={isPending} label="Set up my account" pendingLabel="Setting up…" />
     </form>
   );
 }

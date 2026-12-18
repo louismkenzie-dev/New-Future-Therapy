@@ -13,7 +13,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 These rules come from the official NewFuture Therapy design system (Claude Design handoff bundle) and are non-negotiable for all UI work in this repo.
 
 ## Brand facts
-- Practice location is **Wakefield & Online** — never Leicester (Leicester appears only in the founders' biography: "born and raised in Leicester").
+- Practice location is **Wakefield & online** — never Leicester (Leicester appears only in the founders' biography: "born and raised in Leicester").
 - Esther = therapist in the **green blouse** photos; Laura = **white top** (founder-unconfirmed; if corrected, swap everywhere).
 - Logo is the `<Logo />` component ([src/components/Logo.tsx](src/components/Logo.tsx)): line-veined leaf glyph + stacked "NewFuture / THERAPY" wordmark. `onDark` variant for footer/dark bands. Never plain-text the brand name in chrome.
 
@@ -54,10 +54,10 @@ These rules come from the official NewFuture Therapy design system (Claude Desig
 - The contact form has an optional free-text Pronouns field — never replace it with a dropdown, and never make it required.
 - Accessibility is age inclusivity: all text must meet WCAG AA contrast (≥4.5:1 small text); interactive targets ≥44px; body copy ≥16px; reduced-motion always honoured.
 - Inclusion is expressed through words and structure, not flags or rainbow colours (single green family is a hard visual rule).
-- Key inclusion surfaces: "Everyone Is Welcome Here" band on Home; "Our Commitment to Inclusivity" on Our Approach; "Everyone is welcome" item on Contact.
+- Key inclusion surfaces: "Everyone is welcome here" band on Home; "Our commitment to inclusivity" on Our approach; "Everyone is welcome" item on Contact.
 
 ## Copy
 - First-person plural "we" to "you". Warm, professional, British English ("specialising", "non-judgemental").
 - **No contractions in body copy** ("You do not need a diagnosis"). Constant reassurance ("no pressure", "free 15-minute initial consultation").
-- Title Case headings/buttons; UPPERCASE only for tracked eyebrows; sentence case body.
-- Key phrases: "growth begins with understanding", "compassion, curiosity and connection", "Wakefield & Online", "Registered with BACP".
+- **Sentence case everywhere** (UPDATED 18 Dec 2026, Louis): headings, buttons, links, nav, labels and page titles capitalise only the first word and proper nouns ("Book a free consultation", "Our approach"). Proper nouns keep their capitals: NewFuture Therapy, NewFuture Wellbeing, Growing Together, Couples Relationship Programme, Couples Participation Agreement, Wakefield, BACP, LGBTQIA+, people, places, and official qualification titles. Feature names keep only their first capital, even mid-sentence ("Our journey", "Questions for you", "Questions together", "Take a closer look", "Be curious"). "Module 2" / "Part 1" keep the capital. UPPERCASE only for tracked eyebrows (via CSS). Course titles from the editor are converted at display time by `src/lib/app/sentenceCase.ts` (rollback: `APP_ORIGINAL_TITLE_CASE=1`).
+- Key phrases: "growth begins with understanding", "compassion, curiosity and connection", "Wakefield & online", "Registered with BACP".

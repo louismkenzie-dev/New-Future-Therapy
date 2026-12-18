@@ -24,14 +24,14 @@ export default function AddPartnerForm() {
     return (
       <button type="button" onClick={() => setOpen(true)} className={primaryButton}>
         <UserPlus size={16} />
-        Add a Referral Partner
+        Add a referral partner
       </button>
     );
   }
 
   return (
     <div className="bg-white rounded-2xl border border-grey-light shadow-sm p-6 md:p-8">
-      <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em] mb-2">Add a Referral Partner</p>
+      <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em] mb-2">Add a referral partner</p>
       <p className="font-body text-sm text-muted leading-relaxed mb-6 max-w-2xl">
         Creates their personal code in Stripe for each course. Their clients get that course&rsquo;s
         discount when they use it, and the commission they earn appears below automatically.
@@ -58,7 +58,7 @@ export default function AddPartnerForm() {
             <input id="partner-email" name="email" type="email" required className={inputClass} autoComplete="off" />
           </div>
           <div>
-            <label htmlFor="partner-code" className={labelClass}>Their Code <span className="text-sage">*</span></label>
+            <label htmlFor="partner-code" className={labelClass}>Their code <span className="text-sage">*</span></label>
             <input
               id="partner-code"
               name="code"
@@ -75,14 +75,14 @@ export default function AddPartnerForm() {
           </div>
           <div>
             <label htmlFor="partner-notes" className={labelClass}>Notes (optional)</label>
-            <input id="partner-notes" name="notes" placeholder="e.g. counsellor in Leeds" className={inputClass} autoComplete="off" />
+            <input id="partner-notes" name="notes" placeholder="e.g. counsellor in leeds" className={inputClass} autoComplete="off" />
           </div>
         </div>
         {state.status === "error" && <FormError message={state.message} />}
         {state.status === "success" && <FormSuccess message={state.message} />}
         <button type="submit" disabled={pending} className={primaryButton}>
           <UserPlus size={16} />
-          {pending ? "Creating…" : "Create Their Code"}
+          {pending ? "Creating…" : "Create their code"}
         </button>
       </form>
     </div>

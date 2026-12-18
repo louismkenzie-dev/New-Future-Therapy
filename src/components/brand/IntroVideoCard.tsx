@@ -102,7 +102,7 @@ export default function IntroVideoCard() {
             <Film size={22} />
           </div>
           <h3 className="mb-2 font-heading text-xl font-medium text-charcoal">
-            Animated Intro
+            Animated intro
           </h3>
           <p className="mb-6 font-body text-sm leading-relaxed text-muted">
             The brand intro as a video — the leaf drawing itself in, the wordmark

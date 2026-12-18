@@ -31,9 +31,9 @@ import { isAppViewRoute } from "@/lib/memberRoutes";
    bar has room for every link on one line at every laptop width (they used
    to wrap onto two lines: "About / Us", "Book a / Consultation"). */
 const aboutLinks = [
-  { href: "/about", label: "About Us", blurb: "Meet Esther and Laura, our founders" },
-  { href: "/our-approach", label: "Our Approach", blurb: "How we work, and our commitment to inclusivity" },
-  { href: "/how-we-can-help", label: "How We Help", blurb: "The areas we can support you with" },
+  { href: "/about", label: "About us", blurb: "Meet Esther and Laura, our founders" },
+  { href: "/our-approach", label: "Our approach", blurb: "How we work, and our commitment to inclusivity" },
+  { href: "/how-we-can-help", label: "How we help", blurb: "The areas we can support you with" },
 ];
 
 const mainLinks = [
@@ -47,7 +47,7 @@ const mainLinks = [
    sign-in / "My Programme" link is always shown so existing members (and
    testers) can reach the member area from the site. */
 const COURSE_ENABLED = process.env.NEXT_PUBLIC_COURSE_ENABLED === "true";
-const programmeLink = { href: "/couples-relationship-programme", label: "Couples Programme" };
+const programmeLink = { href: "/couples-relationship-programme", label: "Couples programme" };
 
 function isActive(pathname: string, href: string): boolean {
   return pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
@@ -113,7 +113,7 @@ export default function Header() {
 
   const aboutActive = aboutLinks.some((l) => isActive(pathname, l.href));
   const memberHref = signedIn ? "/learn" : "/login";
-  const memberLabel = signedIn ? "My Programme" : "Sign In";
+  const memberLabel = signedIn ? "My programme" : "Sign in";
   const memberActive = isActive(pathname, memberHref);
 
   // Pages opened from the iOS app carry no site menu (nothing leads to buying).
@@ -221,7 +221,7 @@ export default function Header() {
           </Button>
           <Button asChild size="sm" className="group/cta px-5">
             <Link href="/contact">
-              Book a Consultation
+              Book a consultation
               <ArrowRight
                 size={16}
                 aria-hidden="true"
@@ -280,12 +280,12 @@ export default function Header() {
               <Button asChild variant="outline" size="lg" className="w-full">
                 <Link href={memberHref}>
                   <UserRound size={18} aria-hidden="true" />
-                  {signedIn ? "My Programme" : "Programme Sign In"}
+                  {signedIn ? "My programme" : "Programme sign in"}
                 </Link>
               </Button>
               <Button asChild size="lg" className="w-full">
                 <Link href="/contact">
-                  Book a Consultation
+                  Book a consultation
                   <ArrowRight size={18} aria-hidden="true" />
                 </Link>
               </Button>

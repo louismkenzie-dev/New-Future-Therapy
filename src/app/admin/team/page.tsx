@@ -90,7 +90,7 @@ export default async function AdminTeamPage() {
                         type="submit"
                         className="inline-flex items-center min-h-[44px] font-body text-sm text-muted px-4 py-2 rounded-full hover:text-charcoal transition-colors duration-200 underline underline-offset-4"
                       >
-                        Remove Access
+                        Remove access
                       </button>
                     </form>
                   )}

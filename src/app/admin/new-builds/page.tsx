@@ -38,12 +38,12 @@ const dateGB = (iso: string | null) =>
 
 const STATUS: Record<BuildOrder["status"], { label: string; tone: string }> = {
   pending: { label: "Starting", tone: "bg-cream text-muted border-grey-light" },
-  awaiting_transfer: { label: "Awaiting Bank Transfer", tone: "bg-cream text-charcoal border-sage-light" },
-  awaiting_mandate: { label: "Direct Debit Not Finished", tone: "bg-cream text-charcoal border-sage-light" },
-  active: { label: "Paying Monthly", tone: "bg-sage-pale text-sage-dark border-sage-light" },
+  awaiting_transfer: { label: "Awaiting bank transfer", tone: "bg-cream text-charcoal border-sage-light" },
+  awaiting_mandate: { label: "Direct debit not finished", tone: "bg-cream text-charcoal border-sage-light" },
+  active: { label: "Paying monthly", tone: "bg-sage-pale text-sage-dark border-sage-light" },
   paid: { label: "Paid", tone: "bg-sage-dark text-cream border-sage-dark" },
   cancelled: { label: "Cancelled", tone: "bg-cream text-muted border-grey-light" },
-  failed: { label: "Not Completed", tone: "bg-cream text-muted border-grey-light" },
+  failed: { label: "Not completed", tone: "bg-cream text-muted border-grey-light" },
 };
 
 const card = "bg-white rounded-2xl border border-grey-light shadow-sm";
@@ -73,8 +73,8 @@ export default async function NewBuildsPage({
       <div className="max-w-5xl mx-auto">
         <div className="flex flex-wrap items-end justify-between gap-6 mb-10">
           <div>
-            <p className={`${eyebrow} mb-3`}>Admin Dashboard</p>
-            <h1 className="font-heading text-4xl md:text-5xl font-light text-charcoal">New Builds</h1>
+            <p className={`${eyebrow} mb-3`}>Admin dashboard</p>
+            <h1 className="font-heading text-4xl md:text-5xl font-light text-charcoal">New builds</h1>
             <p className="font-body text-base text-muted mt-3 max-w-2xl leading-relaxed">
               The next stage of NewFuture, built with NullShift. Read the proposal, choose what to
               build and how to pay, and follow every payment here.
@@ -86,7 +86,7 @@ export default async function NewBuildsPage({
               className="inline-flex items-center gap-2 min-h-[44px] font-body text-sm border border-sage text-sage-dark px-6 py-3 rounded-full hover:bg-sage-pale transition-colors duration-200"
             >
               <LogOut size={15} />
-              Sign Out
+              Sign out
             </button>
           </form>
         </div>
@@ -126,7 +126,7 @@ export default async function NewBuildsPage({
         {/* Orders */}
         {orders.length > 0 && (
           <div className="mb-12">
-            <p className={`${eyebrow} mb-5`}>Your Orders</p>
+            <p className={`${eyebrow} mb-5`}>Your orders</p>
             <div className="flex flex-col gap-5">
               {orders.map((o) => (
                 <OrderCard key={o.id} order={o} />
@@ -143,12 +143,12 @@ export default async function NewBuildsPage({
                 <FileText size={20} strokeWidth={1.5} className="text-sage-dark" />
               </span>
               <div>
-                <p className={eyebrow}>Build Proposal · December 2026</p>
+                <p className={eyebrow}>Build proposal · December 2026</p>
                 <h2 className="font-heading text-3xl font-light text-charcoal mt-1">
                   Businesses 3 and 4
                 </h2>
                 <p className="font-body text-sm text-muted mt-1">
-                  NewFuture Counselling Referral Service and NewFuture Wellbeing, prepared by NullShift.
+                  NewFuture counselling referral service and NewFuture Wellbeing, prepared by NullShift.
                 </p>
               </div>
             </div>
@@ -158,7 +158,7 @@ export default async function NewBuildsPage({
               rel="noopener"
               className="inline-flex items-center gap-2 min-h-[44px] font-body text-sm border border-sage text-sage-dark px-6 py-3 rounded-full hover:bg-sage-pale transition-colors duration-200"
             >
-              Open Full Proposal
+              Open full proposal
               <ExternalLink size={15} />
             </a>
           </div>
@@ -170,8 +170,8 @@ export default async function NewBuildsPage({
         </div>
 
         {/* What to buy */}
-        <p className={`${eyebrow} mb-2`}>Choose Your Build</p>
-        <h2 className="font-heading text-3xl font-light text-charcoal mb-2">Ready When You Are</h2>
+        <p className={`${eyebrow} mb-2`}>Choose your build</p>
+        <h2 className="font-heading text-3xl font-light text-charcoal mb-2">Ready when you are</h2>
         <p className="font-body text-base text-muted mb-8 max-w-3xl leading-relaxed">
           Fixed prices for the scope in the proposal, discounted for the NullShift Max plan. Pay in
           full by bank transfer, or spread it over 4 or 12 monthly payments by Direct Debit. No VAT
@@ -224,7 +224,7 @@ export default async function NewBuildsPage({
                 {live ? (
                   <p className="mt-6 border-t border-grey-light pt-6 font-body text-sm text-sage-dark flex items-center gap-2">
                     <CircleCheck size={16} />
-                    Ordered on {dateGB(live.createdAt)}. See Your Orders above.
+                    Ordered on {dateGB(live.createdAt)}. See your orders above.
                   </p>
                 ) : (
                   <BuyBuild offer={offer} disabled={!member || anyLive} />
@@ -251,7 +251,7 @@ export default async function NewBuildsPage({
               rel="noopener"
               className="inline-flex items-center gap-2 min-h-[44px] font-body text-sm bg-sage-dark text-cream px-6 py-3 rounded-full hover:bg-charcoal transition-colors duration-300"
             >
-              NullShift Portal
+              NullShift portal
               <ArrowRight size={15} />
             </a>
             <a

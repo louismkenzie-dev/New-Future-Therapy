@@ -31,7 +31,7 @@ const practiceSchema = {
   "@id": `${SITE_URL}/#practice`,
   name: "NewFuture Therapy",
   description:
-    "Compassionate, inclusive counselling and couples therapy for adults of all ages (18+). BACP-accredited, LGBTQIA+ affirming. Wakefield & Online.",
+    "Compassionate, inclusive counselling and couples therapy for adults of all ages (18+). BACP-accredited, LGBTQIA+ affirming. Wakefield & online.",
   url: SITE_URL,
   image: `${SITE_URL}/opengraph-image`,
   logo: `${SITE_URL}/icon.svg`,
@@ -60,8 +60,8 @@ const practiceSchema = {
     "LGBTQIA+ affirming therapy",
   ],
   founder: [
-    { "@type": "Person", name: "Esther", jobTitle: "Therapist & Co-founder" },
-    { "@type": "Person", name: "Laura", jobTitle: "Therapist & Co-founder" },
+    { "@type": "Person", name: "Esther", jobTitle: "Therapist & co-founder" },
+    { "@type": "Person", name: "Laura", jobTitle: "Therapist & co-founder" },
   ],
   memberOf: {
     "@type": "Organization",
@@ -114,7 +114,7 @@ export default function HomePage() {
         <div className="max-w-6xl mx-auto relative z-10">
           <Reveal className="text-center mb-16">
             <p className="font-body text-sm text-sage-dark uppercase tracking-[0.25em] mb-3">
-              About Us
+              About us
             </p>
             <h2 className="font-heading text-4xl md:text-5xl font-light text-charcoal">
               Meet Esther &amp; Laura
@@ -149,7 +149,7 @@ export default function HomePage() {
                         {name}
                       </h3>
                       <p className="font-body text-xs text-sage-dark uppercase tracking-widest mb-4">
-                        Therapist &amp; Co-founder
+                        Therapist &amp; co-founder
                       </p>
                       <p className="font-body text-sm text-muted leading-relaxed">
                         {name === "Esther"
@@ -192,10 +192,10 @@ export default function HomePage() {
         <div className="max-w-6xl mx-auto relative z-10">
           <Reveal className="text-center mb-16">
             <p className="font-body text-sm text-sage-dark uppercase tracking-[0.25em] mb-3">
-              What We Offer
+              What we offer
             </p>
             <h2 className="font-heading text-4xl md:text-5xl font-light text-charcoal mb-4">
-              Areas We Can Support You With
+              Areas we can support you with
             </h2>
             <p className="font-body text-base text-muted max-w-xl mx-auto">
               You do not need a diagnosis or all the answers before reaching
@@ -255,10 +255,10 @@ export default function HomePage() {
         <div className="max-w-6xl mx-auto">
           <Reveal className="text-center mb-16">
             <p className="font-body text-sm text-sage-dark uppercase tracking-[0.25em] mb-3">
-              Client Experiences
+              Client experiences
             </p>
             <h2 className="font-heading text-4xl md:text-5xl font-light text-charcoal">
-              What People Say
+              What people say
             </h2>
           </Reveal>
 
@@ -287,10 +287,10 @@ export default function HomePage() {
         <div className="max-w-4xl mx-auto relative z-10">
           <Reveal className="text-center mb-12">
             <p className="font-body text-sm text-sage-dark uppercase tracking-[0.25em] mb-3">
-              Our Promise
+              Our promise
             </p>
             <h2 className="font-heading text-4xl md:text-5xl font-light text-charcoal mb-6">
-              Everyone Is Welcome Here
+              Everyone is welcome here
             </h2>
             <p className="font-body text-base text-muted leading-relaxed max-w-2xl mx-auto">
               Therapy only works when you can bring your whole self into the
@@ -341,7 +341,7 @@ export default function HomePage() {
             </p>
             <Button asChild size="lg" variant="onDark">
               <Link href="/contact">
-              Get in Touch
+              Get in touch
               <ArrowRight size={16} />
               </Link>
             </Button>

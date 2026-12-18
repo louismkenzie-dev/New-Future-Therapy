@@ -74,9 +74,9 @@ export default function LookBackButtons({
             <div className="flex items-start gap-4 bg-white border-b border-grey-light px-5 sm:px-8 py-5">
               <div className="flex-1 min-w-0">
                 <p className="flex flex-wrap items-center gap-x-3 gap-y-2 font-body text-xs text-sage-dark uppercase tracking-[0.25em] mb-3">
-                  Your Earlier Answers
+                  Your earlier answers
                   <span className="inline-flex items-center rounded-full border border-sage-light bg-sage-pale px-3 py-1 text-[11px] tracking-[0.2em]">
-                    Read Only
+                    Read only
                   </span>
                 </p>
                 <h2 id="look-back-title" className="font-heading text-2xl font-light text-charcoal leading-tight">
@@ -136,7 +136,7 @@ export default function LookBackButtons({
                 onClick={close}
                 className="inline-flex items-center gap-2 min-h-[44px] font-body text-sm bg-sage-dark text-cream px-6 py-2.5 rounded-full hover:bg-charcoal transition-colors duration-200"
               >
-                Back to This Lesson
+                Back to this lesson
               </button>
             </div>
           </div>

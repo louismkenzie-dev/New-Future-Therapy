@@ -11,11 +11,11 @@ const description =
   "Explore the wide range of concerns we support at NewFuture Therapy, including relationships, anxiety, trauma, self-esteem, depression, and more.";
 
 export const metadata: Metadata = {
-  title: "How We Can Help",
+  title: "How we can help",
   description,
   alternates: { canonical: "/how-we-can-help" },
   openGraph: {
-    title: "How We Can Help | NewFuture Therapy",
+    title: "How we can help | NewFuture Therapy",
     description,
     url: "/how-we-can-help",
   },
@@ -25,8 +25,8 @@ export default function HowWeCanHelpPage() {
   return (
     <>
       <PageHeader
-        eyebrow="What We Offer"
-        title="Areas We Can Support You With"
+        eyebrow="What we offer"
+        title="Areas we can support you with"
         lede="You do not need a diagnosis or all the answers before reaching out. Sometimes simply recognising that something does not feel quite right is enough to begin."
       />
 
@@ -52,7 +52,7 @@ export default function HowWeCanHelpPage() {
           </p>
           <Button asChild size="lg">
             <Link href="/contact">
-            Get in Touch
+            Get in touch
             <ArrowRight size={16} />
             </Link>
           </Button>

@@ -44,7 +44,7 @@ export default function ForgotPasswordForm() {
 
       <SubmitButton
         pending={isPending}
-        label="Send Reset Link"
+        label="Send reset link"
         pendingLabel="Sending…"
       />
     </form>

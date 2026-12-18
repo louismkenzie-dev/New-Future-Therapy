@@ -75,7 +75,7 @@ export default function CloserLookDock({
       >
         <Lightbulb size={16} />
         <span className="font-body text-sm tracking-wide [writing-mode:vertical-rl] rotate-180">
-          Take a Closer Look
+          Take a closer look
         </span>
       </button>
 
@@ -88,7 +88,7 @@ export default function CloserLookDock({
           className="md:hidden fixed right-4 bottom-[calc(72px+env(safe-area-inset-bottom,0px))] z-[85] inline-flex items-center gap-2 min-h-[48px] px-5 rounded-full bg-sage-dark text-cream shadow-sm font-body text-sm print:hidden"
         >
           <Lightbulb size={16} />
-          Take a Closer Look
+          Take a closer look
         </button>
       )}
 
@@ -113,7 +113,7 @@ export default function CloserLookDock({
           id="closer-look-dock"
           role="dialog"
           aria-modal="true"
-          aria-label="Take a Closer Look"
+          aria-label="Take a closer look"
           initial={false}
           animate={open ? "open" : "closed"}
           variants={{
@@ -127,7 +127,7 @@ export default function CloserLookDock({
           <div className="flex items-start justify-between gap-4 px-6 pt-5 pb-4 border-b border-grey-light">
             <div className="min-w-0">
               <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em] mb-1">
-                Take a Closer Look
+                Take a closer look
               </p>
               <p className="font-heading text-2xl font-light text-charcoal leading-tight truncate">
                 {lessonTitle}
@@ -137,7 +137,7 @@ export default function CloserLookDock({
               ref={closeRef}
               type="button"
               onClick={() => setOpen(false)}
-              aria-label="Close Take a Closer Look"
+              aria-label="Close Take a closer look"
               className="inline-flex items-center justify-center w-11 h-11 -mr-2 rounded-full text-muted hover:text-charcoal hover:bg-sage-pale transition-colors duration-200 shrink-0"
             >
               <X size={20} />

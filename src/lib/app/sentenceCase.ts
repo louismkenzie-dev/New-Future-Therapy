@@ -1,9 +1,11 @@
-/* Sentence case for course titles shown in the iOS app.
+/* Sentence case for course titles, on the website and in the iOS app.
 
-   Louis asked (6 Dec 2026) for the app to use capitals only where English
-   needs them. Lesson, module and in-lesson titles come from the course
-   content, which the website still shows in Title Case, so the app's API
-   converts them on the way out instead of changing the content itself.
+   Louis asked (6 Dec 2026 for the app, 18 Dec 2026 for the whole site) for
+   capitals only where English needs them. Lesson, module and in-lesson
+   titles come from the course content (code and the course editor), so the
+   website's loadCourse and the app's API convert them on the way out
+   instead of changing the saved content. The course editor reads the
+   titles as written (loadCourse with asWritten).
 
    Roll back without a code change: set APP_ORIGINAL_TITLE_CASE=1 in Vercel
    and redeploy. The app then receives the titles exactly as written.
@@ -12,7 +14,7 @@
    capitalised), so anything already in sentence case, or typed by a
    member, passes through unchanged. */
 
-const KEYS = new Set(["title", "heading", "section", "moduleTitle", "lessonTitle"]);
+const KEYS = new Set(["title", "heading", "section", "moduleTitle", "lessonTitle", "buttonLabel"]);
 
 /* Phrases and words that keep their capitals wherever they appear. */
 const KEEP_PHRASES = [

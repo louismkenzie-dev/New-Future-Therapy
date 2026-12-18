@@ -31,8 +31,8 @@ export default function JourneyComposer({ startPrompt }: { startPrompt?: string 
 
   return (
     <div className="bg-white rounded-2xl border border-grey-light shadow-sm p-6 md:p-8">
-      <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em] mb-2">New Entry</p>
-      <h2 className="font-heading text-3xl font-light text-charcoal mb-2">What Is on Your Mind?</h2>
+      <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em] mb-2">New entry</p>
+      <h2 className="font-heading text-3xl font-light text-charcoal mb-2">What is on your mind?</h2>
       <p className="font-body text-base text-muted leading-relaxed mb-6">
         Choose a prompt if it helps, or simply write in your own words. Entries are private to you.
       </p>
@@ -120,7 +120,7 @@ export default function JourneyComposer({ startPrompt }: { startPrompt?: string 
           className="inline-flex items-center gap-2 min-h-[44px] font-body text-sm bg-sage-dark text-cream px-6 py-3 rounded-full hover:bg-charcoal transition-colors duration-200 disabled:opacity-50"
         >
           <PenLine size={16} />
-          {pending ? "Saving…" : "Save to Our Journey"}
+          {pending ? "Saving…" : "Save to Our journey"}
         </button>
       </form>
     </div>

@@ -21,7 +21,7 @@ function CopyLink({ url }: { url: string }) {
       className="inline-flex items-center gap-2 min-h-[44px] font-body text-sm border border-grey-light text-charcoal px-5 py-2 rounded-full hover:border-sage-light hover:text-sage-dark transition-colors duration-200 shrink-0"
     >
       {copied ? <Check size={15} /> : <Copy size={15} />}
-      {copied ? "Copied" : "Copy Link"}
+      {copied ? "Copied" : "Copy link"}
     </button>
   );
 }
@@ -35,14 +35,14 @@ export default function InviteMembersForm() {
     return (
       <button type="button" onClick={() => setOpen(true)} className={primaryButton}>
         <UserPlus size={16} />
-        Invite Someone
+        Invite someone
       </button>
     );
   }
 
   return (
     <div className="bg-white rounded-2xl border border-grey-light shadow-sm p-6 md:p-8">
-      <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em] mb-2">Invite Someone</p>
+      <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em] mb-2">Invite someone</p>
       <p className="font-body text-sm text-muted leading-relaxed mb-6 max-w-2xl">
         Creates their account with complimentary access and emails them a personal link, and also
         shows you the link in case you would rather send it yourself. They choose their own password. Add a partner to link the two of you
@@ -52,7 +52,7 @@ export default function InviteMembersForm() {
       <form action={formAction} className="space-y-6">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label htmlFor="invite-name" className={labelClass}>First Name <span className="text-sage">*</span></label>
+            <label htmlFor="invite-name" className={labelClass}>First name <span className="text-sage">*</span></label>
             <input id="invite-name" name="name" required className={inputClass} autoComplete="off" />
           </div>
           <div>
@@ -60,11 +60,11 @@ export default function InviteMembersForm() {
             <input id="invite-email" name="email" type="email" required className={inputClass} autoComplete="off" />
           </div>
           <div>
-            <label htmlFor="partner-name" className={labelClass}>Partner’s First Name (optional)</label>
+            <label htmlFor="partner-name" className={labelClass}>Partner’s first name (optional)</label>
             <input id="partner-name" name="partner-name" className={inputClass} autoComplete="off" />
           </div>
           <div>
-            <label htmlFor="partner-email" className={labelClass}>Partner’s Email (optional)</label>
+            <label htmlFor="partner-email" className={labelClass}>Partner’s email (optional)</label>
             <input id="partner-email" name="partner-email" type="email" className={inputClass} autoComplete="off" />
           </div>
         </div>
@@ -78,7 +78,7 @@ export default function InviteMembersForm() {
 
         <button type="submit" disabled={pending} className={primaryButton}>
           <UserPlus size={16} />
-          {pending ? "Creating…" : "Create Account and Link"}
+          {pending ? "Creating…" : "Create account and link"}
         </button>
       </form>
 

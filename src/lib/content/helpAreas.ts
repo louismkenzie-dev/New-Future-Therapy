@@ -14,7 +14,7 @@ export interface HelpArea {
 export const helpAreas: HelpArea[] = [
   {
     id: "relationships",
-    title: "Relationships, Couples, Sexuality & Identity",
+    title: "Relationships, couples, sexuality & identity",
     summary:
       "Communication difficulties, recurring conflict, emotional disconnection, trust issues, affair recovery, attachment patterns, family dynamics, life transitions, separation, divorce and strengthening relationships.",
     body: `Communication difficulties, recurring conflict, emotional disconnection, trust issues, affair recovery, attachment patterns, family dynamics, life transitions, separation, divorce and strengthening relationships.
@@ -45,7 +45,7 @@ We support individuals who are exploring, questioning or seeking greater underst
         body: "We can help you rebuild trust following betrayal, affair recovery, or relationship difficulties, explore fears of abandonment, manage jealousy and insecurity, strengthen emotional safety, develop healthier boundaries and build more secure relationships with yourself and others.",
       },
       {
-        label: "Affair Recovery",
+        label: "Affair recovery",
         body: "We can help you process the impact of infidelity and betrayal, rebuild trust, navigate uncertainty about the future of your relationship, improve communication, understand underlying relationship dynamics, establish healthy boundaries and decide how you wish to move forward.",
       },
       {
@@ -64,7 +64,7 @@ We support individuals who are exploring, questioning or seeking greater underst
   },
   {
     id: "anxiety",
-    title: "Anxiety & Stress",
+    title: "Anxiety & stress",
     summary:
       "Worry, overthinking, panic, health anxiety, workplace stress, overwhelm and managing life's pressures.",
     body: `Anxiety and stress are among the most common reasons people seek therapy and they can affect every area of life — from sleep and relationships to work and physical health. Whether you experience constant worry and overthinking, panic attacks, health anxiety or are simply feeling overwhelmed by the pressures of daily life, therapy can help.
@@ -82,7 +82,7 @@ We work with you to understand what lies beneath your anxiety, exploring the tho
   },
   {
     id: "trauma",
-    title: "Trauma & Difficult Life Experiences",
+    title: "Trauma & difficult life experiences",
     summary:
       "Childhood experiences, abuse, neglect, relationship trauma, PTSD symptoms and the lasting impact of difficult events.",
     body: `Difficult and traumatic experiences can leave a lasting mark on how we see ourselves and the world around us. Whether the impact comes from childhood experiences, abuse, neglect, loss, relationship trauma, accidents or other distressing events, the effects can be far-reaching — affecting our emotions, relationships, sense of safety and sense of self.
@@ -100,7 +100,7 @@ We provide a gentle, trauma-informed approach that prioritises your safety and w
   },
   {
     id: "self-esteem",
-    title: "Self-Esteem & Confidence",
+    title: "Self-esteem & confidence",
     summary:
       "Low self-worth, self-criticism, people-pleasing, imposter feelings, confidence building and developing self-acceptance.",
     body: `Low self-esteem can show up in many different ways — through persistent self-criticism, difficulty setting boundaries, people-pleasing, imposter syndrome or a deep sense of not being good enough. These feelings can affect our relationships, our work and our ability to enjoy life.
@@ -118,7 +118,7 @@ In therapy, we explore where these beliefs about yourself originated and how the
   },
   {
     id: "depression",
-    title: "Depression & Low Mood",
+    title: "Depression & low mood",
     summary:
       "Feelings of sadness, hopelessness, loss of motivation, emotional numbness and difficulties finding enjoyment in life.",
     body: `Depression can feel like a heaviness that makes even small tasks feel impossible. It can show up as persistent sadness, a loss of interest or pleasure in things you used to enjoy, emotional numbness, hopelessness, low energy or difficulty thinking clearly. It can be isolating and it can be hard to reach out for help.
@@ -136,7 +136,7 @@ We offer a warm, non-judgemental space where you can speak freely about what you
   },
   {
     id: "emotional-regulation",
-    title: "Emotional Regulation & Personal Growth",
+    title: "Emotional regulation & personal growth",
     summary:
       "Understanding emotions, managing anger, building resilience, developing self-awareness and creating healthier coping strategies.",
     body: `Sometimes our emotions can feel overwhelming, unpredictable or difficult to manage. Whether you struggle with anger, emotional outbursts, emotional numbness or simply feel disconnected from yourself, therapy can help you develop a greater understanding of your inner world.
@@ -154,7 +154,7 @@ We support you in building emotional awareness — learning to recognise, name a
   },
   {
     id: "family-transitions",
-    title: "Family, Identity & Life Transitions",
+    title: "Family, identity & life transitions",
     summary:
       "Family difficulties, separation, divorce, parenting challenges, bereavement, career changes, menopause, retirement and major life changes.",
     body: `Life is full of transitions — some chosen and some not. Whether you are navigating separation or divorce, adjusting to parenthood, experiencing bereavement, facing significant career changes, approaching retirement, moving through menopause or dealing with difficult family dynamics, transitions can bring up complex and often conflicting emotions.
@@ -173,7 +173,7 @@ Therapy provides a space to process change, explore identity and meaning, and fi
   },
   {
     id: "neurodiversity",
-    title: "Neurodiversity & Difference",
+    title: "Neurodiversity & difference",
     summary:
       "Support for ADHD, autism, burnout, masking, sensory overwhelm, relationships and understanding yourself more fully.",
     body: `Being neurodivergent in a world not designed for the way your mind works can be exhausting, confusing and isolating. Whether you have a formal diagnosis of ADHD or autism, suspect you may be neurodivergent or simply feel that you have always experienced the world differently, therapy can offer a space for greater self-understanding and self-compassion.

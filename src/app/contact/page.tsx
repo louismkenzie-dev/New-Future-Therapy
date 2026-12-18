@@ -22,8 +22,8 @@ export default function ContactPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Reach Out"
-        title="Get in Touch"
+        eyebrow="Reach out"
+        title="Get in touch"
         lede="We offer a free 15-minute initial consultation so you can find out more about how we work and whether we might be a good fit for you. There is no pressure and no commitment."
       />
 
@@ -33,7 +33,7 @@ export default function ContactPage() {
           {/* Info column */}
           <Reveal className="lg:col-span-2">
             <h2 className="font-heading text-3xl font-light text-charcoal mb-6">
-              What to Expect
+              What to expect
             </h2>
             <div className="space-y-6 font-body text-sm text-muted leading-relaxed">
               <div>
@@ -78,7 +78,7 @@ export default function ContactPage() {
                 Based in
               </p>
               <p className="font-heading text-xl text-charcoal">
-                Wakefield &amp; Online
+                Wakefield &amp; online
               </p>
               <p className="font-body text-sm text-muted mt-2">
                 We offer sessions in person and via secure video call, so
@@ -211,7 +211,7 @@ export default function ContactPage() {
                       rel="noopener noreferrer"
                       className="text-sage-dark underline underline-offset-2 hover:text-charcoal transition-colors duration-200"
                     >
-                      Privacy &amp; Data Protection Policy
+                      Privacy &amp; data protection policy
                     </a>
                     . <span className="text-sage">*</span>
                   </label>
@@ -229,7 +229,7 @@ export default function ContactPage() {
                     "Sending…"
                   ) : (
                     <>
-                      Send Message
+                      Send message
                       <ArrowRight size={16} aria-hidden="true" />
                     </>
                   )}

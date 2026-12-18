@@ -10,7 +10,7 @@ import DeleteVideoButton from "@/components/admin/course/DeleteVideoButton";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Video Library",
+  title: "Video library",
   robots: { index: false, follow: false },
 };
 
@@ -68,8 +68,8 @@ export default async function VideoLibraryPage({
           <ArrowLeft size={15} />
           Back to the course
         </Link>
-        <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em] mb-3">Course Editor</p>
-        <h1 className="font-heading text-4xl md:text-5xl font-light text-charcoal mb-4">Video Library</h1>
+        <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em] mb-3">Course editor</p>
+        <h1 className="font-heading text-4xl md:text-5xl font-light text-charcoal mb-4">Video library</h1>
         <p className="font-body text-base text-muted leading-relaxed max-w-2xl mb-8">
           Every video stored with the video service, and the lesson each one appears in. Delete
           anything marked “Not used” to keep the library tidy, or delete a video that is wrong and

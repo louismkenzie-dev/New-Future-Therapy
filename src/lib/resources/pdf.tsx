@@ -113,7 +113,7 @@ function ResourcePdf({ resource }: { resource: Resource }) {
     >
       <Page size="A4" style={styles.page}>
         <Text style={styles.eyebrow}>
-          Client Resources — {RESOURCE_TYPE_LABELS[resource.resourceType]}
+          Client resources — {RESOURCE_TYPE_LABELS[resource.resourceType]}
         </Text>
         <Text style={styles.title}>{resource.title}</Text>
         {resource.description !== "" && (
@@ -151,7 +151,7 @@ function ResourcePdf({ resource }: { resource: Resource }) {
         <View style={styles.footer} fixed>
           <Text style={styles.footerBrand}>NewFuture Therapy</Text>
           <Text style={styles.footerText}>
-            Wakefield &amp; Online — Registered with BACP
+            Wakefield &amp; online — Registered with BACP
           </Text>
         </View>
       </Page>

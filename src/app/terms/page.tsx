@@ -7,11 +7,11 @@ const description =
   "The terms and conditions governing NewFuture Therapy's online programmes, courses and digital resources.";
 
 export const metadata: Metadata = {
-  title: "Terms & Conditions",
+  title: "Terms & conditions",
   description,
   alternates: { canonical: "/terms" },
   openGraph: {
-    title: "Terms & Conditions | NewFuture Therapy",
+    title: "Terms & conditions | NewFuture Therapy",
     description,
     url: "/terms",
   },
@@ -61,8 +61,8 @@ export default function TermsPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Online Programmes"
-        title="Terms & Conditions"
+        eyebrow="Online programmes"
+        title="Terms & conditions"
         lede={`Last updated: ${LAST_UPDATED}. These terms and conditions relate to online programmes only and do not relate to face-to-face, telephone and video call counselling services. A specific contract is applicable to those services.`}
       />
 
@@ -78,7 +78,7 @@ export default function TermsPage() {
             </p>
           </Reveal>
 
-          <Section num={1} title="Who We Are">
+          <Section num={1} title="Who we are">
             <p>
               NewFuture Therapy provides relationship education,
               psychoeducational programmes, self-development resources,
@@ -92,7 +92,7 @@ export default function TermsPage() {
             </p>
           </Section>
 
-          <Section num={2} title="Educational Purpose Only">
+          <Section num={2} title="Educational purpose only">
             <p>
               NewFuture Therapy programmes are designed for educational and
               personal development purposes.
@@ -115,7 +115,7 @@ export default function TermsPage() {
             </p>
           </Section>
 
-          <Section num={3} title="Not Suitable for Crisis Support">
+          <Section num={3} title="Not suitable for crisis support">
             <p>Our programmes are not monitored as a crisis service.</p>
             <p>
               If you are experiencing thoughts of suicide, self-harm, domestic
@@ -134,7 +134,7 @@ export default function TermsPage() {
             </p>
           </Section>
 
-          <Section num={5} title="Account Registration">
+          <Section num={5} title="Account registration">
             <p>
               You may be required to create an account to access certain
               services.
@@ -150,7 +150,7 @@ export default function TermsPage() {
             </p>
           </Section>
 
-          <Section num={6} title="Couples Programmes">
+          <Section num={6} title="Couples programmes">
             <p>Some programmes may provide separate accounts for partners.</p>
             <p>
               Each participant is responsible for the information they choose
@@ -167,7 +167,7 @@ export default function TermsPage() {
             </p>
           </Section>
 
-          <Section num={7} title="AI-Generated Content">
+          <Section num={7} title="AI-generated content">
             <p>
               Certain programme features may use artificial intelligence to
               provide summaries, reflective questions, learning prompts or
@@ -185,7 +185,7 @@ export default function TermsPage() {
             </p>
           </Section>
 
-          <Section num={8} title="Intellectual Property">
+          <Section num={8} title="Intellectual property">
             <p>
               All programme materials, videos, worksheets, exercises,
               assessments, journals, graphics, branding, text, downloads and
@@ -206,7 +206,7 @@ export default function TermsPage() {
             />
           </Section>
 
-          <Section num={9} title="Acceptable Use">
+          <Section num={9} title="Acceptable use">
             <p>You agree not to:</p>
             <Bullets
               items={[
@@ -249,7 +249,7 @@ export default function TermsPage() {
             </p>
           </Section>
 
-          <Section num={12} title="Disclaimer of Warranties">
+          <Section num={12} title="Disclaimer of warranties">
             <p>
               We make reasonable efforts to ensure programme content is
               accurate and up to date. However, we make no guarantee that:
@@ -265,7 +265,7 @@ export default function TermsPage() {
             <p>Services are provided on an &lsquo;as available&rsquo; basis.</p>
           </Section>
 
-          <Section num={13} title="Limitation of Liability">
+          <Section num={13} title="Limitation of liability">
             <p>
               To the fullest extent permitted by law, NewFuture Therapy shall
               not be liable for any indirect, incidental, consequential or
@@ -286,14 +286,14 @@ export default function TermsPage() {
                 href="/privacy-policy"
                 className="text-sage-dark underline underline-offset-2 hover:text-charcoal transition-colors duration-200"
               >
-                NewFuture Privacy and Data Protection Policy
+                NewFuture privacy and data protection policy
               </Link>
               . By using our services, you acknowledge that you have read and
-              understood our NewFuture Privacy and Data Protection Policy.
+              understood our NewFuture privacy and data protection policy.
             </p>
           </Section>
 
-          <Section num={15} title="Changes to Programmes">
+          <Section num={15} title="Changes to programmes">
             <p>
               We reserve the right to update, modify, replace or remove
               programme content, features or services where reasonably
@@ -308,7 +308,7 @@ export default function TermsPage() {
             </p>
             <Bullets
               items={[
-                "These Terms are breached.",
+                "These terms are breached.",
                 "Fraudulent activity is suspected.",
                 "The safety of users or the platform may be compromised.",
               ]}
@@ -318,7 +318,7 @@ export default function TermsPage() {
             </p>
           </Section>
 
-          <Section num={17} title="Governing Law">
+          <Section num={17} title="Governing law">
             <p>
               These Terms and Conditions are governed by the laws of England
               and Wales. Any dispute arising from these Terms shall be subject

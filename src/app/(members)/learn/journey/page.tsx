@@ -14,7 +14,7 @@ import { courses } from "@/lib/content/courses";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Our Journey",
+  title: "Our journey",
   robots: { index: false },
 };
 
@@ -43,8 +43,8 @@ export default async function JourneyPage({
   return (
     <>
       <PageHeader
-        eyebrow="Your Private Journal"
-        title="Our Journey"
+        eyebrow="Your private journal"
+        title="Our journey"
         lede="A place to write about how you are feeling about each other, yourself and the course. Your entries are private to you only. Your partner and the NewFuture Therapy team cannot read them."
       />
 
@@ -55,9 +55,9 @@ export default async function JourneyPage({
               <JourneyComposer startPrompt={startPrompt} />
             ) : (
               <div className="bg-white rounded-2xl border border-grey-light shadow-sm p-8">
-                <h2 className="font-heading text-3xl font-light text-charcoal mb-2">Almost Ready</h2>
+                <h2 className="font-heading text-3xl font-light text-charcoal mb-2">Almost ready</h2>
                 <p className="font-body text-base text-muted leading-relaxed">
-                  Our Journey is being set up. Please come back a little later to write your first entry.
+                  Our journey is being set up. Please come back a little later to write your first entry.
                 </p>
               </div>
             )}
@@ -65,7 +65,7 @@ export default async function JourneyPage({
 
           {journey.entries.length > 0 && (
             <div>
-              <h2 className="font-heading text-3xl font-light text-charcoal mb-6">Your Entries</h2>
+              <h2 className="font-heading text-3xl font-light text-charcoal mb-6">Your entries</h2>
               <ul className="space-y-5">
                 {journey.entries.map((entry) => (
                   <li key={entry.id}>
@@ -86,7 +86,7 @@ export default async function JourneyPage({
 
           {lessonJournals.length > 0 && (
             <div>
-              <h2 className="font-heading text-3xl font-light text-charcoal mb-2">From Your Lessons</h2>
+              <h2 className="font-heading text-3xl font-light text-charcoal mb-2">From your lessons</h2>
               <p className="font-body text-base text-muted leading-relaxed mb-6">
                 The journal questions you have answered inside the course. Open the lesson to change them.
               </p>
@@ -112,7 +112,7 @@ export default async function JourneyPage({
                       className="mt-5 inline-flex items-center gap-2 min-h-[44px] font-body text-sm text-sage-dark hover:text-charcoal transition-colors duration-200"
                     >
                       <BookOpen size={15} />
-                      Open the Lesson
+                      Open the lesson
                       <ArrowRight size={15} />
                     </Link>
                   </li>
@@ -123,7 +123,7 @@ export default async function JourneyPage({
 
           {sessions.length > 0 && (
             <div>
-              <h2 className="font-heading text-2xl font-light text-charcoal mb-2">Earlier Conversations</h2>
+              <h2 className="font-heading text-2xl font-light text-charcoal mb-2">Earlier conversations</h2>
               <p className="font-body text-sm text-muted leading-relaxed mb-4">
                 Conversations you had with NewFuture Reflections on the website before it moved into the app. You
                 can read or delete them.

@@ -70,7 +70,7 @@ export default async function ResourcePage({
             className="inline-flex items-center gap-1.5 font-body text-sm text-sage-dark hover:text-charcoal transition-colors duration-200 mb-8 print:hidden"
           >
             <ArrowLeft size={15} />
-            All Resources
+            All resources
           </Link>
           <div className="flex flex-wrap items-center gap-3 mb-5">
             <span className="inline-flex items-center gap-1.5 font-body text-sm text-sage-dark uppercase tracking-[0.2em]">
@@ -197,7 +197,7 @@ export default async function ResourcePage({
           </p>
           <Button asChild size="lg">
             <Link href="/contact">
-            Book a Free Consultation
+            Book a free consultation
             <ArrowRight size={16} />
             </Link>
           </Button>

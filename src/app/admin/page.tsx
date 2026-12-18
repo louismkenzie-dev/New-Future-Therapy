@@ -76,7 +76,7 @@ function SubmissionCard({ submission }: { submission: Submission }) {
             ) : (
               <Circle size={13} strokeWidth={2} />
             )}
-            {contacted ? "Contacted" : "Awaiting Contact"}
+            {contacted ? "Contacted" : "Awaiting contact"}
           </span>
 
           {/* Toggle button */}
@@ -91,7 +91,7 @@ function SubmissionCard({ submission }: { submission: Submission }) {
                   : "bg-sage-dark text-cream border-sage-dark hover:bg-charcoal"
               }`}
             >
-              {contacted ? "Undo" : "Mark as Contacted"}
+              {contacted ? "Undo" : "Mark as contacted"}
             </button>
           </form>
 
@@ -158,10 +158,10 @@ export default async function AdminDashboardPage() {
         <div className="flex flex-wrap items-end justify-between gap-6 mb-12">
           <div>
             <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em] mb-3">
-              Admin Dashboard
+              Admin dashboard
             </p>
             <h1 className="font-heading text-4xl md:text-5xl font-light text-charcoal">
-              Consultation Enquiries
+              Consultation enquiries
             </h1>
           </div>
           <form action={logout}>
@@ -170,7 +170,7 @@ export default async function AdminDashboardPage() {
               className="inline-flex items-center gap-2 min-h-[44px] font-body text-sm border border-sage text-sage-dark px-6 py-3 rounded-full hover:bg-sage-pale transition-colors duration-200"
             >
               <LogOut size={15} />
-              Sign Out
+              Sign out
             </button>
           </form>
         </div>

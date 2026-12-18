@@ -35,7 +35,7 @@ export function InviteTeamForm() {
   const [state, action, pending] = useActionState(inviteTeamMember, initial);
   return (
     <div className="bg-white rounded-2xl border border-grey-light shadow-sm p-6 md:p-8">
-      <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em] mb-2">Invite to the Team</p>
+      <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em] mb-2">Invite to the team</p>
       <p className="font-body text-base text-muted leading-relaxed mb-6 max-w-2xl">
         We email them a personal link to choose their own password. Team access only switches on
         once they open it, and the link works once for seven days. If they already have a course
@@ -59,7 +59,7 @@ export function InviteTeamForm() {
         {state.status === "error" && <FormError message={state.message} />}
         <button type="submit" disabled={pending} className={primaryButton}>
           <UserPlus size={16} />
-          {pending ? "Sending…" : "Send Invitation"}
+          {pending ? "Sending…" : "Send invitation"}
         </button>
       </form>
       <SentLink state={state} />
@@ -75,7 +75,7 @@ export function ResendInvite({ userId }: { userId: string }) {
         <input type="hidden" name="userId" value={userId} />
         <button type="submit" disabled={pending} className={secondaryButton}>
           {pending ? <RefreshCw size={15} className="opacity-60" /> : <Mail size={15} />}
-          {pending ? "Sending…" : "Resend Invitation"}
+          {pending ? "Sending…" : "Resend invitation"}
         </button>
       </form>
       {state.status === "error" && <div className="mt-3"><FormError message={state.message} /></div>}
