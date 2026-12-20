@@ -6,7 +6,7 @@ import { colors, fonts } from "@/theme";
    between single stars in italics. The same conventions as the website's
    lesson text. */
 
-function withBold(text: string) {
+export function withBold(text: string) {
   return text.split(/(\*\*[^*\n]+\*\*|\*[^*\n]+\*)/g).map((part, i) =>
     part.length > 4 && part.startsWith("**") && part.endsWith("**") ? (
       <Text key={i} style={styles.bold}>

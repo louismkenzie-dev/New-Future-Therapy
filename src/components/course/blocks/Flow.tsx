@@ -26,6 +26,8 @@ export default function Flow({
         />
         {steps.map((step, i) => {
           const Icon = courseIcon(step.icon);
+          // A step with a "- " list reads better left-aligned than centred.
+          const hasList = !!step.body && /(^|\n)- /.test(step.body);
           return (
             <li key={step.title} className="relative flex md:flex-col md:items-center md:text-center gap-4">
               <span className="relative z-10 inline-flex items-center justify-center w-12 h-12 rounded-full bg-sage-dark text-cream shrink-0">
@@ -39,9 +41,9 @@ export default function Flow({
                   {step.title}
                 </h3>
                 {step.body && (
-                  <p className="font-body text-base text-muted leading-relaxed max-w-xs md:mx-auto">
-                    {step.body}
-                  </p>
+                  <div className={`max-w-xs md:mx-auto ${hasList ? "md:text-left" : ""}`}>
+                    <RichText body={step.body} />
+                  </div>
                 )}
               </div>
             </li>

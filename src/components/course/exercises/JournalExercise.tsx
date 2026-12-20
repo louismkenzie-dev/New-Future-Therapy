@@ -18,6 +18,7 @@ import { REACTION_META } from "@/components/course/reactionMeta";
 import HintBox from "@/components/course/exercises/HintBox";
 import StatementBox from "@/components/course/exercises/StatementBox";
 import PartnerAnswers, { type PartnerAnswersView } from "@/components/course/exercises/PartnerAnswers";
+import { withBold } from "@/components/course/blocks/RichText";
 
 const initialState: ExerciseFormState = { status: "idle" };
 
@@ -95,7 +96,7 @@ export default function JournalExercise({
       </h3>
       {intro && (
         <p className="font-body text-sm text-muted leading-relaxed mb-6 whitespace-pre-line">
-          {intro}
+          {withBold(intro)}
         </p>
       )}
       {lookBack}
@@ -110,7 +111,7 @@ export default function JournalExercise({
                 className="font-body text-sm text-muted leading-relaxed border-l-2 border-sage-light pl-4 whitespace-pre-line"
               >
                 <span className="text-charcoal">{prompt}</span>
-                {hints[i]?.trim() && <span className="block mt-1">{hints[i].trim()}</span>}
+                {hints[i]?.trim() && <span className="block mt-1">{withBold(hints[i].trim())}</span>}
               </li>
             ))}
           </ul>
