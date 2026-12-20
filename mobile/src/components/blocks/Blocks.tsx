@@ -8,7 +8,7 @@ import { colors, fonts, radius, space } from "@/theme";
 import { Body, Button, Card, Dash, Eyebrow, Heading, Small } from "@/components/ui";
 import { courseIcon } from "@/components/icons";
 import { tap } from "@/lib/haptics";
-import RichText from "./RichText";
+import RichText, { withBold } from "./RichText";
 import VideoBlock from "./VideoBlock";
 import { Checkin, Journal, Paired, Quiz, Worksheet } from "@/components/exercises/Exercises";
 import Download from "@/components/exercises/Download";
@@ -124,7 +124,7 @@ function FlipCard({ item }: { item: { frontLabel?: string; front: string; backLa
         style={{ gap: 10 }}
       >
         <Eyebrow onDark={turned}>{(turned ? item.backLabel : item.frontLabel) ?? (turned ? "And" : "Tap to turn")}</Eyebrow>
-        <Text style={[styles.flipText, turned && { color: colors.cream }]}>{turned ? item.back : item.front}</Text>
+        <Text style={[styles.flipText, turned && { color: colors.cream }]}>{withBold(turned ? item.back : item.front)}</Text>
       </Animated.View>
       <View style={styles.flipHint}>
         <RotateCw size={16} color={turned ? colors.sageLight : colors.sageDark} strokeWidth={2} />
@@ -250,8 +250,8 @@ export function Block({
     case "quote":
       return (
         <View style={styles.quote}>
-          <Text style={styles.quoteText}>{block.text}</Text>
-          {block.attribution && <Eyebrow onDark>{block.attribution}</Eyebrow>}
+          <Text style={styles.quoteText}>{withBold(block.text)}</Text>
+          {block.attribution && <Eyebrow onDark>{withBold(block.attribution)}</Eyebrow>}
         </View>
       );
 
@@ -318,13 +318,13 @@ export function Block({
                   </View>
                   {column.description ? (
                     <View style={[styles.columnDescription, sage && { backgroundColor: "rgba(255,255,255,0.7)" }]}>
-                      <Body>{column.description}</Body>
+                      <Body>{withBold(column.description)}</Body>
                     </View>
                   ) : null}
                   {column.items.map((line, j) => (
                     <View key={j} style={styles.columnItem}>
                       <View style={[styles.dot, sage && { backgroundColor: colors.sageDark }]} />
-                      <Text style={[styles.columnText, sage && { color: colors.charcoal }]}>{line}</Text>
+                      <Text style={[styles.columnText, sage && { color: colors.charcoal }]}>{withBold(line)}</Text>
                     </View>
                   ))}
                 </View>

@@ -14,6 +14,7 @@ import JourneyNudge from "@/components/journey/JourneyNudge";
 import RichText from "@/components/course/blocks/RichText";
 import { isChoiceHeading } from "@/lib/content/courses/sharedAnswers";
 import PartnerAnswers, { type PartnerAnswersView } from "@/components/course/exercises/PartnerAnswers";
+import { withBold } from "@/components/course/blocks/RichText";
 
 /* Mixed-field reflection worksheet. Individual answers are private to the
    member until they choose "Share With <partner>" — one deliberate act for
@@ -199,7 +200,7 @@ export default function WorksheetExercise({
         </h3>
         {intro && (
           <p className="font-body text-sm text-muted leading-relaxed mb-8 whitespace-pre-line">
-            {intro}
+            {withBold(intro)}
           </p>
         )}
 
@@ -256,7 +257,7 @@ export default function WorksheetExercise({
                 {coupleSection.title}
               </p>
               <p className="font-body text-sm text-muted leading-relaxed mb-3 whitespace-pre-line">
-                {coupleSection.intro}
+                {withBold(coupleSection.intro)}
               </p>
               <ul className="space-y-1.5 mb-6">
                 {coupleSection.groundRules.map((rule) => (

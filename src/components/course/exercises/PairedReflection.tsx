@@ -24,6 +24,7 @@ import type { PairedQuestion } from "@/lib/content/courses";
 import StatementBox from "@/components/course/exercises/StatementBox";
 import HintBox from "@/components/course/exercises/HintBox";
 import { splitQuote } from "@/components/course/blocks/speechMarks";
+import { withBold } from "@/components/course/blocks/RichText";
 
 /* The closing quote: the words in speech marks, the credit beneath. */
 function ClosingQuote({ text }: { text: string }) {
@@ -359,7 +360,7 @@ export default function PairedReflection({
       </p>
       {individualIntro && (
         <p className="font-body text-base text-muted leading-relaxed mb-8 whitespace-pre-line">
-          {individualIntro}
+          {withBold(individualIntro)}
         </p>
       )}
 
@@ -532,7 +533,7 @@ export default function PairedReflection({
       </div>
       {together.intro && (
         <p className="font-body text-base text-muted leading-relaxed mb-6 whitespace-pre-line">
-          {together.intro}
+          {withBold(together.intro)}
         </p>
       )}
       {interactive && togetherSaved?.fromJoint && (
@@ -629,7 +630,7 @@ export default function PairedReflection({
           </h3>
           {intro && (
             <p className="font-body text-base text-muted leading-relaxed mt-3 max-w-2xl">
-              {intro}
+              {withBold(intro)}
             </p>
           )}
         </div>

@@ -14,6 +14,7 @@ import {
   FormError,
   FormSuccess,
 } from "@/components/auth/FormParts";
+import { withBold } from "@/components/course/blocks/RichText";
 
 const initialState: ExerciseFormState = { status: "idle" };
 
@@ -80,7 +81,7 @@ export default function CheckinExercise({
       </h3>
       {intro && (
         <p className="font-body text-sm text-muted leading-relaxed mb-8 whitespace-pre-line">
-          {intro}
+          {withBold(intro)}
         </p>
       )}
 

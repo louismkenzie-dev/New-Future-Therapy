@@ -3,6 +3,7 @@ import BlockHeading from "./BlockHeading";
 import { withSpeechMarks } from "./speechMarks";
 import { courseIcon } from "./courseIcons";
 import type { ContrastColumn as Column } from "@/lib/content/courses/types";
+import { withBold } from "./RichText";
 
 export default function Contrast({
   heading,
@@ -47,7 +48,7 @@ export default function Contrast({
                     sage ? "bg-white/70 border-sage-light/60" : "bg-cream border-grey-light"
                   }`}
                 >
-                  {column.description}
+                  {withBold(column.description)}
                 </p>
               )}
               <ul className="space-y-4">
@@ -58,7 +59,7 @@ export default function Contrast({
                       sage ? "text-charcoal" : "text-muted italic"
                     }`}
                   >
-                    {withSpeechMarks(item, speechMarks)}
+                    {withBold(withSpeechMarks(item, speechMarks))}
                   </li>
                 ))}
               </ul>

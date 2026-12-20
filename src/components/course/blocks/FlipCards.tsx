@@ -4,6 +4,7 @@ import { useState } from "react";
 import { RefreshCw } from "lucide-react";
 import BlockHeading from "./BlockHeading";
 import { withSpeechMarks } from "./speechMarks";
+import { withBold } from "./RichText";
 
 /* Tap to turn a card over — the same moment, seen from the other side.
    A gentle cross-fade rather than a 3D spin (no spin in the motion language). */
@@ -58,7 +59,7 @@ export default function FlipCards({
                   isBack ? "text-cream" : "text-charcoal"
                 }`}
               >
-                {withSpeechMarks(isBack ? item.back : item.front, speechMarks)}
+                {withBold(withSpeechMarks(isBack ? item.back : item.front, speechMarks))}
               </span>
               <span
                 className={`inline-flex items-center gap-1.5 font-body text-xs mt-5 ${

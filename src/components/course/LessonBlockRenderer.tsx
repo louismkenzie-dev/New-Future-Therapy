@@ -10,6 +10,7 @@ import PairedReflection from "@/components/course/exercises/PairedReflection";
 import QuizExercise from "@/components/course/exercises/QuizExercise";
 import CheckinExercise from "@/components/course/exercises/CheckinExercise";
 import BlockNote from "@/components/course/blocks/BlockNote";
+import { withBold } from "@/components/course/blocks/RichText";
 import IconCards from "@/components/course/blocks/IconCards";
 import Accordion from "@/components/course/blocks/Accordion";
 import Contrast from "@/components/course/blocks/Contrast";
@@ -192,7 +193,7 @@ export async function Block({
                         className="mt-4 shrink-0 w-6 h-0.5 bg-sage"
                         aria-hidden="true"
                       />
-                      {line.slice(2)}
+                      <span>{withBold(line.slice(2))}</span>
                     </li>
                   ))}
                 </ul>
@@ -203,7 +204,7 @@ export async function Block({
                 key={i}
                 className="font-body text-base sm:text-lg text-muted leading-[1.8] sm:leading-[1.9] mb-5 sm:mb-6 last:mb-0"
               >
-                {para}
+                {withBold(para)}
               </p>
             );
           })}
@@ -215,11 +216,11 @@ export async function Block({
         <blockquote className="text-center py-4">
           <span className="block w-8 h-0.5 bg-sage mx-auto mb-6" aria-hidden="true" />
           <p className="font-heading text-2xl md:text-3xl font-light italic text-sage-dark leading-snug max-w-2xl mx-auto">
-            &ldquo;{block.text}&rdquo;
+            &ldquo;{withBold(block.text)}&rdquo;
           </p>
           {block.attribution && (
             <cite className="block font-body text-sm text-muted not-italic mt-4">
-              — {block.attribution}
+              — {withBold(block.attribution.replace(/^\s*[—–-]\s*/, ""))}
             </cite>
           )}
         </blockquote>
