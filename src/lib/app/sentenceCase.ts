@@ -24,10 +24,12 @@ const KEEP_PHRASES = [
   "Four Horsemen",
   "Apple Intelligence",
   "Strange Situation",
+  "NewFuture Therapy",
+  "NewFuture Wellbeing",
 ];
 const KEEP_WORDS = new Set([
   "I", "I'm", "I’m", "I've", "I’ve", "I'd", "I’d", "I'll", "I’ll",
-  "Bowlby", "Ainsworth", "Nagoski", "Gottman", "Porges", "Laura", "Esther",
+  "Bowlby", "Ainsworth", "Emily", "Nagoski", "Gottman", "Porges", "Laura", "Esther",
   "Wakefield", "Reflections", "BACP", "NHS", "GP", "AI", "LGBTQIA", "Monday", "Tuesday",
   "Wednesday", "Thursday", "Friday", "Saturday", "Sunday", "Tuesdays",
 ]);
@@ -49,7 +51,7 @@ export function looksTitleCase(text: string): boolean {
   }
   const rest = words.slice(1).filter((w) => !MINOR.has(w.toLowerCase()));
   if (rest.length === 0) return false;
-  const capitalised = rest.filter((w) => /^[A-Z]/.test(w) && !KEEP_WORDS.has(w));
+  const capitalised = rest.filter((w) => /^[A-Z]/.test(w) && !KEEP_WORDS.has(w.replace(/['’]s$/, "")));
   const lower = rest.filter((w) => /^[a-z]/.test(w));
   return lower.length === 0 && capitalised.length >= 1;
 }
@@ -97,7 +99,9 @@ export function toSentenceCase(text: string): string {
       keepNext = spelled;
       return word;
     }
-    if (KEEP_WORDS.has(word) || /^[A-Z]{2,}$/.test(word)) return word;
+    // Names keep their capitals with a possessive too ("Nagoski's"), and so
+    // does a word with a capital inside it ("NewFuture").
+    if (KEEP_WORDS.has(word.replace(/['’]s$/, "")) || /^[A-Z]{2,}$/.test(word) || /[a-z][A-Z]/.test(word)) return word;
     return word.split("–").map(lowerWord).join("–");
   });
   return out.replace(/\u0000(\d+)\u0000/g, (_, i) => kept[Number(i)]);
