@@ -193,6 +193,7 @@ export default async function LessonPage({
 
       {user && entitled && (
         <CloserLookDock
+          memberId={user.id}
           courseId={courseId}
           lessonId={lessonId}
           lessonTitle={lesson.title}

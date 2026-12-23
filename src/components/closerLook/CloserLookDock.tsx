@@ -23,11 +23,13 @@ function pauseVideos() {
 }
 
 export default function CloserLookDock({
+  memberId,
   courseId,
   lessonId,
   lessonTitle,
   starters,
 }: {
+  memberId: string;
   courseId: string;
   lessonId: string;
   lessonTitle: string;
@@ -144,7 +146,14 @@ export default function CloserLookDock({
             </button>
           </div>
           <div className="flex-1 overflow-y-auto p-4 md:p-5">
-            <CloserLookPanel courseId={courseId} lessonId={lessonId} sceneId={scene?.sceneId} starters={starters} />
+            <CloserLookPanel
+              memberId={memberId}
+              courseId={courseId}
+              lessonId={lessonId}
+              sceneId={scene?.sceneId}
+              starters={starters}
+              onDecline={() => setOpen(false)}
+            />
           </div>
         </motion.aside>
       )}

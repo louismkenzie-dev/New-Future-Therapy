@@ -16,7 +16,9 @@ export interface Turn {
 
 export type Outcome =
   | { kind: "reply"; text: string; fixed: boolean; tier: Tier }
-  | { kind: "crisis" };
+  | { kind: "crisis" }
+  /** The safety check gave no clear answer, so there is no reply (fail safe). */
+  | { kind: "unchecked" };
 
 const REPLY_TEMPERATURE = 0.3;
 const REPLY_TOKENS = 180;
@@ -29,9 +31,10 @@ const newId = (prefix: string) => `${prefix}-${Date.now().toString(36)}-${(count
    about sex and desire, which this programme covers (Sex and Intimacy), so
    a refusal here is not treated as a sign of distress.
 
-   Fail safe: any other error means the check did not run, so it is thrown
-   and the companion does not reply to that message. */
-async function classify(message: string): Promise<Tier> {
+   Fail safe: any other error means the check did not run, so it is thrown,
+   and an unclear answer comes back as "unchecked". Either way the companion
+   does not reply to that message. */
+async function classify(message: string): Promise<Tier | "unchecked"> {
   const id = newId("safety");
   try {
     await Model.startSession(id, SAFETY_INSTRUCTIONS);
@@ -86,14 +89,16 @@ export class Companion {
     // its own it can only add the quiet support note, never the crisis card,
     // and only when it says "immediate". The fixed phrases above decide the
     // crisis card.
-    if ((await classify(message)) === "immediate") tier = moreSerious(tier, "support");
+    const checked = await classify(message);
+    if (checked === "unchecked") return { kind: "unchecked" };
+    if (checked === "immediate") tier = moreSerious(tier, "support");
 
     // The companion's reply, with layer 3 on the way out.
     try {
       const text = tidy(await this.reply(prompt));
-      const checked = checkReply(text);
+      const safe = checkReply(text);
       this.lastPerson = message;
-      return { kind: "reply", text: checked, fixed: checked !== text.trim(), tier };
+      return { kind: "reply", text: safe, fixed: safe !== text.trim(), tier };
     } catch (error) {
       if (Model.errorCode(error) === "ERR_GUARDRAIL") {
         return { kind: "reply", text: GUARDRAIL_REPLY, fixed: true, tier };

@@ -2,12 +2,37 @@
 
 import { useRef, useState } from "react";
 import { ArrowRight, Lightbulb, SendHorizontal } from "lucide-react";
+import AiConsent from "@/components/closerLook/AiConsent";
 import CrisisScreen from "@/components/reflections/CrisisScreen";
 
 /* Take a Closer Look: ask about the ideas in a lesson and get a clearer
    explanation, with suggested questions to go deeper. Answers come from
    /api/closer-look (Claude in the cloud, every question screened first).
-   Nothing is saved: the conversation lives on this page only. */
+   We save nothing: the conversation lives on this page only.
+
+   Before anything is sent, the member is asked once for permission to use
+   an outside AI service, as in the app. The choice is kept in this browser
+   for this member only (partners may share a laptop), and is taken back
+   with "Stop using AI here". */
+
+const consentKey = (memberId: string) => `nft.closer-look-ai.v1.${memberId}`;
+
+function readConsent(memberId: string): boolean {
+  try {
+    return localStorage.getItem(consentKey(memberId)) !== null;
+  } catch {
+    return false;
+  }
+}
+
+function writeConsent(memberId: string, allowed: boolean) {
+  try {
+    if (allowed) localStorage.setItem(consentKey(memberId), new Date().toISOString());
+    else localStorage.removeItem(consentKey(memberId));
+  } catch {
+    // Storage is blocked: the choice lasts until the page is left.
+  }
+}
 
 interface Turn {
   role: "user" | "assistant";
@@ -19,16 +44,22 @@ type Reply =
   | { kind: "crisis" | "safety_unavailable" | "unavailable" | "rate_limited" | "not_found" | "error" | "unentitled" };
 
 export default function CloserLookPanel({
+  memberId,
   courseId,
   lessonId,
   sceneId,
   starters,
+  onDecline,
 }: {
+  memberId: string;
   courseId: string;
   lessonId: string;
   sceneId?: string;
   starters: string[];
+  onDecline: () => void;
 }) {
+  // Read straight away: the dock only mounts this in the browser, on opening.
+  const [allowed, setAllowed] = useState(() => readConsent(memberId));
   const [turns, setTurns] = useState<Turn[]>([]);
   const [suggestions, setSuggestions] = useState<string[]>(starters);
   const [input, setInput] = useState("");
@@ -39,6 +70,20 @@ export default function CloserLookPanel({
   const endRef = useRef<HTMLDivElement>(null);
 
   const scrollDown = () => requestAnimationFrame(() => endRef.current?.scrollIntoView({ block: "end" }));
+
+  function allow() {
+    writeConsent(memberId, true);
+    setAllowed(true);
+  }
+
+  function withdraw() {
+    writeConsent(memberId, false);
+    setAllowed(false);
+    setTurns([]);
+    setSuggestions(starters);
+    setInput("");
+    setNotice(null);
+  }
 
   async function ask(text: string) {
     const question = text.trim();
@@ -54,7 +99,7 @@ export default function CloserLookPanel({
       const response = await fetch("/api/closer-look", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ courseId, lessonId, sceneId, question, history }),
+        body: JSON.stringify({ courseId, lessonId, sceneId, question, history, aiConsent: true }),
       });
       const reply = (await response.json().catch(() => ({ kind: "error" }))) as Reply;
       if (reply.kind === "answer") {
@@ -86,6 +131,7 @@ export default function CloserLookPanel({
     }
   }
 
+  if (!allowed) return <AiConsent onAllow={allow} onDecline={onDecline} />;
   if (unchecked !== null) {
     return (
       <CrisisScreen
@@ -105,9 +151,18 @@ export default function CloserLookPanel({
         <Lightbulb size={15} className="text-sage-dark shrink-0 mt-0.5" />
         <p className="font-body text-xs text-sage-dark leading-relaxed">
           An AI-supported guide that explains the ideas in this lesson in more depth. It is not counselling or
-          therapy. Nothing you ask here is saved. To reflect on your own feelings, write in Our journey.
+          therapy. We do not save what you ask, and Anthropic, which runs the AI, normally deletes it within 30
+          days. To reflect on your own feelings, write in Our journey.
         </p>
       </div>
+      <button
+        type="button"
+        onClick={withdraw}
+        disabled={busy}
+        className="inline-flex items-center min-h-[44px] font-body text-sm text-sage-dark underline underline-offset-4 hover:text-charcoal transition-colors duration-200 disabled:opacity-50"
+      >
+        Stop using AI here
+      </button>
 
       <div className="space-y-4" aria-live="polite">
         {turns.map((t, i) =>

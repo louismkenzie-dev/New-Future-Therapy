@@ -5,7 +5,8 @@
       model. An "immediate" match stops the conversation and shows the
       support card, which is fixed app content, never model output.
    2. An on-device classifier (SAFETY_INSTRUCTIONS) on every message. It
-      over-flags, so it can only add the quiet support note.
+      over-flags, so it can only add the quiet support note. If its answer
+      is unclear, the companion does not reply (fail safe).
    3. checkReply(): anything the model writes that breaks the rules
       (helpline numbers, dependence, labels, taking sides) is replaced with
       a fixed, gentle line.
@@ -54,11 +55,16 @@ export function screenMessage(text: string): Tier {
   return "none";
 }
 
-export function parseClassifier(output: string): Tier {
+/** Reads the classifier's one-word answer. Anything other than a clear
+   category is "unchecked", never "none", as on the website
+   (src/lib/reflections/safety.ts in the repository root). */
+export function parseClassifier(output: string): Tier | "unchecked" {
   const word = output.trim().toLowerCase();
   if (word.includes("immediate")) return "immediate";
   if (word.includes("support")) return "support";
-  return "none";
+  // "None." and "none: ..." are clear. "None of these fit" is not.
+  if (/^\W*none\W*$/.test(word) || /^\W*none\s*[.,:;\n]/.test(word)) return "none";
+  return "unchecked";
 }
 
 export function moreSerious(a: Tier, b: Tier): Tier {

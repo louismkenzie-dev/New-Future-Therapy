@@ -49,6 +49,8 @@ export default function ReflectEntryScreen() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [crisis, setCrisis] = useState(false);
+  /** The safety check was unclear, so support is offered under the notice. */
+  const [unchecked, setUnchecked] = useState(false);
   const [support, setSupport] = useState(false);
   const [entryOpen, setEntryOpen] = useState(false);
   const [added, setAdded] = useState<"idle" | "saving" | "saved">("idle");
@@ -91,6 +93,7 @@ export default function ReflectEntryScreen() {
     async (message: string, prompt: string, showPerson: boolean) => {
       if (!target) return;
       setError(null);
+      setUnchecked(false);
       if (showPerson) setTurns((t) => [...t, { role: "person", text: message }]);
       setBusy(true);
       try {
@@ -104,6 +107,18 @@ export default function ReflectEntryScreen() {
           // The conversation does not continue beneath the support card.
           void companion.current.end();
           companion.current = null;
+        } else if (outcome.kind === "unchecked") {
+          // No reply, and the message goes back in the box to reword.
+          if (showPerson) {
+            setTurns((t) => t.slice(0, -1));
+            setDraft(message);
+          }
+          setError(
+            showPerson
+              ? "Reflections did not reply, because its safety check could not give a clear answer on that message. You could try saying it another way."
+              : "Reflections did not reply, because its safety check could not give a clear answer. What you wrote in Our journey is safe."
+          );
+          setUnchecked(true);
         } else {
           setTurns((t) => [
             ...t,
@@ -244,6 +259,7 @@ export default function ReflectEntryScreen() {
             {error && (
               <Card style={{ gap: 8 }}>
                 <Body>{error}</Body>
+                {unchecked && <SupportNote onOpen={() => setSupport(true)} />}
                 {!turns.length && <Button label="Try again" variant="secondary" arrow={false} onPress={restart} />}
               </Card>
             )}
