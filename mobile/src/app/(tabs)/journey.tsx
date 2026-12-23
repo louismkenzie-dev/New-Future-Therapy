@@ -114,6 +114,8 @@ export default function JourneyScreen() {
     router.push("/reflect-entry");
   }
 
+  // The team edits this wording on the website (Admin, Journal).
+  const copy = journey?.copy;
   const topics = journey?.topics ?? [];
   const topic = topics[topicIndex];
 
@@ -137,11 +139,11 @@ export default function JourneyScreen() {
         }
       >
         <View ref={headerRef} collapsable={false} style={styles.header}>
-          <Eyebrow>Your private journal</Eyebrow>
-          <Heading size={40}>Our journey</Heading>
+          <Eyebrow>{copy?.eyebrow ?? "Your private journal"}</Eyebrow>
+          <Heading size={40}>{copy?.pageTitle ?? "Our journey"}</Heading>
           <Body>
-            A place to write about how you are feeling about each other, yourself and the course. Your entries are private
-            to you only. Your partner and the NewFuture Therapy team cannot read them.
+            {copy?.lede ??
+              "A place to write about how you are feeling about each other, yourself and the course. Your entries are private to you only. Your partner and the NewFuture Therapy team cannot read them."}
           </Body>
           <View style={styles.privacy}>
             <LockKeyhole size={16} color={colors.sageDark} strokeWidth={2} />
@@ -175,7 +177,7 @@ export default function JourneyScreen() {
 
         {journey?.ready && topic && (
           <Card style={{ gap: 14 }}>
-            <Eyebrow>New entry</Eyebrow>
+            <Eyebrow>{copy?.newEyebrow ?? "New entry"}</Eyebrow>
             <View style={styles.chips} accessibilityRole="tablist">
               {topics.map((t, i) => {
                 const on = i === topicIndex;
@@ -241,13 +243,13 @@ export default function JourneyScreen() {
               accessibilityLabel="Your entry"
             />
             {notice && <Small style={{ color: colors.sageDark }}>{notice}</Small>}
-            <Button label="Save to Our journey" arrow={false} loading={saving} disabled={!draft.trim()} onPress={() => void save()} />
+            <Button label={copy?.saveButton ?? "Save to Our journey"} arrow={false} loading={saving} disabled={!draft.trim()} onPress={() => void save()} />
           </Card>
         )}
 
         {journey && journey.entries.length > 0 && (
           <View style={{ gap: 12, marginTop: 8 }}>
-            <Heading size={30}>Your entries</Heading>
+            <Heading size={30}>{copy?.entriesHeading ?? "Your entries"}</Heading>
             {journey.entries.map((entry) => (
               <EntryCard
                 key={entry.id}
@@ -273,7 +275,7 @@ export default function JourneyScreen() {
 
         {journey && journey.lessonJournals.length > 0 && (
           <View style={{ gap: 12, marginTop: 8 }}>
-            <Heading size={30}>From your lessons</Heading>
+            <Heading size={30}>{copy?.lessonsHeading ?? "From your lessons"}</Heading>
             <Small>The journal questions you have answered inside the course.</Small>
             {journey.lessonJournals.map((j) => (
               <Card key={j.id} style={{ gap: 10 }}>

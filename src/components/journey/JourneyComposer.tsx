@@ -4,14 +4,21 @@ import { useActionState, useEffect, useRef, useState } from "react";
 import { PenLine, X } from "lucide-react";
 import { saveJourneyEntry, type JourneyFormState } from "@/app/actions/journey";
 import { FormError, FormSuccess } from "@/components/auth/FormParts";
-import { JOURNEY_MAX_CHARS, JOURNEY_TOPICS, type JourneyTopic } from "@/lib/content/journey";
+import { JOURNEY_MAX_CHARS, type JourneyCopy, type JourneyTopic } from "@/lib/content/journey";
 
 /* Write a new Our Journey entry: choose a prompt about each other, yourself
    or the course, or simply write in your own words. */
 
 const initialState: JourneyFormState = { status: "idle" };
 
-export default function JourneyComposer({ startPrompt }: { startPrompt?: string | null }) {
+export default function JourneyComposer({
+  startPrompt,
+  copy,
+}: {
+  startPrompt?: string | null;
+  /** The wording, as edited by the team in Admin, Journal. */
+  copy: JourneyCopy;
+}) {
   const [state, action, pending] = useActionState(saveJourneyEntry, initialState);
   const [topicIndex, setTopicIndex] = useState(0);
   const [prompt, setPrompt] = useState<{ topic: JourneyTopic; text: string } | null>(
@@ -19,7 +26,7 @@ export default function JourneyComposer({ startPrompt }: { startPrompt?: string 
   );
   const [text, setText] = useState("");
   const textRef = useRef<HTMLTextAreaElement>(null);
-  const topic = JOURNEY_TOPICS[topicIndex];
+  const topic = copy.topics[topicIndex];
 
   // A saved entry clears the page for the next one.
   useEffect(() => {
@@ -31,15 +38,15 @@ export default function JourneyComposer({ startPrompt }: { startPrompt?: string 
 
   return (
     <div className="bg-white rounded-2xl border border-grey-light shadow-sm p-6 md:p-8">
-      <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em] mb-2">New entry</p>
-      <h2 className="font-heading text-3xl font-light text-charcoal mb-2">What is on your mind?</h2>
-      <p className="font-body text-base text-muted leading-relaxed mb-6">
-        Choose a prompt if it helps, or simply write in your own words. Entries are private to you.
+      <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em] mb-2">{copy.newEyebrow}</p>
+      <h2 className="font-heading text-3xl font-light text-charcoal mb-2">{copy.newHeading}</h2>
+      <p className="font-body text-base text-muted leading-relaxed whitespace-pre-line mb-6">
+        {copy.newIntro}
       </p>
 
       {/* Prompt topics */}
       <div role="tablist" aria-label="Prompts about" className="flex flex-wrap gap-2 mb-4">
-        {JOURNEY_TOPICS.map((t, i) => (
+        {copy.topics.map((t, i) => (
           <button
             key={t.id}
             type="button"
@@ -109,7 +116,7 @@ export default function JourneyComposer({ startPrompt }: { startPrompt?: string 
           value={text}
           maxLength={JOURNEY_MAX_CHARS}
           onChange={(e) => setText(e.target.value)}
-          placeholder="Write as much or as little as you like."
+          placeholder={copy.placeholder}
           className="w-full font-body text-base text-charcoal bg-white border border-grey-light rounded-lg px-4 py-3 leading-relaxed focus:outline-none focus:border-sage transition-colors duration-200 resize-y placeholder:text-muted/70"
         />
         <FormError message={state.status === "error" ? state.message : undefined} />
@@ -120,7 +127,7 @@ export default function JourneyComposer({ startPrompt }: { startPrompt?: string 
           className="inline-flex items-center gap-2 min-h-[44px] font-body text-sm bg-sage-dark text-cream px-6 py-3 rounded-full hover:bg-charcoal transition-colors duration-200 disabled:opacity-50"
         >
           <PenLine size={16} />
-          {pending ? "Saving…" : "Save to Our journey"}
+          {pending ? "Saving…" : copy.saveButton}
         </button>
       </form>
     </div>
