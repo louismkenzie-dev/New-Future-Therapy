@@ -150,8 +150,9 @@ export default function CloserLookScreen() {
           <View style={styles.note}>
             <Lightbulb size={16} color={colors.sageDark} strokeWidth={2} />
             <Small style={{ flex: 1, color: colors.sageDark }}>
-              Ask about any idea in this lesson, and an AI-supported guide explains it in more depth. It is not therapy,
-              and nothing you ask is saved. To reflect on your own feelings, write in Our journey.
+              Ask about any idea in this lesson, and an AI-supported guide explains it in more depth. It is not
+              counselling or therapy. We do not save what you ask, and Anthropic, which runs the AI, normally deletes it
+              within 30 days. To reflect on your own feelings, write in Our journey.
             </Small>
           </View>
           <Pressable accessibilityRole="button" onPress={withdraw} hitSlop={8} style={styles.withdraw}>
@@ -281,12 +282,13 @@ function AiConsent({ onAllow }: { onAllow: () => void }) {
         <Eyebrow style={{ marginTop: 6 }}>What is not sent</Eyebrow>
         <Body>
           Your name, email address, partner, answers to exercises, Our journey entries or anything else from your
-          account.
+          account, unless you type it into a question yourself.
         </Body>
         <Eyebrow style={{ marginTop: 6 }}>What happens to it</Eyebrow>
         <Body>
-          We do not save your questions or the answers. Anthropic processes them to write the reply and, under its
-          business terms, does not use them to train its AI. Our privacy policy explains more.
+          We do not save your questions or the answers. Anthropic normally deletes them within 30 days, but may keep
+          them for longer if its safety systems flag them or the law requires it. Under its business terms, it does not
+          use them to train its AI.
         </Body>
       </Card>
       <Card tinted style={{ gap: 8 }}>
