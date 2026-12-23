@@ -216,13 +216,7 @@ export async function submitFeedback(_prev: TesterFormState, formData: FormData)
     return { status: "error", message: "Something went wrong sending your feedback. Please try again in a moment." };
   }
 
-  const block = (label: string, value: string) =>
-    value
-      ? `<p style="margin:18px 0 4px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#3A5A40;">${label}</p>` +
-        `<p style="margin:0;white-space:pre-wrap;color:#2D2926;">${escapeHtml(value)}</p>`
-      : "";
-  const textBlock = (label: string, value: string) => (value ? `\n${label}\n${value}\n` : "");
-
+  // Says who wrote, but not what: answers stay in the team area.
   after(() =>
     sendToOwners({
       subject: `Programme feedback from ${name}${partnerInterest ? " (interested in referrals)" : ""}`,
@@ -230,31 +224,20 @@ export async function submitFeedback(_prev: TesterFormState, formData: FormData)
       html: brandedEmail({
         heading: "New programme feedback",
         bodyHtml:
-          para(`From <strong style="color:#3A5A40;">${escapeHtml(name)}</strong> (${escapeHtml(email)}). Reply to this email to answer them directly.`) +
-          block("Overall rating", rating ? `${rating} out of 5` : "") +
-          block("How far they have got", progress) +
-          block("What worked well", workedWell) +
-          block("What could be better", couldImprove) +
-          block("Professional perspective", professionalView) +
-          block("Referral partnership", partnerInterest ? "Yes, they would like to talk about becoming a referral partner." : "") +
-          block("Quoting", mayQuote ? "They are happy for their feedback to be quoted anonymously." : "Please do not quote this feedback."),
-        button: { label: "See all feedback", url: `${siteUrl()}/admin/testers` },
+          para(`<strong style="color:#3A5A40;">${escapeHtml(name)}</strong> (${escapeHtml(email)}) has sent feedback about the programme. Sign in to the team area to read it, or reply to this email to answer them directly.`) +
+          (partnerInterest ? para("They would like to talk about becoming a referral partner.") : ""),
+        button: { label: "Read the feedback", url: `${siteUrl()}/admin/testers` },
       }),
       text:
-        `Programme feedback from ${name} (${email})\n` +
-        textBlock("Overall rating", rating ? `${rating} out of 5` : "") +
-        textBlock("How far they have got", progress) +
-        textBlock("What worked well", workedWell) +
-        textBlock("What could be better", couldImprove) +
-        textBlock("Professional perspective", professionalView) +
-        textBlock("Referral partnership", partnerInterest ? "Interested in becoming a referral partner." : "") +
-        `\nQuoting: ${mayQuote ? "happy to be quoted anonymously" : "do not quote"}\n\nAll feedback: ${siteUrl()}/admin/testers`,
+        `${name} (${email}) has sent feedback about the programme.` +
+        (partnerInterest ? " They would like to talk about becoming a referral partner." : "") +
+        ` Sign in to the team area to read it: ${siteUrl()}/admin/testers`,
     }).catch((err) => console.error("Feedback email failed:", err))
   );
 
   return {
     status: "success",
-    message: "Thank you so much. Your feedback has gone straight to Laura and Esther, and it means a great deal to them.",
+    message: "Thank you so much. Your feedback has been sent to Laura and Esther, and it means a great deal to them.",
   };
 }
 

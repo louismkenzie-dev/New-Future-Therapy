@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, Award, CheckCircle2, LayoutGrid } from "lucide-r
 import { moduleLabel, type FlatLesson, type LessonFinishText } from "@/lib/content/courses";
 import type { CourseModule } from "@/lib/content/courses";
 import { finishWording } from "@/lib/content/courses/finish";
+import ModuleFeedbackPrompt from "@/components/feedback/ModuleFeedbackPrompt";
 import { completeAndContinue, setLessonComplete } from "@/app/actions/progress";
 
 /* The last step of every lesson. One clear way forward: a single
@@ -24,6 +25,7 @@ export default function LessonFinish({
   interactive,
   preview,
   text,
+  askFeedback = false,
 }: {
   courseId: string;
   lessonId: string;
@@ -36,6 +38,8 @@ export default function LessonFinish({
   preview?: { embedded: boolean };
   /** The lesson's own wording from the course editor, if any. */
   text?: LessonFinishText;
+  /** Testers at the end of a module: offer the short check-in. */
+  askFeedback?: boolean;
 }) {
   const crossesModule = Boolean(next && next.module.id !== module.id);
   const isLast = !next;
@@ -152,6 +156,8 @@ export default function LessonFinish({
           )}
         </div>
       </div>
+
+      {askFeedback && <ModuleFeedbackPrompt courseId={courseId} lessonId={lessonId} />}
     </div>
   );
 }

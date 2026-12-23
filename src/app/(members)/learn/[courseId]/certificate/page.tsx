@@ -27,7 +27,7 @@ export default async function CertificatePage({
   const course = await loadCourse(courseId);
   if (!course) notFound();
 
-  const { user } = await requireEntitlement(`/learn/${courseId}/certificate`);
+  const { user, entitlement } = await requireEntitlement(`/learn/${courseId}/certificate`);
   const progress = await getProgressMap(courseId);
   const total = countLessons(course);
   const moduleCount = course.modules.filter((m) => m.number > 0).length;
@@ -170,6 +170,24 @@ export default async function CertificatePage({
                 is open to you — no pressure, ever.
               </p>
             </div>
+            {entitlement.source === "complimentary" && (
+              <div className="bg-white rounded-2xl border border-grey-light shadow-sm p-8 text-left">
+                <p className="font-body text-xs text-sage-dark uppercase tracking-[0.25em] mb-3">
+                  Your feedback
+                </p>
+                <p className="font-body text-sm text-muted leading-relaxed mb-5">
+                  You are one of our first guests. Now that you have finished, we would love to know
+                  how it was for you. It takes about ten minutes.
+                </p>
+                <Link
+                  href="/learn/feedback"
+                  className="inline-flex items-center gap-2 min-h-[44px] font-body text-sm bg-sage-dark text-cream px-8 py-3 rounded-full hover:bg-charcoal transition-colors duration-200"
+                >
+                  Share your feedback
+                  <ArrowRight size={16} />
+                </Link>
+              </div>
+            )}
           </div>
         </div>
       </section>
