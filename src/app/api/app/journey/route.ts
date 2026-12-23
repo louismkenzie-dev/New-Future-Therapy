@@ -1,6 +1,7 @@
 import { runAsMember } from "@/lib/supabase/server";
 import { getAppAccess, getAppMember, json, UNAUTHORISED } from "@/lib/app/auth";
-import { isJourneyTopic, JOURNEY_MAX_CHARS, JOURNEY_TOPIC_LABELS, JOURNEY_TOPICS } from "@/lib/content/journey";
+import { isJourneyTopic, JOURNEY_MAX_CHARS, journeyTopicLabel, type JourneyCopy } from "@/lib/content/journey";
+import { getJourneyCopy } from "@/lib/journey/copy";
 import {
   appendToEntry,
   cleanEntryText,
@@ -28,10 +29,10 @@ function reply(body: unknown, status = 200): Response {
   return Response.json(body, { status, headers: { "Cache-Control": "private, no-store" } });
 }
 
-const toApp = (e: JourneyEntry): AppJourneyEntry => ({
+const toApp = (e: JourneyEntry, copy: JourneyCopy): AppJourneyEntry => ({
   id: e.id,
   topic: e.topic,
-  topicLabel: sentence(JOURNEY_TOPIC_LABELS[e.topic]),
+  topicLabel: journeyTopicLabel(copy, e.topic),
   prompt: e.prompt,
   text: e.text,
   createdAt: e.createdAt,
@@ -49,13 +50,26 @@ export async function GET(request: Request) {
   const { member, response } = await access(request);
   if (!member) return response;
   return runAsMember(member.supabase, async () => {
-    const [journey, lessonJournals] = await Promise.all([listEntries(member.id), listLessonJournals(member.id)]);
+    const [journey, lessonJournals, copy] = await Promise.all([
+      listEntries(member.id),
+      listLessonJournals(member.id),
+      getJourneyCopy(),
+    ]);
     const body: AppJourney = {
       ready: journey.ok,
-      topics: JOURNEY_TOPICS.map((t) => ({ ...t, label: sentence(t.label) })),
-      entries: journey.entries.map(toApp),
+      topics: copy.topics,
+      entries: journey.entries.map((e) => toApp(e, copy)),
       lessonJournals,
       maxChars: JOURNEY_MAX_CHARS,
+      copy: {
+        eyebrow: copy.eyebrow,
+        pageTitle: copy.pageTitle,
+        lede: copy.lede,
+        newEyebrow: copy.newEyebrow,
+        saveButton: copy.saveButton,
+        entriesHeading: copy.entriesHeading,
+        lessonsHeading: copy.lessonsHeading,
+      },
     };
     // json() sentence-cases lesson titles only; entry text has no title key.
     return json(body);
@@ -75,6 +89,7 @@ export async function POST(request: Request) {
   return runAsMember(member.supabase, async () => {
     const id = typeof input.id === "string" ? input.id : "";
     const text = cleanEntryText(input.text);
+    const copy = await getJourneyCopy();
     let result: AppJourneyResult;
     switch (input.action) {
       case "create": {
@@ -85,7 +100,7 @@ export async function POST(request: Request) {
           text,
         });
         if (!entry) return reply({ error: "failed", message: "Something went wrong saving. Please try again." }, 500);
-        result = { entry: toApp(entry), message: "Saved to Our journey. It is private to you." };
+        result = { entry: toApp(entry, copy), message: copy.savedMessage };
         break;
       }
       case "update":
@@ -94,7 +109,7 @@ export async function POST(request: Request) {
         const entry =
           input.action === "update" ? await updateEntry(member.id, id, text) : await appendToEntry(member.id, id, text);
         if (!entry) return reply({ error: "failed", message: "Something went wrong saving. Please try again." }, 500);
-        result = { entry: toApp(entry), message: input.action === "append" ? "Added to your entry." : "Saved." };
+        result = { entry: toApp(entry, copy), message: input.action === "append" ? "Added to your entry." : "Saved." };
         break;
       }
       case "delete": {
@@ -109,9 +124,4 @@ export async function POST(request: Request) {
     }
     return reply(result);
   });
-}
-
-/** The app uses sentence case for labels ("Each other"). */
-function sentence(label: string): string {
-  return label.charAt(0) + label.slice(1).toLowerCase();
 }

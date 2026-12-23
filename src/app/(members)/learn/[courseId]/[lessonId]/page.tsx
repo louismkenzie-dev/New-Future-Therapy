@@ -15,6 +15,8 @@ import { getLessonLive } from "@/lib/content/courses/live";
 import { getUser, type SessionUser } from "@/lib/auth/session";
 import { canOpenModule, getEntitlement, requireEntitlement } from "@/lib/dal/entitlement";
 import LockedModule from "@/components/programme/LockedModule";
+import JourneyCopyProvider from "@/components/journey/JourneyCopyProvider";
+import { getJourneyCopy } from "@/lib/journey/copy";
 import CloserLookDock from "@/components/closerLook/CloserLookDock";
 import { starterQuestions } from "@/lib/closerLook";
 import { getProgressMap, type LessonProgressEntry } from "@/lib/dal/progress";
@@ -120,6 +122,7 @@ export default async function LessonPage({
   }
 
   const completed = progress?.status === "completed";
+  const { nudgeText, nudgeButton } = await getJourneyCopy();
 
   // Testers are asked about a module once, on its last lesson.
   const endsModule = !next || next.module.id !== module.id;
@@ -160,45 +163,47 @@ export default async function LessonPage({
       {/* One snippet at a time */}
       <section className="pt-6 pb-8 md:py-16 px-5 md:px-6 bg-cream">
         <div className="max-w-3xl mx-auto">
-          <LessonStepper
-            lessonId={lessonId}
-            steps={lesson.blocks.map(
-              (block, index): LessonStep => ({
-                label: stepLabel(block, index),
-                node: (
-                  <Block
-                    key={index}
-                    block={block}
-                    courseId={courseId}
-                    lessonId={lessonId}
-                    interactive={interactive}
-                    viewer={user ? { id: user.id, name: user.profile.displayName } : null}
-                    responses={responses}
-                    partner={partner}
-                    reactionsByResponse={reactionsByResponse}
-                    startTime={progress?.videoPositionSeconds ?? undefined}
-                    baselineCompare={baselineCompare}
-                    canReflect={Boolean(user) && entitled}
-                    lessonBlocks={lesson.blocks}
-                    lessonTitle={lesson.title}
-                  />
-                ),
-              })
-            )}
-            finish={
-              <LessonFinish
-                courseId={courseId}
-                lessonId={lessonId}
-                module={module}
-                prev={prev}
-                next={next}
-                completed={completed}
-                interactive={interactive}
-                text={lesson.finish}
-                askFeedback={askFeedback}
-              />
-            }
-          />
+          <JourneyCopyProvider copy={{ nudgeText, nudgeButton }}>
+            <LessonStepper
+              lessonId={lessonId}
+              steps={lesson.blocks.map(
+                (block, index): LessonStep => ({
+                  label: stepLabel(block, index),
+                  node: (
+                    <Block
+                      key={index}
+                      block={block}
+                      courseId={courseId}
+                      lessonId={lessonId}
+                      interactive={interactive}
+                      viewer={user ? { id: user.id, name: user.profile.displayName } : null}
+                      responses={responses}
+                      partner={partner}
+                      reactionsByResponse={reactionsByResponse}
+                      startTime={progress?.videoPositionSeconds ?? undefined}
+                      baselineCompare={baselineCompare}
+                      canReflect={Boolean(user) && entitled}
+                      lessonBlocks={lesson.blocks}
+                      lessonTitle={lesson.title}
+                    />
+                  ),
+                })
+              )}
+              finish={
+                <LessonFinish
+                  courseId={courseId}
+                  lessonId={lessonId}
+                  module={module}
+                  prev={prev}
+                  next={next}
+                  completed={completed}
+                  interactive={interactive}
+                  text={lesson.finish}
+                  askFeedback={askFeedback}
+                />
+              }
+            />
+          </JourneyCopyProvider>
         </div>
       </section>
 

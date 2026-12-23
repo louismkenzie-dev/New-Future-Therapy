@@ -20,7 +20,16 @@ export interface JourneyEntryView {
   date: string;
 }
 
-export default function JourneyEntryCard({ entry }: { entry: JourneyEntryView }) {
+export default function JourneyEntryCard({
+  entry,
+  reflectLead,
+  reflectText,
+}: {
+  entry: JourneyEntryView;
+  /** The note about the app, as edited by the team in Admin, Journal. */
+  reflectLead: string;
+  reflectText: string;
+}) {
   const [editing, setEditing] = useState(false);
   const [confirming, setConfirming] = useState(false);
   const [state, action, pending] = useActionState(editJourneyEntry, initialState);
@@ -78,10 +87,8 @@ export default function JourneyEntryCard({ entry }: { entry: JourneyEntryView })
       {/* Reflections lives in the app */}
       <div className="mt-5 flex items-start gap-3 bg-sage-pale border border-sage-light/50 rounded-xl px-4 py-3">
         <Smartphone size={18} className="text-sage-dark shrink-0 mt-0.5" />
-        <p className="font-body text-sm text-sage-dark leading-relaxed">
-          <span className="font-medium">Reflect on this entry in the New Future Therapy app.</span> NewFuture
-          Reflections asks gentle questions to help you say more about what you wrote. It runs privately on
-          your iPhone, so it is only available in the app.
+        <p className="font-body text-sm text-sage-dark leading-relaxed whitespace-pre-line">
+          <span className="font-medium">{reflectLead}</span> {reflectText}
         </p>
       </div>
 
