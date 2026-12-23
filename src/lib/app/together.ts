@@ -5,7 +5,7 @@ import { findExerciseLive, getLessonLive, loadCourse } from "@/lib/content/cours
 import { flattenSharedAnswers, sharedExerciseTitle } from "@/lib/content/courses/sharedAnswers";
 import { getCoupleState } from "@/lib/dal/couples";
 import { getEntitlement } from "@/lib/dal/entitlement";
-import { getSharedFromPartner } from "@/lib/dal/responses";
+import { getPartnerSharesWaiting, getSharedFromPartner } from "@/lib/dal/responses";
 import { getReactionsForResponses } from "@/lib/dal/reactions";
 import { runAsMember } from "@/lib/supabase/server";
 import type { AppMember } from "./auth";
@@ -16,6 +16,7 @@ import type {
   AppSettings,
   AppSharedItem,
   AppTogether,
+  AppWaitingShare,
 } from "./types";
 
 /* The Together tab: what a partner has shared, weeks of practice, calm
@@ -166,7 +167,7 @@ export async function loadTogether(member: AppMember): Promise<AppTogether> {
   }
 
   const since = new Date(Date.now() - 400 * 86_400_000).toISOString().slice(0, 10);
-  const [mine, theirs, myCheckins, partnerCheckins, shared] = await Promise.all([
+  const [mine, theirs, myCheckins, partnerCheckins, shared, waiting] = await Promise.all([
     activityFor(member.id, course.id),
     partner && partnerShares ? activityFor(partner.id, course.id) : Promise.resolve(null),
     member.supabase
@@ -184,6 +185,7 @@ export async function loadTogether(member: AppMember): Promise<AppTogether> {
           .order("checkin_date")
       : Promise.resolve({ data: [] as Record<string, unknown>[] }),
     partner ? loadShared(member) : Promise.resolve([] as AppSharedItem[]),
+    partner ? loadWaiting(member, partner.id) : Promise.resolve([] as AppWaitingShare[]),
   ]);
 
   // Weeks of practice, together.
@@ -268,6 +270,7 @@ export async function loadTogether(member: AppMember): Promise<AppTogether> {
     },
     milestones,
     shared,
+    waiting,
     checkins: {
       mine: (myCheckins.data ?? []).map(checkinFromRow),
       partner: (partnerCheckins.data ?? []).map(checkinFromRow),
@@ -276,7 +279,31 @@ export async function loadTogether(member: AppMember): Promise<AppTogether> {
   };
 }
 
-/** What the partner has shared, newest first, with this member's response. */
+/** What the partner has shared and this member has not: titles only. */
+async function loadWaiting(member: AppMember, partnerId: string): Promise<AppWaitingShare[]> {
+  return runAsMember(member.supabase, async () => {
+    const waiting = (await getPartnerSharesWaiting(member.id, partnerId)).slice(0, 40);
+    const items = await Promise.all(
+      waiting.map(async (share): Promise<AppWaitingShare | null> => {
+        const [entry, block] = await Promise.all([
+          getLessonLive(share.courseId, share.lessonId),
+          findExerciseLive(share.courseId, share.lessonId, share.exerciseId),
+        ]);
+        if (!entry || !block) return null;
+        return {
+          lessonId: share.lessonId,
+          exerciseId: share.exerciseId,
+          moduleTitle: `${moduleLabel(entry.module)} · ${entry.module.title}`,
+          exerciseTitle: sharedExerciseTitle(block, share.exerciseId),
+          sharedAt: share.sharedAt,
+        };
+      })
+    );
+    return items.filter((item): item is AppWaitingShare => item !== null);
+  });
+}
+
+/** What both have shared, the partner's side, newest first, with this member's response. */
 async function loadShared(member: AppMember): Promise<AppSharedItem[]> {
   return runAsMember(member.supabase, async () => {
     const shared = (await getSharedFromPartner(member.id)).slice(0, 40);

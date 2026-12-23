@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { MAX, clean } from "@/lib/limits";
 import { createServerSupabase } from "@/lib/supabase/server";
 import { requireUser } from "@/lib/auth/session";
+import { getVisibleResponsesByIds } from "@/lib/dal/responses";
 
 export interface PathFormState {
   status: "idle" | "success" | "error";
@@ -53,21 +54,16 @@ export async function addPartnerBookmark(
 
   if (!sourceResponseId) return { status: "error", message: "Missing response." };
 
-  const supabase = await createServerSupabase();
-
-  // Visible under RLS, shared, and not our own — i.e. genuinely the partner's.
-  const { data: source } = await supabase
-    .from("exercise_responses")
-    .select("id, user_id, is_shared")
-    .eq("id", sourceResponseId)
-    .maybeSingle();
-  if (!source || source.user_id === user.id || !source.is_shared) {
+  // Genuinely the partner's, and shared by both.
+  const source = (await getVisibleResponsesByIds(user.id, [sourceResponseId])).get(sourceResponseId);
+  if (!source || source.userId === user.id) {
     return {
       status: "error",
       message: "That reflection is no longer available to bookmark.",
     };
   }
 
+  const supabase = await createServerSupabase();
   const { error } = await supabase.from("learning_path_items").insert({
     user_id: user.id,
     kind: "partner_bookmark",

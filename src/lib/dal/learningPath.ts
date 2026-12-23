@@ -12,8 +12,8 @@ export interface LearningPathItem {
   lessonId: string | null;
   note: string;
   createdAt: string;
-  /** Present only while the bookmarked response is still shared and the
-      couple still active — revocation makes it vanish, by design. */
+  /** Present only while both partners share their answers to the bookmarked
+      exercise and the couple is active — revocation makes it vanish, by design. */
   source: ResponseRecord | null;
 }
 
@@ -28,7 +28,7 @@ export async function getBookmarkedResponseIds(): Promise<Set<string>> {
   return new Set((data ?? []).map((r) => r.source_response_id as string));
 }
 
-export async function getLearningPath(): Promise<LearningPathItem[]> {
+export async function getLearningPath(userId: string): Promise<LearningPathItem[]> {
   const supabase = await createServerSupabase();
   const { data } = await supabase
     .from("learning_path_items")
@@ -39,7 +39,7 @@ export async function getLearningPath(): Promise<LearningPathItem[]> {
   const sourceIds = rows
     .map((r) => r.source_response_id)
     .filter(Boolean) as string[];
-  const sources = await getVisibleResponsesByIds(sourceIds);
+  const sources = await getVisibleResponsesByIds(userId, sourceIds);
 
   return rows.map((row) => ({
     id: row.id,

@@ -344,8 +344,9 @@ export default function WorksheetExercise({
               <div>
                 <p className="font-body text-sm text-muted leading-relaxed mb-4">
                   When you are ready — and only if you want to — you can share
-                  your reflections with {partnerName}. Sharing is always your
-                  choice, and you can stop sharing at any time.
+                  your reflections with {partnerName}. You will see each
+                  other&rsquo;s answers only once you have both shared. Sharing
+                  is always your choice, and you can stop sharing at any time.
                 </p>
                 <form action={toggleResponseShare}>
                   <input type="hidden" name="responseId" value={saved.responseId} />

@@ -71,6 +71,7 @@ export default function Together() {
 
   if (gate) return gate;
   const partner = data?.partner ?? null;
+  const waiting = data?.waiting ?? [];
   const weeks = data?.practice.weeks ?? 0;
 
   return (
@@ -162,41 +163,78 @@ export default function Together() {
                 <Button label="Your partner" variant="secondary" onPress={() => router.push("/partner")} />
               )}
             </Card>
-          ) : !data?.shared.length ? (
+          ) : !data?.shared.length && !waiting.length ? (
             <Card tinted>
               <Body>
-                Nothing has been shared with you yet. When {partner.name} chooses to share a reflection, it will
-                appear here, in their own time and always by their own choice.
+                Nothing is shared between you yet. When you and {partner.name} have both chosen to share your
+                answers to an exercise, theirs will appear here, in your own time and always by choice.
               </Body>
             </Card>
           ) : (
-            <Card style={{ padding: 0, overflow: "hidden" }}>
-              {data.shared.map((item, i) => (
-                <Pressable
-                  key={item.responseId}
-                  accessibilityRole="button"
-                  onPress={() => {
-                    tap();
-                    router.push({ pathname: "/shared/[id]", params: { id: item.responseId } });
-                  }}
-                  style={({ pressed }) => [
-                    styles.sharedRow,
-                    i < data.shared.length - 1 && styles.rowLine,
-                    pressed && { backgroundColor: colors.sagePale },
-                  ]}
-                >
-                  <View style={{ flex: 1, gap: 4 }}>
-                    <Small>{item.moduleTitle}</Small>
-                    <Text style={styles.sharedTitle}>{item.exerciseTitle}</Text>
-                    <Small>
-                      {item.reaction ? "You responded" : "Waiting for your response"}
-                      {item.sharedAt ? ` · ${sharedWhen(item.sharedAt)}` : ""}
-                    </Small>
+            <>
+              {waiting.length > 0 && (
+                <Card tinted style={{ gap: 12 }}>
+                  <Eyebrow>Waiting for you</Eyebrow>
+                  <Body>
+                    {partner.name} has shared answers to the exercises below. You will see each other&apos;s answers
+                    once you have shared yours too, so neither of you reads the other first. There is no rush, and
+                    sharing is always your choice.
+                  </Body>
+                  <View>
+                    {waiting.map((item, i) => (
+                      <Pressable
+                        key={`${item.lessonId}/${item.exerciseId}`}
+                        accessibilityRole="button"
+                        onPress={() => {
+                          tap();
+                          router.push({ pathname: "/lesson/[id]", params: { id: item.lessonId } });
+                        }}
+                        style={({ pressed }) => [
+                          styles.waitingRow,
+                          i < waiting.length - 1 && styles.waitingLine,
+                          pressed && { opacity: 0.7 },
+                        ]}
+                      >
+                        <View style={{ flex: 1, gap: 4 }}>
+                          <Small>{item.moduleTitle}</Small>
+                          <Text style={styles.sharedTitle}>{item.exerciseTitle}</Text>
+                        </View>
+                        <ChevronRight size={18} color={colors.sageDark} strokeWidth={2} />
+                      </Pressable>
+                    ))}
                   </View>
-                  <ChevronRight size={18} color={colors.greyMid} strokeWidth={2} />
-                </Pressable>
-              ))}
-            </Card>
+                </Card>
+              )}
+              {data && data.shared.length > 0 && (
+                <Card style={{ padding: 0, overflow: "hidden" }}>
+                  {data.shared.map((item, i) => (
+                    <Pressable
+                      key={item.responseId}
+                      accessibilityRole="button"
+                      onPress={() => {
+                        tap();
+                        router.push({ pathname: "/shared/[id]", params: { id: item.responseId } });
+                      }}
+                      style={({ pressed }) => [
+                        styles.sharedRow,
+                        i < data.shared.length - 1 && styles.rowLine,
+                        pressed && { backgroundColor: colors.sagePale },
+                      ]}
+                    >
+                      <View style={{ flex: 1, gap: 4 }}>
+                        <Small>{item.moduleTitle}</Small>
+                        <Text style={styles.sharedTitle}>{item.exerciseTitle}</Text>
+                        <Small>
+                          {item.reaction ? "You responded" : "Waiting for your response"}
+                          {item.sharedAt ? ` · ${sharedWhen(item.sharedAt)}` : ""}
+                        </Small>
+                      </View>
+                      <ChevronRight size={18} color={colors.greyMid} strokeWidth={2} />
+                    </Pressable>
+                  ))}
+                </Card>
+              )}
+            </>
           )}
         </Reveal>
 
@@ -276,6 +314,8 @@ const styles = StyleSheet.create({
   toolLabel: { fontFamily: fonts.bodyMedium, fontSize: 16, color: colors.charcoal },
   sharedRow: { flexDirection: "row", alignItems: "center", gap: 12, paddingHorizontal: 20, paddingVertical: 16, minHeight: 64 },
   rowLine: { borderBottomWidth: 1, borderBottomColor: colors.greyLight },
+  waitingRow: { flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 14, minHeight: 60 },
+  waitingLine: { borderBottomWidth: 1, borderBottomColor: colors.sageLight },
   sharedTitle: { fontFamily: fonts.bodyMedium, fontSize: 17, lineHeight: 23, color: colors.charcoal },
   milestone: { flexDirection: "row", alignItems: "center", gap: 14, paddingVertical: 14 },
   badge: {
