@@ -187,7 +187,7 @@ const STEPS: TourStep[] = [
     target: "together.shared",
     icon: Users,
     title: "Shared with you",
-    body: "When your partner chooses to share a reflection with you, it gathers here. Nothing you write is shared unless you choose.",
+    body: "Once you and your partner have both shared your answers to an exercise, theirs gather here. Nothing you write is shared unless you choose.",
   },
   {
     chapter: "Account",

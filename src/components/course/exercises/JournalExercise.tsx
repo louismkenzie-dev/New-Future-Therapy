@@ -214,9 +214,10 @@ export default function JournalExercise({
               )}
               {partnerName && (
                 <p className="font-body text-xs text-muted leading-relaxed mt-3">
-                  Sharing is always your choice. You can change your mind at any
-                  time, and your words will no longer be visible to your
-                  partner.
+                  Sharing is always your choice. You will see each other&rsquo;s
+                  answers only once you have both shared. You can change your
+                  mind at any time, and your words will no longer be visible to
+                  your partner.
                 </p>
               )}
               {partnerName && saved.isShared && partnerAnswers && (

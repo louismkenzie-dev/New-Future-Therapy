@@ -7,7 +7,8 @@ import AddNoteForm from "@/components/course/AddNoteForm";
 import { requireEntitlement } from "@/lib/dal/entitlement";
 import { getLearningPath } from "@/lib/dal/learningPath";
 import { removePathItem } from "@/app/actions/learningPath";
-import { getLessonLive } from "@/lib/content/courses/live";
+import { findExerciseLive, getLessonLive } from "@/lib/content/courses/live";
+import { flattenSharedAnswers } from "@/lib/content/courses/sharedAnswers";
 
 export const dynamic = "force-dynamic";
 
@@ -17,13 +18,26 @@ export const metadata: Metadata = {
 };
 
 export default async function LearningPathPage() {
-  await requireEntitlement("/learn/path");
-  const items = await getLearningPath();
+  const { user } = await requireEntitlement("/learn/path");
+  const items = await getLearningPath(user.id);
   const lessonEntries = new Map(
     await Promise.all(
       items
         .filter((i) => i.courseId && i.lessonId)
         .map(async (i) => [i.id, await getLessonLive(i.courseId!, i.lessonId!)] as const)
+    )
+  );
+
+  /* What a kept answer says: any kind of exercise, not only journals. */
+  const keptAnswers = new Map<string, string[]>(
+    await Promise.all(
+      items.map(async (i): Promise<[string, string[]]> => {
+        if (!i.source) return [i.id, []];
+        const { courseId, lessonId, exerciseId, data } = i.source;
+        const block = await findExerciseLive(courseId, lessonId, exerciseId);
+        const flat = block && flattenSharedAnswers(block, data, exerciseId);
+        return [i.id, (flat?.answers ?? data.answers ?? []).filter(Boolean)];
+      })
     )
   );
 
@@ -95,10 +109,8 @@ export default async function LearningPathPage() {
 
                     {item.kind === "partner_bookmark" && (
                       <div className="bg-sage-pale/60 border border-sage-light/50 rounded-xl p-5 mt-4">
-                        {item.source?.data.answers?.length ? (
-                          item.source.data.answers
-                            .filter(Boolean)
-                            .map((answer, i) => (
+                        {keptAnswers.get(item.id)?.length ? (
+                          keptAnswers.get(item.id)!.map((answer, i) => (
                               <p
                                 key={i}
                                 className="font-body text-sm text-muted leading-relaxed mb-3 last:mb-0"
@@ -108,9 +120,9 @@ export default async function LearningPathPage() {
                             ))
                         ) : (
                           <p className="font-body text-sm text-grey-mid italic leading-relaxed">
-                            This shared reflection is no longer available — your
-                            partner has made it private again, which is always
-                            their choice. Your own note remains below.
+                            This reflection is not showing at the moment. It
+                            appears here while you are both sharing your answers
+                            to it. Any note you wrote stays yours.
                           </p>
                         )}
                       </div>

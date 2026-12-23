@@ -44,7 +44,7 @@ export default function SharedItem() {
   if (!data) return <Loading />;
   if (!item) {
     return (
-      <FormScreen eyebrow="Shared with you" title="No longer shared" lede={`${partner} has made this private again.`}>
+      <FormScreen eyebrow="Shared with you" title="Not showing at the moment" lede={`You can read ${partner}'s answers here while you are both sharing yours.`}>
         <View />
       </FormScreen>
     );

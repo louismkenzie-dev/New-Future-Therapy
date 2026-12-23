@@ -130,12 +130,33 @@ export function nudgeShared(senderId: string, courseId: string, lessonId: string
     const block = await findExerciseLive(courseId, lessonId, exerciseId);
     const exerciseTitle = block ? sharedExerciseTitle(block, exerciseId) : "A reflection";
     if (await sentBefore(senderId, "share", ref, 60)) return;
-    const name = await firstName(senderId);
-    await send(partner.id, "share", {
-      title: `${name} shared a reflection with you`,
-      body: `“${exerciseTitle}”. Open it when you have a quiet moment.`,
-      url: "/together",
-    });
+    // Neither reads the other's answers first, so say which it is.
+    const [name, { count }] = await Promise.all([
+      firstName(senderId),
+      supabaseAdmin()
+        .from("exercise_responses")
+        .select("id", { count: "exact", head: true })
+        .eq("user_id", partner.id)
+        .eq("course_id", courseId)
+        .eq("lesson_id", lessonId)
+        .eq("exercise_id", exerciseId)
+        .eq("is_shared", true),
+    ]);
+    await send(
+      partner.id,
+      "share",
+      count
+        ? {
+            title: `You and ${name} have both shared`,
+            body: `“${exerciseTitle}”. Read each other’s answers when you have a quiet moment.`,
+            url: "/together",
+          }
+        : {
+            title: `${name} has shared their answers`,
+            body: `“${exerciseTitle}”. You can read each other’s once you have shared yours too.`,
+            url: "/together",
+          }
+    );
     await record(senderId, partner.id, "share", ref);
   });
 }

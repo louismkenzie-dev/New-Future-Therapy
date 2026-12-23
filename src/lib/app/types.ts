@@ -278,6 +278,16 @@ export interface AppSharedItem {
   reaction: { type: AppReactionType; reply: string | null } | null;
 }
 
+/** Something the partner has shared and this member has not shared yet: which
+    exercise, never the answers. */
+export interface AppWaitingShare {
+  lessonId: string;
+  exerciseId: string;
+  moduleTitle: string;
+  exerciseTitle: string;
+  sharedAt: string | null;
+}
+
 export interface AppMilestone {
   id: string;
   title: string;
@@ -310,7 +320,10 @@ export interface AppTogether {
     since: string | null;
   };
   milestones: AppMilestone[];
+  /** What both partners have shared: the partner's side. */
   shared: AppSharedItem[];
+  /** Shared by the partner, hidden until this member shares theirs too. */
+  waiting: AppWaitingShare[];
   checkins: {
     mine: AppCheckin[];
     /** Only the check-ins the partner chose to share. */

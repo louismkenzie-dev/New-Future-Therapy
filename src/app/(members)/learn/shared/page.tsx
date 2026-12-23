@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { HeartHandshake, Users } from "lucide-react";
+import { ArrowRight, HeartHandshake, Lock, Users } from "lucide-react";
 import PageHeader from "@/components/PageHeader";
 import Reveal from "@/components/motion/Reveal";
 import SharedResponseCard, {
@@ -8,7 +8,7 @@ import SharedResponseCard, {
 } from "@/components/course/SharedResponseCard";
 import { requireEntitlement } from "@/lib/dal/entitlement";
 import { getCoupleState } from "@/lib/dal/couples";
-import { getSharedFromPartner } from "@/lib/dal/responses";
+import { getPartnerSharesWaiting, getSharedFromPartner } from "@/lib/dal/responses";
 import { getReactionsForResponses } from "@/lib/dal/reactions";
 import { getBookmarkedResponseIds } from "@/lib/dal/learningPath";
 import { moduleLabel } from "@/lib/content/courses";
@@ -73,7 +73,11 @@ export default async function SharedWithYouPage() {
   }
 
   const partnerName = couple.partnerName ?? "Your partner";
-  const shared = await getSharedFromPartner(user.id);
+  const partnerFirst = partnerName.split(" ")[0];
+  const [shared, waitingShares] = await Promise.all([
+    getSharedFromPartner(user.id),
+    couple.partnerId ? getPartnerSharesWaiting(user.id, couple.partnerId) : [],
+  ]);
   const [reactions, bookmarked] = await Promise.all([
     getReactionsForResponses(shared.map((r) => r.id)),
     getBookmarkedResponseIds(),
@@ -114,17 +118,67 @@ export default async function SharedWithYouPage() {
     });
   }
 
+  /* Shared by the partner, not yet by this member: titles only. */
+  const waiting: { key: string; href: string; moduleTitle: string; exerciseTitle: string }[] = [];
+  for (const share of waitingShares) {
+    const [lessonEntry, block] = await Promise.all([
+      getLessonLive(share.courseId, share.lessonId),
+      findExerciseLive(share.courseId, share.lessonId, share.exerciseId),
+    ]);
+    if (!lessonEntry || !block) continue;
+    waiting.push({
+      key: `${share.lessonId}/${share.exerciseId}`,
+      href: `/learn/${share.courseId}/${share.lessonId}`,
+      moduleTitle: `${moduleLabel(lessonEntry.module)} · ${lessonEntry.module.title}`,
+      exerciseTitle: sharedExerciseTitle(block, share.exerciseId),
+    });
+  }
+
   return (
     <>
       <PageHeader
         eyebrow="Shared with you"
         title={`From ${partnerName}`}
-        lede="Reflections your partner has chosen to let you see. Read them twice — once to react, once to understand — and respond with care."
+        lede="Answers you have both chosen to share. Read them twice — once to react, once to understand — and respond with care."
       />
 
       <section className="py-16 px-6 bg-cream">
         <div className="max-w-3xl mx-auto space-y-8">
-          {views.length === 0 ? (
+          {waiting.length > 0 && (
+            <Reveal>
+              <div className="bg-sage-pale rounded-2xl border border-sage-light/50 p-6 sm:p-8">
+                <p className="flex items-center gap-2 font-body text-xs text-sage-dark uppercase tracking-[0.25em] mb-3">
+                  <Lock size={14} aria-hidden="true" />
+                  Waiting for you
+                </p>
+                <p className="font-body text-base text-muted leading-relaxed">
+                  {partnerFirst} has shared answers to the exercises below. You will
+                  see each other&rsquo;s answers once you have shared yours too, so
+                  neither of you reads the other first. There is no rush, and
+                  sharing is always your choice.
+                </p>
+                <ul className="mt-5 divide-y divide-sage-light/50">
+                  {waiting.map((item) => (
+                    <li key={item.key}>
+                      <Link
+                        href={item.href}
+                        className="group flex items-center gap-4 min-h-[44px] py-4"
+                      >
+                        <span className="flex-1">
+                          <span className="block font-body text-sm text-muted">{item.moduleTitle}</span>
+                          <span className="block font-body text-base font-medium text-charcoal group-hover:text-sage-dark transition-colors duration-200">
+                            {item.exerciseTitle}
+                          </span>
+                        </span>
+                        <ArrowRight size={18} className="shrink-0 text-sage-dark" aria-hidden="true" />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Reveal>
+          )}
+          {views.length === 0 && waiting.length === 0 && (
             <Reveal>
               <div className="text-center py-16">
                 <HeartHandshake
@@ -133,19 +187,18 @@ export default async function SharedWithYouPage() {
                   strokeWidth={1.5}
                 />
                 <p className="font-body text-base text-muted leading-relaxed max-w-md mx-auto">
-                  Nothing has been shared with you yet. When {partnerName}{" "}
-                  chooses to share a reflection, it will appear here — in their
-                  own time, and always by their own choice.
+                  Nothing is shared between you yet. When you and {partnerName}{" "}
+                  have both chosen to share your answers to an exercise, theirs
+                  will appear here — in your own time, and always by choice.
                 </p>
               </div>
             </Reveal>
-          ) : (
-            views.map((view, index) => (
-              <Reveal key={view.responseId} delay={Math.min(index * 0.05, 0.2)}>
-                <SharedResponseCard response={view} />
-              </Reveal>
-            ))
           )}
+          {views.map((view, index) => (
+            <Reveal key={view.responseId} delay={Math.min(index * 0.05, 0.2)}>
+              <SharedResponseCard response={view} />
+            </Reveal>
+          ))}
         </div>
       </section>
     </>

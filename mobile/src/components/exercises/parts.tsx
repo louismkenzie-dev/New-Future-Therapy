@@ -328,8 +328,8 @@ export function SharePanel({
         <>
           <Body>
             {shared
-              ? `${first} can read this. You can stop sharing at any time.`
-              : (note ?? `This is private to you unless you choose to share it with ${first}.`)}
+              ? `You and ${first} can read each other's answers once you have both shared. You can stop sharing at any time.`
+              : `${note ?? `This is private to you unless you choose to share it with ${first}.`} You will see each other's answers only once you have both shared.`}
           </Body>
           <Button
             label={shared ? "Stop sharing" : `Share with ${first}`}

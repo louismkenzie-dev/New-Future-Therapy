@@ -1,5 +1,6 @@
 import "server-only";
 import { createCipheriv, createDecipheriv, randomBytes } from "node:crypto";
+import { supabaseAdmin } from "@/lib/supabase";
 import { createServerSupabase } from "@/lib/supabase/server";
 
 /* Exercise responses. Free-text answers are AES-256-GCM encrypted inside the
@@ -9,7 +10,12 @@ import { createServerSupabase } from "@/lib/supabase/server";
 
    Encryption and decryption live entirely in this module — callers never see
    ciphertext. RLS governs which rows are visible (own rows, plus a partner's
-   rows where is_shared and the couple is active). */
+   rows where is_shared and the couple is active).
+
+   THE SHARING RULE: a partner's answers can be read only while BOTH partners
+   are sharing their own answers to the same exercise, so neither reads the
+   other's first. Every function here that returns a partner's answers applies
+   it, and so does the database policy (20261223170000_share_both_partners). */
 
 export type ExerciseKind =
   | "journal"
@@ -237,44 +243,110 @@ export async function getOwnResponse(
   return data ? mapRow(data as ResponseRow) : null;
 }
 
-/* Responses by id, filtered by RLS visibility — used by learning-path
-   bookmarks, where an unshared or unlinked source simply disappears. */
+interface ExerciseRef {
+  course_id: string;
+  lesson_id: string;
+  exercise_id: string;
+}
+
+const exerciseKey = (row: ExerciseRef) =>
+  `${row.course_id}/${row.lesson_id}/${row.exercise_id}`;
+
+/* The exercises whose answers this member is sharing. */
+async function getOwnSharedKeys(userId: string): Promise<Set<string>> {
+  const supabase = await createServerSupabase();
+  const { data, error } = await supabase
+    .from("exercise_responses")
+    .select("course_id, lesson_id, exercise_id")
+    .eq("user_id", userId)
+    .eq("is_shared", true);
+  // Nothing found means nothing of the partner's is shown: the safe way round.
+  if (error) console.error("Reading own shares failed:", error);
+  return new Set(((data ?? []) as ExerciseRef[]).map(exerciseKey));
+}
+
+/* Responses by id that this member may read: their own, and their partner's
+   under the sharing rule. Used by learning-path bookmarks, where a source
+   that is no longer shared by both simply disappears. */
 export async function getVisibleResponsesByIds(
+  userId: string,
   ids: string[]
 ): Promise<Map<string, ResponseRecord>> {
   const map = new Map<string, ResponseRecord>();
   if (ids.length === 0) return map;
 
   const supabase = await createServerSupabase();
-  const { data } = await supabase
-    .from("exercise_responses")
-    .select(SELECT_COLUMNS)
-    .in("id", ids);
+  const [{ data }, ownShared] = await Promise.all([
+    supabase.from("exercise_responses").select(SELECT_COLUMNS).in("id", ids),
+    getOwnSharedKeys(userId),
+  ]);
 
   for (const row of (data ?? []) as ResponseRow[]) {
-    map.set(row.id, mapRow(row));
+    const readable =
+      row.user_id === userId || (row.is_shared && ownShared.has(exerciseKey(row)));
+    if (readable) map.set(row.id, mapRow(row));
   }
   return map;
 }
 
-/* Responses the member's active partner has shared with them. RLS does the
-   heavy lifting: only is_shared rows from the active partner are visible. */
+/* Answers the member and their active partner have both shared: the partner's
+   side of each. RLS limits the rows to the active partner's. */
 export async function getSharedFromPartner(
   userId: string
 ): Promise<ResponseRecord[]> {
   const supabase = await createServerSupabase();
-  const { data } = await supabase
-    .from("exercise_responses")
-    .select(SELECT_COLUMNS)
-    .neq("user_id", userId)
-    .eq("is_shared", true)
-    .order("shared_at", { ascending: false });
-  return ((data ?? []) as ResponseRow[]).map(mapRow);
+  const [{ data }, ownShared] = await Promise.all([
+    supabase
+      .from("exercise_responses")
+      .select(SELECT_COLUMNS)
+      .neq("user_id", userId)
+      .eq("is_shared", true)
+      .order("shared_at", { ascending: false }),
+    getOwnSharedKeys(userId),
+  ]);
+  return ((data ?? []) as ResponseRow[])
+    .filter((row) => ownShared.has(exerciseKey(row)))
+    .map(mapRow);
+}
+
+export interface WaitingShare {
+  courseId: string;
+  lessonId: string;
+  exerciseId: string;
+  sharedAt: string | null;
+}
+
+/* Exercises the partner has shared and this member has not: which ones and
+   when, never the answers. Service role, because the member cannot read
+   those rows; content is never selected. partnerId must come from the
+   member's own active couple (getCoupleState). */
+export async function getPartnerSharesWaiting(
+  userId: string,
+  partnerId: string
+): Promise<WaitingShare[]> {
+  const [{ data }, ownShared] = await Promise.all([
+    supabaseAdmin()
+      .from("exercise_responses")
+      .select("course_id, lesson_id, exercise_id, shared_at")
+      .eq("user_id", partnerId)
+      .eq("is_shared", true)
+      .order("shared_at", { ascending: false }),
+    getOwnSharedKeys(userId),
+  ]);
+  return ((data ?? []) as (ExerciseRef & { shared_at: string | null })[])
+    .filter((row) => !ownShared.has(exerciseKey(row)))
+    .map((row) => ({
+      courseId: row.course_id,
+      lessonId: row.lesson_id,
+      exerciseId: row.exercise_id,
+      sharedAt: row.shared_at,
+    }));
 }
 
 /* The active partner's shared response to ONE exercise — the other half of a
    paired reflection's side-by-side reveal. RLS makes this null unless the
-   partner has shared it and the couple is active. */
+   partner has shared it and the couple is active. Callers ask only once the
+   member's own saved row for the same exercise is shared. */
 export async function getPartnerSharedResponse(
   userId: string,
   courseId: string,
