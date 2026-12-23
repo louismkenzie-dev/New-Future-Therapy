@@ -181,8 +181,8 @@ export default async function LearnDashboard({
                 <div className="flex-1">
                   <h3 className="font-body text-xl font-medium text-charcoal mb-1">Share your feedback</h3>
                   <p className="font-body text-sm text-muted leading-relaxed">
-                    You are one of our first guests. Tell Laura and Esther what is working and what
-                    could be better. It goes straight to them.
+                    You are one of our first guests. When you finish, or if you decide to stop, tell
+                    us what is working and what could be better. Your partner cannot see your answers.
                   </p>
                 </div>
                 <ArrowRight size={18} className="text-sage-dark shrink-0" />

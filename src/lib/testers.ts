@@ -2,6 +2,8 @@ import "server-only";
 import { randomBytes, timingSafeEqual } from "node:crypto";
 import { supabaseAdmin } from "@/lib/supabase";
 import { siteUrl } from "@/lib/siteUrl";
+import { decodeAnswers } from "@/lib/feedback/store";
+import type { FeedbackAnswers, FeedbackForm } from "@/lib/feedback/questions";
 
 /* The private tester page lives at /programme-preview/<key>. The key is
    kept in site_settings (never in the repository, which is public) so the
@@ -110,8 +112,12 @@ export async function listTesterSignups(): Promise<TesterSignup[]> {
 
 export interface Feedback {
   id: string;
-  name: string;
-  email: string;
+  form: "professional" | FeedbackForm;
+  moduleId: string | null;
+  answers: FeedbackAnswers;
+  /** Empty when left out, or when the person has deleted their account. */
+  name: string | null;
+  email: string | null;
   rating: number | null;
   progress: string | null;
   workedWell: string | null;
@@ -123,15 +129,19 @@ export interface Feedback {
 }
 
 export async function listFeedback(): Promise<Feedback[]> {
-  const { data } = await supabaseAdmin()
+  const { data, error } = await supabaseAdmin()
     .from("programme_feedback")
     .select(
-      "id, name, email, rating, progress, worked_well, could_improve, professional_view, partner_interest, may_quote, created_at"
+      "id, form, module_id, answers, name, email, rating, progress, worked_well, could_improve, professional_view, partner_interest, may_quote, created_at"
     )
     .order("created_at", { ascending: false })
     .limit(500);
+  if (error) console.error("Feedback unavailable:", error);
   return (data ?? []).map((r) => ({
     id: r.id,
+    form: r.form,
+    moduleId: r.module_id,
+    answers: decodeAnswers(r.answers),
     name: r.name,
     email: r.email,
     rating: r.rating,

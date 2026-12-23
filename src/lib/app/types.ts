@@ -426,6 +426,17 @@ export interface AppJourney {
   entries: AppJourneyEntry[];
   lessonJournals: AppLessonJournal[];
   maxChars: number;
+  /** Page wording the team edits in Admin, Journal. Optional: the app keeps
+      its own wording if the website does not send any. */
+  copy?: {
+    eyebrow: string;
+    pageTitle: string;
+    lede: string;
+    newEyebrow: string;
+    saveButton: string;
+    entriesHeading: string;
+    lessonsHeading: string;
+  };
 }
 
 /** Sent to POST /api/app/journey. */

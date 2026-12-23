@@ -16,8 +16,9 @@ const PROGRESS = [
   "I have finished the programme",
 ];
 
-/* Feedback for Laura and Esther. Used on the private tester page (with the
-   page key) and in the member area (signed in, name and email prefilled). */
+/* Feedback for Laura and Esther. The professional version, used on the private
+   tester page (with the page key). Couples testing the programme have their
+   own forms in src/components/feedback. */
 export default function FeedbackForm({
   testerKey,
   defaultName = "",
@@ -132,8 +133,8 @@ export default function FeedbackForm({
         {!pending && <ArrowRight size={16} />}
       </button>
       <p className="font-body text-xs text-muted">
-        Your feedback goes only to Laura and Esther. Every field is optional apart from your name and
-        email.
+        Your feedback is read by Laura, Esther and the small technical team who run this website. Every
+        field is optional apart from your name and email.
       </p>
     </form>
   );

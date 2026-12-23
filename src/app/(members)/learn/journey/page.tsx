@@ -8,7 +8,8 @@ import JourneyEntryCard from "@/components/journey/JourneyEntryCard";
 import { requireEntitlement } from "@/lib/dal/entitlement";
 import { listEntries, listLessonJournals } from "@/lib/journey/dal";
 import { listSessions } from "@/lib/reflections/dal";
-import { JOURNEY_TOPIC_LABELS } from "@/lib/content/journey";
+import { getJourneyCopy } from "@/lib/journey/copy";
+import { journeyTopicLabel } from "@/lib/content/journey";
 import { courses } from "@/lib/content/courses";
 
 export const dynamic = "force-dynamic";
@@ -32,10 +33,11 @@ export default async function JourneyPage({
 }) {
   const { user } = await requireEntitlement("/learn/journey");
   const { prompt } = await searchParams;
-  const [journey, lessonJournals, sessions] = await Promise.all([
+  const [journey, lessonJournals, sessions, copy] = await Promise.all([
     listEntries(user.id),
     listLessonJournals(user.id),
     listSessions(user.id),
+    getJourneyCopy(),
   ]);
   const startPrompt = typeof prompt === "string" ? prompt.trim().slice(0, 300) || null : null;
   const courseId = courses[0].id;
@@ -43,16 +45,16 @@ export default async function JourneyPage({
   return (
     <>
       <PageHeader
-        eyebrow="Your private journal"
-        title="Our journey"
-        lede="A place to write about how you are feeling about each other, yourself and the course. Your entries are private to you only. Your partner and the NewFuture Therapy team cannot read them."
+        eyebrow={copy.eyebrow}
+        title={copy.pageTitle}
+        lede={<span className="whitespace-pre-line">{copy.lede}</span>}
       />
 
       <section className="py-16 px-6 bg-cream">
         <div className="max-w-3xl mx-auto space-y-14">
           <Reveal>
             {journey.ok ? (
-              <JourneyComposer startPrompt={startPrompt} />
+              <JourneyComposer startPrompt={startPrompt} copy={copy} />
             ) : (
               <div className="bg-white rounded-2xl border border-grey-light shadow-sm p-8">
                 <h2 className="font-heading text-3xl font-light text-charcoal mb-2">Almost ready</h2>
@@ -65,14 +67,16 @@ export default async function JourneyPage({
 
           {journey.entries.length > 0 && (
             <div>
-              <h2 className="font-heading text-3xl font-light text-charcoal mb-6">Your entries</h2>
+              <h2 className="font-heading text-3xl font-light text-charcoal mb-6">{copy.entriesHeading}</h2>
               <ul className="space-y-5">
                 {journey.entries.map((entry) => (
                   <li key={entry.id}>
                     <JourneyEntryCard
+                      reflectLead={copy.reflectLead}
+                      reflectText={copy.reflectText}
                       entry={{
                         id: entry.id,
-                        topicLabel: JOURNEY_TOPIC_LABELS[entry.topic],
+                        topicLabel: journeyTopicLabel(copy, entry.topic),
                         prompt: entry.prompt,
                         text: entry.text,
                         date: formatDate(entry.createdAt),
@@ -86,9 +90,9 @@ export default async function JourneyPage({
 
           {lessonJournals.length > 0 && (
             <div>
-              <h2 className="font-heading text-3xl font-light text-charcoal mb-2">From your lessons</h2>
-              <p className="font-body text-base text-muted leading-relaxed mb-6">
-                The journal questions you have answered inside the course. Open the lesson to change them.
+              <h2 className="font-heading text-3xl font-light text-charcoal mb-2">{copy.lessonsHeading}</h2>
+              <p className="font-body text-base text-muted leading-relaxed whitespace-pre-line mb-6">
+                {copy.lessonsIntro}
               </p>
               <ul className="space-y-5">
                 {lessonJournals.map((j) => (
@@ -123,10 +127,9 @@ export default async function JourneyPage({
 
           {sessions.length > 0 && (
             <div>
-              <h2 className="font-heading text-2xl font-light text-charcoal mb-2">Earlier conversations</h2>
-              <p className="font-body text-sm text-muted leading-relaxed mb-4">
-                Conversations you had with NewFuture Reflections on the website before it moved into the app. You
-                can read or delete them.
+              <h2 className="font-heading text-2xl font-light text-charcoal mb-2">{copy.earlierHeading}</h2>
+              <p className="font-body text-sm text-muted leading-relaxed whitespace-pre-line mb-4">
+                {copy.earlierIntro}
               </p>
               <ul className="space-y-3">
                 {sessions.map((s) => (

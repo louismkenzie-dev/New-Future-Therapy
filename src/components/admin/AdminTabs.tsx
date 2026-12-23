@@ -2,17 +2,18 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Inbox, Users, TrendingUp, Palette, Library, BookOpen, FlaskConical, Handshake, ShieldCheck, Blocks } from "lucide-react";
+import { Inbox, Users, TrendingUp, Palette, Library, BookOpen, FlaskConical, Handshake, ShieldCheck, Blocks, NotebookPen } from "lucide-react";
 
 const tabs = [
   { href: "/admin", label: "Enquiries", icon: Inbox, exact: true },
   { href: "/admin/resources", label: "Resources", icon: Library },
   { href: "/admin/course", label: "Course", icon: BookOpen },
+  { href: "/admin/journey", label: "Journal", icon: NotebookPen },
   { href: "/admin/members", label: "Members", icon: Users },
   { href: "/admin/testers", label: "Testers", icon: FlaskConical },
   { href: "/admin/referrals", label: "Referrals", icon: Handshake },
   { href: "/admin/revenue", label: "Revenue", icon: TrendingUp },
-  { href: "/admin/new-builds", label: "New builds", icon: Blocks },
+  { href: "/admin/new-builds", label: "New builds", icon: Blocks, NotebookPen },
   { href: "/admin/brand", label: "Brand", icon: Palette },
   { href: "/admin/team", label: "Team", icon: ShieldCheck },
 ];

@@ -11,6 +11,7 @@ const footerLinks = [
   { href: "/articles", label: "Articles" },
   { href: "/resources", label: "Client resources" },
   { href: "/contact", label: "Contact" },
+  { href: "/feedback", label: "Share feedback" },
 ];
 
 export default function Footer() {
