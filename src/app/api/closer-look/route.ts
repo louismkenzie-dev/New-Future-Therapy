@@ -7,7 +7,9 @@ import { askCloserLook, type CloserLookResult } from "@/lib/closerLook";
 
 /* Take a Closer Look on the website. Every request re-checks sign-in,
    access to the lesson's module and the rate limit; the question is
-   screened before the model sees it (fail safe). Nothing is saved. */
+   screened before the model sees it (fail safe). Nothing goes to the AI
+   service unless the member has agreed to that (the panel asks once and
+   sends aiConsent with every question). We save nothing. */
 
 export const maxDuration = 60;
 
@@ -24,7 +26,7 @@ export async function POST(request: NextRequest): Promise<Response> {
   const user = await getUser();
   if (!user) return NextResponse.json({ kind: "unauthenticated" }, { status: 401 });
 
-  let body: { courseId?: unknown; lessonId?: unknown; sceneId?: unknown; question?: unknown; history?: unknown };
+  let body: { courseId?: unknown; lessonId?: unknown; sceneId?: unknown; question?: unknown; history?: unknown; aiConsent?: unknown };
   try {
     body = await request.json();
   } catch {
@@ -36,6 +38,8 @@ export async function POST(request: NextRequest): Promise<Response> {
   if (!courseId || !lessonId || !question.trim()) {
     return NextResponse.json({ kind: "bad_request" }, { status: 400 });
   }
+
+  if (body.aiConsent !== true) return NextResponse.json({ kind: "consent_required" }, { status: 403 });
 
   const [entitlement, entry] = await Promise.all([
     getEntitlement(user.id, user.profile.complimentaryAccess),
