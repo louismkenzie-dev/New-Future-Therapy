@@ -27,6 +27,7 @@ import {
 } from "@/lib/dal/responses";
 import { getActivePartner } from "@/lib/dal/couples";
 import { getReactionsForResponses } from "@/lib/dal/reactions";
+import { ownTesterFeedback } from "@/lib/feedback/store";
 
 export const dynamic = "force-dynamic";
 
@@ -58,10 +59,13 @@ export default async function LessonPage({
   // Free-preview lessons render for anyone; everything else is entitled-only.
   let user: SessionUser | null = null;
   let entitled = false;
+  let tester = false;
   if (lesson.preview) {
     user = await getUser();
     if (user) {
-      entitled = (await getEntitlement(user.id, user.profile.complimentaryAccess)).active;
+      const entitlement = await getEntitlement(user.id, user.profile.complimentaryAccess);
+      entitled = entitlement.active;
+      tester = entitlement.source === "complimentary";
     }
   } else {
     const gate = await requireEntitlement(path);
@@ -71,6 +75,7 @@ export default async function LessonPage({
       return <LockedModule courseId={course.id} module={module} />;
     }
     entitled = true;
+    tester = gate.entitlement.source === "complimentary";
   }
   const interactive = Boolean(user);
 
@@ -118,6 +123,11 @@ export default async function LessonPage({
 
   const completed = progress?.status === "completed";
   const { nudgeText, nudgeButton } = await getJourneyCopy();
+
+  // Testers are asked about a module once, on its last lesson.
+  const endsModule = !next || next.module.id !== module.id;
+  const askFeedback =
+    Boolean(user) && tester && endsModule && !(await ownTesterFeedback(user!.id, "module", module.id));
 
   return (
     <>
@@ -189,6 +199,7 @@ export default async function LessonPage({
                   completed={completed}
                   interactive={interactive}
                   text={lesson.finish}
+                  askFeedback={askFeedback}
                 />
               }
             />

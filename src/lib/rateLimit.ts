@@ -24,6 +24,8 @@ export const LIMITS = {
   contact: { name: "contact", windowSeconds: 60 * 60, max: 5 },
   testerClaim: { name: "tester-claim", windowSeconds: 60 * 60, max: 5 },
   feedback: { name: "programme-feedback", windowSeconds: 60 * 60, max: 10 },
+  siteFeedback: { name: "site-feedback", windowSeconds: 60 * 60, max: 5 },
+  testerFeedback: { name: "tester-feedback", windowSeconds: 60 * 60, max: 30 },
   chat: { name: "reflections-chat", windowSeconds: 10 * 60, max: 30 },
   chatDaily: { name: "reflections-chat-day", windowSeconds: 24 * 60 * 60, max: 200 },
   invite: { name: "partner-invite", windowSeconds: 60 * 60, max: 10 },

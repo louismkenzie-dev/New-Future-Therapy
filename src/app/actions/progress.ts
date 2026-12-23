@@ -86,6 +86,22 @@ export async function markLessonCompleteFromPlayer(
    the next lesson (or the certificate after the last one). The destination
    is worked out here, never taken from the form. */
 export async function completeAndContinue(formData: FormData): Promise<void> {
+  const { courseId, entry } = await completeFromForm(formData);
+  redirect(
+    entry.next
+      ? `/learn/${courseId}/${entry.next.lesson.id}`
+      : `/learn/${courseId}/certificate`
+  );
+}
+
+/* Testers, at the end of a module: mark the lesson complete, then open the
+   short check-in about that module. */
+export async function completeAndShareFeedback(formData: FormData): Promise<void> {
+  const { entry } = await completeFromForm(formData);
+  redirect(`/learn/feedback/${entry.module.id}`);
+}
+
+async function completeFromForm(formData: FormData) {
   const courseId = formData.get("courseId")?.toString() ?? "";
   const lessonId = formData.get("lessonId")?.toString() ?? "";
 
@@ -109,9 +125,5 @@ export async function completeAndContinue(formData: FormData): Promise<void> {
     revalidatePath(`/learn/${courseId}`);
     revalidatePath(`/learn/${courseId}/${lessonId}`);
   }
-  redirect(
-    entry.next
-      ? `/learn/${courseId}/${entry.next.lesson.id}`
-      : `/learn/${courseId}/certificate`
-  );
+  return { courseId, entry };
 }

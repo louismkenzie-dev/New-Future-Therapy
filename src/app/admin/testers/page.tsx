@@ -1,5 +1,5 @@
 import { redirect } from "next/navigation";
-import { ExternalLink, MessageSquareHeart, RefreshCw, Star } from "lucide-react";
+import { ExternalLink, MessageSquareHeart, RefreshCw } from "lucide-react";
 import { isAdmin } from "@/lib/adminAuth";
 import {
   ensureTesterPageKey,
@@ -10,6 +10,11 @@ import {
   testerPlacesUsed,
 } from "@/lib/testers";
 import { changeTesterLink, updateTesterCap } from "@/app/actions/adminTesters";
+import FeedbackCard from "@/components/admin/FeedbackCard";
+import FeedbackSummary from "@/components/admin/FeedbackSummary";
+import { loadCourse } from "@/lib/content/courses/live";
+import { growingTogether } from "@/lib/content/courses/growing-together";
+import { countTopics, summariseModules } from "@/lib/feedback/summary";
 import AdminPageHeading from "@/components/admin/AdminPageHeading";
 import CopyButton from "@/components/admin/CopyButton";
 import { inputClass, labelClass, secondaryButton } from "@/components/admin/course/formStyles";
@@ -18,16 +23,6 @@ export const dynamic = "force-dynamic";
 
 const dateFmt = (iso: string) =>
   new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
-
-function Answer({ label, value }: { label: string; value: string | null }) {
-  if (!value) return null;
-  return (
-    <div>
-      <p className="font-body text-xs text-sage-dark uppercase tracking-widest mb-1">{label}</p>
-      <p className="font-body text-sm text-charcoal leading-relaxed whitespace-pre-wrap">{value}</p>
-    </div>
-  );
-}
 
 export default async function AdminTestersPage() {
   if (!(await isAdmin())) redirect("/admin/login");
@@ -40,6 +35,8 @@ export default async function AdminTestersPage() {
     listFeedback(),
   ]);
   const url = testerPageUrl(key);
+  const course = await loadCourse(growingTogether.id);
+  const summary = course ? await summariseModules(course, feedback) : { testers: 0, modules: [] };
 
   return (
     <section className="min-h-[80vh] bg-cream px-6 py-16">
@@ -86,6 +83,8 @@ export default async function AdminTestersPage() {
           </div>
         </div>
 
+        <FeedbackSummary testers={summary.testers} modules={summary.modules} topics={countTopics(feedback)} />
+
         {/* Feedback */}
         <h2 className="font-heading text-3xl font-light text-charcoal mb-5">Feedback ({feedback.length})</h2>
         {feedback.length === 0 ? (
@@ -96,34 +95,7 @@ export default async function AdminTestersPage() {
         ) : (
           <div className="space-y-4 mb-12">
             {feedback.map((f) => (
-              <article key={f.id} className="bg-white rounded-2xl border border-grey-light shadow-sm p-6 md:p-8">
-                <div className="flex flex-wrap items-center gap-3 mb-5">
-                  <p className="font-body text-sm font-medium text-charcoal">{f.name}</p>
-                  <a href={`mailto:${f.email}`} className="font-body text-sm text-sage-dark underline underline-offset-2">
-                    {f.email}
-                  </a>
-                  {f.rating && (
-                    <span className="inline-flex items-center gap-1 font-body text-xs bg-sage-pale text-sage-dark px-3 py-1 rounded-full border border-sage-light">
-                      <Star size={12} /> {f.rating} out of 5
-                    </span>
-                  )}
-                  {f.partnerInterest && (
-                    <span className="font-body text-xs bg-sage-dark text-cream px-3 py-1 rounded-full">
-                      Interested in referrals
-                    </span>
-                  )}
-                  <span className="font-body text-xs text-muted ml-auto">{dateFmt(f.createdAt)}</span>
-                </div>
-                <div className="space-y-4">
-                  <Answer label="How far they have got" value={f.progress} />
-                  <Answer label="What worked well" value={f.workedWell} />
-                  <Answer label="What could be better" value={f.couldImprove} />
-                  <Answer label="Professional perspective" value={f.professionalView} />
-                </div>
-                <p className="font-body text-xs text-muted mt-5">
-                  {f.mayQuote ? "Happy to be quoted anonymously." : "Please do not quote."}
-                </p>
-              </article>
+              <FeedbackCard key={f.id} feedback={f} moduleName={summary.modules.find((m) => m.id === f.moduleId)?.name} />
             ))}
           </div>
         )}
